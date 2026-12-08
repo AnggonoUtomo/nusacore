@@ -10,8 +10,6 @@ auth.json
 /vendor/
 /node_modules/
 /public/build/
-/storage/
-/bootstrap/cache/
 __pycache__/
 *.pyc
 *.log
@@ -22,3 +20,16 @@ __pycache__/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Berkas lokal Laravel
+/.phpunit.cache/
+/.phpunit.result.cache
+/public/hot
+/public/storage
+/public/fonts-manifest.dev.json
+/storage/*.key
+/storage/pail/
+/.phpactor.json
+/_ide_helper.php
+/Homestead.json
+/Homestead.yaml

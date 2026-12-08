@@ -1,0 +1,29 @@
+# Indeks Dokumentasi NusaCore
+
+Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desember 2026. Semua rujukan pengembangan dan dokumentasi baru ditempatkan di sini. `AGENTS.md` dan `README.md` di akar hanya menunjuk ke direktori ini; `nusacore.json` tetap di akar karena merupakan manifest mesin aplikasi.
+
+| Kebutuhan | Acuan |
+|---|---|
+| Aturan kerja dan urutan membaca | [AGENTS.md](AGENTS.md) |
+| Panduan proyek dan pemasangan lokal | [README.md](README.md) |
+| Indeks cetak biru | [blueprint/INDEX.md](blueprint/INDEX.md) |
+| Rancangan utama | [MASTER_BLUEPRINT.md](blueprint/MASTER_BLUEPRINT.md) |
+| Status implementasi | [STATUS.md](implementation/STATUS.md) |
+| Tugas berikutnya | [NEXT_TASK.md](implementation/NEXT_TASK.md) |
+| Serah terima sesi | [SESSION_HANDOFF.md](implementation/SESSION_HANDOFF.md) |
+| Indeks tugas dan bukti | [TASK_INDEX.md](implementation/TASK_INDEX.md) |
+| Alur kerja dan templat | [WORKFLOW.md](agent/workflow/WORKFLOW.md) |
+| Kompatibilitas | [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md) |
+| Riwayat perubahan | [CHANGELOG.md](CHANGELOG.md) |
+| Kebijakan rilis | [RELEASE_POLICY.md](RELEASE_POLICY.md) |
+| Peningkatan versi | [UPGRADE.md](UPGRADE.md) |
+
+Semua perintah berikut dijalankan dari akar proyek:
+
+```bash
+bash docsNusacore/agent/scripts/check-plan docsNusacore/implementation/tasks/TASK-002
+bash docsNusacore/agent/scripts/check-report docsNusacore/implementation/tasks/TASK-002
+python docsNusacore/implementation/tasks/TASK-001/verify_documentation.py --expect-clean
+```
+
+Rekaman tugas lama dan metadata salinan pemulihan dapat memuat jalur sebelum pemindahan sebagai bukti historis. Gunakan jalur pada indeks ini untuk pekerjaan baru.

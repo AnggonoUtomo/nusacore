@@ -1,0 +1,58 @@
+{
+  "tanggal": "2026-12-09",
+  "berkas_dipindahkan": 51,
+  "berkas_tujuan_hilang": [],
+  "berkas_tetap_identik_pada_pemeriksaan_perpindahan": 36,
+  "direktori_lama_tersisa": [],
+  "paket_terkunci": 110,
+  "paket_terpasang": 110,
+  "paket_terlarang_di_lock": [],
+  "paket_terlarang_terpasang": [],
+  "konflik_paket_terlarang_aktif": true,
+  "kunci_aplikasi_terisi": true,
+  "berkas_lokal_diabaikan_git": [
+    ".env",
+    "vendor/autoload.php",
+    ".phpunit.result.cache"
+  ],
+  "pengujian_php": {
+    "hasil": "LULUS",
+    "tests": 3,
+    "passed": 3,
+    "assertions": 9,
+    "duration_ms": 1246,
+    "perintah": "php artisan test --compact"
+  },
+  "http": {
+    "/": 200,
+    "/.env": 404,
+    "/composer.json": 404,
+    "/docsNusacore/INDEX.md": 404,
+    "/AGENTS.md": 404,
+    "/register": 404,
+    "/up": 404,
+    "/storage/test": 404
+  },
+  "peramban": {
+    "desktop": [
+      1360,
+      595
+    ],
+    "seluler": [
+      390,
+      844
+    ],
+    "bahasa": "id",
+    "luapan_horizontal": false,
+    "kesalahan_dan_peringatan_konsol": 0
+  },
+  "composer": {
+    "validate_strict": "LULUS",
+    "platform_requirements": "LULUS",
+    "audit": {
+      "advisories": [],
+      "abandoned": []
+    }
+  },
+  "keterangan_sidik": "Sidik yang berubah berasal dari penyuntingan rujukan, status, dan panduan yang dicatat dalam REPORT; semua tujuan perpindahan tetap ada."
+}

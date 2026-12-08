@@ -1,0 +1,43 @@
+# AGENTS.md — Aturan Kerja Codex NusaCore
+
+**Dilarang mengubah kode, memasang dependensi, menjalankan migrasi, melakukan commit/push, atau mengerjakan beberapa VS tanpa persetujuan pengguna.**
+
+## Urutan membaca
+
+1. `docsNusacore/INDEX.md`, `docsNusacore/blueprint/INDEX.md`, dan `docsNusacore/blueprint/MASTER_BLUEPRINT.md`.
+2. BR/NFR, CT, ADR, kontrak UI/API, serta VS terkait.
+3. `docsNusacore/blueprint/amendments/AMENDMENT-A02.md` dan `AMENDMENT-A03.md` di direktori yang sama.
+4. `docsNusacore/implementation/STATUS.md`, `NEXT_TASK.md`, `SESSION_HANDOFF.md`, dan `TASK_INDEX.md` di direktori yang sama.
+5. Kode sumber yang sudah ada serta instruksi tambahan pada direktori terdampak.
+
+## Larangan mutlak
+
+- **Jangan pernah** memasang, memanggil, mengimpor, atau menggunakan `laravel/wayfinder` maupun `laravel/boost`.
+- Gunakan rute bernama Laravel dan Ziggy. Jangan mewajibkan Docker.
+- Jangan menggunakan REST API aplikasi sendiri sebagai jalur CRUD Inertia.
+- Jangan mengekspos titik akhir yang tidak tercantum dalam matriks API.
+- Jangan mengubah kontrak yang dibekukan tanpa amendemen dan persetujuan.
+- Penanda fitur bukan hak akses: sisi server memeriksa modul aktif, fitur aktif, dan Policy/Gate.
+- Jangan membuat API media generik, peningkatan versi otomatis, atau diagnostik yang mengubah sistem tanpa izin.
+- Jangan mencatat rahasia, menghapus data produksi, atau memperluas cakupan tugas secara diam-diam.
+
+## Prosedur wajib
+
+1. Pilih tepat satu VS dan tulis `docsNusacore/implementation/tasks/TASK-NNN/PLAN.md`: pemetaan kebutuhan, berkas terdampak, migrasi, risiko, pengecualian, dan bukti pengujian yang direncanakan.
+2. Minta persetujuan nyata melalui `APPROVAL.md`. Agen **tidak boleh menyetujui rencananya sendiri**.
+3. Dari akar proyek, jalankan `bash docsNusacore/agent/scripts/check-plan TASK_DIR` dan hentikan pekerjaan apabila gagal.
+4. Selesaikan sisi server, UI/UX, pengisi data awal, API yang diizinkan, serta pengujian fungsi, otorisasi, dan SSR.
+5. Catat hasil aktual dalam `REPORT.md`; jalankan `check-report`; perbarui STATUS, NEXT_TASK, SESSION_HANDOFF, dan TASK_INDEX.
+6. Commit/push hanya setelah izin sesuai prosedur.
+
+Semua dokumentasi, rencana, laporan, templat, dan bukti proyek disimpan di `docsNusacore`. Jalankan `check-report` melalui `bash docsNusacore/agent/scripts/check-report TASK_DIR` dari akar proyek. Rekaman historis yang memuat jalur lama tidak menjadi acuan lokasi baru.
+
+## Prinsip teknis dan mutu
+
+Pengendali tetap tipis; aksi/kueri lapisan aplikasi dan aturan domain berbagi aturan antara Web/API. Relasi ULID harus konsisten termasuk pivot Spatie. Otorisasi sisi server menjadi sumber kebenaran. Registrasi akun hanya oleh admin. Impersonasi web maksimal 15 menit. Audit kritis tidak dibersihkan otomatis.
+
+Gerbang: G01 Arsitektur; G02 Basis data; G03 Otorisasi; G04 Fungsional; G05 UI/UX; G06 SSR; G07 Audit; G08 Tata kelola; G09 API. Kegagalan satu gerbang menghalangi penyelesaian VS.
+
+## Standar bahasa A03
+
+Gunakan **bahasa Indonesia baku, jelas, konsisten, dan mudah dipahami** untuk seluruh perencanaan, laporan, pesan pengguna, dan dokumentasi. Nama berkas, kelas, metode, pengenal, titik akhir, serta nama resmi pustaka dipertahankan. Istilah asing yang belum umum dijelaskan pada pemakaian pertama. Hindari campuran bahasa yang tidak perlu.

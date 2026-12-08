@@ -1,0 +1,89 @@
+{
+  "hasil": "LULUS",
+  "pemeriksaan": [
+    {
+      "pemeriksaan": "BR: 130 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "NFR: 28 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "CT: 27 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "ADR: 28 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "VS: 16 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "NC-UI: 15 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "20 operasi API tanpa duplikasi",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Delapan kunci dan nilai awal pengaturan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "UTF-8 tanpa karakter pengganti",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "57 tautan Markdown lokal tersedia",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "SVG valid, 16:9 dan berlabel Indonesia",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Diagram: persetujuan sebelum check-plan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Salinan pemulihan ZIP dapat dibaca",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Metode/jalur dan bagian mesin OpenAPI tetap",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Manifest versi tetap",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Nama tabel/kolom lama dipertahankan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Seluruh kunci izin matriks lama dipertahankan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Pengenal dan urutan 15 komponen tetap",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "BR sesuai versi sebelumnya",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "NFR sesuai versi sebelumnya",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Dua folder versi lama telah dihapus",
+      "hasil": "LULUS"
+    }
+  ]
+}
