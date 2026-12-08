@@ -13,4 +13,4 @@ NusaCore mempunyai dua antarmuka. Web Inertia React memakai SSR, sesi Laravel da
 
 Setiap operasi wajib menetapkan metode, jalur, `operationId` yang terhubung ke CT, kemampuan token, izin, skema masukan, respons/kesalahan, contoh, paginasi/penyaring, dan pengujian fungsi. Uji kontrak membandingkan jalur yang dideklarasikan, status, serta bentuk respons. Titik akhir di luar Matriks Eksposur tidak boleh dibuat tanpa amendemen yang disetujui. Klien API tidak memperoleh sesi impersonasi Web.
 
-`openapi.yaml` masih kerangka. Skema atribut, contoh, keamanan, dan kesalahan dilengkapi pada VS yang disetujui sebelum titik akhir digunakan; dokumentasi ini tidak menyatakan aplikasi sudah tersedia.
+`openapi.yaml` dirinci per VS. TASK-004 melengkapi empat operasi identitas sesuai [API-AUTH-001](../contracts/API-AUTH-001.md); operasi lainnya tetap kerangka dan belum tersedia. Detail perintah dan hasil aktual terdapat pada laporan implementasi terkait.

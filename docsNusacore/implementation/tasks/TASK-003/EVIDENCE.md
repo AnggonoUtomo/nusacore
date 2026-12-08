@@ -1,5 +1,7 @@
 # Bukti TASK-003 / VS-001
 
+Catatan pengiriman setelah penyelesaian lokal: pengguna mengizinkan commit/push sebelum TASK-004. TASK-003 dikirim melalui f49188473384e9efd729d11df4183c089d5c9538; origin/main diverifikasi sama pada 9 Desember 2026. Hitungan/pengujian di bawah adalah bukti historis fondasi, bukan keadaan setelah TASK-004.
+
 Tanggal: 9 Desember 2026 (Asia/Jakarta). Perintah dari akar workspace NusaCore.
 
 | Pemeriksaan | Hasil |

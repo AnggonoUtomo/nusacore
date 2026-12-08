@@ -15,6 +15,8 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'appName' => config('app.name'),
+            'auth' => fn () => ['user' => $request->user()?->only('id', 'name', 'email'),
+                'canManageTokens' => $request->user()?->can('system.tokens.view') ?? false],
             'ziggy' => fn () => [
                 ...(new Ziggy)->toArray(),
                 'location' => $request->url(),

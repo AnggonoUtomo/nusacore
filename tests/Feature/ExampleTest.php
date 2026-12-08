@@ -18,12 +18,12 @@ class ExampleTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->component('Welcome')->where('appName', 'NusaCore')->has('ziggy.routes.home'));
     }
 
-    public function test_the_installation_only_exposes_the_initial_web_route(): void
+    public function test_only_approved_identity_api_routes_are_exposed(): void
     {
         $routes = collect(Route::getRoutes());
 
-        $this->assertCount(1, $routes);
-        $this->assertSame('/', $routes->first()->uri());
+        $api = $routes->filter(fn ($route) => str_starts_with($route->uri(), 'api/'))->map(fn ($route) => implode('|', $route->methods()).' '.$route->uri())->values()->all();
+        $this->assertSame(['GET|HEAD api/v1/me', 'GET|HEAD api/v1/auth/tokens', 'POST api/v1/auth/tokens', 'DELETE api/v1/auth/tokens/{token}'], $api);
         $this->get('/register')->assertNotFound();
     }
 }

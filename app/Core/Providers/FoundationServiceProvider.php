@@ -16,8 +16,11 @@ class FoundationServiceProvider extends ServiceProvider
     {
         // Daftar eksplisit untuk fondasi; penemuan registri lengkap adalah VS-015.
         $loaded = [];
-        foreach (['UserManagement', 'AccessControl'] as $name) {
+        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity'] as $name) {
             $manifest = require app_path('Modules/System/'.$name.'/module.php');
+            if (! $manifest['enabled']) {
+                continue;
+            }
             if (isset($loaded[$manifest['key']]) || array_diff($manifest['dependencies'], array_keys($loaded))) {
                 throw new LogicException('Manifest fondasi memiliki kunci/dependensi yang tidak valid.');
             }

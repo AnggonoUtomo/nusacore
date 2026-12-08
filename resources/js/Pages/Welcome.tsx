@@ -17,7 +17,7 @@ export default function Welcome() {
                         <span className="brand-mark" aria-hidden="true">N</span>
                         {appName}
                     </Link>
-                    <span className="header-note">Satu organisasi. Satu fondasi.</span>
+                    <Link className="secondary-button" href={route('login')}>Masuk <span aria-hidden="true">↗</span></Link>
                 </header>
 
                 <main id="main-content">

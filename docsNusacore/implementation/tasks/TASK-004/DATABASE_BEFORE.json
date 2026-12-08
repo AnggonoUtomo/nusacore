@@ -1,0 +1,14 @@
+{
+    "nusacore": {
+        "migrations": 5,
+        "users": 0,
+        "roles": 1,
+        "new_tables_exist": false
+    },
+    "nusacore_testing": {
+        "migrations": 5,
+        "users": 0,
+        "roles": 0,
+        "new_tables_exist": false
+    }
+}

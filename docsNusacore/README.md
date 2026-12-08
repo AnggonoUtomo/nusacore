@@ -4,13 +4,15 @@ NusaCore adalah fondasi aplikasi untuk satu organisasi. Cetak biru v1.0.2 dan A0
 
 ## Keadaan saat ini
 
-VS-001 selesai untuk pengembangan lokal melalui TASK-002/003. http://nusacore.test menampilkan halaman Inertia berbahasa Indonesia dengan SSR dan hidrasi React. PostgreSQL sudah dimigrasikan, relasi pengguna/peran/izin/token memakai ULID. Belum ada fitur login atau CRUD modul VS berikutnya. Akun admin nyata belum dibuat; pengisi data awal hanya membuat peran super-admin secara idempoten.
+VS-001 dan VS-002 selesai untuk pengembangan lokal melalui TASK-002/003/004. http://nusacore.test menampilkan halaman Inertia berbahasa Indonesia dengan SSR dan hidrasi React; [halaman masuk](http://nusacore.test/login), beranda terlindungi serta pengelolaan token sudah tersedia. PostgreSQL sudah dimigrasikan; pengguna/peran/izin/pemilik token memakai ULID. Akun admin nyata belum dibuat. Pengisi utama membuat peran/izin secara idempoten; pengisi demo terpisah membuat akun lokal terbatas dengan rahasia privat.
 
-TASK-002 sudah dikirim melalui a0f6a00. TASK-003 masih lokal; baca [laporan](implementation/tasks/TASK-003/REPORT.md) dan [status](implementation/STATUS.md).
+TASK-003 sudah dikirim melalui f491884. TASK-004 selesai lokal dan belum dikomit/dikirim; baca [laporan identitas](implementation/tasks/TASK-004/REPORT.md) dan [status](implementation/STATUS.md).
 
 ## Menjalankan workspace ini
 
 Laragon melayani direktori public pada http://nusacore.test. Kunci aplikasi lokal, dependensi dan bundel sudah tersedia. Jangan mengganti kunci atau menimpa .env. Periksa fondasi:
+
+Akun demo workspace ini adalah demo@nusacore.test. Kata sandi acak lokal tersedia pada NUSACORE_DEMO_PASSWORD dalam .env; jangan membagikan berkas/nilainya. Akun ini hanya mengelola token sendiri. Untuk salinan baru, pengisian demo bersifat opsional: tetapkan kata sandi kuat privat melalui lingkungan, lalu jalankan php artisan db:seed --class=IdentityDemoSeeder. Perintah menolak produksi, tidak mengambil alih akun yang bentrok dan tidak mereset kata sandi saat diulang. Admin nyata tetap dibuat interaktif melalui php artisan nusacore:setup.
 
 ```bash
 php artisan nusacore:setup --check
@@ -67,7 +69,7 @@ composer audit
 npm audit
 ```
 
-Rute aplikasi saat ini hanya GET/HEAD / bernama home. Tidak ada registrasi publik, rute API aplikasi, atau rute csrf-cookie Sanctum tambahan. Sanctum baru menjadi landasan token; siklus HTTP dimulai pada VS-002 setelah kontrak terkait dipenuhi.
+Rute Web meliputi home, login/login.store, logout, dashboard dan tokens.index/store/destroy. API yang tersedia hanya GET /api/v1/me, GET/POST /api/v1/auth/tokens dan DELETE /api/v1/auth/tokens/{token}. API wajib Bearer dengan kemampuan DAN Policy/izin; kuki Web tidak diterima. Penerbitan token pertama melalui Web; penerbitan API tidak memperluas kemampuan/masa berlaku token asal. Lihat [API-AUTH-001](blueprint/contracts/API-AUTH-001.md). Tidak ada registrasi publik atau rute csrf-cookie Sanctum tambahan.
 
 ## Cara mengembangkan
 
@@ -78,6 +80,6 @@ Rute aplikasi saat ini hanya GET/HEAD / bernama home. Tidak ada registrasi publi
 
 Model pengguna berada di app/Modules/System/UserManagement; peran/izin di AccessControl. Core menyimpan perintah pemasangan dan halaman fondasi. Manifest/penyedia fondasi dimuat eksplisit; registri lengkap tetap VS-015. Web menggunakan rute Laravel langsung dan Ziggy, bukan REST API aplikasi sendiri. API eksternal mengikuti matriks yang dibekukan. Wayfinder/Boost dilarang dan Docker tidak diwajibkan.
 
-Seluruh dokumentasi baru berada di docsNusacore, memakai bahasa Indonesia. Katalog tetap 130 BR, 28 NFR, 27 CT, 28 ADR, 16 VS, 15 komponen UI, 11 aksen dan 20 operasi OpenAPI. Sasaran kinerja, jalur penerbitan token, serta operasional cadangan yang belum diputuskan tetap berstatus usulan.
+Seluruh dokumentasi baru berada di docsNusacore, memakai bahasa Indonesia. Katalog tetap 130 BR, 28 NFR, 27 CT, 28 ADR, 16 VS, 15 komponen UI, 11 aksen dan 20 operasi OpenAPI. Jalur penerbitan token disetujui Web + API terautentikasi pada TASK-004. Sasaran kinerja serta operasional cadangan yang belum diputuskan tetap berstatus usulan/menunggu penetapan.
 
 ![Diagram alur kerja Codex NusaCore](agent/workflow/nusacore-workflow-16x9.svg)

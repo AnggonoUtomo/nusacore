@@ -1,0 +1,15 @@
+{
+  "hasil": "LULUS",
+  "migrasi": "2026_12_09_000005_create_identity_logs",
+  "tabel_baru": ["login_logs", "audit_logs"],
+  "pengujian": {
+    "basis_data": "nusacore_testing",
+    "migrasi_awal_exit": 0,
+    "rollback_step_1_exit": 0,
+    "migrasi_ulang_exit": 0,
+    "migrasi_fondasi_dipertahankan": 5
+  },
+  "lokal": {"basis_data": "nusacore", "migrasi_tambahan_exit": 0},
+  "reset_basis_data": false,
+  "mengubah_migrasi_lama": false
+}

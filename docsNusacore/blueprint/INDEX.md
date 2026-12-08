@@ -6,7 +6,7 @@
 | Gambaran umum dan keputusan | `MASTER_BLUEPRINT.md`, `adr/ADR_REGISTER.md` |
 | Kebutuhan dan keterlacakan | `requirements/REQUIREMENT_REGISTER.md`, `requirements/TRACEABILITY.md` |
 | Domain, basis data, dan aturan tetap | `domains/DOMAIN_BOUNDARIES.md`, `database/DATABASE_CONTRACT.md`, `security/AUTHORIZATION_MATRIX.md` |
-| Kontrak perintah | `contracts/COMMAND_CONTRACTS.md` |
+| Kontrak perintah | `contracts/COMMAND_CONTRACTS.md`, [API-AUTH-001](contracts/API-AUTH-001.md) |
 | Antarmuka pengguna | `ui-ux/COMPONENT_CONTRACT.md`, `ui-ux/WORKSPACE_SPEC.md` |
 | REST API | `api/API_STANDARDS.md`, `api/API_EXPOSURE_MATRIX.md`, `api/openapi.yaml` |
 | Tahapan dan pengujian | `vertical-slices/VS_CATALOG.md`, `testing/ACCEPTANCE_GATES.md` |

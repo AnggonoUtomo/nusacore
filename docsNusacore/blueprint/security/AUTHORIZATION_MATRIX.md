@@ -5,6 +5,7 @@ Kunci izin berikut adalah pengenal teknis dan tidak diterjemahkan. Notasi gabung
 | Operasi | Pemeriksaan sisi server | REST API v1 | Saat impersonasi |
 |---|---|---|---|
 | Melihat profil sendiri | Pemilik akun | Diizinkan | Baca sesuai kebijakan |
+| Melihat/menerbitkan/mencabut token sendiri | `system.tokens.view`, `system.tokens.create`, `system.tokens.revoke` sesuai tindakan; pemilik untuk pencabutan | Kemampuan tokens:read/create/revoke DAN Policy; lihat API-AUTH-001 | Dilarang saat VS-014 diterapkan |
 | Mengubah profil sendiri | Pemilik akun | Diizinkan | Hanya bila tercantum dalam daftar izin tindakan |
 | Membuat/mengubah pengguna | `system.users.create/update` | Diizinkan dengan izin | Tulis ditolak kecuali dalam daftar izin tindakan |
 | Hapus/pulihkan pengguna | `system.users.delete/restore` | Tidak | Dilarang |

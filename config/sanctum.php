@@ -1,9 +1,9 @@
 <?php
 
 return [
-    // Web memakai sesi Laravel; API eksternal disiapkan pada VS-002.
+    // API eksternal hanya menerima Bearer; kuki Web tidak menjadi kredensial API.
     'routes' => false,
     'stateful' => [],
-    'guard' => ['web'],
+    'guard' => [],
     'expiration' => null,
 ];

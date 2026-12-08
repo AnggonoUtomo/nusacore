@@ -1,0 +1,388 @@
+{
+  "hasil": "LULUS",
+  "checks": [
+    {
+      "pemeriksaan": "HTML halaman masuk dirender server",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa luapan horizontal: desktop",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Bahasa dan hidrasi: desktop",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: masuk-desktop.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa luapan horizontal: seluler",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Bahasa dan hidrasi: seluler",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: masuk-seluler.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa luapan horizontal: seluler-gelap",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Bahasa dan hidrasi: seluler-gelap",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: masuk-seluler-gelap.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kesalahan masuk generik dan kata sandi dibersihkan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Masuk melalui formulir Web",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kuki ingat saya dibatasi 14 hari dan HttpOnly",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Beranda terlindungi memakai SSR dan no-store",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "API menolak kuki Web yang sah",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Mutasi Web tanpa CSRF ditolak",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Daftar token awal kosong",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: token-desktop-kosong.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Penerbitan membawa pengguna ke pemberitahuan rahasia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Rahasia sekali ditampilkan setelah penerbitan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Token hasil Web dapat membaca identitas lewat API",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Flash rahasia tidak masuk riwayat Inertia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: token-desktop.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Muat ulang tidak memperlihatkan rahasia kembali",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Token seluler tanpa luapan dan SSR aktif",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: token-seluler-gelap.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pencabutan dapat dibatalkan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Token yang dicabut langsung ditolak API",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kuki sesi lama ditolak setelah keluar",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada pengecualian atau peringatan konsol selama alur",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Cvvc6vMc.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-DfWAD-5-.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-BNqXZBFz.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/IdentityLayout-De6Z-tCt.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-B7kISQoW.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Cvvc6vMc.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-DfWAD-5-.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-BNqXZBFz.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/IdentityLayout-De6Z-tCt.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-B7kISQoW.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Cvvc6vMc.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-DfWAD-5-.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-BNqXZBFz.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/IdentityLayout-De6Z-tCt.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-B7kISQoW.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Cvvc6vMc.css",
+      "status": 304,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-DfWAD-5-.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-B7kISQoW.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-BNqXZBFz.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/IdentityLayout-De6Z-tCt.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-2629w2rs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Tokens-ZOG-AZey.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Cvvc6vMc.css",
+      "status": 304,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-DfWAD-5-.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-ZOG-AZey.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/IdentityLayout-De6Z-tCt.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-B7kISQoW.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Login-BNqXZBFz.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    }
+  ]
+}

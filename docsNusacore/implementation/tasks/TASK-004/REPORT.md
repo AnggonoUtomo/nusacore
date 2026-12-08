@@ -1,0 +1,48 @@
+# REPORT — Identitas NusaCore
+
+Task ID: TASK-004
+Vertical Slice: VS-002
+Status: COMPLETE
+Tanggal: 9 Desember 2026 (Asia/Jakarta).
+
+## Hasil
+
+VS-002 selesai lokal: pengguna dapat masuk/keluar melalui Web, membuka beranda terlindungi dan mengelola token sendiri. API eksternal menerima Bearer Sanctum dengan kemampuan DAN izin pengguna terkini. Pengguna memutuskan Web + API terautentikasi untuk penerbitan token; keputusan sebelumnya yang tertunda diperbarui pada MASTER_BLUEPRINT dan API-AUTH-001. TASK-003 telah dikomit/dikirim lebih dahulu melalui f49188473384e9efd729d11df4183c089d5c9538, sama dengan origin/main yang diperiksa. TASK-004 belum dikomit/dikirim.
+
+Pemetaan kebutuhan: BR-008/011–020; NFR-003/004/005/008/009/010/017/018/019/021/028, CT-001/002 dan API-AUTH-001. Cakupan tetap satu VS; fondasi penulisan LoginLog/AuditLog diperlukan untuk peristiwa identitas, bukan penjelajahan/retensi/UI VS-012/013. Impersonasi belum tersedia dan tetap VS-014. Sasaran kinerja serta operasional cadangan belum diputuskan.
+
+## Implementasi
+
+Identity memakai pengendali tipis dan aksi/kueri aplikasi bersama. Web mengirim formulir Inertia ke rute Web bernama melalui Ziggy. Tidak ada REST internal untuk CRUD. Manifest Identity beserta dependensinya dimuat eksplisit; modul nonaktif tidak mendaftarkan penyedia/rute. Tidak ada fitur opsional yang dapat melewati Policy pada kemampuan identitas dasar.
+
+Masuk menormalkan surel dan memberi pesan sama untuk identitas tidak dikenal, kata sandi salah, akun nonaktif atau terhapus. Pembatasan lima kegagalan per identitas/IP dan 30 per IP dalam 60 detik menggunakan pengenal HMAC tanpa surel/IP mentah dalam kunci tembolok. Sesi dan CSRF diganti setelah masuk. Penyedia akun aktif juga menolak pemulihan sesi/kuki pengingat akun nonaktif atau terhapus. Ingat saya dibatasi 14 hari, HttpOnly/SameSite Lax; Secure secara bawaan pada produksi. Keluar membatalkan sesi dan mengganti CSRF. Kuki lama terbukti tidak membuka halaman terlindungi lagi.
+
+Policy token memeriksa izin dan kepemilikan. API wajib Bearer, bukan sesi Web, dan memeriksa kemampuan setiap titik akhir. Token bernama, kemampuan 1–4 tanpa wildcard, masa berlaku wajib paling lama 30 hari. Penerbitan API tidak memperluas kemampuan/masa berlaku token asal. Token mandiri; pencabutan token asal tidak mencabut token lain secara berantai. Transaksi pembuatan/pencabutan dan audit kritis bersifat atomik: kegagalan audit membatalkan mutasi. Rahasia Web memakai flash Inertia v3 di luar riwayat peramban; setelah disimpan dapat ditutup, tidak muncul lagi setelah muat ulang. Respons privat no-store dan sesi lokal terenkripsi tanpa mengganti kunci aplikasi.
+
+Header keamanan berlaku lintas respons: CSP dengan nonce acak untuk Vite/Inertia, tanpa unsafe-inline; nosniff, DENY dan kebijakan perujuk same-origin. HSTS diberikan pada HTTPS. Lingkungan lokal hanya mengizinkan asal pengembangan Vite loopback yang tercantum dalam berkas hot; asal di luar daftar ditolak. Halaman kesalahan pengguna berbahasa Indonesia. API mengembalikan pesan/kode aman dan Retry-After saat dibatasi. Kesalahan internal jalur identitas hanya mencatat jenis pengecualian, tanpa pesan/kueri/masukan mentah.
+
+Tambahan satu berkas migrasi membuat dua tabel sesuai kontrak: login_logs dan audit_logs, referensi pengguna ULID dengan nullOnDelete serta indeks waktu/aktor/peristiwa. Referensi impersonation_session_id dibiarkan kosong sampai tabel VS-014 tersedia. Tidak ada pengeditan/penghapusan log melalui aplikasi atau pembersihan otomatis. LoginLog menyamarkan identitas/IP dan hanya menyimpan keluarga peramban. Audit token memuat dua aktor, sumber, ID token dan metadata aman; tidak menyimpan nama token bebas, hash atau rahasia.
+
+DatabaseSeeder mengisi tiga izin token pada peran super-admin secara idempoten. IdentityDemoSeeder bersifat tegas dan terpisah, hanya local/testing, dengan kata sandi kuat dari lingkungan privat. Akun demo Raka Pratama / demo@nusacore.test hanya memiliki izin token sendiri; bukan super-admin. Pengulangan tidak mereset kata sandi atau menaikkan akun lama. Kata sandi acak lokal tersimpan pada NUSACORE_DEMO_PASSWORD dalam .env yang diabaikan Git, tanpa nilai bawaan publik. Admin nyata tetap dibuat pengguna melalui nusacore:setup interaktif.
+
+## Bukti aktual
+
+Perintah pengujian dan hasil aktual: php artisan test --compact lulus 39/39, 299 asersi, 11064 ms pada rangkaian akhir; TEST_RESULTS.json menyimpan keluaran aktual. npm run typecheck dan npm run build lulus, menghasilkan bundel klien/SSR. Pint --test --dirty dan git diff --check lulus. Lock Composer/npm tidak berubah dan tidak ada dependensi baru; hasil audit TASK-003 tetap bukti historis, bukan audit baru. check-plan lulus sebelum implementasi menggunakan Git Bash karena bash Windows menunjuk WSL tanpa distribusi. Pemeriksa dokumentasi dan check-report dicatat pada EVIDENCE.md.
+
+Migrasi: pemeriksaan awal memastikan migrasi tambahan belum diterapkan, lima migrasi fondasi tersedia dan dua tabel log belum ada. Tepat satu migrasi baru diterapkan, dipulihkan dengan --step=1 pada nusacore_testing yang belum berisi data, lalu diterapkan ulang; ketiganya keluar 0. Migrasi yang sama diterapkan pada nusacore tanpa menyunting migrasi lama atau menghapus basis data. DATABASE_BEFORE.json dan DATABASE_AFTER.json memuat hitungan aman. Keadaan lokal akhir: enam migrasi, satu pengguna demo, dua peran, tiga izin, nol token aktif/tersimpan setelah pencabutan pengujian. Log uji lokal dipertahankan sebagai bukti, sedangkan basis data pengujian tetap tanpa pengguna/peran/izin/token/log setelah transaksi dipulihkan.
+
+Bukti pemeriksaan visual UI/UX: Chrome DevTools MCP berhasil memeriksa struktur aksesibilitas halaman masuk. Penyimpanan tangkapan MCP ditolak karena konfigurasi akar berkas alat; tidak ada izin pengguna yang diminta, dan tangkapan disimpan melalui Chrome terisolasi/CDP dengan profil sementara. BROWSER_VERIFICATION.json mencatat 30 pemeriksaan lulus, tanpa pengecualian/peringatan konsol atau pelanggaran CSP. Desktop 1360×900 dan seluler 390×844 terang/gelap tanpa luapan horizontal. Enam PNG tanpa rahasia diperiksa. Uji mencakup pesan salah masuk, pembersihan kata sandi, ingat saya, token kosong/terisi, penampilan rahasia sekali di luar riwayat, muat ulang, pembatalan/pencabutan dan keluar. Pembuatan berhasil menggulir ke pemberitahuan rahasia; kesalahan formulir mempertahankan posisi.
+
+Bukti pengujian awal SSR: HTML halaman masuk, beranda terlindungi dan daftar token memuat data-server-rendered=true sebelum JavaScript. Hidrasi dan formulir/navigasi langsung berfungsi. Token hasil formulir Web berhasil membaca /api/v1/me, lalu ditolak 401 setelah dicabut. Permintaan Web tanpa CSRF ditolak 419. Proses SSR NusaCore dijalankan ulang setelah build pada 127.0.0.1:13715, dan inertia:check-ssr menyatakan berjalan. Proses/proyek lain pada 13714 tidak disentuh. Cadangan ketika layanan mati telah dibuktikan TASK-003; tidak mengklaim pemasangan layanan otomatis atau penjadwal rutin.
+
+Bukti kontrak OpenAPI dan pengujian API: empat operasi yang tersedia adalah GET /api/v1/me, GET/POST /api/v1/auth/tokens, DELETE /api/v1/auth/tokens/{token}. Jalur, metode, operationId dan kemampuan runtime dibandingkan dengan deklarasi OpenAPI oleh IdentityApiContractTest. Uji HTTP menguji bentuk/kerahasiaan metadata, paginasi, 201/204/401/403/404/405/422/429/500, penolakan eskalasi, perubahan izin dan kegagalan audit. OpenAPI merinci skema, masukan/contoh, kemampuan/izin dan kesalahan empat operasi tanpa mengubah 20 operasi/ID yang dibekukan. Operasi lainnya tetap belum tersedia; perbandingan mesin OpenAPI identik dengan ZIP TASK-001 merupakan bukti historis sebelum perincian ini, bukan pemeriksa kontrak implementasi baru.
+
+Bukti uji penolakan akses/otorisasi: akun nonaktif/terhapus, kuki Web pada API, token kedaluwarsa/dicabut, kemampuan kurang, izin dicabut dan akses token pengguna lain ditolak. Pembatasan masuk/API terbukti; pengguna biasa tidak mendapat administrasi. Pengisi demo menolak produksi dan benturan akun. Uji kegagalan internal membuktikan isi pengecualian tidak masuk JSON/log; uji kegagalan audit membuktikan transaksi dipulihkan.
+
+Gerbang penerimaan G01–G09: G01 lulus pengendali tipis, batas modul dan aksi/kueri Web/API bersama; G02 lulus migrasi/rollback tambahan, ULID/referensi dan seed idempoten; G03 lulus sesi, akun aktif, Policy DAN kemampuan, batas penerbitan dan pembatasan; G04 lulus masuk/keluar, token, kondisi gagal dan transaksi audit; G05 lulus formulir/daftar/keadaan kosong/konfirmasi, desktop/seluler/gelap dan papan ketik dasar; G06 lulus HTML SSR/hidrasi tiga halaman identitas dan pemulihan proses setelah build; G07 lulus log tersamar, audit kritis dua aktor dan pembatalan transaksi ketika audit gagal, tanpa penghapusan otomatis; G08 rencana/persetujuan nyata, keputusan token, laporan/bukti dan serah terima tersedia; G09 lulus empat operasi sesuai matriks, kontrak/rute/kemampuan dan respons HTTP. Penerimaan dibatasi VS-002, bukan seluruh fitur modul/operasi masa depan.
+
+## Pemulihan dan batas
+
+Komit pemulihan adalah f491884. Tidak menjalankan migrate:fresh, mengganti APP_KEY, memasang paket baru atau mengubah proyek/basis data lain. Bila perlu, pulihkan berkas tugas secara selektif dan hentikan hanya SSR milik NusaCore. Rollback lokal setelah penggunaan nyata memerlukan penilaian/izin karena tabel log akan hilang; rollback yang dibuktikan hanya pada basis data pengujian sebelum data dimasukkan. Jangan menghapus log lokal kritis secara otomatis.
+
+TASK-005 / VS-003 merupakan tugas berikutnya. Pengguna pada 9 Desember 2026 mengizinkan commit/push TASK-004 terlebih dahulu, kemudian melanjutkan pekerjaan. Hasil pengiriman dicatat pada serah terima pelaksanaan berikutnya.

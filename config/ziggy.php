@@ -1,3 +1,3 @@
 <?php
 
-return ['only' => ['home']];
+return ['only' => ['home', 'login', 'login.store', 'logout', 'dashboard', 'tokens.*']];
