@@ -1,5 +1,13 @@
 # Riwayat Perubahan
 
+## TASK-003 — Fondasi, 9 Desember 2026
+
+- Menambahkan Inertia React TypeScript dengan SSR, hidrasi dan Ziggy; halaman awal responsif berbahasa Indonesia mendukung terang/gelap. Perenderan klien saat SSR berhenti dan pemulihan diuji.
+- Menyelaraskan pengguna, peran/izin, pivot dan pemilik token dengan ULID; menyediakan modul UserManagement/AccessControl, PostgreSQL baru serta pengisi peran idempoten tanpa akun/kata sandi bawaan.
+- Menambahkan nusacore:setup --check hanya-baca dan pemasangan interaktif dengan konfirmasi migrasi/admin, pengulangan aman, penolakan produksi/noninteraktif dan keluaran tanpa rahasia.
+- Mengunci dependensi PHP/Node tanpa paket terlarang; 14 pengujian PHP, TypeScript/build serta audit lulus. Proses SSR lokal memakai porta khusus 13715; penjadwal rutin belum dipasang.
+- TASK-002 sudah dikirim melalui a0f6a00 sebelum TASK-003 dimulai. Perubahan TASK-003 belum dikomit/dikirim; tidak mengubah versi manifest atau kontrak dibekukan.
+
 ## Pemasangan awal dan pemusatan dokumentasi — 9 Desember 2026
 
 - Memasang Laravel Framework 13.45.0 dengan PHP 8.4.16 untuk langkah awal VS-001, tanpa migrasi atau pemasangan Node. Menambahkan halaman awal berbahasa Indonesia dan pemeriksaan PHP.

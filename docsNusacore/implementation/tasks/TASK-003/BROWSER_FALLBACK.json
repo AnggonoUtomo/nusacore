@@ -1,0 +1,45 @@
+{
+  "results": [
+    {
+      "name": "fallback",
+      "title": "Selamat datang — NusaCore",
+      "lang": "id",
+      "viewport": [
+        1360,
+        900
+      ],
+      "overflow": false,
+      "expanded": "false",
+      "background": "rgb(243, 246, 246)",
+      "interaction": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-DPX8P_4p.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-DOEniIcO.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Welcome-DhHnN_uu.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    }
+  ]
+}

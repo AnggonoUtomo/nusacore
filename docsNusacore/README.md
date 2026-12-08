@@ -1,53 +1,83 @@
 # NusaCore — Panduan Proyek
 
-NusaCore adalah fondasi aplikasi untuk satu organisasi, dengan cetak biru v1.0.2 dan amendemen A01/A02/A03. Pengembangan mengikuti Laravel 13, PostgreSQL, serta Inertia React TypeScript dengan perenderan sisi server (SSR). Distribusinya berupa templat proyek.
+NusaCore adalah fondasi aplikasi untuk satu organisasi. Cetak biru v1.0.2 dan A01/A02/A03 mengatur Laravel 13, PostgreSQL, Inertia React TypeScript dengan perenderan sisi server (SSR), serta Ziggy. Distribusinya berupa templat proyek.
 
 ## Keadaan saat ini
 
-Pemasangan awal Laravel 13.45.0 menggunakan PHP 8.4.16 selesai pada TASK-002. Halaman Blade sementara berbahasa Indonesia dapat dibuka di http://nusacore.test. Ini baru bagian awal VS-001: basis data belum dibuat atau dimigrasikan; Inertia, React, SSR, Ziggy, Sanctum, dan kerangka modul belum dipasang. Jangan menyatakan seluruh VS-001 selesai.
+VS-001 selesai untuk pengembangan lokal melalui TASK-002/003. http://nusacore.test menampilkan halaman Inertia berbahasa Indonesia dengan SSR dan hidrasi React. PostgreSQL sudah dimigrasikan, relasi pengguna/peran/izin/token memakai ULID. Belum ada fitur login atau CRUD modul VS berikutnya. Akun admin nyata belum dibuat; pengisi data awal hanya membuat peran super-admin secara idempoten.
 
-## Menjalankan pemasangan PHP
+TASK-002 sudah dikirim melalui a0f6a00. TASK-003 masih lokal; baca [laporan](implementation/tasks/TASK-003/REPORT.md) dan [status](implementation/STATUS.md).
 
-Pada workspace ini, dependensi PHP dan kunci aplikasi lokal sudah tersedia. Laragon melayani direktori `public`, sehingga cukup membuka http://nusacore.test. Apache harus selalu diarahkan ke `public`, bukan akar proyek.
+## Menjalankan workspace ini
 
-Untuk salinan proyek baru, jalankan dari akar proyek setelah pemasangan dependensi diizinkan:
+Laragon melayani direktori public pada http://nusacore.test. Kunci aplikasi lokal, dependensi dan bundel sudah tersedia. Jangan mengganti kunci atau menimpa .env. Periksa fondasi:
+
+```bash
+php artisan nusacore:setup --check
+php artisan inertia:check-ssr
+```
+
+SSR NusaCore memakai 127.0.0.1:13715; porta 13714 dipakai proyek lain. Jika layanan NusaCore berhenti dan portanya bebas, jalankan pada terminal tersendiri:
+
+```bash
+php artisan inertia:start-ssr --no-stop-before-start
+```
+
+Mode perenderan klien menjadi cadangan saat SSR gagal dan telah diuji. Kegagalan SSR dicatat dengan pesan aman. Proses lokal belum didaftarkan sebagai layanan saat sistem dimulai. Penjadwal rutin sistem operasi belum dipasang; --check memberi peringatan bila sinyal penjadwal tidak tersedia atau kedaluwarsa. Satu pemanggilan berikut menjalankan jadwal yang jatuh tempo, termasuk pencatatan heartbeat:
+
+```bash
+php artisan schedule:run
+```
+
+Ini tidak menggantikan penjadwalan tiap menit oleh sistem operasi. Pengaturan produksi memerlukan pengelola proses, HTTPS, akun PostgreSQL terbatas, cadangan terverifikasi dan prosedur penerapan tersendiri.
+
+## Salinan proyek baru
+
+Jalankan dari akar proyek setelah pemasangan dependensi diizinkan:
 
 ```bash
 composer install --no-scripts --no-plugins
+npm ci --ignore-scripts
 ```
 
-Salin `.env.example` menjadi `.env` hanya jika berkas lokal belum ada. Kemudian buat kunci aplikasi untuk salinan baru:
+Salin .env.example menjadi .env hanya jika belum ada. Buat kunci hanya untuk salinan baru dengan php artisan key:generate. Sediakan PostgreSQL dan basis data kosong khusus proyek, lalu atur kredensial di .env tanpa membagikannya. Perintah setup tidak membuat server atau basis data dan tidak mengubah PHP sistem.
 
 ```bash
-php artisan key:generate
+php artisan package:discover
+npm run build
+php artisan nusacore:setup --check
+php artisan nusacore:setup
 ```
 
-Jangan mengganti kunci aplikasi yang sudah digunakan. `.env` tidak dimasukkan ke Git. Konfigurasi awal memakai PostgreSQL; sesi dan tembolok disimpan sebagai berkas, serta antrean berjalan sinkron agar halaman awal tidak memerlukan koneksi basis data. Sesuaikan kredensial lokal sebelum tahap basis data. Model dan migrasi bawaan belum memenuhi kontrak ULID NusaCore; penyesuaian dan migrasi memerlukan tugas serta persetujuan berikutnya.
+Setup interaktif meminta konfirmasi sebelum migrasi dan sebelum admin pertama. Kata sandi dimasukkan secara rahasia, minimal 12 karakter dengan huruf besar/kecil, angka dan simbol; tidak ada kata sandi bawaan publik. Pengulangan tidak menggandakan admin atau mengganti hash/config yang sudah ada. Pembatalan sebelum migrasi tidak mengubah data. Mutasi noninteraktif dan produksi ditolak; gunakan prosedur operasi produksi yang disetujui. Pengisi data awal tidak membuat akun pengguna.
 
-Jika tidak memakai Laragon, jalankan `php artisan serve` pada porta yang tersedia dan sesuaikan `APP_URL`. Docker tidak diwajibkan. Pemasangan Node dan pembangunan aset belum diperlukan untuk halaman Blade sementara ini.
+Untuk pengembangan aset gunakan npm run dev; plugin Inertia menangani SSR pengembangan. Untuk menjalankan hasil build gunakan layanan SSR terpisah seperti di atas. Pada Windows, penghentian SSR dapat menutup koneksi sebelum respons lengkap dan perintah pustaka memberi pesan gagal; periksa inertia:check-ssr serta pemilik porta sebelum memulai ulang. Jangan menghentikan layanan proyek lain.
 
-## Pemeriksaan pemasangan
+## Pemeriksaan pengembangan
+
+Basis data lokal nusacore dan basis data pengujian nusacore_testing sudah tersedia pada workspace ini. Untuk salinan baru, siapkan target pengujian yang kosong dan jalankan migrasi pada target tersebut secara eksplisit sebelum pengujian; jangan arahkan pengujian ke data operasional. Uji aplikasi memakai transaksi dan tidak memakai migrate:fresh.
 
 ```bash
+php artisan test --compact
+npm run typecheck
+npm run build
 composer validate --strict
 composer check-platform-reqs
 composer audit
-php artisan --version
-php artisan route:list
-php artisan test --compact
+npm audit
 ```
 
-Saat ini hanya rute Web bernama `home` pada `/` yang dibuka. Tidak ada registrasi publik, API baru, atau titik akhir diagnostik. Laporan dan batas bukti tersedia di [REPORT TASK-002](implementation/tasks/TASK-002/REPORT.md).
+Rute aplikasi saat ini hanya GET/HEAD / bernama home. Tidak ada registrasi publik, rute API aplikasi, atau rute csrf-cookie Sanctum tambahan. Sanctum baru menjadi landasan token; siklus HTTP dimulai pada VS-002 setelah kontrak terkait dipenuhi.
 
 ## Cara mengembangkan
 
 1. Baca [aturan lengkap](AGENTS.md), [indeks dokumentasi](INDEX.md), dan [indeks cetak biru](blueprint/INDEX.md).
-2. Pelajari BR/NFR, CT, ADR, kontrak UI/API, serta tepat satu VS terkait. Periksa [status](implementation/STATUS.md) dan [tugas berikutnya](implementation/NEXT_TASK.md).
-3. Tulis PLAN dalam `docsNusacore/implementation/tasks/TASK-NNN`, catat persetujuan nyata dalam APPROVAL, lalu jalankan validator dari akar proyek.
-4. Kerjakan cakupan yang disetujui, catat bukti aktual dan REPORT, kemudian perbarui serah terima. Commit/push mengikuti persetujuan tersendiri.
+2. Pelajari BR/NFR, CT, ADR, UI/API serta satu VS terkait; periksa [tugas berikutnya](implementation/NEXT_TASK.md).
+3. Susun PLAN dan catat persetujuan nyata dalam APPROVAL pada docsNusacore/implementation/tasks/TASK-NNN, kemudian jalankan validator dari akar proyek.
+4. Kerjakan cakupan yang disetujui, catat bukti aktual/REPORT, dan perbarui serah terima. Pengiriman mengikuti izin yang sesuai.
 
-Web Inertia memakai rute Web Laravel dan Ziggy; tidak memakai REST API aplikasi sendiri untuk CRUD. API eksternal mengikuti matriks yang dibekukan. `laravel/wayfinder` dan `laravel/boost` dilarang. Relasi entitas NusaCore wajib ULID. Semua dokumentasi baru disimpan di `docsNusacore` dan memakai bahasa Indonesia sesuai A03.
+Model pengguna berada di app/Modules/System/UserManagement; peran/izin di AccessControl. Core menyimpan perintah pemasangan dan halaman fondasi. Manifest/penyedia fondasi dimuat eksplisit; registri lengkap tetap VS-015. Web menggunakan rute Laravel langsung dan Ziggy, bukan REST API aplikasi sendiri. API eksternal mengikuti matriks yang dibekukan. Wayfinder/Boost dilarang dan Docker tidak diwajibkan.
 
-Cetak biru mempertahankan 130 BR, 28 NFR, 27 CT, 28 ADR, 16 VS, 15 komponen UI, 11 aksen, dan 20 operasi OpenAPI. Sasaran kinerja, jalur penerbitan token, serta operasional cadangan yang belum diputuskan tetap berstatus usulan.
+Seluruh dokumentasi baru berada di docsNusacore, memakai bahasa Indonesia. Katalog tetap 130 BR, 28 NFR, 27 CT, 28 ADR, 16 VS, 15 komponen UI, 11 aksen dan 20 operasi OpenAPI. Sasaran kinerja, jalur penerbitan token, serta operasional cadangan yang belum diputuskan tetap berstatus usulan.
 
 ![Diagram alur kerja Codex NusaCore](agent/workflow/nusacore-workflow-16x9.svg)

@@ -1,0 +1,16 @@
+{
+  "paket_php": 115,
+  "paket_terlarang_php": [],
+  "paket_terlarang_node": [],
+  "http": {
+    "/": 200,
+    "/register": 404,
+    "/api/v1/me": 404,
+    "/sanctum/csrf-cookie": 404,
+    "/.env": 404,
+    "/composer.json": 404,
+    "/docsNusacore/INDEX.md": 404
+  },
+  "ssr_setelah_pemulihan": true,
+  "metadata_versi_tidak_berubah": true
+}

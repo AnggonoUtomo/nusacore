@@ -1,0 +1,27 @@
+{
+  "sumber": "Packagist dan registry.npmjs.org; 9 Desember 2026",
+  "npm": {
+    "@inertiajs/react": "3.11.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@inertiajs/vite": "3.11.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "24.19.4",
+    "laravel-vite-plugin": "3.2.1",
+    "vite": "8.4.2"
+  },
+  "composer_tambahan": {
+    "inertiajs/inertia-laravel": "^3.8",
+    "laravel/framework": "^13.17",
+    "laravel/sanctum": "^4.5",
+    "laravel/tinker": "^3.0",
+    "php": "^8.3",
+    "spatie/laravel-permission": "^8.6",
+    "tightenco/ziggy": "^2.7"
+  }
+}

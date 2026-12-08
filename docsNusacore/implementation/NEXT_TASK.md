@@ -1,13 +1,13 @@
 # NEXT_TASK — Tugas Berikutnya
 
-**Kandidat, BELUM DISETUJUI:** TASK-003 / VS-001 — Kelanjutan Fondasi.
+**Kandidat, belum diimplementasikan:** TASK-004 / VS-002 — Identitas.
 
-TASK-002 telah menyelesaikan pemasangan Laravel PHP dan pemusatan dokumentasi sesuai persetujuan pengguna. Jangan mengulang pemasangan, menghapus `.env`, atau mengganti kunci aplikasi yang sudah dibuat. Baca [serah terima](SESSION_HANDOFF.md) dan [laporan TASK-002](tasks/TASK-002/REPORT.md).
+VS-001 selesai melalui TASK-002/003. Baca [STATUS](STATUS.md), [serah terima](SESSION_HANDOFF.md), serta [laporan fondasi](tasks/TASK-003/REPORT.md). Hasil TASK-003 masih lokal; hanya TASK-002 yang sudah dikirim ke origin/main melalui a0f6a00.
 
-Susun `docsNusacore/implementation/tasks/TASK-003/PLAN.md` dari kebutuhan VS-001 yang tersisa: arsitektur modular, kesesuaian model/migrasi ULID, koneksi PostgreSQL, Inertia React TypeScript dengan SSR, Ziggy, Sanctum sesuai kontrak, serta pemasangan awal/manifest yang diwajibkan A02. Rincikan kebutuhan, dependensi, berkas, risiko, migrasi/pemulihan, dan bukti G01–G09. Sesuaikan cakupan tugas dengan persetujuan nyata pengguna; jangan menandai VS selesai sebelum seluruh gerbangnya terpenuhi.
+Siapkan PLAN pada docsNusacore/implementation/tasks/TASK-004 berdasarkan CT-001/002, kontrak API-AUTH-001, kebutuhan status akun/log masuk, serta batas eksposur token. Bahas alur masuk/keluar sesi, regenerasi sesi/CSRF, penolakan akun nonaktif/terhapus, pembatasan percobaan, siklus token Sanctum yang diizinkan, data pengembangan idempoten, dan pengujian otorisasi/SSR. Jangan membuat registrasi publik atau penerbitan token anonim. Pilihan jalur penerbitan token yang masih tertunda harus diputuskan sebelum implementasi jalur yang bergantung padanya.
 
-Sebelum migrasi apa pun, perbaiki model/migrasi bawaan yang masih menggunakan ID bilangan bulat dan dapatkan izin basis data. Jangan memakai skrip pemasangan yang otomatis bermigrasi. Pemasangan Node serta pengujian SSR belum pernah dilakukan pada TASK-002.
+Pengguna belum memberikan identitas admin nyata. Jika diperlukan, minta pengguna menjalankan nusacore:setup secara interaktif untuk memasukkan identitas/kata sandi lokal; jangan meminta kata sandi ditulis dalam percakapan atau menanam kata sandi bawaan di pengisi data awal.
 
-Acuan baru selalu dimulai dari `docsNusacore/INDEX.md`. Jalankan validator dari akar proyek melalui `bash docsNusacore/agent/scripts/check-plan DIREKTORI_TUGAS`. Jangan membuat kembali direktori dokumentasi lama pada akar. Commit/push pekerjaan TASK-002 dan berikutnya memerlukan izin yang sesuai.
+Gunakan model UserManagement yang sudah memakai ULID. Jangan membuat ulang App/Models/User paralel, menjalankan migrate:fresh, mengganti kunci aplikasi, atau memakai basis data selain target yang disetujui. Jangan menghentikan layanan SSR proyek lain pada 13714; NusaCore memakai 13715. Jadwal rutin/layanan saat sistem dimulai belum terpasang.
 
-Sasaran p95 ≤800 ms pada 10.000 data, jalur penerbitan token, dan operasional cadangan tetap berupa usulan/keputusan tertunda dalam MASTER_BLUEPRINT.
+Peroleh persetujuan sesuai cakupan sebelum implementasi dan pengiriman berikutnya. Seluruh rencana/laporan tetap di docsNusacore. Keputusan kinerja, operasional cadangan, dan kontrak yang dibekukan tetap berlaku.

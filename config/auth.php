@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 
 return [
 

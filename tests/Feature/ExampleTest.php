@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Support\Facades\Route;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -14,8 +15,7 @@ class ExampleTest extends TestCase
         $this->get(route('home', absolute: false))
             ->assertOk()
             ->assertSee('lang="id"', escape: false)
-            ->assertSee('NusaCore')
-            ->assertSee('Pemasangan awal berhasil');
+            ->assertInertia(fn (Assert $page) => $page->component('Welcome')->where('appName', 'NusaCore')->has('ziggy.routes.home'));
     }
 
     public function test_the_installation_only_exposes_the_initial_web_route(): void

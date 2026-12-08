@@ -1,0 +1,16 @@
+{
+    "server_version": "14.5",
+    "target_sebelum": [],
+    "dibuat": [
+        "nusacore",
+        "nusacore_testing"
+    ],
+    "verifikasi_pengujian": {
+        "migrasi": 0,
+        "pemulihan": 0,
+        "migrasi_ulang": 0,
+        "migrations": 5,
+        "users": 0
+    },
+    "migrasi_lokal": 0
+}

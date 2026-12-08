@@ -1,0 +1,22 @@
+{
+  "calon_berkas_diperiksa": 162,
+  "temuan_rahasia": [],
+  "snapshot_remote": "a0f6a009a2c5084e3d4106fa13a5c6e872bb0bb6",
+  "pengujian_php": {
+    "tests": 14,
+    "passed": 14,
+    "assertions": 62,
+    "duration_ms": 3929
+  },
+  "typecheck": "LULUS",
+  "build_klien_ssr": "LULUS",
+  "audit_composer": {
+    "advisories": [],
+    "abandoned": []
+  },
+  "audit_npm_kerentanan": 0,
+  "pint": "LULUS",
+  "check_plan": "LULUS",
+  "check_report": "LULUS",
+  "pemeriksaan_dokumentasi": 21
+}

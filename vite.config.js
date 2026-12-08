@@ -1,24 +1,19 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
+import react from '@vitejs/plugin-react';
+import inertia from '@inertiajs/vite';
 import tailwindcss from '@tailwindcss/vite';
+import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
     plugins: [
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js'],
-            refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
-        }),
+        laravel({ input: ['resources/js/app.tsx'], refresh: true }),
+        react(),
+        inertia({ ssr: { host: '127.0.0.1', port: 13715 } }),
         tailwindcss(),
     ],
-    server: {
-        watch: {
-            ignored: ['**/storage/framework/views/**'],
-        },
+    resolve: {
+        alias: { 'ziggy-js': fileURLToPath(new URL('./vendor/tightenco/ziggy', import.meta.url)) },
     },
+    server: { watch: { ignored: ['**/storage/**', '**/docsNusacore/**'] } },
 });

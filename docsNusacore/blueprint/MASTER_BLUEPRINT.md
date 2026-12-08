@@ -164,7 +164,7 @@ Kegagalan gerbang membuat VS tetap terbuka. Jangan menyatakan fitur atau versi p
 
 Penerapan menggunakan web server/PHP-FPM, PostgreSQL, proses SSR Node terkelola, penjadwal/pekerja antrean sesuai kebutuhan, HTTPS, pencadangan, pemulihan, dan pemantauan. Prosedur harus dapat dijalankan pada server lokal pelanggan/VPS tanpa Docker. Cadangan tidak dianggap terverifikasi hanya karena jadwal berjalan; uji pemulihan diperlukan. Kegagalan SSR harus terdeteksi, sedangkan mekanisme cadangan hanya boleh diklaim jika diuji.
 
-Paket cetak biru ini merupakan acuan pengembangan. Pemasangan awal Laravel pada VS-001 telah diizinkan dan dicatat dalam `docsNusacore/implementation/tasks/TASK-002/`; pekerjaan berikutnya mengikuti cakupan persetujuan yang berlaku. Status implementasi aktual tersedia pada [STATUS](../implementation/STATUS.md).
+Paket cetak biru ini merupakan acuan pengembangan. Pemasangan dan fondasi VS-001 yang telah diizinkan dicatat dalam `docsNusacore/implementation/tasks/TASK-002/` dan `TASK-003/` di direktori tugas yang sama; pekerjaan berikutnya mengikuti cakupan persetujuan yang berlaku. Status implementasi aktual tersedia pada [STATUS](../implementation/STATUS.md).
 
 ## 13. Standar bahasa A03
 

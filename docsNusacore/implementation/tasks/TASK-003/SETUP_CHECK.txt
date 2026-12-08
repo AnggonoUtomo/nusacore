@@ -1,0 +1,15 @@
+Pemeriksaan pemasangan NusaCore
++----------------+------------+------------------------------------------------------------------------+
+| Tahap | Status | Keterangan |
++----------------+------------+------------------------------------------------------------------------+
+| PHP | Sehat | Versi PHP memenuhi persyaratan. |
+| Node.js | Sehat | Versi Node.js memenuhi persyaratan SSR. |
+| Ekstensi | Sehat | Ekstensi PHP tersedia. |
+| Kunci aplikasi | Sehat | Kunci aplikasi tersedia. |
+| Penyimpanan | Sehat | Direktori penyimpanan dapat ditulis. |
+| PostgreSQL | Sehat | Koneksi PostgreSQL tersedia. |
+| Manifest | Sehat | Metadata versi tersedia. |
+| SSR | Sehat | Layanan perenderan sisi server merespons. |
+| Penjadwal | Peringatan | Belum ada sinyal penjadwal terbaru; jalankan penjadwal sesuai panduan. |
++----------------+------------+------------------------------------------------------------------------+
+Tidak ada perubahan berkas atau basis data.

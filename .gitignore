@@ -33,3 +33,7 @@ Thumbs.db
 /_ide_helper.php
 /Homestead.json
 /Homestead.yaml
+
+# Bundel SSR dan rekaman lokal
+/bootstrap/ssr/
+/storage/inertia-devtools/
