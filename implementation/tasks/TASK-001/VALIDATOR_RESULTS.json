@@ -1,0 +1,52 @@
+{
+  "hasil": "LULUS",
+  "akhir_baris": "LF sesuai .gitattributes",
+  "kasus": [
+    {
+      "kasus": "Rencana dengan persetujuan nyata tercatat",
+      "kode_keluar": 0,
+      "diharapkan": 0,
+      "pesan": "Pemeriksaan struktur PLAN lulus; kebenaran persetujuan dan cakupan wajib ditinjau manusia.",
+      "hasil": "LULUS"
+    },
+    {
+      "kasus": "Persetujuan masih menunggu ditolak",
+      "kode_keluar": 1,
+      "diharapkan": 1,
+      "pesan": "Persetujuan manusia belum disetujui (nilai mesin APPROVED)",
+      "hasil": "LULUS"
+    },
+    {
+      "kasus": "Pemberi persetujuan kosong ditolak",
+      "kode_keluar": 1,
+      "diharapkan": 1,
+      "pesan": "Nama pemberi persetujuan belum diisi",
+      "hasil": "LULUS"
+    },
+    {
+      "kasus": "Label laporan berbahasa Indonesia diterima",
+      "kode_keluar": 0,
+      "diharapkan": 0,
+      "pesan": "Pemeriksaan struktur REPORT lulus; bukti pengujian dan serah terima tetap wajib ditinjau manusia.",
+      "hasil": "LULUS"
+    },
+    {
+      "kasus": "Label lama yang tidak cocok ditolak",
+      "kode_keluar": 1,
+      "diharapkan": 1,
+      "pesan": "Bukti gerbang penerimaan belum diisi",
+      "hasil": "LULUS"
+    },
+    {
+      "kasus": "Laporan draf ditolak",
+      "kode_keluar": 1,
+      "diharapkan": 1,
+      "pesan": "Laporan belum berstatus COMPLETE",
+      "hasil": "LULUS"
+    },
+    {
+      "kasus": "Perubahan metode API pada salinan uji terdeteksi",
+      "hasil": "LULUS"
+    }
+  ]
+}

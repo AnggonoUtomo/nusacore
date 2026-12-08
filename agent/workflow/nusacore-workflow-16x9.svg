@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">NusaCore — Alur Pengembangan Codex PIMS</title>
+  <desc id="desc">Baca kontrak, susun rencana, dapatkan persetujuan lalu periksa rencana, implementasikan satu tahapan, uji dan laporkan, serahkan hasil.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071427"/><stop offset="1" stop-color="#172d45"/></linearGradient><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#a7d6f2" stroke-width="2"/></marker></defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <text x="100" y="112" font-size="56" font-family="Arial, sans-serif" fill="#fff" font-weight="700">NusaCore · Alur Kerja Codex</text>
+  <text x="100" y="165" font-size="25" font-family="Arial, sans-serif" fill="#b8cddd">Standar PIMS · satu tahapan sampai selesai · persetujuan wajib</text>
+  <g font-family="Arial, sans-serif" font-size="24" fill="#eff8ff" text-anchor="middle">
+    <rect x="95" y="260" width="360" height="130" rx="24" fill="#164c70" stroke="#4eb3ed" stroke-width="2"/><text x="275" y="316">01 · Baca Acuan</text><text x="275" y="352" font-size="18">AGENTS · BR · CT · ADR · VS</text>
+    <rect x="620" y="260" width="360" height="130" rx="24" fill="#164c70" stroke="#4eb3ed" stroke-width="2"/><text x="800" y="316">02 · Susun Rencana</text><text x="800" y="352" font-size="18">Cakupan · Risiko · Bukti Uji</text>
+    <rect x="1145" y="260" width="360" height="130" rx="24" fill="#6d4622" stroke="#e8ad59" stroke-width="2"/><text x="1325" y="316">03 · Persetujuan</text><text x="1325" y="352" font-size="18">Persetujuan → check-plan</text>
+    <rect x="1145" y="535" width="360" height="130" rx="24" fill="#165f52" stroke="#58ddae" stroke-width="2"/><text x="1325" y="591">04 · Implementasi</text><text x="1325" y="627" font-size="18">Web · API · UI/UX · Data Awal</text>
+    <rect x="620" y="535" width="360" height="130" rx="24" fill="#165f52" stroke="#58ddae" stroke-width="2"/><text x="800" y="591">05 · Uji dan Laporkan</text><text x="800" y="627" font-size="18">G01–G09 · REPORT · check-report</text>
+    <rect x="95" y="535" width="360" height="130" rx="24" fill="#164c70" stroke="#4eb3ed" stroke-width="2"/><text x="275" y="591">06 · Serah Terima</text><text x="275" y="627" font-size="18">STATUS · NEXT_TASK · INDEX</text>
+  </g>
+  <g stroke="#a7d6f2" stroke-width="5" fill="none" marker-end="url(#arr)"><path d="M455 325 H615"/><path d="M980 325 H1140"/><path d="M1325 390 V530"/><path d="M1145 600 H985"/><path d="M620 600 H460"/></g>
+  <text x="100" y="800" fill="#b8cddd" font-family="Arial, sans-serif" font-size="24">Gerbang gagal → perbaiki VS yang sama. Perubahan kontrak → amendemen + persetujuan.</text>
+</svg>

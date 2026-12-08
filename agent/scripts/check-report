@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+task_dir="${1:-}"
+if [[ -z "$task_dir" || ! -d "$task_dir" ]]; then echo 'Penggunaan: check-report DIREKTORI_TUGAS' >&2; exit 2; fi
+report="$task_dir/REPORT.md"
+[[ -s "$report" ]] || { echo 'REPORT.md wajib tersedia' >&2; exit 1; }
+rg -q '^Task ID: TASK-[0-9]+' "$report" || { echo 'ID tugas belum diisi' >&2; exit 1; }
+rg -q '^Vertical Slice: VS-[0-9]+' "$report" || { echo 'ID VS belum diisi' >&2; exit 1; }
+rg -q 'BR-[0-9]{3}|NFR-[0-9]{3}' "$report" || { echo 'Bukti pemetaan kebutuhan belum diisi' >&2; exit 1; }
+rg -q '^Status: COMPLETE$' "$report" || { echo 'Laporan belum berstatus COMPLETE' >&2; exit 1; }
+rg -q '^Perintah pengujian dan hasil aktual: .+' "$report" || { echo 'Hasil pengujian aktual belum diisi' >&2; exit 1; }
+rg -q '^Gerbang penerimaan G01–G09: .+' "$report" || { echo 'Bukti gerbang penerimaan belum diisi' >&2; exit 1; }
+echo 'Pemeriksaan struktur REPORT lulus; bukti pengujian dan serah terima tetap wajib ditinjau manusia.'

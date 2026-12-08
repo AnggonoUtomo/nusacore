@@ -1,0 +1,2 @@
+# Semua berkas teks memakai LF; berkas biner tetap dikenali otomatis.
+* text=auto eol=lf

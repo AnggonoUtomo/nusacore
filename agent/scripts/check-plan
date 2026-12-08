@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+task_dir="${1:-}"
+if [[ -z "$task_dir" || ! -d "$task_dir" ]]; then echo 'Penggunaan: check-plan DIREKTORI_TUGAS' >&2; exit 2; fi
+plan="$task_dir/PLAN.md"; approval="$task_dir/APPROVAL.md"
+[[ -s "$plan" && -s "$approval" ]] || { echo 'PLAN.md dan APPROVAL.md wajib tersedia' >&2; exit 1; }
+rg -q '^Task ID: TASK-[0-9]+' "$plan" || { echo 'ID tugas belum diisi' >&2; exit 1; }
+rg -q '^Vertical Slice: VS-[0-9]+' "$plan" || { echo 'ID VS belum diisi' >&2; exit 1; }
+rg -q 'BR-[0-9]{3}|NFR-[0-9]{3}' "$plan" || { echo 'Pemetaan kebutuhan belum diisi' >&2; exit 1; }
+rg -q '^Decision: APPROVED$' "$approval" || { echo 'Persetujuan manusia belum disetujui (nilai mesin APPROVED)' >&2; exit 1; }
+rg -q '^Nama pemberi persetujuan: .+' "$approval" || { echo 'Nama pemberi persetujuan belum diisi' >&2; exit 1; }
+rg -q '^Waktu keputusan: .+' "$approval" || { echo 'Waktu keputusan belum diisi' >&2; exit 1; }
+rg -q '^Cakupan yang secara tegas diizinkan: .+' "$approval" || { echo 'Cakupan yang disetujui belum diisi' >&2; exit 1; }
+if rg -qi 'laravel/wayfinder|laravel/boost' "$plan"; then
+  echo 'Periksa paket terlarang: penyebutan hanya boleh untuk pengecualian tegas. Tinjau manual.' >&2
+fi
+echo 'Pemeriksaan struktur PLAN lulus; kebenaran persetujuan dan cakupan wajib ditinjau manusia.'

@@ -1,0 +1,152 @@
+openapi: 3.1.0
+info:
+  title: API Sumber Daya Inti NusaCore
+  version: 1.0.0
+  description: Kerangka kontrak API. Detail keamanan, skema setiap atribut, dan contoh wajib dilengkapi pada VS yang disetujui sebelum titik akhir digunakan.
+servers:
+  - url: /api/v1
+security:
+  - sanctumBearer: []
+components:
+  securitySchemes:
+    sanctumBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
+  schemas:
+    ApiError:
+      type: object
+      required: [message]
+      properties:
+        message: {type: string}
+        code: {type: string}
+        errors: {type: object, additionalProperties: true}
+    User:
+      type: object
+      required: [id, name, email]
+      properties:
+        id: {type: string, description: ULID}
+        name: {type: string}
+        email: {type: string, format: email}
+        is_active: {type: boolean}
+    UserInput:
+      type: object
+      required: [name, email]
+      properties:
+        name: {type: string}
+        email: {type: string, format: email}
+  responses:
+    Unauthorized:
+      description: Autentikasi diperlukan
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    Forbidden:
+      description: Pengguna tidak memiliki izin
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+paths:
+  /auth/tokens:
+    get:
+      operationId: listApiTokens
+      summary: Melihat metadata token milik aktor berwenang
+      responses: {'200': {description: Metadata token}}
+    post:
+      operationId: createApiToken
+      summary: Membuat token API dengan izin; rahasia hanya ditampilkan sekali
+      responses: {'201': {description: Token berhasil dibuat}}
+  /auth/tokens/{token}:
+    delete:
+      operationId: revokeApiToken
+      summary: Mencabut token API yang diizinkan
+      parameters: [{name: token, in: path, required: true, schema: {type: string}}]
+      responses: {'204': {description: Token dicabut}}
+  /me:
+    get:
+      operationId: getProfile
+      summary: Melihat profil sendiri
+      responses: {'200': {description: Profil}}
+    patch:
+      operationId: updateProfile
+      summary: Mengubah atribut profil sendiri yang diizinkan
+      responses: {'200': {description: Profil telah diperbarui}}
+  /users:
+    get:
+      operationId: listUsers
+      summary: Melihat daftar pengguna sesuai cakupan izin
+      responses: {'200': {description: Daftar pengguna dengan paginasi}}
+    post:
+      operationId: createUser
+      summary: CT-003 membuat pengguna
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/UserInput'}
+      responses: {'201': {description: Pengguna dibuat}, '422': {description: Validasi gagal}}
+  /users/{user}:
+    parameters: [{name: user, in: path, required: true, schema: {type: string, description: ULID}}]
+    get:
+      operationId: getUser
+      summary: Melihat pengguna sesuai izin
+      responses: {'200': {description: Data pengguna}}
+    patch:
+      operationId: updateUser
+      summary: CT-004 mengubah pengguna
+      responses: {'200': {description: Data pengguna diperbarui}}
+  /roles:
+    get:
+      operationId: listRoles
+      summary: Melihat daftar peran yang diizinkan
+      responses: {'200': {description: Daftar peran}}
+  /roles/{role}:
+    get:
+      operationId: getRole
+      parameters: [{name: role, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Data peran}}
+  /permissions:
+    get:
+      operationId: listPermissions
+      summary: Melihat metadata izin
+      responses: {'200': {description: Daftar izin}}
+  /permissions/effective:
+    get:
+      operationId: previewEffectivePermissions
+      summary: CT-009 pratinjau izin efektif
+      responses: {'200': {description: Pratinjau izin}}
+  /settings:
+    get:
+      operationId: getPublicSettings
+      summary: Membaca pengaturan yang diizinkan
+      responses: {'200': {description: Pengaturan yang diizinkan}}
+  /audit-logs:
+    get:
+      operationId: listAuditLogs
+      summary: CT-013 melihat log audit
+      responses: {'200': {description: Daftar audit dengan paginasi}}
+  /audit-logs/{log}:
+    get:
+      operationId: getAuditLog
+      parameters: [{name: log, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Log audit yang telah disaring}}
+  /login-logs:
+    get:
+      operationId: listLoginLogs
+      summary: CT-014 melihat log masuk
+      responses: {'200': {description: Daftar log masuk dengan paginasi}}
+  /login-logs/{log}:
+    get:
+      operationId: getLoginLog
+      parameters: [{name: log, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Data log masuk}}
+  /modules:
+    get:
+      operationId: getModules
+      summary: Metadata modul yang dibatasi
+      responses: {'200': {description: Daftar modul}}
+  /health:
+    get:
+      operationId: getHealth
+      summary: Status kesehatan sistem minimum dan terlindungi
+      responses: {'200': {description: Status kesehatan sistem}}
