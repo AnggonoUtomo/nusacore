@@ -9,8 +9,8 @@
 | TASK-005 — Kerangka antarmuka | VS-003 | SELESAI, dikirim 49f0a7d | [Instruksi dan revisi 3](tasks/TASK-005/APPROVAL.md) | [Laporan](tasks/TASK-005/REPORT.md), [bukti](tasks/TASK-005/EVIDENCE.md) |
 | TASK-006 — Komponen Dasar dan Media | VS-004 | SELESAI, dikirim 88b22c0 | [Instruksi kelanjutan](tasks/TASK-006/APPROVAL.md) | [Laporan](tasks/TASK-006/REPORT.md), [bukti](tasks/TASK-006/EVIDENCE.md) |
 | TASK-007 — Revisi autentikasi Fortify | Revisi VS-002 | SELESAI, dikirim 88b22c0 | [Instruksi Fortify](tasks/TASK-007/APPROVAL.md) | [Laporan](tasks/TASK-007/REPORT.md), [bukti](tasks/TASK-007/EVIDENCE.md) |
-| TASK-008 — Formulir | VS-005 | SELESAI LOKAL, belum dikomit/dikirim | [Instruksi kelanjutan](tasks/TASK-008/APPROVAL.md) | [Laporan](tasks/TASK-008/REPORT.md), [bukti](tasks/TASK-008/EVIDENCE.md) |
-| TASK-009 — Keamanan Riwayat dan Ikon Ruang Kerja | Revisi VS-003 | SELESAI LOKAL, belum dikomit/dikirim | [Instruksi revisi](tasks/TASK-009/APPROVAL.md) | [Laporan](tasks/TASK-009/REPORT.md), [bukti](tasks/TASK-009/EVIDENCE.md) |
+| TASK-008 — Formulir | VS-005 | SELESAI, dikirim 3aff3e0 | [Instruksi kelanjutan/pengiriman](tasks/TASK-008/APPROVAL.md) | [Laporan](tasks/TASK-008/REPORT.md), [bukti](tasks/TASK-008/EVIDENCE.md) |
+| TASK-009 — Keamanan Riwayat dan Ikon Ruang Kerja | Revisi VS-003 | SELESAI, dikirim 3aff3e0 | [Instruksi revisi/pengiriman](tasks/TASK-009/APPROVAL.md) | [Laporan](tasks/TASK-009/REPORT.md), [bukti](tasks/TASK-009/EVIDENCE.md) |
 | TASK-010 — Infrastruktur Tabel (kandidat) | VS-006 | BELUM DIMULAI/DISETUJUI | BELUM ADA | BELUM ADA |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

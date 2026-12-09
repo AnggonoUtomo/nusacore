@@ -5,7 +5,7 @@
 - Memperbaiki salinan halaman privat yang masih terlihat melalui Back sesudah logout: no-store, clearHistory/prefetch, HTTPS terenkripsi dan HTTP dengan penanda/peta memori, validasi ulang dokumen serta logout lintas tab. Fortify tetap membatalkan sesi/CSRF.
 - Menyatukan ikon berwarna pada navigasi/kepala/kartu/akses cepat/menu akun/palet, tetap konsisten terang/gelap dan mempertahankan warna status/aksen tindakan.
 - Tiga PHP baru/37 asersi, dua regresi/17 asersi, empat Node, TypeScript/build/Pint/SSR lulus. Browser Back/tab/draf/ikon diperiksa; tangkapan awal sempat timeout, pemeriksaan penutup terfokus selesai dengan exit 0.
-- TASK-008 dipertahankan; hasil TASK-008/009 belum dikomit/dikirim. Kandidat tabel menjadi TASK-010/VS-006.
+- TASK-008 dipertahankan; hasil TASK-008/009 kemudian dikomit/dikirim melalui 3aff3e0 sesuai instruksi pengguna. Kandidat tabel menjadi TASK-010/VS-006; rotasi demo lokal masih menjadi tindak lanjut sebelum kelanjutan.
 
 ## TASK-008 — Formulir, 9 Desember 2026, selesai lokal
 
@@ -13,7 +13,7 @@
 - Menambahkan NusaFormField/NusaFormSheet dan perlindungan perubahan, memakai penerbitan token yang nyata; halaman login dan dialog pencabutan tetap sesuai konteks. Fokus/validasi/pending/jaringan/draf riwayat/seluler diperiksa.
 - Mencegah pengiriman GET sebelum hidrasi pada login dan membatasi lingkungan per permintaan pada mod_php Windows; tanpa perubahan kunci/dependensi/migrasi/fitur Fortify.
 - Tiga Node, dua PHP/19 asersi, TypeScript/build/Pint/SSR serta 25 pemeriksaan browser sebelumnya + sembilan penutup lulus. Permintaan bersamaan sesudah perbaikan 18/18; gejala lingkungan sesekali tidak diklaim terulang deterministik.
-- Hasil TASK-008 belum dikomit/dikirim. Kandidat berikutnya TASK-009/VS-006.
+- Hasil TASK-008 kemudian dikirim bersama revisi kerangka TASK-009 melalui 3aff3e0. Kandidat tabel yang semula TASK-009 menjadi TASK-010/VS-006.
 
 ## TASK-007 — Revisi autentikasi Fortify, 9 Desember 2026, selesai lokal
 

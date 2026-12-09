@@ -4,9 +4,9 @@ NusaCore adalah fondasi aplikasi untuk satu organisasi. Cetak biru v1.0.2 dan A0
 
 ## Keadaan saat ini
 
-VS-001, VS-002, VS-003 dan VS-004 selesai untuk pengembangan lokal melalui TASK-002/003/004/005/006. http://nusacore.test menampilkan halaman Inertia berbahasa Indonesia dengan SSR dan hidrasi React; [halaman masuk](http://nusacore.test/login), beranda terlindungi serta pengelolaan token sudah tersedia. PostgreSQL sudah dimigrasikan; pengguna/peran/izin/pemilik token memakai ULID. Akun admin nyata belum dibuat. Pengisi utama membuat peran/izin secara idempoten; pengisi demo terpisah membuat akun lokal terbatas dengan rahasia privat.
+VS-001, VS-002, VS-003, VS-004 dan VS-005 selesai untuk pengembangan lokal melalui TASK-002 sampai TASK-009. http://nusacore.test menampilkan halaman Inertia berbahasa Indonesia dengan SSR dan hidrasi React; [halaman masuk](http://nusacore.test/login), beranda terlindungi serta pengelolaan token sudah tersedia. PostgreSQL sudah dimigrasikan; pengguna/peran/izin/pemilik token memakai ULID. Akun admin nyata belum dibuat. Pengisi utama membuat peran/izin secara idempoten; pengisi demo terpisah membuat akun lokal terbatas dengan rahasia privat.
 
-TASK-004 telah dikirim melalui 60905e1 dan TASK-005 melalui 49f0a7d. TASK-006 dan revisi autentikasi TASK-007 selesai lokal, belum dikomit/dikirim; baca [laporan komponen/media](implementation/tasks/TASK-006/REPORT.md) dan [status](implementation/STATUS.md).
+TASK-004 telah dikirim melalui 60905e1, TASK-005 melalui 49f0a7d dan TASK-006/007 melalui 88b22c0. Formulir TASK-008 serta revisi privasi riwayat/ikon TASK-009 telah dikirim melalui 3aff3e0; baca [laporan komponen/media](implementation/tasks/TASK-006/REPORT.md) dan [status](implementation/STATUS.md). Tindak lanjut rotasi demo lokal masih menunggu cakupan persetujuan; kandidat berikutnya TASK-010/VS-006.
 
 Kerangka bersama menyediakan navigasi lipat/seluler, profil sendiri hanya-baca, notifikasi, tema terang/gelap dan sebelas aksen tersimpan. Perubahan preferensi tanpa progress bar/toast; label aksen Inggris sesuai permintaan pengguna. Ctrl+K membuka palet perintah, / untuk pencarian, dan ? atau tombol lingkaran melayang membuka panduan kontekstual bergambar. Modul/izin masa depan tidak ditampilkan sebagai menu mati.
 
