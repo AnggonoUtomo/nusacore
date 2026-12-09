@@ -1,0 +1,100 @@
+{
+  "hasil": "LULUS",
+  "sesi": [
+    {
+      "domain": null,
+      "method": "GET|HEAD",
+      "uri": "login",
+      "name": "login",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@create",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"
+      ],
+      "path": null
+    },
+    {
+      "domain": null,
+      "method": "POST",
+      "uri": "login",
+      "name": "login.store",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@store",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\RedirectIfAuthenticated:web"
+      ],
+      "path": null
+    },
+    {
+      "domain": null,
+      "method": "POST",
+      "uri": "logout",
+      "name": "logout",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@destroy",
+      "middleware": [
+        "web",
+        "Illuminate\\Auth\\Middleware\\Authenticate:web"
+      ],
+      "path": null
+    }
+  ],
+  "operasi_api": [
+    {
+      "domain": null,
+      "method": "GET|HEAD",
+      "uri": "api/v1/auth/tokens",
+      "name": "api.v1.tokens.index",
+      "action": "App\\Modules\\System\\Identity\\Http\\Api\\V1\\TokenController@index",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:identity-api",
+        "App\\Http\\Middleware\\RequireTokenAbility:tokens:read"
+      ],
+      "path": null
+    },
+    {
+      "domain": null,
+      "method": "POST",
+      "uri": "api/v1/auth/tokens",
+      "name": "api.v1.tokens.store",
+      "action": "App\\Modules\\System\\Identity\\Http\\Api\\V1\\TokenController@store",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:identity-api",
+        "App\\Http\\Middleware\\RequireTokenAbility:tokens:create"
+      ],
+      "path": null
+    },
+    {
+      "domain": null,
+      "method": "DELETE",
+      "uri": "api/v1/auth/tokens/{token}",
+      "name": "api.v1.tokens.destroy",
+      "action": "App\\Modules\\System\\Identity\\Http\\Api\\V1\\TokenController@destroy",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:identity-api",
+        "App\\Http\\Middleware\\RequireTokenAbility:tokens:revoke"
+      ],
+      "path": null
+    },
+    {
+      "domain": null,
+      "method": "GET|HEAD",
+      "uri": "api/v1/me",
+      "name": "api.v1.me",
+      "action": "App\\Modules\\System\\Identity\\Http\\Api\\V1\\ProfileController",
+      "middleware": [
+        "api",
+        "Illuminate\\Auth\\Middleware\\Authenticate:sanctum",
+        "Illuminate\\Routing\\Middleware\\ThrottleRequests:identity-api",
+        "App\\Http\\Middleware\\RequireTokenAbility:profile:read"
+      ],
+      "path": null
+    }
+  ],
+  "rute_fitur_tambahan": []
+}

@@ -34,4 +34,4 @@ Browser membuktikan tiga atribut dapat diubah ketika jaringan lambat, menu tetap
 
 Kesalahan pemeriksaan yang diperbaiki: tes HTTP parsial awal mendapat 409 karena belum mengirim versi aset Inertia; tes kini mengirim versi aktual, tanpa melemahkan pemeriksaan versi aplikasi. Pint merapikan impor pengujian serta skrip pemeriksaan data. Tidak mengubah pengaman server atau data bisnis agar tes lulus.
 
-Penyimpanan latar belakang tetap memerlukan konfirmasi server; penutupan peramban sebelum konfirmasi bukan bukti pilihan telah tersimpan. Sesi SSR NusaCore pada 13715 dimulai ulang sesudah build dan metadata pemiliknya diperbarui. Proyek lain, kunci, log kritis dan skema tidak berubah. TASK-005 belum dikomit/dikirim.
+Penyimpanan latar belakang tetap memerlukan konfirmasi server; penutupan peramban sebelum konfirmasi bukan bukti pilihan telah tersimpan. Sesi SSR NusaCore pada 13715 dimulai ulang sesudah build dan metadata pemiliknya diperbarui. Proyek lain, kunci, log kritis dan skema tidak berubah. Pada saat bukti kinerja dibuat TASK-005 belum dikomit/dikirim; kemudian pengguna mengizinkan dan TASK-005 dikirim melalui 49f0a7d sebelum TASK-006.

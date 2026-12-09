@@ -1,8 +1,11 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRoute } from 'ziggy-js';
 import ApplicationLayout from '../../Layouts/ApplicationLayout';
 import NusaPageHeader from '../../Components/NusaPageHeader';
+import NusaConfirmDialog from '../../Components/NusaConfirmDialog';
+import NusaEmptyState from '../../Components/NusaEmptyState';
+import NusaStatusBadge from '../../Components/NusaStatusBadge';
 import type { FoundationPageProps } from '../../Types';
 
 type Token = { id: string; name: string; abilities: string[]; created_at: string; last_used_at: string | null; expires_at: string | null; is_expired: boolean };
@@ -24,6 +27,9 @@ export default function Tokens() {
     const revoke = useForm({});
     const [days, setDays] = useState('7');
     const [confirming, setConfirming] = useState<string | null>(null);
+    const [revokeError, setRevokeError] = useState('');
+    const listHeadingRef = useRef<HTMLHeadingElement>(null);
+    const revokeFailed = () => { setRevokeError('Token belum dapat dicabut. Coba lagi.'); };
     const abilityError = Object.entries(form.errors).find(([key]) => key.startsWith('abilities'))?.[1];
 
     return <ApplicationLayout title="Token API"><Head title="Token API" />
@@ -39,11 +45,11 @@ export default function Tokens() {
                     <button className="primary-button full-width" disabled={form.processing}>{form.processing ? 'Membuat token…' : 'Buat token'}<span aria-hidden="true">+</span></button>
                 </form>
             </section>}
-            <section className="identity-card token-list" aria-labelledby="token-list-heading"><div className="list-heading"><h2 id="token-list-heading">Token Anda</h2><span className="count-badge">{tokens.meta.total}</span></div><p className="muted">Waktu ditampilkan dalam WIB. Mencabut token tidak mengakhiri sesi Web Anda.</p>
-                {tokens.data.length === 0 ? <div className="empty-state"><span aria-hidden="true">↗</span><h3>Belum ada token</h3><p>Token yang Anda buat akan muncul di sini. Rahasia token tidak disimpan dalam daftar ini.</p></div> : <ul className="tokens">{tokens.data.map(token => <li key={token.id}>
-                    <div className="token-title"><h3>{token.name}</h3><span className={token.is_expired ? 'status-badge expired' : 'status-badge'}>{token.is_expired ? 'Kedaluwarsa' : 'Aktif'}</span></div>
+            <section className="identity-card token-list" aria-labelledby="token-list-heading"><div className="list-heading"><h2 id="token-list-heading" ref={listHeadingRef} tabIndex={-1}>Token Anda</h2><span className="count-badge">{tokens.meta.total}</span></div><p className="muted">Waktu ditampilkan dalam WIB. Mencabut token tidak mengakhiri sesi Web Anda.</p>
+                {tokens.data.length === 0 ? <NusaEmptyState title="Belum ada token" description="Token yang Anda buat akan muncul di sini. Rahasia token tidak disimpan dalam daftar ini." /> : <ul className="tokens">{tokens.data.map(token => <li key={token.id}>
+                    <div className="token-title"><h3>{token.name}</h3><NusaStatusBadge tone={token.is_expired ? 'warning' : 'success'}>{token.is_expired ? 'Kedaluwarsa' : 'Aktif'}</NusaStatusBadge></div>
                     <p className="token-abilities">{token.abilities.map(item => labels[item] ?? item).join(' · ')}</p><dl className="token-dates"><div><dt>Berlaku hingga</dt><dd>{token.expires_at ? dateLabel(token.expires_at) : 'Tanpa batas waktu'}</dd></div><div><dt>Terakhir dipakai</dt><dd>{dateLabel(token.last_used_at)}</dd></div></dl>
-                    {canRevoke && (confirming === token.id ? <div className="revoke-confirm" role="group" aria-label={`Konfirmasi pencabutan ${token.name}`}><p>Akses dengan token ini akan langsung berhenti.</p><button className="danger-button" disabled={revoke.processing} onClick={() => revoke.delete(route('tokens.destroy', token.id), { preserveScroll: true, onSuccess: () => setConfirming(null) })}>{revoke.processing ? 'Mencabut…' : 'Ya, cabut token'}</button><button className="text-button" disabled={revoke.processing} onClick={() => setConfirming(null)}>Batal</button></div> : <button className="text-button danger-text" onClick={() => setConfirming(token.id)} aria-label={`Cabut token ${token.name}`}>Cabut token</button>)}
+                    {canRevoke && <NusaConfirmDialog open={confirming === token.id} onOpenChange={open => { setRevokeError(''); setConfirming(open ? token.id : null); }} title={`Cabut token ${token.name}?`} description="Akses dengan token ini akan langsung berhenti. Integrasi yang memakainya tidak dapat mengakses akun Anda lagi." confirmLabel="Ya, cabut token" pendingLabel="Mencabut…" pending={revoke.processing} error={revokeError} fallbackFocusRef={listHeadingRef} trigger={<button className="text-button danger-text" aria-label={`Cabut token ${token.name}`}>Cabut token</button>} onConfirm={() => { setRevokeError(''); revoke.delete(route('tokens.destroy', token.id), { preserveScroll: true, onSuccess: () => setConfirming(null), onError: revokeFailed, onHttpException: () => { revokeFailed(); return false; }, onNetworkError: () => { revokeFailed(); return false; } }); }} />}
                 </li>)}</ul>}
                 {tokens.meta.last_page > 1 && <nav className="pagination" aria-label="Halaman token">{tokens.links.prev ? <Link href={tokens.links.prev} preserveScroll>Sebelumnya</Link> : <span>Sebelumnya</span>}<span>{tokens.meta.current_page} dari {tokens.meta.last_page}</span>{tokens.links.next ? <Link href={tokens.links.next} preserveScroll>Berikutnya</Link> : <span>Berikutnya</span>}</nav>}
             </section>

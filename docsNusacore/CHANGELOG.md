@@ -1,5 +1,19 @@
 # Riwayat Perubahan
 
+## TASK-007 — Revisi autentikasi Fortify, 9 Desember 2026, selesai lokal
+
+- Mengganti pelaksana masuk/keluar khusus dengan controller/pipeline Laravel Fortify 1.45.0, tetap memakai tampilan Inertia dan tiga rute sesi yang sama. Sanctum API, akun aktif, remember, rotasi sesi/CSRF, batas percobaan dan log tersamar dipertahankan.
+- Menonaktifkan rute/fitur tambahan; 2FA/passkeys/reset/verifikasi/registrasi belum aktif, tanpa migrasi atau perubahan frontend. Panduan perluasan Fortify tersedia.
+- Menambah 22 paket tanpa menaikkan versi lama; 64 pengujian PHP/599 asersi dan delapan pemeriksaan browser lulus. Audit/validasi/platform/Pint lulus; bukti build/frontend/media TASK-006 dipertahankan.
+- TASK-006 dan TASK-007 belum dikomit/dikirim. Kandidat formulir dipindah ke TASK-008/VS-005.
+
+## TASK-006 — Komponen Dasar dan Fondasi Media, 9 Desember 2026, selesai lokal
+
+- Memakai komponen bersama untuk kartu dasbor, status akun/token, keadaan kosong dan dialog pencabutan token dengan fokus/menunggu/galat yang dapat diakses. Token desain dan lapisan dialog dibagikan, geometri rujukan dipertahankan.
+- Menambahkan kontrak Core Media/Spatie privat, validasi gambar, Policy pemilik, skema media dengan relasi ULID dan penggantian/rollback aman. Simulasi pembersihan yatim terarah dan laporan tersedia; unggah avatar pengguna tetap VS-009.
+- Menambah enam paket PHP tanpa mengubah versi lama, satu migrasi tambahan tanpa reset. 60 pengujian PHP/500 asersi, revisi CLI 9/51, empat tes SSR komponen, TypeScript/build/Pint/audit lulus; browser dialog/papan ketik/terang/gelap/320–1440 dan SSR diperiksa.
+- TASK-005 telah dikirim 49f0a7d sebelum pengerjaan ini. TASK-006 belum dikomit/dikirim; VS-005 belum dimulai.
+
 ## TASK-005 — Kerangka antarmuka, 9 Desember 2026, selesai lokal
 
 - Menambahkan kerangka bersama/sidebar lipat/seluler, tema dan sebelas aksen per akun, profil hanya-baca/inisial, serta pusat notifikasi sendiri dan tandai dibaca. Satu migrasi tambahan, kanal notifikasi ULID per penerima dan seed idempoten.
@@ -7,7 +21,7 @@
 - Menghilangkan bilah kemajuan/toast preferensi, menggunakan label aksen Inggris sesuai instruksi pengguna, serta menambahkan palet perintah dan panduan bergambar dengan pemicu lingkaran melayang pada kerangka bersama.
 - Mempercepat respons sidebar/tema/aksen: pilihan langsung diterapkan, digabung 150 ms dan disimpan berurutan tanpa mengunci kontrol. Respons parsial berkurang 50,38%; lima interaksi Slow 3G menampilkan bingkai berikutnya dalam 7,2–13,5 ms. Gagal jaringan/coba lagi, navigasi dan SSR dibuktikan; enam tes Node dan 10 PHP/145 asersi lulus pada bagian terdampak.
 - Memasang paket UI minimum terkunci tanpa skrip; Radix/Sonner mengikuti CSP nonce tanpa unsafe-inline. PHP awal 50/439, uji ulang bagian terdampak 9/135, TypeScript/build/Pint dan audit npm lulus. Bukti browser awal dan pemeriksaan revisi MCP disimpan pada TASK-005.
-- TASK-004 telah dikirim 60905e1; TASK-005 belum dikomit/dikirim. Media/profil tulis dan modul/linimasa masa depan tetap pada VS terkait.
+- TASK-004 telah dikirim 60905e1; TASK-005 kemudian dikomit/dikirim 49f0a7d sesuai instruksi pengguna sebelum TASK-006. Media/profil tulis dan modul/linimasa masa depan tetap pada VS terkait.
 
 ## TASK-004 — Identitas, 9 Desember 2026, dikirim 60905e1
 

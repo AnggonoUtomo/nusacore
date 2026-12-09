@@ -1,0 +1,16 @@
+{
+  "hasil": "LULUS",
+  "berkas_diperiksa": 329,
+  "lokasi_kecocokan_rahasia": [],
+  "paket_terlarang_terpasang": [],
+  "lokasi_privat_diabaikan": {
+    ".env": true,
+    "vendor/": true,
+    "node_modules/": true,
+    "public/build/": true,
+    "bootstrap/ssr/": true,
+    "storage/app/private/ssr-process.json": true,
+    "storage/app/private/media/": true
+  },
+  "catatan": "Nilai rahasia tidak dicetak. Artefak browser hanya metadata/nama token uji, tanpa rahasianya; hasil kunci/kredensial/unggahan/build tetap diabaikan."
+}

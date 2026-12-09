@@ -1,0 +1,17 @@
+{
+  "hasil": "LULUS",
+  "berkas_diperiksa": 360,
+  "lokasi_kecocokan_rahasia": [],
+  "paket_terlarang_terpasang": [],
+  "lokasi_privat_diabaikan": {
+    ".env": true,
+    "vendor/": true,
+    "node_modules/": true,
+    "public/build/": true,
+    "bootstrap/ssr/": true,
+    "storage/app/private/ssr-process.json": true,
+    "storage/app/private/media/": true
+  },
+  "lock_node_tetap": true,
+  "catatan": "Nilai privat tidak dicetak. Skrip browser memakai rahasia lokal hanya di memori; artefak tidak mencatat kuki/header/isi permintaan."
+}

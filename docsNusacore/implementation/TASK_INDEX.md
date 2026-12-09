@@ -6,7 +6,9 @@
 | TASK-002 — Pemasangan PHP dan pemusatan dokumentasi | Bagian awal VS-001 | SELESAI, dikirim a0f6a00 | [Persetujuan](tasks/TASK-002/APPROVAL.md) | [Laporan](tasks/TASK-002/REPORT.md) |
 | TASK-003 — Kelanjutan Fondasi | VS-001 | SELESAI, dikirim f491884 sebelum TASK-004 | [Instruksi/pengiriman](tasks/TASK-003/APPROVAL.md) | [Laporan](tasks/TASK-003/REPORT.md), [bukti](tasks/TASK-003/EVIDENCE.md) |
 | TASK-004 — Identitas | VS-002 | SELESAI, dikirim 60905e1 | [Instruksi/keputusan token](tasks/TASK-004/APPROVAL.md) | [Laporan](tasks/TASK-004/REPORT.md), [bukti](tasks/TASK-004/EVIDENCE.md) |
-| TASK-005 — Kerangka antarmuka | VS-003 | SELESAI LOKAL, belum dikomit/dikirim | [Instruksi dan revisi 3](tasks/TASK-005/APPROVAL.md) | [Laporan](tasks/TASK-005/REPORT.md), [bukti](tasks/TASK-005/EVIDENCE.md) |
-| TASK-006 — Komponen Dasar (kandidat) | VS-004 | BELUM DIMULAI/DISETUJUI | BELUM ADA | BELUM ADA |
+| TASK-005 — Kerangka antarmuka | VS-003 | SELESAI, dikirim 49f0a7d | [Instruksi dan revisi 3](tasks/TASK-005/APPROVAL.md) | [Laporan](tasks/TASK-005/REPORT.md), [bukti](tasks/TASK-005/EVIDENCE.md) |
+| TASK-006 — Komponen Dasar dan Media | VS-004 | SELESAI LOKAL, belum dikomit/dikirim | [Instruksi kelanjutan](tasks/TASK-006/APPROVAL.md) | [Laporan](tasks/TASK-006/REPORT.md), [bukti](tasks/TASK-006/EVIDENCE.md) |
+| TASK-007 — Revisi autentikasi Fortify | Revisi VS-002 | SELESAI LOKAL, belum dikomit/dikirim | [Instruksi Fortify](tasks/TASK-007/APPROVAL.md) | [Laporan](tasks/TASK-007/REPORT.md), [bukti](tasks/TASK-007/EVIDENCE.md) |
+| TASK-008 — Formulir (kandidat) | VS-005 | BELUM DIMULAI/DISETUJUI | BELUM ADA | BELUM ADA |
 
-Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.
+Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

@@ -1,0 +1,12 @@
+:root {
+    --app-accent: #2563eb; --app-accent-foreground: #fff; --app-accent-soft: #eff6ff;
+    --app-background: #f7f8fa; --app-card: #fff; --app-sidebar: #fff; --app-text: #1e293b;
+    --app-muted: #64748b; --app-border: #e5e9ef; --app-hover: #f1f5f9; --app-glass: #ffffffeb;
+    --app-danger: #b4233a; --app-danger-soft: #fff1f2; --app-success: #166534; --app-success-soft: #ecfdf5; --app-warning: #854d0e; --app-warning-soft: #fef9c3;
+}
+
+:root {
+    --nusa-space-1: .25rem; --nusa-space-2: .5rem; --nusa-space-3: .75rem; --nusa-space-4: 1rem; --nusa-space-6: 1.5rem;
+    --nusa-layer-overlay: 130; --nusa-layer-dialog: 140;
+    --nusa-radius-control: .375rem; --nusa-radius-card: .875rem; --nusa-focus-ring: var(--app-accent);
+}

@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "pemeriksaan": "Halaman masuk Fortify memakai Inertia SSR",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: masuk-fortify.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pesan gagal umum berbahasa Indonesia",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Dth3-M4d.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CFIOgOFz.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-DxLBi7iB.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    }
+  ],
+  "dom": {
+    "path": "/login",
+    "title": "Masuk — NusaCore",
+    "error": "Surel atau kata sandi tidak sesuai.",
+    "buttons": [
+      {
+        "text": "Masuk→",
+        "disabled": false
+      }
+    ],
+    "emailValid": false,
+    "passwordPresent": true
+  }
+}

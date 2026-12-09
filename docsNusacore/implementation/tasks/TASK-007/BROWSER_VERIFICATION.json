@@ -1,0 +1,161 @@
+{
+  "hasil": "LULUS",
+  "metode": "Chrome terisolasi melalui CDP; klik/ketik native, tanpa perubahan DOM/pembacaan kuki. Rahasia .env hanya digunakan di memori proses dan tidak dicetak.",
+  "checks": [
+    {
+      "pemeriksaan": "Halaman masuk Fortify memakai Inertia SSR",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: masuk-fortify.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pesan gagal umum berbahasa Indonesia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kredensial demo membentuk sesi lewat UI Fortify",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Sesi bertahan pada muat ulang SSR terlindungi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Keluar melalui menu akun Fortify",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Halaman terlindungi ditolak sesudah keluar",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa galat JavaScript, hidrasi atau CSP",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Dth3-M4d.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CFIOgOFz.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/Login-DxLBi7iB.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-Dyrwkauy.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-CBkUw8pl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Dth3-M4d.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CFIOgOFz.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Dashboard-Dyrwkauy.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-CBkUw8pl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Login-DxLBi7iB.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Dth3-M4d.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CFIOgOFz.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-DxLBi7iB.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    }
+  ]
+}

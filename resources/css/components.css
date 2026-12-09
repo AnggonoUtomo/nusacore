@@ -1,0 +1,33 @@
+.nusa-status-badge { display: inline-flex; align-items: center; gap: var(--nusa-space-2); padding: .3rem .65rem; border-radius: 999px; font-size: .7rem; font-weight: 600; line-height: 1.4; white-space: nowrap; color: var(--app-muted); background: var(--app-hover); }
+.nusa-status-badge > span { width: .35rem; height: .35rem; border-radius: 50%; background: currentColor; }
+.nusa-status-badge[data-tone=success] { color: var(--app-success); background: var(--app-success-soft); }
+.nusa-status-badge[data-tone=warning] { color: var(--app-warning); background: var(--app-warning-soft); }
+.nusa-status-badge[data-tone=danger] { color: var(--app-danger); background: var(--app-danger-soft); }
+.nusa-status-badge[data-tone=info] { color: var(--app-accent); background: var(--app-accent-soft); }
+.nusa-empty-state { text-align: center; padding: 3rem var(--nusa-space-6); color: var(--app-muted); }
+.empty-state-symbol { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border: 1px solid var(--app-border); border-radius: var(--nusa-radius-card); background: var(--app-hover); margin-bottom: var(--nusa-space-4); }
+.nusa-empty-state h3 { color: var(--app-text); font-weight: 600; font-size: .875rem; margin: 0 0 var(--nusa-space-2); }
+.nusa-empty-state p { max-width: 26rem; margin: 0 auto; font-size: .8rem; line-height: 1.7; }
+.empty-state-action { margin-top: var(--nusa-space-4); }
+.nusa-empty-state[data-variant=error] .empty-state-symbol { color: var(--app-danger); background: var(--app-danger-soft); }
+.nusa-stat-card .stat-icon { display: inline-flex; color: var(--app-accent); }
+.nusa-stat-card .stat-placeholder, .nusa-stat-card .stat-unavailable { display: block; font-size: .9rem; font-weight: 600; margin: var(--nusa-space-4) 0 var(--nusa-space-2); min-height: 2rem; }
+.nusa-stat-card .stat-placeholder { color: var(--app-muted); }
+.nusa-stat-card .stat-trend { display: inline-flex; gap: var(--nusa-space-2); color: var(--app-muted); margin-top: var(--nusa-space-2); }
+.page-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: var(--nusa-space-2); font-size: .75rem; color: var(--app-muted); margin-bottom: var(--nusa-space-4); }
+.page-breadcrumbs li + li::before { content: '/'; margin-right: var(--nusa-space-2); }
+.nusa-confirm-dialog { position: fixed; z-index: var(--nusa-layer-dialog); left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(28rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); font-family: 'Segoe UI', system-ui, sans-serif; overflow-y: auto; padding: var(--nusa-space-6); border: 1px solid var(--app-border); border-radius: var(--nusa-radius-card); background: var(--app-card); color: var(--app-text); box-shadow: 0 20px 60px #0003; animation: nusa-dialog-in .14s ease-out; }
+.confirm-dialog-symbol { display: inline-flex; padding: var(--nusa-space-3); border-radius: var(--nusa-radius-card); color: var(--app-danger); background: var(--app-danger-soft); margin-bottom: var(--nusa-space-4); }
+.nusa-confirm-dialog[data-severity=warning] .confirm-dialog-symbol { color: var(--app-warning); background: var(--app-warning-soft); }
+.nusa-confirm-dialog[data-severity=info] .confirm-dialog-symbol { color: var(--app-accent); background: var(--app-accent-soft); }
+.nusa-confirm-dialog h2 { margin: 0 0 var(--nusa-space-2); font-size: 1.1rem; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; }
+.nusa-confirm-dialog > p { font-size: .85rem; line-height: 1.75; color: var(--app-muted); }
+.confirm-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--nusa-space-3); margin-top: var(--nusa-space-6); }
+.nusa-confirm-dialog .secondary-button { color: var(--app-text); background: var(--app-card); border-color: var(--app-border); }
+.nusa-confirm-dialog .danger-button { color: var(--app-danger); background: var(--app-danger-soft); border-color: var(--app-danger); }
+.nusa-confirm-dialog button:disabled { opacity: .6; cursor: wait; }
+.nusa-confirm-dialog button:focus-visible, .page-breadcrumbs a:focus-visible { outline: 2px solid var(--nusa-focus-ring); outline-offset: 3px; }
+.nusa-confirm-dialog .field-error { color: var(--app-danger); }
+@keyframes nusa-dialog-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 480px) { .confirm-dialog-actions { flex-direction: column-reverse; } .confirm-dialog-actions button { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .nusa-confirm-dialog { animation: none; } }

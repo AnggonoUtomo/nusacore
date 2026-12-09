@@ -1,0 +1,26 @@
+{
+  "hasil": "LULUS",
+  "operasi_api": [
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/auth/tokens",
+      "name": "api.v1.tokens.index"
+    },
+    {
+      "method": "POST",
+      "uri": "api/v1/auth/tokens",
+      "name": "api.v1.tokens.store"
+    },
+    {
+      "method": "DELETE",
+      "uri": "api/v1/auth/tokens/{token}",
+      "name": "api.v1.tokens.destroy"
+    },
+    {
+      "method": "GET|HEAD",
+      "uri": "api/v1/me",
+      "name": "api.v1.me"
+    }
+  ],
+  "rute_media_atau_storage": []
+}

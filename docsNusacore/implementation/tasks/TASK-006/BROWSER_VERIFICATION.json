@@ -1,0 +1,178 @@
+{
+  "hasil": "LULUS",
+  "tanggal": "2026-12-09 Asia/Jakarta",
+  "metode": "Chrome DevTools MCP pada sesi pengguna; interaksi native melalui klik/tombol dan pembacaan DOM. Tidak membaca kuki/kredensial atau menyimpan rahasia token.",
+  "pengamatan": {
+    "DialogInitial": {
+      "role": "alertdialog",
+      "title": "Cabut token Verifikasi komponen TASK-006?",
+      "description": "Akses dengan token ini akan langsung berhenti. Integrasi yang memakainya tidak dapat mengakses akun Anda lagi.",
+      "focus": "Batal",
+      "theme": "light",
+      "overflow": false
+    },
+    "EscapeFocus": {
+      "dialog": false,
+      "focus": "Cabut token Verifikasi komponen TASK-006"
+    },
+    "DialogLayers": {
+      "focus": "Batal",
+      "dialogZ": 140,
+      "overlayZ": 130,
+      "hitDialog": true,
+      "width": 448,
+      "ssr": "true"
+    },
+    "DialogFocusTrap": {
+      "focus": "Batal",
+      "insideDialog": true
+    },
+    "DialogMobileDark": {
+      "theme": "dark",
+      "accent": "default",
+      "width": 320,
+      "dialog": {
+        "x": 16,
+        "y": 202.046875,
+        "width": 288,
+        "height": 395.90625
+      },
+      "overflow": false,
+      "buttons": [
+        {
+          "label": "Batal",
+          "width": 238,
+          "height": 47,
+          "fg": "rgb(231, 238, 249)",
+          "bg": "rgb(21, 34, 56)"
+        },
+        {
+          "label": "Ya, cabut token",
+          "width": 238,
+          "height": 44,
+          "fg": "rgb(253, 164, 175)",
+          "bg": "rgb(68, 35, 48)"
+        }
+      ],
+      "focus": "Batal"
+    },
+    "DialogFailure": {
+      "dialog": true,
+      "error": "Token belum dapat dicabut. Coba lagi.",
+      "buttons": [
+        {
+          "label": "Batal",
+          "disabled": false
+        },
+        {
+          "label": "Ya, cabut token",
+          "disabled": false
+        }
+      ],
+      "focus": "Ya, cabut token",
+      "insideDialog": true,
+      "rawModal": false
+    },
+    "DialogPending": {
+      "busy": "true",
+      "buttons": [
+        {
+          "label": "Batal",
+          "disabled": true
+        },
+        {
+          "label": "Mencabut…",
+          "disabled": true
+        }
+      ],
+      "focus": "DIV",
+      "insideDialog": true
+    },
+    "DialogPendingEscape": {
+      "stillOpen": true,
+      "busy": "true"
+    },
+    "DialogSuccess": {
+      "dialog": false,
+      "empty": "Belum ada token",
+      "focusId": "token-list-heading",
+      "focusTag": "H2",
+      "notice": "Token berhasil dicabut.",
+      "secretHidden": true
+    },
+    "Width768": {
+      "width": 768,
+      "overflow": false,
+      "empty": "Belum ada token",
+      "ssr": "true"
+    },
+    "Width1024": {
+      "width": 1024,
+      "overflow": false
+    },
+    "BadgeDark": {
+      "theme": "dark",
+      "contrast": {
+        "success": 10.47,
+        "warning": 10,
+        "danger": 7.26
+      },
+      "badge": "Akun aktif",
+      "avatars": [
+        "RP",
+        "RP"
+      ]
+    },
+    "BadgeLight": {
+      "theme": "light",
+      "contrast": {
+        "success": 6.77,
+        "warning": 6.38,
+        "danger": 5.9
+      },
+      "badge": "Akun aktif",
+      "avatars": [
+        "RP",
+        "RP"
+      ]
+    },
+    "DashboardMobile": {
+      "path": "/dashboard",
+      "width": 320,
+      "overflow": false,
+      "cards": [
+        {
+          "label": "Status akun",
+          "value": "Aktif"
+        },
+        {
+          "label": "Token aktif",
+          "value": "0"
+        },
+        {
+          "label": "Notifikasi baru",
+          "value": "0"
+        }
+      ],
+      "ssr": "true"
+    },
+    "FinalBrowser": {
+      "path": "/dashboard",
+      "ssr": "true",
+      "theme": "light",
+      "accent": "default",
+      "collapsed": "false",
+      "overflow": false,
+      "guide": true,
+      "palette": true
+    },
+    "FinalConsole": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":980}\n## Console messages\n<no console messages found>"
+  },
+  "catatan": [
+    "Rujukan dapat dibuka, lebar sidebar rujukan dan lokal 254 piksel.",
+    "Screenshot final setelah perbaikan lapisan dialog; fokus diperbaiki setelah pengujian jaringan.",
+    "ERR_INTERNET_DISCONNECTED hanya pada simulasi offline. Pengulangan online berhasil mencabut token uji melalui UI.",
+    "Rahasia token ditutup sebelum snapshot/screenshot; nilai tidak disalin ke hasil pengujian.",
+    "Jaringan dan preferensi awal light/default/tidak terlipat dipulihkan; konsol akhir bersih."
+  ]
+}

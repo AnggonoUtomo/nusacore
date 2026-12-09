@@ -1,0 +1,39 @@
+{
+    "target": "nusacore_testing",
+    "langkah": [
+        {
+            "perintah": "migrate",
+            "exit_code": 0,
+            "media_ada": true
+        },
+        {
+            "perintah": "migrate:rollback",
+            "exit_code": 0,
+            "media_ada": false
+        },
+        {
+            "perintah": "migrate",
+            "exit_code": 0,
+            "media_ada": true
+        }
+    ],
+    "kolom": [
+        {
+            "column_name": "id",
+            "data_type": "bigint",
+            "character_maximum_length": null
+        },
+        {
+            "column_name": "model_id",
+            "data_type": "character",
+            "character_maximum_length": 26
+        },
+        {
+            "column_name": "uuid",
+            "data_type": "uuid",
+            "character_maximum_length": null
+        }
+    ],
+    "hasil": "LULUS",
+    "catatan": "Migrasi pertama telah diterapkan pada lokal yang diizinkan; latihan rollback hanya pada target testing eksplisit, sebelum data uji. Tidak ada rollback\/reset lokal."
+}
