@@ -91,3 +91,13 @@ Komponen dasar tersedia untuk kartu/status/keadaan kosong/dialog konfirmasi dan 
 Seluruh dokumentasi baru berada di docsNusacore, memakai bahasa Indonesia. Katalog tetap 130 BR, 28 NFR, 27 CT, 28 ADR, 16 VS, 15 komponen UI, 11 aksen dan 20 operasi OpenAPI. Jalur penerbitan token disetujui Web + API terautentikasi pada TASK-004. Sasaran kinerja serta operasional cadangan yang belum diputuskan tetap berstatus usulan/menunggu penetapan.
 
 ![Diagram alur kerja Codex NusaCore](agent/workflow/nusacore-workflow-16x9.svg)
+
+## Formulir bersama
+
+VS-005 tersedia melalui [TASK-008](implementation/tasks/TASK-008/REPORT.md). Tombol Buat token membuka panel dengan validasi/fokus/konfirmasi perubahan; login tetap halaman dan pencabutan token tetap dialog. Panduan pemakaian dan pemulihan draf Kembali/Maju ada pada [komponen bersama](implementation/UI_COMPONENTS.md). Kata sandi/rahasia token tidak diingat dalam draf. Login memerlukan JavaScript aktif; kontrol terkunci sampai hidrasi dan metode HTML tetap POST.
+
+Pada Windows dengan mod_php Apache, bootstrap/app.php memakai Env::disablePutenv untuk menghindari lingkungan proses bersama antarutas. CLI/FPM tidak berubah. Setelah interupsi, periksa layanan SSR 13715 sebelum menyimpulkan HTML SSR tersedia; jangan menghentikan 13714 milik proyek lain. Kandidat berikutnya TASK-009/VS-006 belum dimulai.
+
+## Riwayat aman setelah logout dan ikon ruang kerja
+
+[TASK-009](implementation/tasks/TASK-009/REPORT.md) memperbaiki salinan halaman yang dapat terlihat melalui Back sesudah keluar, walaupun sesi server sudah berakhir. [Panduan privasi riwayat](implementation/SESSION_PRIVACY.md) menjelaskan no-store, enkripsi HTTPS, penanda/memori HTTP, validasi ulang dokumen dan tab ganda. Muat ulang aplikasi setelah pembaruan untuk memakai bundel baru. Ikon navigasi/kepala/kartu/palet kini memakai warna ruang kerja bersama yang tetap terbaca terang/gelap. Tidak ada dependensi/migrasi baru. Kandidat Infrastruktur Tabel kini TASK-010/VS-006, belum dimulai.

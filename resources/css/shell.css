@@ -276,10 +276,6 @@
 .command-option > div { flex: 1; display: flex; flex-direction: column; }
 .command-option strong { font-size: 13px; font-weight: 600; }
 .command-option > div > span, .command-option > svg { font-size: 11px; color: var(--app-muted); }
-.command-icon { width: 35px; height: 35px; border-radius: 8px; display: grid; place-items: center; color: var(--app-accent); background: var(--app-accent-soft); }
-.command-icon[data-kind="profile.show"] { color: var(--app-success); background: var(--app-success-soft); }
-.command-icon[data-kind="notifications.index"] { color: var(--app-warning); background: var(--app-warning-soft); }
-.command-icon[data-kind="tokens.index"] { color: var(--app-danger); background: var(--app-danger-soft); }
 .command-footer { display: flex; gap: 18px; align-items: center; border-top: 1px solid var(--app-border); padding: 12px 18px; color: var(--app-muted); font-size: 10px; }
 .command-footer > span { display: flex; gap: 5px; align-items: center; }
 .command-empty { margin: 20px 24px 32px; text-align: center; color: var(--app-muted); font-size: 13px; }
@@ -328,12 +324,6 @@
 .navigation-group-label { font-size: 10px; letter-spacing: .12em; margin-bottom: 12px; }
 .sidebar-link { min-height: 49px; padding: 10px 12px; font-size: 14px; border-radius: 9px; gap: 12px; }
 .sidebar-link[data-active=true] { box-shadow: inset 3px 0 0 var(--app-accent); }
-.navigation-icon { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 8px; flex-shrink: 0; color: var(--app-accent); background: var(--app-accent-soft); }
-.navigation-icon[data-kind=user] { background: #f1eaff; color: #7c3aed; }
-.navigation-icon[data-kind=bell] { background: var(--app-success-soft); color: var(--app-success); }
-.navigation-icon[data-kind=key] { background: var(--app-warning-soft); color: var(--app-warning); }
-.sidebar-link[data-active=true] .navigation-icon { background: var(--app-accent); color: var(--app-accent-foreground); }
-:root[data-theme=dark] .navigation-icon[data-kind=user] { background: #302451; color: #c4b5fd; }
 .workspace-topbar { height: 74px; }
 .topbar-actions { position: relative; }
 .topbar-actions > .icon-button { border: 1px solid var(--app-border); width: 41px; height: 42px; border-radius: 9px; background: var(--app-card); }

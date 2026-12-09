@@ -13,10 +13,17 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Env;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
+
+// mod_php Windows menjalankan permintaan dalam utas yang berbagi lingkungan proses.
+// Gunakan $_ENV/$_SERVER per permintaan; CLI dan PHP-FPM tetap seperti semula.
+if (PHP_OS_FAMILY === 'Windows' && PHP_SAPI === 'apache2handler') {
+    Env::disablePutenv();
+}
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(

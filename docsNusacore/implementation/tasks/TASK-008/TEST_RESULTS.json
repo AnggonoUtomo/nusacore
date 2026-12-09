@@ -1,0 +1,22 @@
+{
+  "php": {
+    "tests": 2,
+    "passed": 2,
+    "assertions": 19,
+    "duration_ms": 4074,
+    "command": "php artisan test --compact --filter=test_web_token"
+  },
+  "node": {
+    "tests": 3,
+    "passed": 3,
+    "command": "node --test tests/Unit/FormComponents.test.mjs"
+  },
+  "typescript": "LULUS",
+  "build": {
+    "client_ms": 1190,
+    "ssr_ms": 365,
+    "reason": "Diulang sekali sesudah perbaikan pengiriman sebelum hidrasi pada login/panel."
+  },
+  "ssr": "LULUS pada 13715 setelah verifikasi pemilik dan restart",
+  "pint": "LULUS bootstrap/app.php"
+}

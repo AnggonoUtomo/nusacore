@@ -1,0 +1,19 @@
+{
+  "hasil": "LULUS",
+  "acuan": "88b22c05ca989a6257a9c8f9bcb7a3336c15068f",
+  "jalur_dipertahankan": [
+    "app/Core/Media",
+    "app/Modules",
+    "app/Core/ApplicationShell",
+    "resources/js/Support/UiPreferenceStore.ts",
+    "composer.json",
+    "composer.lock",
+    "package.json",
+    "package-lock.json",
+    "config",
+    "database",
+    "tests/Feature"
+  ],
+  "perubahan": [],
+  "catatan": "Backend identitas/media/kerangka, dependensi, skema, antrean dan tes PHP tidak berubah. Bootstrap mod_php dan frontend formulir merupakan pengecualian yang diuji tersendiri."
+}

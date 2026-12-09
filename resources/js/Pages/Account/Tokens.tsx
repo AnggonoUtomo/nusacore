@@ -1,8 +1,11 @@
-import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
+import { Head, Link, router, useForm, usePage, useRemember } from '@inertiajs/react';
 import { useRef, useState } from 'react';
 import { useRoute } from 'ziggy-js';
 import ApplicationLayout from '../../Layouts/ApplicationLayout';
 import NusaPageHeader from '../../Components/NusaPageHeader';
+import NusaFormField from '../../Components/NusaFormField';
+import NusaFormSheet from '../../Components/NusaFormSheet';
+import useUnsavedChanges from '../../Hooks/useUnsavedChanges';
 import NusaConfirmDialog from '../../Components/NusaConfirmDialog';
 import NusaEmptyState from '../../Components/NusaEmptyState';
 import NusaStatusBadge from '../../Components/NusaStatusBadge';
@@ -23,28 +26,35 @@ export default function Tokens() {
     const { ziggy, tokens, availableAbilities, canCreate, canRevoke } = page.props;
     const flash = page.flash as { issuedToken?: string | null; notice?: string };
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
-    const form = useForm({ name: '', abilities: ['profile:read'], expires_at: '' });
+    const draftKey = `CreateToken:${page.props.auth.user?.id}`;
+    const form = useForm(draftKey, { name: '', abilities: ['profile:read'], days: '7', expires_at: '' });
+    const [creating, setCreating] = useRemember(false, `${draftKey}:open`);
+    const [submitError, setSubmitError] = useState('');
+    const submit = useUnsavedChanges(creating && form.isDirty, form.processing);
     const revoke = useForm({});
-    const [days, setDays] = useState('7');
     const [confirming, setConfirming] = useState<string | null>(null);
     const [revokeError, setRevokeError] = useState('');
     const listHeadingRef = useRef<HTMLHeadingElement>(null);
     const revokeFailed = () => { setRevokeError('Token belum dapat dicabut. Coba lagi.'); };
     const abilityError = Object.entries(form.errors).find(([key]) => key.startsWith('abilities'))?.[1];
 
+    const discard = () => { form.resetAndClearErrors(); setSubmitError(''); };
+    const createFailed = () => setSubmitError('Token belum dapat dibuat. Isian Anda tetap tersedia. Coba lagi.');
+    const createToken = () => {
+        setSubmitError('');
+        form.transform(({ name, abilities, days }) => ({ name, abilities, expires_at: new Date(Date.now() + Number(days) * 86400000).toISOString() }));
+        submit(() => form.post(route('tokens.store'), { preserveScroll: true, onSuccess: () => { discard(); setCreating(false); }, onHttpException: () => { createFailed(); return false; }, onNetworkError: () => { createFailed(); return false; } }));
+    };
+
     return <ApplicationLayout title="Token API"><Head title="Token API" />
-        <NusaPageHeader title="Token API" description="Atur akses layanan yang terhubung ke akun Anda." eyebrow="AKUN / INTEGRASI" />
+        <NusaPageHeader icon="key" title="Token API" description="Atur akses layanan yang terhubung ke akun Anda." eyebrow="AKUN / INTEGRASI" actions={canCreate && <NusaFormSheet open={creating} onOpenChange={open => { setSubmitError(''); setCreating(open); }} mode="create" title="Buat token API" description="Berikan akses seperlunya kepada layanan yang Anda percaya. Akses dapat dicabut kapan saja." dirty={form.isDirty} pending={form.processing} errors={form.errors} error={submitError} onSubmit={createToken} onDiscard={discard} submitLabel="Buat token" pendingLabel="Membuat token…" trigger={<button type="button" className="primary-button">Buat token <span aria-hidden="true">+</span></button>}>
+            <NusaFormField id="token-name" label="Nama token" required description="Gunakan nama yang mudah dikenali, maksimal 80 karakter." error={form.errors.name}>{control => <input {...control} name="name" autoComplete="off" maxLength={80} placeholder="Contoh: Integrasi laporan" value={form.data.name} onChange={event => form.setData('name', event.target.value)} />}</NusaFormField>
+            <NusaFormField id="token-abilities" label="Kemampuan" required group description="Pilih sedikitnya satu kemampuan sesuai kebutuhan integrasi." error={abilityError}>{control => <div className="token-capabilities">{availableAbilities.map((ability, index) => <label className="check-label" key={ability}><input id={index === 0 ? control.id : `${control.id}-${index}`} aria-describedby={control['aria-describedby']} aria-invalid={control['aria-invalid']} type="checkbox" name="abilities[]" value={ability} checked={form.data.abilities.includes(ability)} onChange={event => form.setData('abilities', event.target.checked ? [...form.data.abilities, ability] : form.data.abilities.filter(item => item !== ability))} />{labels[ability] ?? ability}</label>)}</div>}</NusaFormField>
+            <NusaFormField id="duration" label="Masa berlaku" required description="Akses berakhir otomatis setelah masa berlaku habis." error={form.errors.expires_at}>{control => <select {...control} name="duration" value={form.data.days} onChange={event => form.setData('days', event.target.value)}><option value="1">1 hari</option><option value="7">7 hari</option><option value="30">30 hari</option></select>}</NusaFormField>
+        </NusaFormSheet>} />
         {flash.issuedToken && <section className="secret-notice" role="status" aria-labelledby="secret-heading"><h2 id="secret-heading">Token berhasil dibuat</h2><p>Simpan token ini di tempat aman. Rahasianya hanya diperlihatkan sekali.</p><label htmlFor="issued-token">Token baru</label><textarea id="issued-token" readOnly value={flash.issuedToken} rows={3} spellCheck={false} autoComplete="off" /><button className="secondary-button" onClick={() => router.flash('issuedToken', null)}>Saya sudah menyimpannya</button></section>}
         {flash.notice && <p className="notice" role="status">{flash.notice}</p>}
-        <div className={canCreate ? 'token-grid' : 'token-grid list-only'}>
-            {canCreate && <section className="identity-card token-form" aria-labelledby="new-token-heading"><span className="section-number">TOKEN BARU</span><h2 id="new-token-heading">Buat akses terbatas</h2><p className="muted">Pilih kemampuan seperlunya. Anda dapat mencabut akses kapan saja.</p>
-                <form onSubmit={event => { event.preventDefault(); form.transform(data => ({ ...data, expires_at: new Date(Date.now() + Number(days) * 86400000).toISOString() })); form.post(route('tokens.store'), { preserveScroll: 'errors', onSuccess: () => form.reset() }); }}>
-                    <div className="field"><label htmlFor="token-name">Nama token</label><input id="token-name" name="name" required maxLength={80} placeholder="Contoh: Integrasi laporan" value={form.data.name} onChange={event => form.setData('name', event.target.value)} aria-invalid={!!form.errors.name} aria-describedby={form.errors.name ? 'name-error' : undefined} />{form.errors.name && <p id="name-error" className="field-error" role="alert">{form.errors.name}</p>}</div>
-                    <fieldset className="capabilities" aria-describedby={abilityError ? 'ability-error' : undefined}><legend>Kemampuan</legend>{availableAbilities.map(ability => <label className="check-label" key={ability}><input type="checkbox" name="abilities[]" value={ability} checked={form.data.abilities.includes(ability)} onChange={event => form.setData('abilities', event.target.checked ? [...form.data.abilities, ability] : form.data.abilities.filter(item => item !== ability))} />{labels[ability] ?? ability}</label>)}{abilityError && <p id="ability-error" className="field-error" role="alert">{abilityError}</p>}</fieldset>
-                    <div className="field"><label htmlFor="duration">Masa berlaku</label><select id="duration" value={days} onChange={event => setDays(event.target.value)}><option value="1">1 hari</option><option value="7">7 hari</option><option value="30">30 hari</option></select>{form.errors.expires_at && <p className="field-error" role="alert">{form.errors.expires_at}</p>}</div>
-                    <button className="primary-button full-width" disabled={form.processing}>{form.processing ? 'Membuat token…' : 'Buat token'}<span aria-hidden="true">+</span></button>
-                </form>
-            </section>}
+        <div className="token-grid list-only">
             <section className="identity-card token-list" aria-labelledby="token-list-heading"><div className="list-heading"><h2 id="token-list-heading" ref={listHeadingRef} tabIndex={-1}>Token Anda</h2><span className="count-badge">{tokens.meta.total}</span></div><p className="muted">Waktu ditampilkan dalam WIB. Mencabut token tidak mengakhiri sesi Web Anda.</p>
                 {tokens.data.length === 0 ? <NusaEmptyState title="Belum ada token" description="Token yang Anda buat akan muncul di sini. Rahasia token tidak disimpan dalam daftar ini." /> : <ul className="tokens">{tokens.data.map(token => <li key={token.id}>
                     <div className="token-title"><h3>{token.name}</h3><NusaStatusBadge tone={token.is_expired ? 'warning' : 'success'}>{token.is_expired ? 'Kedaluwarsa' : 'Aktif'}</NusaStatusBadge></div>

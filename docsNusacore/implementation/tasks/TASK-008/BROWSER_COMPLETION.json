@@ -1,0 +1,225 @@
+{
+  "hasil": "LULUS",
+  "metode": "Chrome terisolasi/CDP; melanjutkan bagian gagal dan pengaruh perbaikan lingkungan tanpa mengulang 25 pemeriksaan formulir yang sudah lulus.",
+  "checks": [
+    {
+      "pemeriksaan": "Galat login menautkan bidang, memulihkan fokus dan menghapus kata sandi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Preferensi tersimpan dan kembali ke tema awal tanpa galat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada token uji tertinggal sebelum pemeriksaan penutup",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Satu penerbitan berhasil sesudah perbaikan lingkungan Apache",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pencabutan token uji dan pemulihan fokus lulus",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "HTML akhir SSR, tidak ada token rahasia/draf terbuka/token uji",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada respons galat server dalam pemeriksaan penutup",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa galat JavaScript, hidrasi atau CSP",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: hasil-akhir.png",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BU3qXdHu.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-C1LCCiPI.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-C4C_P0DE.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-DQw-IrEs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-CweEXR_a.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BHIUCGfu.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BU3qXdHu.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-C1LCCiPI.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Dashboard-CweEXR_a.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BHIUCGfu.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/FormNavigation-DQw-IrEs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-CjtuaMqb.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-CcAomsIs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaEmptyState-poqMtyIl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BU3qXdHu.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-C1LCCiPI.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-CcAomsIs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BHIUCGfu.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-DQw-IrEs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaEmptyState-poqMtyIl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-CjtuaMqb.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    }
+  ]
+}

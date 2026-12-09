@@ -1,0 +1,6 @@
+{
+  "hasil": "LULUS",
+  "berkas_diperiksa": 385,
+  "kebocoran_rahasia": 0,
+  "catatan": "Nilai privat .env hanya dibandingkan dalam memori; nilai tidak dicetak."
+}

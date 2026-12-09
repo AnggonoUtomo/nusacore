@@ -1,0 +1,115 @@
+{
+  "requests": 18,
+  "concurrency": 6,
+  "failures": 18,
+  "results": [
+    {
+      "request": 0,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 1,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 2,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 3,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 4,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 5,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 6,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 7,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 8,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 9,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 10,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 11,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 12,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 13,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 14,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 15,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 16,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    },
+    {
+      "request": 17,
+      "status": 200,
+      "login_form": false,
+      "ssr": false
+    }
+  ]
+}

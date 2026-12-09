@@ -1,0 +1,109 @@
+{
+  "hasil_fungsional": "LULUS",
+  "jumlah": 25,
+  "checks": [
+    {
+      "pemeriksaan": "HTTP lokal tidak menyimpan props privat dalam history.state",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Salinan props SSR dibersihkan dari DOM sesudah bootstrap",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Ikon kepala ruang kerja user dan tata letak",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Ikon kepala ruang kerja bell dan tata letak",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Ikon kepala ruang kerja key dan tata letak",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Ikon kepala ruang kerja home dan tata letak",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Empat ruang kerja mempunyai warna ikon berbeda",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: ikon-terang.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Palet memakai empat ikon ruang kerja dan panduan berwarna",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Navigasi terlipat mempertahankan ikon dan warna",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Ikon kepala ruang kerja key dan tata letak",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kembali/Maju saat masuk tetap memulihkan draf tanpa props persisten",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Navigasi seluler gelap memiliki ikon berwarna tanpa luapan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: ikon-gelap-seluler.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kembali lintas dokumen memvalidasi ulang halaman privat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tab kedua berada pada halaman privat sebelum logout",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Logout mengakhiri tampilan privat dan membuka login segar",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tab kedua ikut menutup informasi privat setelah logout",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Entri privat lama 39 tidak menampilkan isi saat Back/Maju",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Entri privat lama 38 tidak menampilkan isi saat Back/Maju",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Entri privat lama 34 tidak menampilkan isi saat Back/Maju",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Permintaan server segar sesudah logout tetap ditolak",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa galat JavaScript/hidrasi/CSP",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa respons 500",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: keluar-riwayat-aman.png",
+      "lulus": true
+    }
+  ],
+  "sumber_bukti": "Keluaran aktual exec session 50284, chunks 8e3b75 dan b5a8ab. Disalin sebagai metadata setelah proses berakhir; nilai pemeriksaan benar berasal dari stdout, bukan pengujian ulang.",
+  "artefak_gagal": "Page.captureScreenshot terakhir melewati 15 detik pada tab yang berada di latar; dua PNG sebelumnya tersedia, PNG keluar-riwayat-aman tidak dibuat. Prasyarat tanpa rahasia lulus sebelum kegagalan tangkapan. Tidak mengklaim perintah skrip berakhir dengan kode nol.",
+  "catatan": "HTTP lokal diuji; flag HTTPS dibuktikan PHP, sertifikat/HTTPS produksi belum diuji. Tidak merekam kuki, kredensial atau body permintaan."
+}

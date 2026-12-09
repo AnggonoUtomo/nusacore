@@ -1,0 +1,238 @@
+{
+  "checks": [
+    {
+      "pemeriksaan": "Sebelum JavaScript aktif, formulir POST dan kontrol terkunci",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Bidang halaman masuk memakai label/wajib dan SSR",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel terkendali dan fokus awal nama",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Shift+Tab tetap di dalam panel",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tutup isian awal tanpa peringatan dan fokus kembali",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Validasi server nama terhubung dan fokus ke bidang gagal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Validasi kemampuan kosong dan fokus kelompok",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape meminta konfirmasi dan fokus Batal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pembatalan konfirmasi mempertahankan isian",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tombol tutup dan Batal sama-sama melindungi isian",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Klik latar juga memerlukan konfirmasi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Gagal jaringan mempertahankan isian dan menyediakan coba lagi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pengiriman mengunci bidang/tindakan dan menjaga fokus",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape tidak menutup pengiriman",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Sukses menutup panel dan menampilkan satu token tersimpan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Draf dan galat dibersihkan setelah sukses",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kembali/Maju memulihkan panel serta draf tanpa rahasia token",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Muat ulang meminta beforeunload dan pembatalan menjaga draf",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Buang perubahan mengembalikan nilai awal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: panel-terang.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel responsif tanpa luapan pada 320",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel responsif tanpa luapan pada 768",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel responsif tanpa luapan pada 1440",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Mode gelap dan isi menggulir dengan tindakan tetap terlihat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: panel-gelap-seluler.png",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BU3qXdHu.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BU3qXdHu.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-C1LCCiPI.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/Login-C4C_P0DE.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-DQw-IrEs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-CweEXR_a.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BHIUCGfu.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Tokens-CcAomsIs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaEmptyState-poqMtyIl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-CjtuaMqb.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens/6",
+      "status": 500,
+      "type": "XHR"
+    }
+  ],
+  "path": "/account/tokens"
+}

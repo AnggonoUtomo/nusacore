@@ -30,3 +30,5 @@ Gerbang penerimaan G01–G09: G01 lulus modul Identity/titik perluasan Fortify/t
 Prosedur pemulihan: gunakan WORKTREE_BEFORE dan perubahan selektif Identity/Composer/config/lang. Jangan reset ke 49f0a7d atau membuang TASK-006 yang belum dikomit. Tidak ada rollback skema. Bila mengembalikan paket, resolusi ulang lock harus mempertahankan Media Library/transitif TASK-006. Tidak mengganti kunci atau menghapus login_logs/audit_logs. Proyek/proses lain tidak disentuh.
 
 Pembaruan STATUS/NEXT_TASK/TASK_INDEX/SESSION_HANDOFF: TASK-006 dan revisi TASK-007 selesai lokal dan belum dikomit/dikirim; TASK-005 tetap komit terakhir pada remote, 49f0a7d. TASK-008/VS-005 hanya kandidat, belum dimulai. Panduan autentikasi, README, riwayat serta matriks kompatibilitas diperbarui. Tidak ada izin commit/push baru pada instruksi ini.
+
+Catatan pengiriman 9 Desember 2026: setelah izin berikutnya “commit/push dulu bro, lalu kerjakan step berikutnya”, hasil TASK-006/007 dikomit dan dikirim ke origin/main melalui 88b22c05ca989a6257a9c8f9bcb7a3336c15068f sebelum TASK-008. Status belum dikirim pada paragraf lama adalah rekaman saat laporan awal dibuat.

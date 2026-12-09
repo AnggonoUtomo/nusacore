@@ -1,0 +1,6 @@
+{
+  "checked": "Apache access logs, comparison in memory only",
+  "local_demo_credential_found": true,
+  "log_files_affected": 1,
+  "retained": true
+}

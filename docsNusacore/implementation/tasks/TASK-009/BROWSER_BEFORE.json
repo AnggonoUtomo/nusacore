@@ -1,0 +1,124 @@
+{
+  "hasil": "TERBUKTI",
+  "private_props_in_history": true,
+  "cached_private_page_visible_after_logout_back": true,
+  "server_rejects_fresh_private_request": true,
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BU3qXdHu.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-C1LCCiPI.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/Login-C4C_P0DE.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-DQw-IrEs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-CweEXR_a.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BHIUCGfu.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/profile",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-CjtuaMqb.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Profile-BsOIddFf.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BU3qXdHu.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-C1LCCiPI.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-C4C_P0DE.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-DQw-IrEs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    }
+  ]
+}

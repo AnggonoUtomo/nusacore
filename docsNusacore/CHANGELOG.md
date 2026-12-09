@@ -1,18 +1,33 @@
 # Riwayat Perubahan
 
+## TASK-009 — Keamanan Riwayat dan Ikon, 9 Desember 2026, selesai lokal
+
+- Memperbaiki salinan halaman privat yang masih terlihat melalui Back sesudah logout: no-store, clearHistory/prefetch, HTTPS terenkripsi dan HTTP dengan penanda/peta memori, validasi ulang dokumen serta logout lintas tab. Fortify tetap membatalkan sesi/CSRF.
+- Menyatukan ikon berwarna pada navigasi/kepala/kartu/akses cepat/menu akun/palet, tetap konsisten terang/gelap dan mempertahankan warna status/aksen tindakan.
+- Tiga PHP baru/37 asersi, dua regresi/17 asersi, empat Node, TypeScript/build/Pint/SSR lulus. Browser Back/tab/draf/ikon diperiksa; tangkapan awal sempat timeout, pemeriksaan penutup terfokus selesai dengan exit 0.
+- TASK-008 dipertahankan; hasil TASK-008/009 belum dikomit/dikirim. Kandidat tabel menjadi TASK-010/VS-006.
+
+## TASK-008 — Formulir, 9 Desember 2026, selesai lokal
+
+- TASK-006/007 telah dikirim melalui 88b22c0 sebelum pengerjaan ini.
+- Menambahkan NusaFormField/NusaFormSheet dan perlindungan perubahan, memakai penerbitan token yang nyata; halaman login dan dialog pencabutan tetap sesuai konteks. Fokus/validasi/pending/jaringan/draf riwayat/seluler diperiksa.
+- Mencegah pengiriman GET sebelum hidrasi pada login dan membatasi lingkungan per permintaan pada mod_php Windows; tanpa perubahan kunci/dependensi/migrasi/fitur Fortify.
+- Tiga Node, dua PHP/19 asersi, TypeScript/build/Pint/SSR serta 25 pemeriksaan browser sebelumnya + sembilan penutup lulus. Permintaan bersamaan sesudah perbaikan 18/18; gejala lingkungan sesekali tidak diklaim terulang deterministik.
+- Hasil TASK-008 belum dikomit/dikirim. Kandidat berikutnya TASK-009/VS-006.
+
 ## TASK-007 — Revisi autentikasi Fortify, 9 Desember 2026, selesai lokal
 
 - Mengganti pelaksana masuk/keluar khusus dengan controller/pipeline Laravel Fortify 1.45.0, tetap memakai tampilan Inertia dan tiga rute sesi yang sama. Sanctum API, akun aktif, remember, rotasi sesi/CSRF, batas percobaan dan log tersamar dipertahankan.
 - Menonaktifkan rute/fitur tambahan; 2FA/passkeys/reset/verifikasi/registrasi belum aktif, tanpa migrasi atau perubahan frontend. Panduan perluasan Fortify tersedia.
 - Menambah 22 paket tanpa menaikkan versi lama; 64 pengujian PHP/599 asersi dan delapan pemeriksaan browser lulus. Audit/validasi/platform/Pint lulus; bukti build/frontend/media TASK-006 dipertahankan.
-- TASK-006 dan TASK-007 belum dikomit/dikirim. Kandidat formulir dipindah ke TASK-008/VS-005.
+- TASK-006 dan TASK-007 kemudian dikomit/dikirim melalui 88b22c0 sebelum TASK-008/VS-005.
 
 ## TASK-006 — Komponen Dasar dan Fondasi Media, 9 Desember 2026, selesai lokal
 
 - Memakai komponen bersama untuk kartu dasbor, status akun/token, keadaan kosong dan dialog pencabutan token dengan fokus/menunggu/galat yang dapat diakses. Token desain dan lapisan dialog dibagikan, geometri rujukan dipertahankan.
 - Menambahkan kontrak Core Media/Spatie privat, validasi gambar, Policy pemilik, skema media dengan relasi ULID dan penggantian/rollback aman. Simulasi pembersihan yatim terarah dan laporan tersedia; unggah avatar pengguna tetap VS-009.
 - Menambah enam paket PHP tanpa mengubah versi lama, satu migrasi tambahan tanpa reset. 60 pengujian PHP/500 asersi, revisi CLI 9/51, empat tes SSR komponen, TypeScript/build/Pint/audit lulus; browser dialog/papan ketik/terang/gelap/320–1440 dan SSR diperiksa.
-- TASK-005 telah dikirim 49f0a7d sebelum pengerjaan ini. TASK-006 belum dikomit/dikirim; VS-005 belum dimulai.
+- TASK-005 telah dikirim 49f0a7d sebelum pengerjaan ini. TASK-006 kemudian dikirim bersama revisi Fortify melalui 88b22c0; VS-005 ditangani TASK-008.
 
 ## TASK-005 — Kerangka antarmuka, 9 Desember 2026, selesai lokal
 

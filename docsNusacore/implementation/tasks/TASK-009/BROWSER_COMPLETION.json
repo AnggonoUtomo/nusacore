@@ -1,0 +1,273 @@
+{
+  "hasil": "LULUS",
+  "checks": [
+    {
+      "pemeriksaan": "Regresi akhir: Kembali lintas dokumen masih berfungsi saat masuk",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: profil-ikon-akhir.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Regresi akhir: logout membuka dokumen masuk segar",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Regresi akhir: Back setelah logout tidak menampilkan halaman privat atau layar macet",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Dokumen akhir memakai SSR",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa galat JavaScript/hidrasi/CSP dan respons 500",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BGeF6NDA.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Cuqr8HCV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-UxR13dt7.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-BnI-pyMB.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-QLv1kBli.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BANisrbk.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/profile",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BGeF6NDA.css",
+      "status": 304,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Cuqr8HCV.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BANisrbk.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Profile-azqDGArM.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-CyECpSeH.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BGeF6NDA.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Cuqr8HCV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BANisrbk.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/Notifications-ClApE7i0.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaEmptyState-DcpE270h.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/account/profile",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BGeF6NDA.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Cuqr8HCV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Profile-azqDGArM.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-BANisrbk.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-CyECpSeH.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Login-UxR13dt7.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-BnI-pyMB.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BGeF6NDA.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Cuqr8HCV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-UxR13dt7.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-BnI-pyMB.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-BGeF6NDA.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Cuqr8HCV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-UxR13dt7.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-BnI-pyMB.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    }
+  ],
+  "catatan": "Pemeriksaan terfokus sesudah penyesuaian pengulangan validasi pageshow; tidak mengulang ikon/draf/tab kedua yang masih berlaku."
+}

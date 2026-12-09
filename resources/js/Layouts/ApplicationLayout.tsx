@@ -1,9 +1,10 @@
 import { Link, useForm, usePage } from '@inertiajs/react';
-import { Bell, ChevronDown, ChevronRight, Home, KeyRound, LogOut, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, UserRound, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, LogOut, Menu, PanelLeftClose, PanelLeftOpen, ShieldCheck, X } from 'lucide-react';
 import { Dialog, DropdownMenu, Tooltip } from 'radix-ui';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Toaster } from 'sonner';
 import { useRoute } from 'ziggy-js';
+import WorkspaceIcon from '../Components/WorkspaceIcon';
 import NusaAvatar from '../Components/NusaAvatar';
 import ShellDisplayMenu from '../Components/ShellDisplayMenu';
 import ShellNotifications from '../Components/ShellNotifications';
@@ -12,7 +13,6 @@ import { useUiPreferences } from '../Components/UiPreferencesProvider';
 import { MenuContent, ShellTooltip } from '../Components/ui/overlays';
 import type { FoundationPageProps } from '../Types';
 
-const icons = { home: Home, user: UserRound, bell: Bell, key: KeyRound };
 
 export default function ApplicationLayout({ children, title }: { children: ReactNode; title: string }) {
     const { auth, ui, appName, ziggy } = usePage<FoundationPageProps>().props;
@@ -32,9 +32,8 @@ export default function ApplicationLayout({ children, title }: { children: React
         <div className="sidebar-brand"><Link className="brand" href={route('dashboard')} aria-label={`Beranda ${appName}`} onClick={() => setMobileOpen(false)}><span className="brand-mark" aria-hidden="true">N</span><span className="sidebar-wordmark">{appName}<small>FONDASI APLIKASI ORGANISASI</small></span></Link>{mobile && <Dialog.Close asChild><button className="icon-button" aria-label="Tutup navigasi"><X size={19} /></button></Dialog.Close>}</div>
         <div className="sidebar-scroll">
             <nav aria-label={mobile ? 'Navigasi utama seluler' : 'Navigasi utama'}>{['Ruang kerja', 'Akun'].map(group => <div className="navigation-group" key={group}><p className="navigation-group-label">{group}</p>{ui.navigation.filter(item => item.group === group).map(item => {
-                const Icon = icons[item.icon as keyof typeof icons] ?? Home;
                 const active = route().current(item.route);
-                const link = <Link href={route(item.route)} onClick={() => setMobileOpen(false)} className="sidebar-link" data-active={active} aria-current={active ? 'page' : undefined} aria-label={collapsed && !mobile ? item.label : undefined}><span className="navigation-icon" data-kind={item.icon}><Icon size={17} aria-hidden="true" /></span><span className="sidebar-link-label">{item.label}</span>{item.route === 'notifications.index' && ui.notifications.unread_count > 0 && <span className="sidebar-notice-count">{ui.notifications.unread_count}</span>}</Link>;
+                const link = <Link href={route(item.route)} onClick={() => setMobileOpen(false)} className="sidebar-link" data-active={active} aria-current={active ? 'page' : undefined} aria-label={collapsed && !mobile ? item.label : undefined}><WorkspaceIcon kind={item.icon} size="small" className="navigation-icon" /><span className="sidebar-link-label">{item.label}</span>{item.route === 'notifications.index' && ui.notifications.unread_count > 0 && <span className="sidebar-notice-count">{ui.notifications.unread_count}</span>}</Link>;
                 return collapsed && !mobile ? <ShellTooltip key={item.route} label={item.label}>{link}</ShellTooltip> : <div key={item.route}>{link}</div>;
             })}</div>)}</nav>
         </div><div className="sidebar-bottom"><ShieldCheck size={17} /><div><strong>Akses yang terjaga</strong><span>Sesuai hak akun Anda</span></div></div>
@@ -48,7 +47,7 @@ export default function ApplicationLayout({ children, title }: { children: React
                 <nav className="topbar-breadcrumb" aria-label="Jejak navigasi"><Link href={route('dashboard')}>Ruang kerja</Link><ChevronRight size={13} /><span aria-current="page">{title}</span></nav>
             </div><div className="topbar-actions"><WorkspaceTools title={title} /><ShellNotifications /><ShellDisplayMenu preferences={preferences} saving={saving} update={update} /><span className="topbar-divider" />
                 <DropdownMenu.Root><DropdownMenu.Trigger asChild><button className="account-menu-trigger" aria-label={`Menu akun ${auth.user?.name}`}><NusaAvatar name={auth.user?.name ?? 'Pengguna'} size="small" /><ChevronDown size={13} /></button></DropdownMenu.Trigger>
-                    <MenuContent align="end" aria-label="Menu akun"><div className="account-menu-heading"><strong>{auth.user?.name}</strong><span>{auth.user?.email}</span></div><DropdownMenu.Separator className="menu-separator" /><DropdownMenu.Item asChild><Link className="shell-menu-item" href={route('profile.show')}><UserRound size={16} />Profil saya</Link></DropdownMenu.Item>{auth.canManageTokens && <DropdownMenu.Item asChild><Link className="shell-menu-item" href={route('tokens.index')}><KeyRound size={16} />Token API</Link></DropdownMenu.Item>}<DropdownMenu.Separator className="menu-separator" /><DropdownMenu.Item className="shell-menu-item danger-text" disabled={logout.processing} onSelect={() => logout.post(route('logout'))}><LogOut size={16} />{logout.processing ? 'Keluar…' : 'Keluar'}</DropdownMenu.Item></MenuContent>
+                    <MenuContent align="end" aria-label="Menu akun"><div className="account-menu-heading"><strong>{auth.user?.name}</strong><span>{auth.user?.email}</span></div><DropdownMenu.Separator className="menu-separator" /><DropdownMenu.Item asChild><Link className="shell-menu-item" href={route('profile.show')}><WorkspaceIcon kind="user" size="small" />Profil saya</Link></DropdownMenu.Item>{auth.canManageTokens && <DropdownMenu.Item asChild><Link className="shell-menu-item" href={route('tokens.index')}><WorkspaceIcon kind="key" size="small" />Token API</Link></DropdownMenu.Item>}<DropdownMenu.Separator className="menu-separator" /><DropdownMenu.Item className="shell-menu-item danger-text" disabled={logout.processing} onSelect={() => logout.post(route('logout'))}><LogOut size={16} />{logout.processing ? 'Keluar…' : 'Keluar'}</DropdownMenu.Item></MenuContent>
                 </DropdownMenu.Root>
             </div>
         </header><main id="main-content" className="workspace-main">{preferenceError && <div className="preference-error" role="alert"><span>{preferenceError}</span> <button type="button" className="text-button" onClick={retry}>Coba lagi</button></div>}{children}</main><footer className="workspace-footer"><span>{appName}</span><span>Satu organisasi. Ruang kerja bersama.</span></footer></div>

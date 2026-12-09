@@ -39,3 +39,7 @@ Gunakan aksi/kontrak resmi Fortify; hindari membuat mesin TOTP/pemulihan sendiri
 TASK-007 lulus 64 pengujian PHP/599 asersi dan delapan pemeriksaan browser terisolasi, termasuk login salah/benar, sesi setelah muat ulang, logout dan akses terlindungi. Tiga rute sesi mengarah ke Fortify; operasi API tetap empat; daftar rute fitur tambahan kosong. Tidak ada migrasi, seed atau perubahan frontend. Bukti TypeScript/build/SSR komponen sebelumnya dipertahankan karena 56 berkas frontend/media/migrasi yang dilindungi tidak berubah.
 
 Pemulihan harus selektif terhadap keadaan sebelum TASK-007 agar pekerjaan TASK-006 yang belum dikomit tetap utuh. Tidak mereset data atau menghapus log. Detail versi/transitif/audit/rute/data tersedia di [bukti TASK-007](tasks/TASK-007/EVIDENCE.md). Pola integrasi mengikuti [dokumentasi resmi Fortify untuk Laravel 13](https://laravel.com/php/docs/13.x/fortify) dan sumber paket terpasang.
+
+## Riwayat dan cache setelah keluar
+
+[TASK-009](tasks/TASK-009/REPORT.md) membuktikan sesi server sebelumnya sudah berakhir, tetapi salinan history Inertia masih bisa tampil. Invalidasi sesi/CSRF tetap Fortify; respons logout kini menandai clearHistory, cache Web privat dilarang, dan kerangka membuang salinan riwayat serta memperbarui dokumen/tab setelah identitas berakhir. HTTPS memakai enkripsi riwayat native; HTTP lokal memakai penanda/peta memori terbatas. Baca [SESSION_PRIVACY](SESSION_PRIVACY.md) untuk batas, draf, cache dokumen, tab ganda dan prosedur upgrade. Tidak ada API/alur masuk baru atau aktivasi 2FA.

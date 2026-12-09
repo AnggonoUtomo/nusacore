@@ -1,0 +1,204 @@
+{
+  "hasil": "LULUS",
+  "checks": [
+    {
+      "pemeriksaan": "Tab kedua memiliki draf dalam panel portal sebelum keluar",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Aturan CSS menutup seluruh body termasuk portal tersedia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Sebelum navigasi tertahan selesai, penanda tutup body dan inert sudah diterapkan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tab kedua mencapai login tanpa dialog draf atau sisa panel privat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Login akhir SSR dan tanpa galat JavaScript/CSP/500",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-6dgyYpiz.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-fkgLaA51.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-X9rhenNg.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-Bf7OmAV7.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-ClkhYXwZ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-SCY7dIdC.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-6dgyYpiz.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-fkgLaA51.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-Bf7OmAV7.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaEmptyState-CBbixfKc.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/Tokens-BO-BQeAa.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-SCY7dIdC.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-DCBAB8h3.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-6dgyYpiz.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-fkgLaA51.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-X9rhenNg.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-Bf7OmAV7.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-6dgyYpiz.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-fkgLaA51.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/FormNavigation-Bf7OmAV7.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-X9rhenNg.js",
+      "status": 200,
+      "type": "Script"
+    }
+  ],
+  "dialogs": [],
+  "privacyAttributes": [
+    {
+      "sessionId": "BF88F3442C56C7E953DAAEFB927051D0",
+      "nodeId": 3,
+      "name": "data-private-page",
+      "value": "hidden"
+    },
+    {
+      "sessionId": "BF88F3442C56C7E953DAAEFB927051D0",
+      "nodeId": 5,
+      "name": "inert",
+      "value": ""
+    }
+  ],
+  "catatan": "Kasus tambahan portal di luar #app; aturan CSS aktual dan kejadian DOM hidden/inert diamati sebelum navigasi, bukan evaluasi JS di konteks yang sudah dibongkar. Tab kedua berdraf dan permintaan login ditahan 1.500 ms melalui Fetch CDP tanpa membaca header/body; tidak mengulang ikon/seluruh riwayat yang tidak berubah."
+}

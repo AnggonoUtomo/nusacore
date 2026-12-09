@@ -1,0 +1,90 @@
+{
+  "metode": "Perhitungan sRGB terhadap 14 pasangan token CSS terang/gelap yang digunakan komponen. Distingsi warna pada UI dibuktikan browser; ini pengukuran statis palet.",
+  "minimum": 4.75,
+  "pairs": [
+    {
+      "kind": "home",
+      "ink": "#1d4ed8",
+      "background": "#eff6ff",
+      "contrast": 6.16
+    },
+    {
+      "kind": "user",
+      "ink": "#7e22ce",
+      "background": "#faf5ff",
+      "contrast": 6.51
+    },
+    {
+      "kind": "bell",
+      "ink": "#a16207",
+      "background": "#fffbeb",
+      "contrast": 4.75
+    },
+    {
+      "kind": "key",
+      "ink": "#047857",
+      "background": "#ecfdf5",
+      "contrast": 5.21
+    },
+    {
+      "kind": "shield",
+      "ink": "#0e7490",
+      "background": "#ecfeff",
+      "contrast": 5.15
+    },
+    {
+      "kind": "guide",
+      "ink": "#0369a1",
+      "background": "#f0f9ff",
+      "contrast": 5.57
+    },
+    {
+      "kind": "sparkles",
+      "ink": "#be185d",
+      "background": "#fdf2f8",
+      "contrast": 5.53
+    },
+    {
+      "kind": "home",
+      "ink": "#93c5fd",
+      "background": "#193253",
+      "contrast": 7.18
+    },
+    {
+      "kind": "user",
+      "ink": "#d8b4fe",
+      "background": "#352447",
+      "contrast": 7.95
+    },
+    {
+      "kind": "bell",
+      "ink": "#fcd34d",
+      "background": "#3e321c",
+      "contrast": 8.68
+    },
+    {
+      "kind": "key",
+      "ink": "#6ee7b7",
+      "background": "#173c32",
+      "contrast": 7.97
+    },
+    {
+      "kind": "shield",
+      "ink": "#67e8f9",
+      "background": "#15383e",
+      "contrast": 8.69
+    },
+    {
+      "kind": "guide",
+      "ink": "#7dd3fc",
+      "background": "#193449",
+      "contrast": 7.73
+    },
+    {
+      "kind": "sparkles",
+      "ink": "#f9a8d4",
+      "background": "#402338",
+      "contrast": 7.64
+    }
+  ]
+}

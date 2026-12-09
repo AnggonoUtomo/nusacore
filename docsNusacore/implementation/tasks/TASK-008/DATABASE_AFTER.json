@@ -1,0 +1,38 @@
+{
+    "nusacore": {
+        "database": "nusacore",
+        "migrations": 8,
+        "users": 1,
+        "roles": 2,
+        "permissions": 3,
+        "user_preferences": 1,
+        "notifications": 2,
+        "personal_access_tokens": 0,
+        "login_logs": 44,
+        "audit_logs": 14,
+        "media": 0,
+        "unread_notifications": 0,
+        "preferences": [
+            {
+                "theme": "light",
+                "accent": "default",
+                "sidebar_collapsed": false
+            }
+        ]
+    },
+    "nusacore_testing": {
+        "database": "nusacore_testing",
+        "migrations": 8,
+        "users": 0,
+        "roles": 0,
+        "permissions": 0,
+        "user_preferences": 0,
+        "notifications": 0,
+        "personal_access_tokens": 0,
+        "login_logs": 0,
+        "audit_logs": 0,
+        "media": 0,
+        "unread_notifications": 0,
+        "preferences": []
+    }
+}

@@ -1,0 +1,145 @@
+{
+  "hasil": "LULUS",
+  "pemeriksaan_awal_dipertahankan": 25,
+  "pemeriksaan_penutup": 9,
+  "jumlah": 34,
+  "catatan": "25 pemeriksaan sumber UI yang sama lulus sebelum galat lingkungan pada pencabutan; sesudah perbaikan hanya sembilan pemeriksaan penutup/terdampak dijalankan. Galat 500 historis tetap pada BROWSER_FAILURE. Uji bersamaan sebelum/sesudah perbaikan tidak mengulang gejala secara deterministik.",
+  "checks": [
+    {
+      "pemeriksaan": "Sebelum JavaScript aktif, formulir POST dan kontrol terkunci",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Bidang halaman masuk memakai label/wajib dan SSR",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel terkendali dan fokus awal nama",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Shift+Tab tetap di dalam panel",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tutup isian awal tanpa peringatan dan fokus kembali",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Validasi server nama terhubung dan fokus ke bidang gagal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Validasi kemampuan kosong dan fokus kelompok",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape meminta konfirmasi dan fokus Batal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pembatalan konfirmasi mempertahankan isian",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tombol tutup dan Batal sama-sama melindungi isian",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Klik latar juga memerlukan konfirmasi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Gagal jaringan mempertahankan isian dan menyediakan coba lagi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pengiriman mengunci bidang/tindakan dan menjaga fokus",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape tidak menutup pengiriman",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Sukses menutup panel dan menampilkan satu token tersimpan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Draf dan galat dibersihkan setelah sukses",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kembali/Maju memulihkan panel serta draf tanpa rahasia token",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Muat ulang meminta beforeunload dan pembatalan menjaga draf",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Buang perubahan mengembalikan nilai awal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: panel-terang.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel responsif tanpa luapan pada 320",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel responsif tanpa luapan pada 768",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel responsif tanpa luapan pada 1440",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Mode gelap dan isi menggulir dengan tindakan tetap terlihat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: panel-gelap-seluler.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Galat login menautkan bidang, memulihkan fokus dan menghapus kata sandi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Preferensi tersimpan dan kembali ke tema awal tanpa galat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada token uji tertinggal sebelum pemeriksaan penutup",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Satu penerbitan berhasil sesudah perbaikan lingkungan Apache",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pencabutan token uji dan pemulihan fokus lulus",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "HTML akhir SSR, tidak ada token rahasia/draf terbuka/token uji",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada respons galat server dalam pemeriksaan penutup",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanpa galat JavaScript, hidrasi atau CSP",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: hasil-akhir.png",
+      "lulus": true
+    }
+  ]
+}

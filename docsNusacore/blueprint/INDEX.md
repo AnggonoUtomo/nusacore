@@ -16,6 +16,6 @@
 
 **Urutan kewenangan:** amendemen dan ADR yang disetujui lebih tinggi daripada aturan CT, kemudian kontrak domain, lalu preferensi tampilan UI. Apabila terdapat pertentangan nyata, agen wajib melaporkannya dan meminta keputusan; jangan menyelesaikan konflik secara diam-diam.
 
-**Rilis dokumen bukan bukti penyelesaian aplikasi:** direktori ini berisi acuan dan validator alur kerja. Fondasi VS-001, Identitas VS-002 dan Kerangka VS-003 serta Komponen Dasar/Media VS-004 diselesaikan melalui TASK-002/003/004/005/006 dan tercatat di [status implementasi](../implementation/STATUS.md). Pekerjaan lanjutan tetap memerlukan rencana dan persetujuan sesuai cakupannya.
+**Rilis dokumen bukan bukti penyelesaian aplikasi:** direktori ini berisi acuan dan validator alur kerja. Fondasi VS-001, Identitas VS-002, Kerangka VS-003, Komponen Dasar/Media VS-004 dan Formulir VS-005 diselesaikan melalui TASK-002/003/004/005/006/008 dan tercatat di [status implementasi](../implementation/STATUS.md). Pekerjaan lanjutan tetap memerlukan rencana dan persetujuan sesuai cakupannya.
 
 Catatan pelaksanaan CT-001/002: revisi TASK-007 memakai Fortify sebagai pelaksana sesi Web, tetap sesuai sesi Laravel/Sanctum pada kontrak beku. Lihat [integrasi autentikasi](../implementation/AUTHENTICATION.md); 2FA dan fitur tambahan belum aktif.

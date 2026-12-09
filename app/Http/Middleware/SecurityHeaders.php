@@ -24,6 +24,11 @@ class SecurityHeaders
             }
         }
         $response = $next($request);
+        if (! $request->is('api/*')) {
+            $response->headers->set('Cache-Control', 'private, no-store, no-cache, max-age=0, must-revalidate');
+            $response->headers->set('Pragma', 'no-cache');
+            $response->headers->set('Expires', '0');
+        }
         $response->headers->set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'nonce-{$nonce}'{$development}; style-src 'self' 'nonce-{$nonce}'{$development}; connect-src {$connections}; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'DENY');

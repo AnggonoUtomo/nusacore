@@ -2,7 +2,7 @@ import { TriangleAlert } from 'lucide-react';
 import { AlertDialog } from 'radix-ui';
 import { useEffect, useRef, type ReactElement, type RefObject } from 'react';
 
-type Props = { open: boolean; onOpenChange: (open: boolean) => void; title: string; description: string; confirmLabel: string; pendingLabel?: string; pending?: boolean; disabled?: boolean; severity?: 'danger' | 'warning' | 'info'; error?: string; trigger: ReactElement; onConfirm: () => void; fallbackFocusRef?: RefObject<HTMLElement | null> };
+type Props = { open: boolean; onOpenChange: (open: boolean) => void; title: string; description: string; confirmLabel: string; pendingLabel?: string; pending?: boolean; disabled?: boolean; severity?: 'danger' | 'warning' | 'info'; error?: string; trigger?: ReactElement; onConfirm: () => void; fallbackFocusRef?: RefObject<HTMLElement | null> };
 
 export default function NusaConfirmDialog({ open, onOpenChange, title, description, confirmLabel, pendingLabel = 'Memproses…', pending = false, disabled = false, severity = 'danger', error, trigger, onConfirm, fallbackFocusRef }: Props) {
     const triggerRef = useRef<HTMLButtonElement>(null);
@@ -13,7 +13,7 @@ export default function NusaConfirmDialog({ open, onOpenChange, title, descripti
         else if (open && error) confirmRef.current?.focus();
     }, [open, pending, error]);
     return <AlertDialog.Root open={open} onOpenChange={next => { if (!pending) onOpenChange(next); }}>
-        <AlertDialog.Trigger asChild ref={triggerRef}>{trigger}</AlertDialog.Trigger>
+        {trigger && <AlertDialog.Trigger asChild ref={triggerRef}>{trigger}</AlertDialog.Trigger>}
         <AlertDialog.Portal><AlertDialog.Overlay className="workspace-dialog-overlay" /><AlertDialog.Content ref={contentRef} className="nusa-confirm-dialog" data-severity={severity} aria-busy={pending}
             onEscapeKeyDown={event => { if (pending) event.preventDefault(); }}
             onCloseAutoFocus={event => { if (!triggerRef.current?.isConnected && fallbackFocusRef?.current) { event.preventDefault(); fallbackFocusRef.current.focus(); } }}>
