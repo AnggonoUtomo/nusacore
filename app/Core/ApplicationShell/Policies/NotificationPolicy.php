@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Core\ApplicationShell\Policies;
+
+use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
+use Illuminate\Notifications\DatabaseNotification;
+
+class NotificationPolicy
+{
+    public function viewAny(User $user): bool
+    {
+        return $user->is_active && ! $user->trashed();
+    }
+
+    public function markRead(User $user, DatabaseNotification $notification): bool
+    {
+        return $notification->notifiable_id === $user->id && $notification->notifiable_type === $user->getMorphClass();
+    }
+}

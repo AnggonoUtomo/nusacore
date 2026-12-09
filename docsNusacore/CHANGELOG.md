@@ -1,12 +1,21 @@
 # Riwayat Perubahan
 
-## TASK-004 — Identitas, 9 Desember 2026, selesai lokal
+## TASK-005 — Kerangka antarmuka, 9 Desember 2026, selesai lokal
+
+- Menambahkan kerangka bersama/sidebar lipat/seluler, tema dan sebelas aksen per akun, profil hanya-baca/inisial, serta pusat notifikasi sendiri dan tandai dibaca. Satu migrasi tambahan, kanal notifikasi ULID per penerima dan seed idempoten.
+- Menyesuaikan frame setelah purwarupa berhasil dibuka melalui sesi Chrome DevTools pengguna. Kontrol tema/aksen terpisah, ikon berwarna, kartu garis atas dan menu aksen mengikuti rujukan; tidak menyalin data organisasi demonstrasi sebagai data nyata.
+- Menghilangkan bilah kemajuan/toast preferensi, menggunakan label aksen Inggris sesuai instruksi pengguna, serta menambahkan palet perintah dan panduan bergambar dengan pemicu lingkaran melayang pada kerangka bersama.
+- Mempercepat respons sidebar/tema/aksen: pilihan langsung diterapkan, digabung 150 ms dan disimpan berurutan tanpa mengunci kontrol. Respons parsial berkurang 50,38%; lima interaksi Slow 3G menampilkan bingkai berikutnya dalam 7,2–13,5 ms. Gagal jaringan/coba lagi, navigasi dan SSR dibuktikan; enam tes Node dan 10 PHP/145 asersi lulus pada bagian terdampak.
+- Memasang paket UI minimum terkunci tanpa skrip; Radix/Sonner mengikuti CSP nonce tanpa unsafe-inline. PHP awal 50/439, uji ulang bagian terdampak 9/135, TypeScript/build/Pint dan audit npm lulus. Bukti browser awal dan pemeriksaan revisi MCP disimpan pada TASK-005.
+- TASK-004 telah dikirim 60905e1; TASK-005 belum dikomit/dikirim. Media/profil tulis dan modul/linimasa masa depan tetap pada VS terkait.
+
+## TASK-004 — Identitas, 9 Desember 2026, dikirim 60905e1
 
 - Menambahkan masuk/keluar sesi, beranda terlindungi dan pengelolaan token sendiri, dengan UI Indonesia responsif, SSR dan Ziggy.
 - Memutuskan jalur token sesuai jawaban pengguna: Web + API terautentikasi. Menambahkan empat operasi yang sudah diizinkan matriks, kemampuan DAN Policy, pembatasan masa berlaku dan pencabutan.
 - Menambahkan fondasi log masuk tersamar dan audit kritis atomik; migrasi tambahan/rollback diuji tanpa reset basis data. Pengisi demo lokal terbatas memakai rahasia lingkungan privat.
 - Mengamankan sesi, flash rahasia di luar riwayat peramban, kesalahan API, CSP nonce dan header keamanan. Sebanyak 39 pengujian PHP / 299 asersi serta 30 pemeriksaan browser lulus; TypeScript/build/Pint lulus.
-- TASK-003 sudah dikirim melalui f491884 sebelum pelaksanaan; TASK-004 belum dikomit/dikirim. Tidak menambah dependensi atau mengubah ID/jalur operasi yang dibekukan.
+- TASK-003 sudah dikirim melalui f491884 sebelum pelaksanaan; TASK-004 kemudian dikirim melalui 60905e1 sebelum TASK-005. Tidak menambah dependensi atau mengubah ID/jalur operasi yang dibekukan.
 
 ## TASK-003 — Fondasi, 9 Desember 2026
 

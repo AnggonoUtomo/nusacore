@@ -1,0 +1,147 @@
+{
+  "hasil": "LULUS",
+  "tanggal": "2026-12-09 Asia/Jakarta",
+  "cakupan": "TASK-005 / VS-003 / CT-018 revisi 3",
+  "kondisi": "Chrome DevTools MCP; halaman profil, 1440x980, Slow 3G sebelum/sesudah, tanpa pelambatan CPU",
+  "metode": "Pengamatan atribut DOM sejak klik pada fase capture dan requestAnimationFrame berikutnya; pengamat tidak mengubah tampilan/permintaan. Angka ini mengukur respons pilihan, bukan selesainya animasi lebar 180 ms.",
+  "sebelum": {
+    "time": 236391.80000000028,
+    "collapsed": "true",
+    "disabled": false,
+    "requests": [
+      {
+        "path": "/account/preferences",
+        "duration": 4183.800000000279,
+        "start": 228985,
+        "bytes": 2775
+      }
+    ]
+  },
+  "sesudah": {
+    "timings": [
+      {
+        "control": "sidebar",
+        "from": "true",
+        "to": "false",
+        "change_ms": 4.600000000093132,
+        "next_frame_ms": 13.5
+      },
+      {
+        "control": "theme",
+        "from": "light",
+        "to": "dark",
+        "change_ms": 3.3000000002793968,
+        "next_frame_ms": 13.399999999906868
+      },
+      {
+        "control": "accent",
+        "from": "grey",
+        "to": "cooper",
+        "change_ms": 4,
+        "next_frame_ms": 11.600000000093132
+      },
+      {
+        "control": "accent",
+        "from": "cooper",
+        "to": "forest",
+        "change_ms": 3.3999999999068677,
+        "next_frame_ms": 12.5
+      },
+      {
+        "control": "accent",
+        "from": "forest",
+        "to": "plum",
+        "change_ms": 3.7000000001862645,
+        "next_frame_ms": 7.2000000001862645
+      }
+    ],
+    "theme": "dark",
+    "accent": "plum",
+    "collapsed": "false",
+    "menu": true,
+    "focus": "Plum",
+    "disabled": false,
+    "status": "Menyimpan pilihan…",
+    "requests": [
+      {
+        "start": 9047,
+        "duration": 4204,
+        "bytes": 1377
+      },
+      {
+        "start": 49660.59999999963,
+        "duration": 4212.100000000093,
+        "bytes": 1380
+      },
+      {
+        "start": 53880.69999999972,
+        "duration": 4181.700000000186,
+        "bytes": 1380
+      }
+    ]
+  },
+  "pengamatan_awal_sebelum_post": {
+    "time": 9114.399999999907,
+    "collapsed": "true",
+    "disabled": false,
+    "ssr": "true",
+    "resources": []
+  },
+  "pilihan_terakhir_setelah_respons": {
+    "theme": "dark",
+    "accent": "plum",
+    "status": "Perubahan diterapkan ke seluruh ruang kerja."
+  },
+  "gagal_jaringan_dan_pemulihan": {
+    "accent": "plum",
+    "error": "Pilihan belum tersimpan. Tampilan dikembalikan ke pilihan tersimpan. Coba lagi",
+    "canRetry": true,
+    "modal": false,
+    "toasts": 0,
+    "menu": true
+  },
+  "navigasi_saat_menyimpan": {
+    "path": "/dashboard",
+    "theme": "light",
+    "accent": "ruby",
+    "collapsed": "false",
+    "palette": true,
+    "guides": 1
+  },
+  "muat_ulang_ssr": {
+    "path": "/dashboard",
+    "ssr": "true",
+    "theme": "light",
+    "accent": "grey",
+    "collapsed": "false",
+    "disabled": false,
+    "toasts": 0
+  },
+  "konsol_akhir": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":980}\n## Console messages\n<no console messages found>",
+  "payload": {
+    "sebelum_bytes": 2775,
+    "sesudah_bytes": 1377,
+    "pengurangan_persen": 50.38
+  },
+  "uji": {
+    "unit_node": {
+      "passed": 6,
+      "duration_ms": 244.9444
+    },
+    "php_shell": {
+      "passed": 10,
+      "assertions": 145,
+      "duration_ms": 2659
+    },
+    "typecheck": "LULUS",
+    "build_client_ssr": "LULUS",
+    "pint": "LULUS"
+  },
+  "catatan": [
+    "Lima interaksi terukur: perubahan atribut 3,3–4,6 ms; bingkai berikutnya 7,2–13,5 ms pada Slow 3G.",
+    "Durasi jaringan tetap sekitar 4,2 detik pada simulasi ini; UI tidak menunggunya dan kontrol tetap aktif.",
+    "Kegagalan jaringan offline sengaja menghasilkan ERR_INTERNET_DISCONNECTED di panel jaringan; aplikasi menampilkan pesan setempat/coba lagi, tanpa toast/modal galat mentah. Setelah online, coba lagi berhasil.",
+    "Pilihan awal light/grey/tidak terlipat dipulihkan melalui UI; jaringan kembali normal dan halaman dimuat ulang sebelum serah terima.",
+    "Ini bukti lokal, bukan SLA produksi atau perubahan sasaran kinerja daftar pengguna yang masih tertunda."
+  ]
+}

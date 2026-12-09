@@ -26,4 +26,8 @@ Pengguna menyetujui pemulihan rincian, pelestarian status usulan, penyeragaman b
 
 Narasi, label diagram, pesan skrip, dan deskripsi OpenAPI memakai bahasa Indonesia. Nama kolom mesin `Task ID`, `Vertical Slice`, `Decision`, `Status`, serta nilai `APPROVED`, `PENDING`, `DRAFT`, dan `COMPLETE` tetap agar validator kompatibel; artinya dijelaskan dalam [Daftar Istilah](../GLOSSARY.md). Label laporan `Gerbang penerimaan G01–G09` memakai bahasa Indonesia dan diselaraskan dengan skrip pemeriksa.
 
+## Pengecualian nama aksen — 9 Desember 2026
+
+Pengguna secara tegas meminta nama pada menu warna aksen berbahasa Inggris dalam penyelesaian TASK-005: Default, Clean Default, Grey, Stone, Forest, Ruby, Quartz, Aurora, Cooper, Safron, Plum. Pengecualian ini hanya berlaku pada nama aksen; kunci teknis beku, jumlah komponen/VS, kontrak bisnis, narasi, tombol dan panduan Indonesia tetap berlaku. Instruksi nyata tercatat pada [persetujuan TASK-005](../../implementation/tasks/TASK-005/APPROVAL.md).
+
 Pemulihan mencakup kunci izin, struktur tabel/pengaturan, skema CT, perilaku komponen/pintasan, hasil tindakan massal, dan catatan keputusan tertunda. Sasaran p95, pilihan jalur penerbitan token, dan penetapan operasional cadangan tidak berubah menjadi keputusan disetujui karena revisi ini.

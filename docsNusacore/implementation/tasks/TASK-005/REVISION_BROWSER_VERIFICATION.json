@@ -1,0 +1,135 @@
+{
+  "hasil": "LULUS",
+  "tanggal": "2026-12-09 Asia/Jakarta",
+  "alat": "Chrome DevTools MCP, sesi yang telah diautentikasi pengguna untuk rujukan; tab aplikasi lokal terpisah",
+  "rujukan": "https://nusacore-ui-review-ino-20261127.affectionatecrest3.chatgpt.site/",
+  "pemeriksaan": [
+    {
+      "pemeriksaan": "Purwarupa pengguna berhasil dibaca melalui Chrome DevTools setelah masuk; HTTP 401 sebelumnya berasal dari sesi terpisah.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Frame, ikon berwarna, kartu garis atas, kontrol terpisah dan tombol panduan lingkaran ditinjau terhadap rujukan.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Sidebar terbuka dan terlipat 78 piksel berfungsi; muat ulang mempertahankan keadaan dan HTML SSR.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Slow 3G: sidebar, tema dan aksen tidak menampilkan progress bar; elemen nprogress ada dengan display none, tanpa toast.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Keadaan sibuk bersama menonaktifkan kontrol preferensi lain; rangkaian akhir PATCH 303/GET 200 tanpa pembatalan.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Sebelas label aksen Inggris tampil dengan kunci teknis tetap dan menu tetap terbuka sesudah memilih.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Fokus radio dipulihkan pada Grey setelah respons penyimpanan; pemilihan melalui panah dan Space dapat digunakan.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Ctrl+K membuka palet, fokus pada pencarian, lima perintah berasal dari navigasi berizin dan panduan.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Pencarian profil, pencarian tanpa hasil, pengosongan melalui Ctrl+A/Backspace, panah/Enter dan Escape berfungsi.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Panah bawah dan Enter dari daftar kosong pencarian menavigasi ke /account/profile.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Tombol ? membuka panduan kontekstual; perintah panduan dari palet juga membuka panel profil dengan satu dialog.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Panduan menampilkan gambar yang termuat, contoh dan pintasan; Tab terperangkap di panel dan Escape menutup.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Tombol ? pada kolom pencarian menjadi teks masukan dan tidak membuka panduan.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Pada lebar 320 piksel tidak ada luapan horizontal; palet 292 piksel, panel panduan 320 piksel, pemicu 51 piksel di sudut bawah.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Profil/dasbor sesudah build/restart memberi data-server-rendered=true; preferensi bertahan dan hidrasi/interaksi berhasil.",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Pemeriksaan konsol akhir tidak memuat pesan galat/peringatan.",
+      "hasil": "LULUS"
+    }
+  ],
+  "bukti": {
+    "sidebar_dan_kontrol": {
+      "operation": "sidebar_serial",
+      "sidebarDisabled": true,
+      "themeDisabled": true,
+      "accentDisabled": true,
+      "progressDisplay": "none",
+      "toasts": 0
+    },
+    "tema": {
+      "operation": "theme_serial",
+      "sidebarDisabled": true,
+      "themeDisabled": true,
+      "progressDisplay": "none",
+      "toasts": 0
+    },
+    "aksen_tanpa_indikator": {
+      "operation": "accent",
+      "processing": true,
+      "progressDisplay": "none",
+      "toasts": 0,
+      "menuOpen": true,
+      "labels": [
+        "Default",
+        "Clean Default",
+        "Grey",
+        "Stone",
+        "Forest",
+        "Ruby",
+        "Quartz",
+        "Aurora",
+        "Cooper",
+        "Safron",
+        "Plum"
+      ]
+    },
+    "fokus_setelah_simpan": {
+      "accent": "grey",
+      "focus": "Grey",
+      "menu": true,
+      "saving": false,
+      "toasts": 0
+    },
+    "ssr_akhir": {
+      "path": "/account/profile",
+      "ssr": "true",
+      "theme": "light",
+      "accent": "grey",
+      "collapsed": "false",
+      "hasPalette": true,
+      "hasGuide": true
+    },
+    "konsol_akhir": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":980}\n## Console messages\n<no console messages found>"
+  },
+  "kejadian_dan_pemulihan": [
+    "Galat 500 teramati saat pergantian bundel build; pulih setelah build lengkap/restart SSR/muat ulang.",
+    "Permintaan preferensi lintas kontrol sempat saling membatalkan dan satu respons 500 teramati. Kontrol diubah memakai keadaan sibuk bersama; uji ulang beruntun pada Slow 3G menghasilkan 303/200 tanpa pembatalan atau galat.",
+    "MCP fill dengan string kosong tidak memperbarui keadaan React pada satu pemeriksaan; pengosongan papan ketik Ctrl+A/Backspace memulihkan daftar dan navigasi berhasil."
+  ],
+  "batas": [
+    "Perbandingan berfokus pada kerangka dan interaksi yang tersedia. Isi statistik organisasi/grafik/modul masa depan pada purwarupa bukan data aplikasi.",
+    "Hasil browser awal 71 dan regresi token 14 disimpan sebagai bukti sebelumnya; pemeriksaan ini mengulang bagian UI yang berubah."
+  ]
+}

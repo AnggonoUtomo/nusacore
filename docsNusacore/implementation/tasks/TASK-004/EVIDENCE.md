@@ -28,3 +28,7 @@ Tangkapan masuk-desktop.png, masuk-seluler.png, masuk-seluler-gelap.png, token-d
 Uji IdentityApiContractTest membandingkan empat operasi OpenAPI yang ditandai TASK-004 dengan rute/metode/kemampuan runtime; uji IdentityTokenApiTest memeriksa respons nyata dan penolakan akses. Pemeriksa dokumen menjaga katalog/tautan/20 operasi. Tidak menyatakan 16 operasi rancangan lain telah tersedia atau menjalankan pembanding skema identik ZIP lama setelah skema empat operasi diperinci sesuai VS yang disetujui.
 
 Sumber resmi pola: [autentikasi Laravel](https://laravel.com/php/docs/13.x/authentication), [Sanctum](https://laravel.com/php/docs/13.x/sanctum), [pembatasan](https://laravel.com/php/docs/13.x/rate-limiting), [flash Inertia](https://laravel.com/inertia/docs/flash-data), serta [nonce Vite](https://laravel.com/php/docs/13.x/vite#content-security-policy-csp-nonce). Tanda tangan metode diperiksa pada sumber paket yang terpasang; hasil lokal dibuktikan melalui pengujian, bukan hanya dokumentasi.
+
+## Pengiriman sesudah penyelesaian
+
+Atas instruksi pengguna, TASK-004 dikomit/dikirim sebagai 60905e1b4f95172b66f5a9cdfd643dd706b973f8 sebelum TASK-005. HEAD dan origin/main diperiksa sama pada 9 Desember 2026. Hasil pengujian di atas tetap merupakan bukti pelaksanaan TASK-004.

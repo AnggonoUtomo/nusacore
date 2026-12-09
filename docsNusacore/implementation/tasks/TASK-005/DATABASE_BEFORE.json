@@ -1,0 +1,14 @@
+{
+    "nusacore": {
+        "migrations": 6,
+        "users": 1,
+        "preferences_exist": false,
+        "notifications_exist": false
+    },
+    "nusacore_testing": {
+        "migrations": 6,
+        "users": 0,
+        "preferences_exist": false,
+        "notifications_exist": false
+    }
+}

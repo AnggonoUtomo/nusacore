@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Core\ApplicationShell\Application\Queries\ShellState;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 use Tighten\Ziggy\Ziggy;
@@ -15,6 +16,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'appName' => config('app.name'),
+            'ui' => fn () => app(ShellState::class)->for($request->user()),
             'auth' => fn () => ['user' => $request->user()?->only('id', 'name', 'email'),
                 'canManageTokens' => $request->user()?->can('system.tokens.view') ?? false],
             'ziggy' => fn () => [

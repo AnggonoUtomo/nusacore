@@ -16,4 +16,4 @@
 
 **Urutan kewenangan:** amendemen dan ADR yang disetujui lebih tinggi daripada aturan CT, kemudian kontrak domain, lalu preferensi tampilan UI. Apabila terdapat pertentangan nyata, agen wajib melaporkannya dan meminta keputusan; jangan menyelesaikan konflik secara diam-diam.
 
-**Rilis dokumen bukan bukti penyelesaian aplikasi:** direktori ini berisi acuan dan validator alur kerja. Fondasi VS-001 diselesaikan melalui TASK-002/003 dan tercatat di [status implementasi](../implementation/STATUS.md). Pekerjaan lanjutan tetap memerlukan rencana dan persetujuan sesuai cakupannya.
+**Rilis dokumen bukan bukti penyelesaian aplikasi:** direktori ini berisi acuan dan validator alur kerja. Fondasi VS-001, Identitas VS-002 dan Kerangka VS-003 diselesaikan melalui TASK-002/003/004/005 dan tercatat di [status implementasi](../implementation/STATUS.md). Pekerjaan lanjutan tetap memerlukan rencana dan persetujuan sesuai cakupannya.

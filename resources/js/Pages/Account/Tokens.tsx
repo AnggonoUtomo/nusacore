@@ -1,7 +1,8 @@
 import { Head, Link, router, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import { useRoute } from 'ziggy-js';
-import IdentityLayout from '../../Layouts/IdentityLayout';
+import ApplicationLayout from '../../Layouts/ApplicationLayout';
+import NusaPageHeader from '../../Components/NusaPageHeader';
 import type { FoundationPageProps } from '../../Types';
 
 type Token = { id: string; name: string; abilities: string[]; created_at: string; last_used_at: string | null; expires_at: string | null; is_expired: boolean };
@@ -25,8 +26,8 @@ export default function Tokens() {
     const [confirming, setConfirming] = useState<string | null>(null);
     const abilityError = Object.entries(form.errors).find(([key]) => key.startsWith('abilities'))?.[1];
 
-    return <IdentityLayout><Head title="Token API" />
-        <section className="page-heading"><p className="eyebrow">AKUN / INTEGRASI</p><h1>Token API</h1><p className="intro">Atur akses layanan yang terhubung ke akun Anda.</p></section>
+    return <ApplicationLayout title="Token API"><Head title="Token API" />
+        <NusaPageHeader title="Token API" description="Atur akses layanan yang terhubung ke akun Anda." eyebrow="AKUN / INTEGRASI" />
         {flash.issuedToken && <section className="secret-notice" role="status" aria-labelledby="secret-heading"><h2 id="secret-heading">Token berhasil dibuat</h2><p>Simpan token ini di tempat aman. Rahasianya hanya diperlihatkan sekali.</p><label htmlFor="issued-token">Token baru</label><textarea id="issued-token" readOnly value={flash.issuedToken} rows={3} spellCheck={false} autoComplete="off" /><button className="secondary-button" onClick={() => router.flash('issuedToken', null)}>Saya sudah menyimpannya</button></section>}
         {flash.notice && <p className="notice" role="status">{flash.notice}</p>}
         <div className={canCreate ? 'token-grid' : 'token-grid list-only'}>
@@ -47,5 +48,5 @@ export default function Tokens() {
                 {tokens.meta.last_page > 1 && <nav className="pagination" aria-label="Halaman token">{tokens.links.prev ? <Link href={tokens.links.prev} preserveScroll>Sebelumnya</Link> : <span>Sebelumnya</span>}<span>{tokens.meta.current_page} dari {tokens.meta.last_page}</span>{tokens.links.next ? <Link href={tokens.links.next} preserveScroll>Berikutnya</Link> : <span>Berikutnya</span>}</nav>}
             </section>
         </div>
-    </IdentityLayout>;
+    </ApplicationLayout>;
 }

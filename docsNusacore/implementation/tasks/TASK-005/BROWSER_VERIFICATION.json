@@ -1,0 +1,749 @@
+{
+  "hasil": "LULUS",
+  "checks": [
+    {
+      "pemeriksaan": "Masuk dan kerangka terlindungi berfungsi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Dasbor SSR dan tanpa luapan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Navigasi sesuai rute yang tersedia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: dasbor-terbuka.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Petunjuk bilah terlipat utuh dan melalui portal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: dasbor-terlipat.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/default",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/default",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/clean-default",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/clean-default",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/grey",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/grey",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/stone",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/stone",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/forest",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/forest",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/ruby",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/ruby",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/quartz",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/quartz",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/aurora",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/aurora",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/cooper",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/cooper",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/safron",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/safron",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: light/plum",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: light/plum",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/default",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/default",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/clean-default",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/clean-default",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/grey",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/grey",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/stone",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/stone",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/forest",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/forest",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/ruby",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/ruby",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/quartz",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/quartz",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/aurora",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/aurora",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/cooper",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/cooper",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/safron",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/safron",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Menu tetap terbuka dan aksen tersimpan: dark/plum",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kontras teks tindakan minimal 4,5: dark/plum",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape mengembalikan fokus pengaturan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: dasbor-gelap-plum.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "HTML awal mengikuti tema dan aksen tersimpan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Muat ulang mempertahankan pilihan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Profil dan avatar inisial stabil",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: profil-gelap.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Bilah atas dan kepala samping melekat dengan efek kaca",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Preferensi Web tetap dilindungi CSRF",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "API tetap menolak kuki Web",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tata letak seluler tanpa luapan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel seluler dapat diakses",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: navigasi-seluler-gelap.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Fokus papan ketik tetap dalam panel",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panel tutup dan fokus kembali ke pemicu",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Navigasi menutup panel seluler",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: notifikasi-seluler-gelap.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tandai satu notifikasi memperbarui jumlah",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tandai semua konsisten dan tersimpan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: notifikasi-seluler-terang.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Keluar melalui menu akun dengan papan ketik",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada galat hidrasi, konsol atau pelanggaran CSP",
+      "lulus": true
+    }
+  ],
+  "contrast": [
+    {
+      "theme": "light",
+      "accent": "default",
+      "ratio": 5.17
+    },
+    {
+      "theme": "light",
+      "accent": "clean-default",
+      "ratio": 5.36
+    },
+    {
+      "theme": "light",
+      "accent": "grey",
+      "ratio": 7.58
+    },
+    {
+      "theme": "light",
+      "accent": "stone",
+      "ratio": 7.63
+    },
+    {
+      "theme": "light",
+      "accent": "forest",
+      "ratio": 5.02
+    },
+    {
+      "theme": "light",
+      "accent": "ruby",
+      "ratio": 6.29
+    },
+    {
+      "theme": "light",
+      "accent": "quartz",
+      "ratio": 5.7
+    },
+    {
+      "theme": "light",
+      "accent": "aurora",
+      "ratio": 5.47
+    },
+    {
+      "theme": "light",
+      "accent": "cooper",
+      "ratio": 6.5
+    },
+    {
+      "theme": "light",
+      "accent": "safron",
+      "ratio": 4.92
+    },
+    {
+      "theme": "light",
+      "accent": "plum",
+      "ratio": 6.32
+    },
+    {
+      "theme": "dark",
+      "accent": "default",
+      "ratio": 7.08
+    },
+    {
+      "theme": "dark",
+      "accent": "clean-default",
+      "ratio": 12.41
+    },
+    {
+      "theme": "dark",
+      "accent": "grey",
+      "ratio": 12.12
+    },
+    {
+      "theme": "dark",
+      "accent": "stone",
+      "ratio": 12.08
+    },
+    {
+      "theme": "dark",
+      "accent": "forest",
+      "ratio": 10.32
+    },
+    {
+      "theme": "dark",
+      "accent": "ruby",
+      "ratio": 6.68
+    },
+    {
+      "theme": "dark",
+      "accent": "quartz",
+      "ratio": 9.74
+    },
+    {
+      "theme": "dark",
+      "accent": "aurora",
+      "ratio": 12.16
+    },
+    {
+      "theme": "dark",
+      "accent": "cooper",
+      "ratio": 10.67
+    },
+    {
+      "theme": "dark",
+      "accent": "safron",
+      "ratio": 11.75
+    },
+    {
+      "theme": "dark",
+      "accent": "plum",
+      "ratio": 10.22
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-DOUzqxdR.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-5e89rFSP.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-xzKz2KnJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-CjQI3kyw.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-DAZ-X2-y.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-CW546H08.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-5e89rFSP.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/app-DOUzqxdR.css",
+      "status": 304,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/Dashboard-DAZ-X2-y.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-CW546H08.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-CjQI3kyw.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/profile",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Profile-jOKe-lK3.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Tokens-dARrXyG7.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-DOUzqxdR.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-5e89rFSP.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Dashboard-DAZ-X2-y.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-CW546H08.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-CjQI3kyw.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Notifications-D1BtaZI1.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Login-xzKz2KnJ.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    }
+  ]
+}

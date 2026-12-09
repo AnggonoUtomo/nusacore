@@ -1,0 +1,164 @@
+{
+  "hasil": "LULUS",
+  "checks": [
+    {
+      "pemeriksaan": "Masuk dan kerangka terlindungi berfungsi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Dasbor SSR dan tanpa luapan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "HTML SSR halaman /dashboard",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "HTML SSR halaman /account/profile",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "HTML SSR halaman /account/notifications",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "HTML SSR halaman /account/tokens",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Bilah samping bergulir mandiri dengan kepala tetap",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Rahasia token tetap sekali dan di luar riwayat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Token dari kerangka baru dapat digunakan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Konfirmasi pencabutan mengikuti tema akun",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: token-konfirmasi-gelap.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pembatalan pencabutan tetap tersedia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pencabutan dari kerangka baru langsung berlaku",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada galat konsol atau pelanggaran CSP",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-DOD0WoGK.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/app-BEJ07wdk.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/Login-ui6qiwD3.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/jsx-runtime-COlUnqYz.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/dist-B5GRnVx1.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-CYBF8Rpa.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DbgfZDQG.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Tokens-o_xGJTrP.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    }
+  ]
+}

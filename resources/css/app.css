@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import 'sonner/dist/styles.css';
+@import './shell.css';
 @source '../js';
 
 .identity-shell { max-width: 1200px; margin: auto; padding: 0 48px; min-height: 100dvh; display: flex; flex-direction: column; }

@@ -1,0 +1,1 @@
+{"hasil":"LULUS","node":{"perintah":"node --experimental-strip-types --test tests/Unit/UiPreferenceStore.test.mjs","tests":6,"passed":6,"duration_ms":244.9444},"php":{"perintah":"php artisan test --filter=ApplicationShellTest --compact","tests":10,"passed":10,"assertions":145,"duration_ms":2659},"pint":"LULUS setelah pemformatan impor pengujian dan skrip pemeriksaan basis data"}

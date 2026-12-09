@@ -4,15 +4,17 @@ NusaCore adalah fondasi aplikasi untuk satu organisasi. Cetak biru v1.0.2 dan A0
 
 ## Keadaan saat ini
 
-VS-001 dan VS-002 selesai untuk pengembangan lokal melalui TASK-002/003/004. http://nusacore.test menampilkan halaman Inertia berbahasa Indonesia dengan SSR dan hidrasi React; [halaman masuk](http://nusacore.test/login), beranda terlindungi serta pengelolaan token sudah tersedia. PostgreSQL sudah dimigrasikan; pengguna/peran/izin/pemilik token memakai ULID. Akun admin nyata belum dibuat. Pengisi utama membuat peran/izin secara idempoten; pengisi demo terpisah membuat akun lokal terbatas dengan rahasia privat.
+VS-001, VS-002 dan VS-003 selesai untuk pengembangan lokal melalui TASK-002/003/004/005. http://nusacore.test menampilkan halaman Inertia berbahasa Indonesia dengan SSR dan hidrasi React; [halaman masuk](http://nusacore.test/login), beranda terlindungi serta pengelolaan token sudah tersedia. PostgreSQL sudah dimigrasikan; pengguna/peran/izin/pemilik token memakai ULID. Akun admin nyata belum dibuat. Pengisi utama membuat peran/izin secara idempoten; pengisi demo terpisah membuat akun lokal terbatas dengan rahasia privat.
 
-TASK-003 sudah dikirim melalui f491884. TASK-004 selesai lokal dan belum dikomit/dikirim; baca [laporan identitas](implementation/tasks/TASK-004/REPORT.md) dan [status](implementation/STATUS.md).
+TASK-004 telah dikirim melalui 60905e1. TASK-005 selesai lokal dan belum dikomit/dikirim; baca [laporan kerangka](implementation/tasks/TASK-005/REPORT.md) dan [status](implementation/STATUS.md).
+
+Kerangka bersama menyediakan navigasi lipat/seluler, profil sendiri hanya-baca, notifikasi, tema terang/gelap dan sebelas aksen tersimpan. Perubahan preferensi tanpa progress bar/toast; label aksen Inggris sesuai permintaan pengguna. Ctrl+K membuka palet perintah, / untuk pencarian, dan ? atau tombol lingkaran melayang membuka panduan kontekstual bergambar. Modul/izin masa depan tidak ditampilkan sebagai menu mati.
 
 ## Menjalankan workspace ini
 
 Laragon melayani direktori public pada http://nusacore.test. Kunci aplikasi lokal, dependensi dan bundel sudah tersedia. Jangan mengganti kunci atau menimpa .env. Periksa fondasi:
 
-Akun demo workspace ini adalah demo@nusacore.test. Kata sandi acak lokal tersedia pada NUSACORE_DEMO_PASSWORD dalam .env; jangan membagikan berkas/nilainya. Akun ini hanya mengelola token sendiri. Untuk salinan baru, pengisian demo bersifat opsional: tetapkan kata sandi kuat privat melalui lingkungan, lalu jalankan php artisan db:seed --class=IdentityDemoSeeder. Perintah menolak produksi, tidak mengambil alih akun yang bentrok dan tidak mereset kata sandi saat diulang. Admin nyata tetap dibuat interaktif melalui php artisan nusacore:setup.
+Akun demo workspace ini adalah demo@nusacore.test. Kata sandi acak lokal tersedia pada NUSACORE_DEMO_PASSWORD dalam .env; jangan membagikan berkas/nilainya. Akun ini hanya mengelola token sendiri dan memakai halaman pribadi kerangka. Untuk menambahkan preferensi/notifikasi demo setelah akun tersedia, jalankan php artisan db:seed --class=ShellDemoSeeder pada lingkungan local/testing. Pengulangan tidak mereset pilihan atau status dibaca. Untuk salinan baru, pengisian demo bersifat opsional: tetapkan kata sandi kuat privat melalui lingkungan, lalu jalankan php artisan db:seed --class=IdentityDemoSeeder. Perintah menolak produksi, tidak mengambil alih akun yang bentrok dan tidak mereset kata sandi saat diulang. Admin nyata tetap dibuat interaktif melalui php artisan nusacore:setup.
 
 ```bash
 php artisan nusacore:setup --check
@@ -69,7 +71,7 @@ composer audit
 npm audit
 ```
 
-Rute Web meliputi home, login/login.store, logout, dashboard dan tokens.index/store/destroy. API yang tersedia hanya GET /api/v1/me, GET/POST /api/v1/auth/tokens dan DELETE /api/v1/auth/tokens/{token}. API wajib Bearer dengan kemampuan DAN Policy/izin; kuki Web tidak diterima. Penerbitan token pertama melalui Web; penerbitan API tidak memperluas kemampuan/masa berlaku token asal. Lihat [API-AUTH-001](blueprint/contracts/API-AUTH-001.md). Tidak ada registrasi publik atau rute csrf-cookie Sanctum tambahan.
+Rute Web meliputi home, login/login.store, logout, dashboard dan tokens.index/store/destroy, profile.show, preferences.update serta notifications.index/read/read-all. API yang tersedia hanya GET /api/v1/me, GET/POST /api/v1/auth/tokens dan DELETE /api/v1/auth/tokens/{token}. API wajib Bearer dengan kemampuan DAN Policy/izin; kuki Web tidak diterima. Penerbitan token pertama melalui Web; penerbitan API tidak memperluas kemampuan/masa berlaku token asal. Lihat [API-AUTH-001](blueprint/contracts/API-AUTH-001.md). Tidak ada registrasi publik atau rute csrf-cookie Sanctum tambahan.
 
 ## Cara mengembangkan
 
@@ -79,6 +81,8 @@ Rute Web meliputi home, login/login.store, logout, dashboard dan tokens.index/st
 4. Kerjakan cakupan yang disetujui, catat bukti aktual/REPORT, dan perbarui serah terima. Pengiriman mengikuti izin yang sesuai.
 
 Model pengguna berada di app/Modules/System/UserManagement; peran/izin di AccessControl. Core menyimpan perintah pemasangan dan halaman fondasi. Manifest/penyedia fondasi dimuat eksplisit; registri lengkap tetap VS-015. Web menggunakan rute Laravel langsung dan Ziggy, bukan REST API aplikasi sendiri. API eksternal mengikuti matriks yang dibekukan. Wayfinder/Boost dilarang dan Docker tidak diwajibkan.
+
+Preferensi sidebar/tema/aksen langsung diterapkan; UiPreferencesProvider pada akar aplikasi menggabungkan masukan 150 ms dan menyimpan satu per satu melalui rute Web Inertia asinkron dengan respons parsial ui. Kontrol tetap aktif; kegagalan mengembalikan pilihan terkonfirmasi dengan Coba lagi. Lihat [hasil pengukuran lokal dan batasnya](implementation/tasks/TASK-005/PERFORMANCE.md).
 
 Seluruh dokumentasi baru berada di docsNusacore, memakai bahasa Indonesia. Katalog tetap 130 BR, 28 NFR, 27 CT, 28 ADR, 16 VS, 15 komponen UI, 11 aksen dan 20 operasi OpenAPI. Jalur penerbitan token disetujui Web + API terautentikasi pada TASK-004. Sasaran kinerja serta operasional cadangan yang belum diputuskan tetap berstatus usulan/menunggu penetapan.
 

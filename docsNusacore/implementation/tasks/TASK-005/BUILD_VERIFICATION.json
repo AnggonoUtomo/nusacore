@@ -1,0 +1,23 @@
+{
+  "hasil": "LULUS",
+  "typecheck": {
+    "perintah": "npm run typecheck",
+    "exit_code": 0
+  },
+  "build": {
+    "perintah": "npm run build",
+    "exit_code": 0,
+    "client_seconds": 0.989,
+    "ssr_seconds": 0.447
+  },
+  "pint": {
+    "perintah": "vendor/bin/pint --test --dirty",
+    "hasil": "LULUS"
+  },
+  "ssr": {
+    "perintah": "php artisan inertia:check-ssr",
+    "hasil": "berjalan",
+    "port": 13715
+  },
+  "catatan": "Bukti terminal setelah seluruh perubahan revisi 3; typecheck/build klien dan SSR lulus, SSR dimulai ulang setelah build. Pint lulus setelah pemformatan impor pengujian dan pemeriksa basis data."
+}

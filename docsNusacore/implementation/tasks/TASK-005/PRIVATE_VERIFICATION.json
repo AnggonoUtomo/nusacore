@@ -1,0 +1,16 @@
+{
+  "hasil": "LULUS",
+  "berkas_diperiksa": 285,
+  "lokasi_kecocokan_rahasia": [],
+  "paket_terlarang_terpasang": [],
+  "lokasi_privat_diabaikan": {
+    ".env": true,
+    "vendor/": true,
+    "node_modules/": true,
+    "public/build/": true,
+    "bootstrap/ssr/": true,
+    "storage/app/private/ssr-process.json": true
+  },
+  "composer_lock_tetap": true,
+  "catatan": "Pemeriksaan hasil revisi 3; nilai rahasia tidak dicetak. Direktori private menyimpan .gitignore terlacak; metadata proses aktual diuji."
+}

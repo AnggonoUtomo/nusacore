@@ -2,6 +2,7 @@
 
 namespace App\Core\Providers;
 
+use App\Core\ApplicationShell\Providers\ApplicationShellServiceProvider;
 use App\Core\Console\Commands\SetupCommand;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Event;
@@ -29,6 +30,7 @@ class FoundationServiceProvider extends ServiceProvider
                 $this->app->register($provider);
             }
         }
+        $this->app->register(ApplicationShellServiceProvider::class);
     }
 
     public function boot(): void
