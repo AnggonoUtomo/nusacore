@@ -8,7 +8,7 @@ Diperbarui: 10 Desember 2026 (Asia/Jakarta).
 - Registri menyatukan perintah berikon, izin/konteks dan petunjuk kepala halaman. Ctrl+K, /, ?, N pada token berizin dan G→D tersedia; E/G→U menunggu tindakan nyata pada VS terkait. Peramban, masukan/editor, komposisi, dialog/menu dan urutan kedaluwarsa dilindungi.
 - Empat PHP/32 asersi, empat Node, TypeScript/Pint/build/SSR lulus. Browser awal lengkap 25 pemeriksaan, lalu penutup terarah sembilan pemeriksaan sesudah koreksi fokus pencarian lulus. Tiga gambar terang/gelap/320 piksel ditinjau. Simulasi props browser dan penolakan server transaksional dibedakan. [Panduan](UI_AUTHORIZATION.md), [laporan](tasks/TASK-011/REPORT.md).
 - Tidak ada migrasi/dependensi/API/penambahan hak lokal; sembilan migrasi tetap. Snapshot akhir: pengguna 1/peran 2/izin 5/notifikasi 26, token/media/tampilan/jobs/failed_jobs 0; audit 22/login 100 dipertahankan, light/default/tidak terlipat. Testing kosong. Proses SSR 13715 dan pekerja ekspor NusaCore dipulihkan sesudah interupsi, bukan layanan OS produksi otomatis.
-- Hasil tindak lanjut TASK-009 serta TASK-010/011 belum dikomit/dikirim; HEAD 187f00c. Kandidat berikutnya TASK-012/VS-008 Panduan/Linimasa, belum diizinkan. Rekaman tahap sebelumnya di bawah bersifat historis.
+- Tindak lanjut TASK-009 serta TASK-010/011 telah dikomit dan dikirim pada 10 Desember 2026 sesuai instruksi pengguna: 10c8ae5 (rotasi demo) dan e69c8e9 (tabel/otorisasi UI). Push origin/main berhasil. Pengiriman tidak mengulang pengujian yang masih berlaku atau mengubah data. Kandidat berikutnya TASK-012/VS-008 Panduan/Linimasa, belum diizinkan. Rekaman tahap sebelumnya di bawah bersifat historis.
 
 ## Rekaman TASK-010 selesai
 

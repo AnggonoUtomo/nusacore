@@ -27,3 +27,9 @@ Browser pencabutan hak adalah simulasi props pada respons nyata; DB lokal tidak 
 Snapshot akhir: sembilan migrasi, user 1/peran 2/izin 5/notifikasi 26, token/media/view/jobs/failed_jobs 0, audit 22/login 100; testing kosong. Tema akhir light/default/tidak terlipat, bukan pengembalian paksa data ke snapshot lama. Rotasi demo tidak diulang, log historis dipertahankan. SSR NusaCore 13715 dan pekerja ekspor dipulihkan sesudah interupsi dengan pemeriksaan pemilik; layanan OS produksi, TLS/cadangan dan target p95 tetap belum dibuktikan.
 
 Commit/push: belum dilakukan; instruksi kelanjutan mengizinkan implementasi VS-007, tanpa izin pengiriman baru. HEAD terakhir 187f00c. Kandidat berikutnya TASK-012/VS-008 Panduan/Linimasa, belum dimulai/disetujui. Tidak ada sisa implementasi TASK-009/010/011.
+
+## Addendum pengiriman — 10 Desember 2026
+
+Pengguna menginstruksikan “commit/push dulu bro” setelah TASK-011 selesai. Tindak lanjut rotasi TASK-009 dikomit melalui `10c8ae51fa3c3dbe3075010f959268309a3ffa98`; hasil tabel dan otorisasi UI TASK-010/011 melalui `e69c8e998099d2465b3f74910faa8cca6479c8e7`. Push origin/main berhasil dari 187f00c ke e69c8e9. Persetujuan tambahan tercatat pada APPROVAL masing-masing. Catatan belum dikirim pada bagian sebelumnya merupakan keadaan historis sebelum instruksi ini.
+
+Pengiriman hanya mencatat hasil yang sudah selesai: tidak mengulang rotasi/migrasi/seed/pengujian aplikasi yang masih berlaku, tidak mengubah data/kredensial/log, dan tidak memulai TASK-012. Isi staging diperiksa tanpa menemukan nilai rahasia atau berkas lokal terlarang; pemeriksaan struktur ketiga laporan dan Git diff lulus.

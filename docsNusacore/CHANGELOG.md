@@ -1,5 +1,11 @@
 # Riwayat Perubahan
 
+## Pengiriman 10 Desember 2026
+
+- Tindak lanjut rotasi demo TASK-009 dikomit melalui 10c8ae5; tabel notifikasi dan otorisasi UI TASK-010/011 melalui e69c8e9. Keduanya berhasil dikirim ke origin/main sesuai instruksi pengguna.
+- Persetujuan dan addendum laporan diperbarui; bukti pengujian yang masih berlaku dipertahankan. Tidak ada perubahan data/kredensial/log atau kelanjutan TASK-012 selama pengiriman. Status belum dikirim di catatan tahap sebelumnya merupakan rekaman historis.
+
+
 ## TASK-011 — Otorisasi UI, 10 Desember 2026, selesai lokal
 
 - Izin efektif terdaftar dari Gate selalu dikirim ulang, termasuk respons parsial. Penjaga permission/anyOf/allOf serta menu/token/tindakan tabel mengikuti izin terkini; Policy server tetap memutus akses.

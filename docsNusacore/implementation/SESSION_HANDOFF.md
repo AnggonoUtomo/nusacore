@@ -4,7 +4,7 @@ Tanggal: 10 Desember 2026 (Asia/Jakarta). Acuan [INDEX](../INDEX.md), [AGENTS](.
 
 ## Keadaan aktif — TASK-011 selesai
 
-Pengguna meminta “ok, lanjutkan proses berikutnya bro”, mengizinkan kandidat TASK-011/VS-007 yang telah disampaikan. PLAN/APPROVAL/check-plan tersedia; implementasi selesai lokal. Baca [otorisasi UI](UI_AUTHORIZATION.md), [REPORT](tasks/TASK-011/REPORT.md) dan [EVIDENCE](tasks/TASK-011/EVIDENCE.md). Tidak ada sisa implementasi TASK-009/010/011; belum ada izin pengiriman otomatis. HEAD/origin terakhir 187f00c, hasil tindak lanjut TASK-009 dan TASK-010/011 belum dikomit/dikirim. Kandidat TASK-012/VS-008 belum dimulai/disetujui.
+Pengguna meminta “ok, lanjutkan proses berikutnya bro”, mengizinkan kandidat TASK-011/VS-007 yang telah disampaikan. PLAN/APPROVAL/check-plan tersedia; implementasi selesai lokal. Baca [otorisasi UI](UI_AUTHORIZATION.md), [REPORT](tasks/TASK-011/REPORT.md) dan [EVIDENCE](tasks/TASK-011/EVIDENCE.md). Tidak ada sisa implementasi TASK-009/010/011. Pengguna kemudian menginstruksikan “commit/push dulu bro”: commit 10c8ae5 (rotasi) dan e69c8e9 (tabel/otorisasi UI) berhasil dikirim ke origin/main pada 10 Desember 2026. Bukti pengujian dipertahankan dan data tidak diubah selama pengiriman. Kandidat TASK-012/VS-008 belum dimulai/disetujui.
 
 Auth memakai Inertia::always untuk izin efektif terdaftar/Gate, termasuk respons parsial. Jangan memakai role-check atau menganggap penjaga UI sebagai izin server. Menu/token/tindakan tabel memadukan izin terbaru dengan Policy/kapabilitas yang tersedia. NusaPermissionGuard beberapa aturan memakai DAN; anyOf/allOf kosong ditolak; fallback bawaan null.
 

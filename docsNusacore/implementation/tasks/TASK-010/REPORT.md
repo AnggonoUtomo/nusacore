@@ -34,3 +34,9 @@ Gerbang penerimaan G01–G09: G01 definisi/kueri/aksi terpisah, komponen bersama
 Batas/pemulihan: format ekspor konsumen ini CSV; modul lain harus menambahkan definisi/kueri/Policy/pemetaan format secara tegas. Worker/penjadwal/pembersihan produksi, TLS produksi, cadangan dan target p95 tetap belum diverifikasi/ditetapkan. HTTP riwayat hanya memori/penanda seperti TASK-009. Rollback kode selektif; jangan mereset HEAD karena ada tindak lanjut TASK-009. Rollback migrasi baru hanya bila tampilan milik pengguna sudah diamankan dan diizinkan. Jangan menghapus audit/log untuk merapikan data uji. Restart pekerja hanya setelah identitas proses dan keadaan antrean diverifikasi. Kata sandi demo lama tidak berlaku; jangan mengulang rotasi yang sudah berhasil.
 
 Pengiriman/status: checkpoint sebelumnya 3aff3e0 dan catatan 187f00c sudah di origin/main. Tindak lanjut TASK-009 dan TASK-010 belum dikomit/dikirim; instruksi saat ini mengizinkan implementasi, bukan pengiriman otomatis hasil baru. Kandidat berikutnya TASK-011/VS-007 Otorisasi UI; belum dimulai/disetujui.
+
+## Addendum pengiriman — 10 Desember 2026
+
+Pengguna menginstruksikan “commit/push dulu bro” setelah TASK-011 selesai. Tindak lanjut rotasi TASK-009 dikomit melalui `10c8ae51fa3c3dbe3075010f959268309a3ffa98`; hasil tabel dan otorisasi UI TASK-010/011 melalui `e69c8e998099d2465b3f74910faa8cca6479c8e7`. Push origin/main berhasil dari 187f00c ke e69c8e9. Persetujuan tambahan tercatat pada APPROVAL masing-masing. Catatan belum dikirim pada bagian sebelumnya merupakan keadaan historis sebelum instruksi ini.
+
+Pengiriman hanya mencatat hasil yang sudah selesai: tidak mengulang rotasi/migrasi/seed/pengujian aplikasi yang masih berlaku, tidak mengubah data/kredensial/log, dan tidak memulai TASK-012. Isi staging diperiksa tanpa menemukan nilai rahasia atau berkas lokal terlarang; pemeriksaan struktur ketiga laporan dan Git diff lulus.
