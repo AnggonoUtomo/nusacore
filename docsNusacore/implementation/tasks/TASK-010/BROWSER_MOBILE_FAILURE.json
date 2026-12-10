@@ -1,0 +1,177 @@
+{
+  "checks": [
+    {
+      "pemeriksaan": "Halaman tabel memakai SSR tanpa props persisten di riwayat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: tabel-desktop-final-dark.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: tabel-320-diagnostik.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "320 piksel tidak membuat halaman meluap; tabel dapat digulir",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: tabel-seluler-light.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Navigasi seluler tetap dapat dibuka",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-DpwmLrqq.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-BfgdlMPP.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-BbtCPOpJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-BVMvRHHj.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-BOHEWCcA.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-ojMsnJtV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-DpwmLrqq.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-BfgdlMPP.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-ojMsnJtV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-BVMvRHHj.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/Notifications-Ca7YAQbd.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-CjM4sYUi.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-CNKTvNqX.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-DpwmLrqq.css",
+      "status": 304,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-BfgdlMPP.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-ojMsnJtV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-CNKTvNqX.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-CjM4sYUi.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/NusaFormField-BVMvRHHj.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-DmSDG3w7.js",
+      "status": 200,
+      "type": "Script"
+    }
+  ],
+  "path": "/account/tokens"
+}

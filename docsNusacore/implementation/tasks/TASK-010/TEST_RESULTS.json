@@ -1,0 +1,122 @@
+{
+  "hasil": "LULUS_TERFOKUS",
+  "catatan": "17 tes PHP baru dan tiga regresi relevan mempunyai bukti lulus pada pelaksanaan terarah. Tidak mengulang seluruh suite; asersi dari pelaksanaan yang bertumpang tindih tidak dijumlah sebagai tes unik.",
+  "php": [
+    {
+      "command": "php artisan test --compact --filter='TableInfrastructureTest|TableExportTest'",
+      "tests": 12,
+      "passed": 11,
+      "assertions": 170,
+      "duration_ms": 4756,
+      "initial_error": "Helper Queue::pushed menganggap objek sebagai array; kasus terkait ditutup terpisah."
+    },
+    {
+      "command": "php artisan test --compact --filter=test_large_export_uses_queue_and_rechecks_permission_before_building",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 5,
+      "duration_ms": 804
+    },
+    {
+      "command": "php artisan test --compact --filter='test_notification_reads_are_scoped|test_notification_output_is_bounded|test_mark_all_only_updates|test_large_export_uses_queue|test_csv_uses_same_scope|test_pruning_requires'",
+      "tests": 6,
+      "passed": 6,
+      "assertions": 86,
+      "duration_ms": 2639
+    },
+    {
+      "command": "php artisan test --compact --filter='test_csv_uses_same_scope|test_large_export_uses_queue|test_pruning_requires'",
+      "tests": 3,
+      "passed": 3,
+      "assertions": 25,
+      "duration_ms": 6248
+    },
+    {
+      "command": "php artisan test --compact --filter='test_single_read_supplies|test_saved_view_database_constraints'",
+      "tests": 2,
+      "passed": 2,
+      "assertions": 8,
+      "duration_ms": 2476
+    },
+    {
+      "command": "php artisan test --compact --filter=test_dev_worker_consumes_the_database_export_queue",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 2,
+      "duration_ms": 353
+    },
+    {
+      "command": "php artisan test --compact --filter=test_table_validation_messages_use_indonesian",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 4,
+      "duration_ms": 508
+    },
+    {
+      "command": "php artisan test --compact --filter='test_short_search_is_rejected|test_notification_output_is_bounded'",
+      "tests": 2,
+      "passed": 2,
+      "assertions": 50,
+      "duration_ms": 1163,
+      "scope": "Proyeksi akhir kolom berizin dan representasi aman notifikasi"
+    },
+    {
+      "command": "php artisan test --compact --filter=test_partial_inertia_requests_still_authorize",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 1,
+      "duration_ms": 528,
+      "scope": "Policy ruang kerja tetap berlaku pada permintaan parsial. Kegagalan fixture awal 409 ditutup dengan versi aset yang benar."
+    }
+  ],
+  "node": {
+    "command": "node --test tests/Unit/TableComponents.test.mjs",
+    "tests": 5,
+    "passed": 5,
+    "duration_ms": 872.1085
+  },
+  "frontend": {
+    "typecheck": "LULUS",
+    "build_client_ms": 7740,
+    "build_ssr_ms": 508,
+    "css_final_client_ms": 896,
+    "catatan": "CSS terakhir tidak mengubah kode JavaScript atau bundel Node. Uji perilaku yang tidak terdampak dipertahankan."
+  },
+  "pint": "LULUS pada berkas PHP terkait; perbaikan hanya format/impor",
+  "browser": {
+    "groups_completed": [
+      "controls",
+      "race",
+      "views",
+      "actions",
+      "queue",
+      "form-regression"
+    ],
+    "partial_evidence": [
+      "QUERY_INITIAL: lima pemeriksaan sebelum kutip helper",
+      "APPEARANCE_PROGRESS: empat sebelum overflow awal",
+      "MOBILE_PROGRESS/FAILURE: enam pascaperbaikan CSS sebelum klik token sebelum hidrasi"
+    ],
+    "layout_after": {
+      "viewport": 320,
+      "document": 305,
+      "table_client": 269,
+      "table_scroll": 702
+    },
+    "catatan": "Hasil parsial tidak diklaim exit 0; bagian tersisa ditutup melalui skenario terarah."
+  },
+  "runtime_queue": [
+    "QUEUE_VERIFICATION.json",
+    "QUEUE_UI_VERIFICATION.json",
+    "QUEUE_AUTO_VERIFICATION.json"
+  ],
+  "migration": [
+    "MIGRATION_TESTING.json",
+    "MIGRATION_LOCAL.json"
+  ],
+  "data": [
+    "SEED_VERIFICATION.json",
+    "BROWSER_FIXTURE.json",
+    "DATABASE_AFTER.json"
+  ]
+}

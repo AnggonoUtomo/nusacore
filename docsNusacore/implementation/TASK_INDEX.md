@@ -11,6 +11,8 @@
 | TASK-007 — Revisi autentikasi Fortify | Revisi VS-002 | SELESAI, dikirim 88b22c0 | [Instruksi Fortify](tasks/TASK-007/APPROVAL.md) | [Laporan](tasks/TASK-007/REPORT.md), [bukti](tasks/TASK-007/EVIDENCE.md) |
 | TASK-008 — Formulir | VS-005 | SELESAI, dikirim 3aff3e0 | [Instruksi kelanjutan/pengiriman](tasks/TASK-008/APPROVAL.md) | [Laporan](tasks/TASK-008/REPORT.md), [bukti](tasks/TASK-008/EVIDENCE.md) |
 | TASK-009 — Keamanan Riwayat dan Ikon Ruang Kerja | Revisi VS-003 | SELESAI, dikirim 3aff3e0 | [Instruksi revisi/pengiriman](tasks/TASK-009/APPROVAL.md) | [Laporan](tasks/TASK-009/REPORT.md), [bukti](tasks/TASK-009/EVIDENCE.md) |
-| TASK-010 — Infrastruktur Tabel (kandidat) | VS-006 | BELUM DIMULAI/DISETUJUI | BELUM ADA | BELUM ADA |
+| TASK-010 — Infrastruktur Tabel | VS-006 | SELESAI LOKAL, belum dikomit/dikirim | [Instruksi kelanjutan](tasks/TASK-010/APPROVAL.md) | [Laporan](tasks/TASK-010/REPORT.md), [bukti](tasks/TASK-010/EVIDENCE.md) |
+| TASK-011 — Otorisasi UI | VS-007 | SELESAI LOKAL, belum dikomit/dikirim | [Instruksi kelanjutan](tasks/TASK-011/APPROVAL.md) | [Laporan](tasks/TASK-011/REPORT.md), [bukti](tasks/TASK-011/EVIDENCE.md) |
+| TASK-012 — Panduan/Linimasa (kandidat) | VS-008 | BELUM DIMULAI/DISETUJUI | BELUM ADA | BELUM ADA |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

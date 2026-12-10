@@ -1,0 +1,12 @@
+{
+    "export_id": "01M9DJQB1ZZ6M1Q91J9WQZ2A9Y",
+    "job_basis_data_tersimpan": true,
+    "payload_terenkripsi": true,
+    "catatan": "26 notifikasi lokal dipakai untuk membuktikan transport\/pekerja nyata. Cabang >500 baris diuji dengan 501 baris pada basis data testing.",
+    "hasil": "LULUS",
+    "pekerja_basis_data_nyata": true,
+    "row_count": 26,
+    "antrean_kembali_kosong": true,
+    "audit_dipertahankan": true,
+    "artefak_uji_privat_dibersihkan": true
+}

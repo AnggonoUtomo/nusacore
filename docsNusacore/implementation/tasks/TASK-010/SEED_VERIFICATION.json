@@ -1,0 +1,17 @@
+{
+    "hasil": "LULUS",
+    "data_setelah_pengisian_pertama": {
+        "migrations": 9,
+        "users": 1,
+        "roles": 2,
+        "permissions": 5,
+        "notifications": 26,
+        "saved_table_views": 0,
+        "audit_logs": 15,
+        "login_logs": 70,
+        "personal_access_tokens": 0,
+        "media": 0
+    },
+    "pengisian_kedua_tidak_mengubah_data": true,
+    "catatan": "Fingerprint hanya dibandingkan di memori; hash kata sandi\/isi log tidak disimpan pada bukti."
+}

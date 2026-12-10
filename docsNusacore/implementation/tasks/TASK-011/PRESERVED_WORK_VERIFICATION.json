@@ -1,0 +1,30 @@
+{
+  "hasil": "LULUS",
+  "berkas_identik": 486,
+  "berkas_terlindung_identik": 156,
+  "perubahan_sesuai_cakupan": [
+    "resources/js/Components/NusaDataTable.tsx",
+    "app/Core/ApplicationShell/Application/Queries/ShellState.php",
+    "app/Http/Middleware/HandleInertiaRequests.php",
+    "docsNusacore/CHANGELOG.md",
+    "docsNusacore/COMPATIBILITY_MATRIX.md",
+    "docsNusacore/INDEX.md",
+    "docsNusacore/README.md",
+    "docsNusacore/blueprint/INDEX.md",
+    "docsNusacore/implementation/NEXT_TASK.md",
+    "docsNusacore/implementation/SESSION_HANDOFF.md",
+    "docsNusacore/implementation/STATUS.md",
+    "docsNusacore/implementation/TASK_INDEX.md",
+    "docsNusacore/implementation/UI_COMPONENTS.md",
+    "resources/css/components.css",
+    "resources/js/Components/NusaCommandPalette.tsx",
+    "resources/js/Components/NusaPageHeader.tsx",
+    "resources/js/Components/WorkspaceIcon.tsx",
+    "resources/js/Components/WorkspaceTools.tsx",
+    "resources/js/Layouts/ApplicationLayout.tsx",
+    "resources/js/Pages/Account/Notifications.tsx",
+    "resources/js/Pages/Account/Tokens.tsx",
+    "resources/js/Types/index.ts"
+  ],
+  "berkas_hilang": []
+}

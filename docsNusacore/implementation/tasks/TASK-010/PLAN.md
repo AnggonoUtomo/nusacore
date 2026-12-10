@@ -1,0 +1,33 @@
+# PLAN — Infrastruktur Tabel
+
+Task ID: TASK-010
+Vertical Slice: VS-006
+Status: DISETUJUI MELALUI INSTRUKSI PENGGUNA
+Versi: 1, 9 Desember 2026 (Asia/Jakarta).
+
+## Cakupan dan acuan
+
+Pengguna menyetujui kelanjutan TASK-010 sesudah rotasi demo TASK-009 selesai; rotasi dan verifikasi HTTP telah selesai. Tepat satu VS aktif. Pemetaan BR-088–093, BR-053/054 sebagai konfigurasi pendukung, NFR-001/003/006–011, CT-017/019/020 serta CT-021 konsumen notifikasi; ADR-002/003/007/010/014–019/021–023; NC-UI-001/013/014, A02/A03. CT-019 menyediakan kontrak hasil tiap unsur; mutasi pengguna tetap VS-009.
+
+Konsumen nyata pertama adalah pusat notifikasi milik akun yang sudah tersedia. Jangan membuka tabel/CRUD pengguna, log organisasi, pengaturan global lengkap atau VS lain. Buat NusaDataTable generik, NusaFilterToolbar dan NusaPagination yang dapat dipakai modul berikutnya, dengan definisi tabel/kolom/penyaring dalam daftar izin server. tableId stabil account.notifications dan ULID notifikasi. Web tetap Inertia/Ziggy langsung; tidak menambah REST API.
+
+## Hasil dan kontrak implementasi
+
+1. Kueri server milik akun: cari judul/pesan secara literal, ambang/jeda dari konfigurasi bertipe ui.table.* (awal 3/350 ms), pengurutan daftar izin, status/kategori, ukuran 10/25/50/100 dan total opsional. Preferensi pengguna tervalidasi mengesampingkan konfigurasi. Batasi panjang pencarian/halaman/ukuran. Pencarian kosong mengatur ulang, masukan terlalu pendek tidak menjalankan pencarian. Ganti pencarian/penyaring/ukuran kembali ke halaman 1. Batalkan permintaan lama segera saat masukan berubah dan lindungi callback dengan nomor generasi; jangan mengubah adaptor privasi riwayat.
+2. Tabel responsif dengan visibilitas kolom, keadaan memuat/kosong/tanpa hasil/gagal/coba lagi, semantik table/aria-sort, pilihan per halaman dan lintas halaman terbatas 100, hasil per unsur dan pilihan gagal dipertahankan. Sorot perubahan 1,5 detik bila baris masih terlihat. Gunakan token desain/ikon/komponen bersama; tabel dapat bergulir mendatar di layar sempit tanpa halaman meluap. Paginasi awal/sebelumnya/nomor/elipsis/berikutnya/akhir, total dan menu ukuran dapat dioperasikan papan ketik.
+3. saved_table_views sesuai skema beku: pemilik ULID, table_id/nama unik, visibility private, definition JSONB berversi, is_default. Buat/perbarui/hapus/jadikan bawaan melalui Web; otorisasi pemilik dan tabel di setiap operasi. Kunci akun saat mengganti bawaan dan indeks parsial satu bawaan per pemilik/tabel. Pemulihan hanya bagian skema/izin yang masih tersedia, beri pemberitahuan bila berubah. Tidak menyediakan tampilan bersama yang belum dikontrakkan.
+4. Tindakan massal nyata: tandai notifikasi terpilih dibaca; izin system.notifications.bulk_read dan kepemilikan/perizinan tiap unsur, maksimal 100 ULID unik. Transaksi per unsur, hasil success/unchanged/failed; audit tiap perubahan berhasil, pilihan gagal tetap. Tidak membuat mutasi pengguna/API massal. Tandai satu/semua yang sudah tersedia mempertahankan kontrak CT-021.
+5. Ekspor CSV (format yang didukung konsumen ini) melalui menu format berikon, izin system.notifications.export; kueri/cakupan/kolom sama dengan tabel, perlindungan formula, batas 10.000 baris. Sampai 500 baris diproses langsung; selebihnya antrean table-exports, status aman lewat props halaman Inertia. Periksa ulang akun/izin/skema pada pekerjaan dan unduhan; simpan privat, tautan bertanda tangan berlaku 60 menit dan tetap memerlukan sesi pemilik. Audit metadata tanpa isi notifikasi. Pembersihan berkas kedaluwarsa dibatasi direktori/pola milik ekspor melalui perintah khusus dengan simulasi; pekerja/penjadwal produksi tidak diklaim otomatis.
+6. Konfigurasi tabel bertipe disediakan di config/ui.php dan layanan Core/Tables; UI pengaturan lengkap/integrasi registri GlobalSettings tetap VS-011. Dua izin khusus sumber daya didefinisikan dalam kode, pengisi izin idempoten tanpa hak publik. Pengisi contoh lokal terpisah menambah 24 notifikasi manusiawi/idempoten dan dua izin pada peran demo, tidak mereset kata sandi/preferensi/status notifikasi lama. Tidak mengaktifkan data demo otomatis di produksi.
+
+## Berkas dan migrasi
+
+Penyesuaian operasional dalam cakupan ekspor: lingkungan lokal ternyata memakai QUEUE_CONNECTION=sync. Pekerjaan ekspor besar secara tegas memakai database/table-exports; pendaftaran DevCommands pada penyedia kerangka menyesuaikan pekerja composer dev dan pekerja lokal sementara dijalankan terpisah untuk penggunaan Apache. Buktikan pemrosesan otomatis dengan satu pekerjaan terarah. Tidak memasang layanan OS atau mengubah konfigurasi antrean global; layanan produksi tetap tanggung jawab penerapan.
+
+Core/Tables untuk definisi/status kueri/tampilan/ekspor/pekerjaan/perintah; ApplicationShell kueri/pengendali/rute/Policy notifikasi sebagai konsumen; config/ui.php; satu migrasi tambahan saved_table_views, pengisi izin/demo; resources/js/{Components,Hooks,Support,Types,Pages/Account/Notifications}, CSS komponen; tes PHP/Node dan dokumentasi/bukti di direktori tugas ini. Tanpa dependensi baru, perubahan kontrak REST, Fortify/2FA/profil tulis, reset/migrate:fresh, APP_KEY/kredensial/log atau commit/push otomatis.
+
+## Risiko, pemulihan dan bukti
+
+Sebelum kode tulis tes merah kueri singkat/isolasi pengguna. Setelah fitur lengkap jalankan tes PHP terarah untuk konfigurasi, daftar/SQL/otorisasi, kepemilikan/default/duplikasi/skema tampilan, hasil parsial/audit, konsistensi CSV/formula/batas/antrean/izin dicabut/unduhan kedaluwarsa. Node SSR/paginasi/generasi permintaan dan UI melalui Chrome nyata: pencarian cepat/pending/respons lama, reset halaman, semua penyaring/ukuran/kolom, simpan/muat ulang/default/hapus, bulk/pilihan, ekspor, terang/gelap/320 piksel/papan ketik, konsol/hidrasi/SSR. TypeScript/build/Pint hanya bagian terdampak. Sumber resmi Inertia 3.x manual visits/cancellation/beforeUpdate serta Laravel 13 queues/signed URLs dan sumber terpasang menjadi acuan.
+
+Migrasi diuji pada nusacore_testing yang dipilih eksplisit: terapkan, pulihkan hanya migrasi baru, terapkan lagi; kemudian lokal satu migrasi baru. Pengisi contoh dijalankan dua kali, buktikan tidak menduplikasi atau mereset data lama. Snapshot jumlah data tanpa isi rahasia. Pertahankan bukti TASK-009 yang masih berlaku; kredensial baru hanya dibaca privat saat login uji. Jangan menghapus audit/log. Pemulihan kode selektif, rollback hanya migrasi baru bila aman dan belum ada tampilan yang perlu dipertahankan. SSR 13715 saja setelah verifikasi pemilik; jangan sentuh 13714. Laporan mencatat keterbatasan antrean/operasional nyata, check-report dan semua status diperbarui. Tidak mengklaim target p95/produksi yang belum disetujui.

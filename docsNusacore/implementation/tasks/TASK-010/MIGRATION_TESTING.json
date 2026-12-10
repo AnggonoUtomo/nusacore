@@ -1,0 +1,22 @@
+{
+    "target": "nusacore_testing",
+    "langkah": [
+        {
+            "perintah": "migrate",
+            "exit_code": 0,
+            "tabel_ada": true
+        },
+        {
+            "perintah": "migrate:rollback",
+            "exit_code": 0,
+            "tabel_ada": false
+        },
+        {
+            "perintah": "migrate",
+            "exit_code": 0,
+            "tabel_ada": true
+        }
+    ],
+    "queue_connection": "sync",
+    "hasil": "LULUS"
+}

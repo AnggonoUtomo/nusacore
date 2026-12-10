@@ -1,0 +1,10 @@
+{
+  "hasil": "LULUS",
+  "berkas_diperiksa": 503,
+  "kebocoran_rahasia": 0,
+  "catatan": "Nilai lingkungan privat dibandingkan hanya dalam memori. Log Apache historis di luar Git tidak termasuk klaim bebas rahasia; kata sandi lama telah dirotasi.",
+  "peninjauan_tambahan_setelah_pemeriksaan_awal": {
+    "berkas": 8,
+    "kebocoran": 0
+  }
+}

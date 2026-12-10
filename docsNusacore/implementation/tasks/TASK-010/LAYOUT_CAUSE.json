@@ -1,0 +1,22 @@
+{
+  "viewport": 320,
+  "document": 671,
+  "items": [
+    {
+      "tag": "DIV",
+      "class": "table-scroll",
+      "left": 18,
+      "right": 287,
+      "position": "static",
+      "overflow": "auto"
+    },
+    {
+      "tag": "SPAN",
+      "class": "sr-only",
+      "left": 669.765625,
+      "right": 670.765625,
+      "position": "absolute",
+      "overflow": "hidden"
+    }
+  ]
+}

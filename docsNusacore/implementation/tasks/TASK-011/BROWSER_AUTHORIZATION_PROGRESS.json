@@ -1,0 +1,362 @@
+{
+  "checks": [
+    {
+      "pemeriksaan": "Dokumen awal dirender SSR dan riwayat hanya menyimpan penanda privat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Ctrl K membuka palet dan memfokuskan combobox",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Registri dasar berikon dan tidak menawarkan buat token di beranda",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pencarian kosong menampilkan pesan tanpa pilihan aktif",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape memulihkan fokus ke pemicu palet",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pembukaan melalui pintasan membersihkan pencarian lama",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Enter mengunjungi halaman dan petunjuk N berasal dari konteks token",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "N membuka panel buat token dengan fokus pada nama",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kolom masukan/dialog tidak memicu palet atau navigasi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Perintah kontekstual membuka panel tanpa fokus direbut pemicu palet",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Urutan G lalu D membuka beranda",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Garis miring memfokuskan pencarian halaman",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pencarian tidak diambil alih pintasan global",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tanda tanya membuka panduan yang sudah tersedia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Izin terbaru pada respons parsial menyembunyikan ekspor dan pilihan massal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Palet memakai izin terbaru walaupun navigasi lama masih tersimpan di props",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Izin buat dicabut pada respons parsial: tombol, petunjuk dan N langsung tidak tersedia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Palet tidak menawarkan buat token sesudah izin dicabut",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: palet-dark.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: palet-light.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Palet 320 piksel berada dalam viewport dan halaman tidak meluap",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: palet-320.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Drawer seluler menahan pintasan tindakan di belakangnya",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Logout penutup membersihkan ruang kerja dan dialog privat",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada pengecualian, peringatan konsol, CSP atau respons server 500",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Ct7E675J.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-BlbHZ8wS.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-DKiuxJSk.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-DQXLBoBO.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-Ci9iumSy.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-CAV8m2Bl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-Do37llnr.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-BDIQWJaD.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-CJlo54v9.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Notifications-Cb9mclkO.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/guides/tampilan.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Ct7E675J.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-BlbHZ8wS.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-BDIQWJaD.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-CAV8m2Bl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-DQXLBoBO.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-CJlo54v9.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-Do37llnr.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Ct7E675J.css",
+      "status": 304,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-BlbHZ8wS.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-BDIQWJaD.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-CAV8m2Bl.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-CJlo54v9.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatusBadge-Do37llnr.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-DQXLBoBO.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Login-DKiuxJSk.js",
+      "status": 304,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-Ct7E675J.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-BlbHZ8wS.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-DKiuxJSk.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-DQXLBoBO.js",
+      "status": 200,
+      "type": "Script"
+    }
+  ]
+}

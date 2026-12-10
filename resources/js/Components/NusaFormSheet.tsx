@@ -1,12 +1,12 @@
 import { X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
-import { useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactElement, type ReactNode, type RefObject } from 'react';
 import NusaConfirmDialog from './NusaConfirmDialog';
 import { focusFirstInvalid } from '../Support/FormNavigation';
 
-type Props = { open: boolean; onOpenChange: (open: boolean) => void; mode: 'create' | 'edit'; title: string; description: string; children: ReactNode; trigger: ReactElement; onSubmit: () => void; onDiscard: () => void; dirty?: boolean; pending?: boolean; disabled?: boolean; error?: string; errors?: object; submitLabel?: string; pendingLabel?: string };
+type Props = { open: boolean; onOpenChange: (open: boolean) => void; mode: 'create' | 'edit'; title: string; description: string; children: ReactNode; trigger?: ReactElement; fallbackFocusRef?: RefObject<HTMLElement | null>; onSubmit: () => void; onDiscard: () => void; dirty?: boolean; pending?: boolean; disabled?: boolean; error?: string; errors?: object; submitLabel?: string; pendingLabel?: string };
 
-export default function NusaFormSheet({ open, onOpenChange, mode, title, description, children, trigger, onSubmit, onDiscard, dirty = false, pending = false, disabled = false, error, errors, submitLabel = mode === 'create' ? 'Buat' : 'Simpan perubahan', pendingLabel = 'Menyimpan…' }: Props) {
+export default function NusaFormSheet({ open, onOpenChange, mode, title, description, children, trigger, fallbackFocusRef, onSubmit, onDiscard, dirty = false, pending = false, disabled = false, error, errors, submitLabel = mode === 'create' ? 'Buat' : 'Simpan perubahan', pendingLabel = 'Menyimpan…' }: Props) {
     const [confirming, setConfirming] = useState(false);
     const formRef = useRef<HTMLFormElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
@@ -19,8 +19,9 @@ export default function NusaFormSheet({ open, onOpenChange, mode, title, descrip
     useEffect(() => { if (open && errors && Object.keys(errors).length) focusFirstInvalid(formRef.current); }, [open, errors]);
     useEffect(() => { if (open && pending) contentRef.current?.focus(); }, [open, pending]);
     return <Dialog.Root open={open} onOpenChange={next => next ? onOpenChange(true) : requestClose()}>
-        <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>
+        {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
         <Dialog.Portal><Dialog.Overlay className="workspace-dialog-overlay" /><Dialog.Content ref={contentRef} className="nusa-form-sheet" data-mode={mode} aria-busy={pending}
+            onCloseAutoFocus={event => { if (!trigger && fallbackFocusRef?.current?.isConnected) { event.preventDefault(); fallbackFocusRef.current.focus(); } }}
             onOpenAutoFocus={event => { event.preventDefault(); (formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"],input:not(:disabled),select:not(:disabled),textarea:not(:disabled)') ?? contentRef.current)?.focus(); }}
             onEscapeKeyDown={event => { event.preventDefault(); if (!confirming) requestClose(); }}
             onInteractOutside={event => { event.preventDefault(); if (!confirming) requestClose(); }}>

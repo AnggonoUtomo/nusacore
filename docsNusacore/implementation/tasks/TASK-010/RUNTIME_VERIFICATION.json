@@ -1,0 +1,10 @@
+{
+  "hasil": "LULUS",
+  "pekerja_ekspor_aktif": true,
+  "pemilik_dan_waktu_proses_diverifikasi": true,
+  "antrean_ekspor_kosong": true,
+  "ssr_port": 13715,
+  "ssr_pemilik_diverifikasi": true,
+  "log_pekerja_lama_dipertahankan": true,
+  "catatan": "Proses lokal pada saat pemeriksaan, bukan bukti layanan produksi otomatis."
+}

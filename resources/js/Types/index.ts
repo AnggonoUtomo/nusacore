@@ -5,13 +5,13 @@ export type WorkspaceNotification = { id: string; title: string; message: string
 export interface ShellUiState {
     preferences: UiPreferences;
     accents: Record<string, string>;
-    navigation: { route: string; label: string; icon: string; group: string }[];
+    navigation: { route: string; label: string; icon: string; group: string; permission?: string }[];
     notifications: { unread_count: number; recent: WorkspaceNotification[] };
 }
 
 export interface FoundationPageProps {
     appName: string;
-    auth: { user: { id: string; name: string; email: string } | null; canManageTokens: boolean };
+    auth: { user: { id: string; name: string; email: string } | null; canManageTokens: boolean; permissions: string[] };
     ziggy: Config & { location: string };
     ui: ShellUiState;
     [key: string]: unknown;

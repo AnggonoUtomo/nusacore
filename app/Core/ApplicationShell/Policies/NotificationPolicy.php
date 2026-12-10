@@ -14,6 +14,16 @@ class NotificationPolicy
 
     public function markRead(User $user, DatabaseNotification $notification): bool
     {
-        return $notification->notifiable_id === $user->id && $notification->notifiable_type === $user->getMorphClass();
+        return $this->viewAny($user) && $notification->notifiable_id === $user->id && $notification->notifiable_type === $user->getMorphClass();
+    }
+
+    public function bulkRead(User $user): bool
+    {
+        return $this->viewAny($user) && $user->can('system.notifications.bulk_read');
+    }
+
+    public function export(User $user): bool
+    {
+        return $this->viewAny($user) && $user->can('system.notifications.export');
     }
 }

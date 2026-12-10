@@ -19,3 +19,7 @@
 **Rilis dokumen bukan bukti penyelesaian aplikasi:** direktori ini berisi acuan dan validator alur kerja. Fondasi VS-001, Identitas VS-002, Kerangka VS-003, Komponen Dasar/Media VS-004 dan Formulir VS-005 diselesaikan melalui TASK-002/003/004/005/006/008 dan tercatat di [status implementasi](../implementation/STATUS.md). Pekerjaan lanjutan tetap memerlukan rencana dan persetujuan sesuai cakupannya.
 
 Catatan pelaksanaan CT-001/002: revisi TASK-007 memakai Fortify sebagai pelaksana sesi Web, tetap sesuai sesi Laravel/Sanctum pada kontrak beku. Lihat [integrasi autentikasi](../implementation/AUTHENTICATION.md); 2FA dan fitur tambahan belum aktif.
+
+VS-006 selesai untuk pengembangan lokal melalui TASK-010: infrastruktur tabel bersama dengan konsumen notifikasi, CT-017/020 dan pola hasil massal CT-019. CRUD pengguna/tindakan pengguna khusus tetap VS-009. Baca [panduan tabel](../implementation/TABLES.md) dan [laporan](../implementation/tasks/TASK-010/REPORT.md).
+
+Pelaksanaan VS-007 tersedia melalui TASK-011: [otorisasi UI dan registri perintah](../implementation/UI_AUTHORIZATION.md). Penjaga tampilan mengikuti Gate server dan izin terbaru pada respons parsial; tidak memperluas matriks API atau registri modul/fitur penuh.

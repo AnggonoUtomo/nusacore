@@ -1,6 +1,27 @@
 # STATUS — Status Pengembangan
 
-Diperbarui: 9 Desember 2026 (Asia/Jakarta).
+Diperbarui: 10 Desember 2026 (Asia/Jakarta).
+
+## Keadaan terbaru — TASK-011 selesai
+
+- TASK-011/VS-007 disetujui melalui instruksi kelanjutan pengguna 10 Desember 2026 dan selesai lokal. NusaPermissionGuard mendukung permission/anyOf/allOf; auth selalu disegarkan pada respons parsial. Menu, palet, token dan tindakan tabel mengikuti izin efektif Gate terkini. Policy server tetap memeriksa akses langsung.
+- Registri menyatukan perintah berikon, izin/konteks dan petunjuk kepala halaman. Ctrl+K, /, ?, N pada token berizin dan G→D tersedia; E/G→U menunggu tindakan nyata pada VS terkait. Peramban, masukan/editor, komposisi, dialog/menu dan urutan kedaluwarsa dilindungi.
+- Empat PHP/32 asersi, empat Node, TypeScript/Pint/build/SSR lulus. Browser awal lengkap 25 pemeriksaan, lalu penutup terarah sembilan pemeriksaan sesudah koreksi fokus pencarian lulus. Tiga gambar terang/gelap/320 piksel ditinjau. Simulasi props browser dan penolakan server transaksional dibedakan. [Panduan](UI_AUTHORIZATION.md), [laporan](tasks/TASK-011/REPORT.md).
+- Tidak ada migrasi/dependensi/API/penambahan hak lokal; sembilan migrasi tetap. Snapshot akhir: pengguna 1/peran 2/izin 5/notifikasi 26, token/media/tampilan/jobs/failed_jobs 0; audit 22/login 100 dipertahankan, light/default/tidak terlipat. Testing kosong. Proses SSR 13715 dan pekerja ekspor NusaCore dipulihkan sesudah interupsi, bukan layanan OS produksi otomatis.
+- Hasil tindak lanjut TASK-009 serta TASK-010/011 belum dikomit/dikirim; HEAD 187f00c. Kandidat berikutnya TASK-012/VS-008 Panduan/Linimasa, belum diizinkan. Rekaman tahap sebelumnya di bawah bersifat historis.
+
+## Rekaman TASK-010 selesai
+
+- Tindak lanjut TASK-009 selesai: rotasi kata sandi demo privat/remember dan pemutusan tujuh sesi lama diverifikasi HTTP. Log lama dipertahankan; kata sandi lama tidak berlaku. Persetujuan dan bukti tambahan pada tugas tersebut.
+- VS-006/TASK-010 selesai lokal: NusaDataTable/FilterToolbar/Pagination dipakai pusat notifikasi dengan kueri server, konfigurasi bertipe, tampilan pribadi/default/kolom, tindakan pilihan parsial/audit dan CSV privat. [Panduan tabel](TABLES.md), [laporan](tasks/TASK-010/REPORT.md), [bukti](tasks/TASK-010/EVIDENCE.md).
+- Sembilan migrasi pada lokal/testing; saved_table_views baru memakai ULID/FK/JSONB/keunikan/satu bawaan. Dua izin notifikasi tambahan; data demo lokal 24 notifikasi baru idempoten tanpa reset data lama. Tidak menambah dependensi/REST API atau membuka CRUD pengguna.
+- 17 tes PHP baru memiliki bukti lulus terarah dan tiga regresi notifikasi lulus; Node lima tes lulus. TypeScript/build/Pint/SSR lulus; browser kontrol/pencarian/respons lama/jaringan/tampilan/bulk/unduhan/antrean/panel lama/logout/Back dibuktikan. Kegagalan helper dan layout awal dicatat, tidak ditutupi. Sesudah perbaikan CSS: dokumen 305 piksel pada viewport 320, tabel tetap dapat digulir.
+- Pekerja ekspor lokal khusus NusaCore aktif pada database/table-exports; satu pekerjaan otomatis benar-benar selesai. composer dev memakai pekerja basis data default,table-exports. Ini bukan layanan OS atau kesiapan operasi produksi; penjadwal/pembersihan terkelola/TLS/cadangan/target p95 tetap belum diklaim.
+- Snapshot akhir pengujian: pengguna 1/peran 2/izin 5/preferensi 1/notifikasi 26, tampilan uji/token/media/jobs/failed_jobs 0, audit_logs 21/login_logs 92. Testing tanpa data. Dua pasangan notifikasi sementara dan ekspor uji CLI dibersihkan sesuai pemilik, audit tetap; pilihan akhir dark/default/tidak terlipat dicatat tanpa dipaksakan ke snapshot lama.
+- Checkpoint 3aff3e0 dan catatan 187f00c telah dikirim; tindak lanjut TASK-009 dan TASK-010 belum dikomit/dikirim. Kandidat berikutnya TASK-011/VS-007, belum dimulai/disetujui. Rekaman di bawah mempertahankan keadaan pada tahap sebelumnya, bukan status aktif yang menggantikan bagian ini.
+
+## Rekaman fondasi dan tahap sebelumnya
+
 
 - Acuan tunggal: [INDEX](../INDEX.md), [AGENTS](../AGENTS.md), cetak biru v1.0.2 dan A01/A02/A03. Semua dokumentasi/bukti berada di docsNusacore.
 - VS-001 (Fondasi), VS-002 (Identitas), VS-003 (Kerangka antarmuka), VS-004 (Komponen Dasar/Media) dan VS-005 (Formulir) selesai untuk pengembangan lokal. TASK-006 selesai lokal; [laporan](tasks/TASK-006/REPORT.md), [bukti](tasks/TASK-006/EVIDENCE.md), [persetujuan](tasks/TASK-006/APPROVAL.md).
@@ -22,9 +43,9 @@ Diperbarui: 9 Desember 2026 (Asia/Jakarta).
 - Bukti TASK-008: tiga tes Node, dua PHP/19 asersi, TypeScript/build klien 1.190 ms/SSR 365 ms/Pint lulus. 25 pemeriksaan formulir dipertahankan + sembilan penutup lulus; 18 permintaan bersamaan tanpa gagal sesudah perbaikan. Galat lingkungan historis tetap dicatat, bukan dianggap terulang deterministik. Akhir: token/media 0, login_logs 44/audit_logs 14 dipertahankan, light/default/tidak terlipat, testing kosong. SSR dipulihkan setelah interupsi; layanan otomatis tetap belum tersedia.
 - Revisi TASK-009/VS-003 selesai lokal: logout membersihkan riwayat/prefetch dan cache Web privat, HTTP memakai penanda/peta memori dan HTTPS enkripsi native, tab lain menutup isi. Tiga tes PHP baru/37 asersi, dua regresi/17 asersi dan empat kasus Node lulus; TypeScript/build/Pint/SSR lulus. Browser membuktikan Back sesudah logout tidak menampilkan isi privat, tab kedua, draf selama masuk dan ikon empat ruang kerja/terang/gelap/seluler. [Laporan](tasks/TASK-009/REPORT.md), [privasi riwayat](SESSION_PRIVACY.md).
 - TASK-008 dan TASK-009 dikomit/dikirim melalui **3aff3e089a35feb909dfb5312383c0ea035cce7f** pada 9 Desember 2026; push origin/main berhasil. Instruksi pengiriman baru dicatat pada kedua APPROVAL. Data akhir pengujian TASK-009: login_logs 59, audit_logs 14, token/media nol; preferensi akhir light/safron/terlipat dan testing kosong. Pilihan tidak dipaksakan kembali ke snapshot awal. Pengiriman tidak menjalankan ulang pengujian yang masih berlaku atau mengubah data/kredensial.
-- Kandidat berikutnya TASK-010/VS-006; belum dimulai. Avatar unggah, profil tulis, izin/registri penuh dan linimasa tetap mengikuti VS masing-masing. Sasaran kinerja/cadangan tetap tertunda.
+- TASK-010/VS-006 disetujui pengguna setelah tindak lanjut TASK-009; belum ada kode sebelum rencana/check-plan. Avatar unggah, profil tulis, izin/registri penuh dan linimasa tetap mengikuti VS masing-masing. Sasaran kinerja/cadangan tetap tertunda.
 - Katalog tetap 130 BR/28 NFR/27 CT/28 ADR/16 VS/15 komponen/11 aksen/20 operasi OpenAPI; empat operasi tersedia, 16 masih rancangan.
 
-- Catatan keamanan lokal TASK-008: kata sandi demo sempat tercatat pada log akses Apache saat uji awal sebelum hidrasi. POST/kontrol SSR sudah diperbaiki; tidak ada nilai privat di Git/bukti. Log dipertahankan dan kredensial belum dirotasi; pengguna diberi tahu dan rotasi menjadi tindak lanjut dengan cakupan persetujuan tersendiri.
+- Catatan keamanan lokal TASK-008: kata sandi demo sempat tercatat pada log akses Apache saat uji awal sebelum hidrasi. POST/kontrol SSR sudah diperbaiki; tidak ada nilai privat di Git/bukti. Log dipertahankan; pengguna kemudian menyetujui rotasi demo. Kata sandi privat/hash/remember_token sudah diganti dan tujuh sesi lama diputus. Pemeriksaan HTTP kata sandi/sesi lama ditolak, baru diterima dan logout penutup lulus. Satu audit kritis ditambahkan; tidak ada nilai rahasia dicetak. Lihat tindak lanjut REPORT TASK-009.
 
 - Perlindungan TASK-009 juga mencakup portal di luar #app: seluruh body ditutup/inert saat sesi berakhir. Lima pemeriksaan tambahan tab berdraf/navigasi tertahan lulus. Build akhir klien 2.490 ms/SSR 635 ms; pemeriksaan terdahulu yang tidak terdampak dipertahankan.

@@ -1,0 +1,11 @@
+export type TableState = { search: string; filters: Record<string, string>; sort: string; direction: 'asc' | 'desc'; page: number; per_page: number; columns: string[] };
+export type TableSettings = { search_min_chars: number; search_debounce_ms: number; page_size_default: number; page_size_options: number[]; show_total_records: boolean };
+export type TableMeta = { current_page: number; last_page: number; per_page: number; total: number; from: number; to: number };
+export type TableColumn = { key: string; label: string; sortable: boolean; required?: boolean };
+export type TableFilter = { key: string; label: string; options: Record<string, string> };
+export type SavedView = { id: string; name: string; is_default: boolean; url: string };
+export type TableResult = { results: { id: string; status: 'success' | 'unchanged' | 'failed'; message: string }[] } | null;
+export type TableExport = { id: string; status: 'queued' | 'ready' | 'failed' | 'expired'; download_url: string | null; row_count?: number } | null;
+export type TablePayload<T extends { id: string }> = { tableId: string; data: T[]; state: TableState; settings: TableSettings; meta: TableMeta;
+    columns: TableColumn[]; filters: TableFilter[]; views: SavedView[]; view_id: string | null; notice: string | null;
+    can: { bulk: boolean; export: boolean }; routes: { index: string; views: string; bulk: string; export: string } };

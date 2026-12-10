@@ -19,7 +19,7 @@ class ShellState
                 ['route' => 'profile.show', 'label' => 'Profil saya', 'icon' => 'user', 'group' => 'Akun'],
                 ['route' => 'notifications.index', 'label' => 'Notifikasi', 'icon' => 'bell', 'group' => 'Akun']];
             if (Gate::forUser($user)->allows('viewAny', PersonalAccessToken::class)) {
-                $navigation[] = ['route' => 'tokens.index', 'label' => 'Token API', 'icon' => 'key', 'group' => 'Akun'];
+                $navigation[] = ['route' => 'tokens.index', 'label' => 'Token API', 'icon' => 'key', 'group' => 'Akun', 'permission' => 'system.tokens.view'];
             }
         }
 

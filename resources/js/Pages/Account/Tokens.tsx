@@ -9,6 +9,7 @@ import useUnsavedChanges from '../../Hooks/useUnsavedChanges';
 import NusaConfirmDialog from '../../Components/NusaConfirmDialog';
 import NusaEmptyState from '../../Components/NusaEmptyState';
 import NusaStatusBadge from '../../Components/NusaStatusBadge';
+import NusaPermissionGuard, { usePermission } from '../../Components/NusaPermissionGuard';
 import type { FoundationPageProps } from '../../Types';
 
 type Token = { id: string; name: string; abilities: string[]; created_at: string; last_used_at: string | null; expires_at: string | null; is_expired: boolean };
@@ -23,7 +24,11 @@ const dateLabel = (value: string | null) => value ? new Intl.DateTimeFormat('id-
 
 export default function Tokens() {
     const page = usePage<TokenProps>();
-    const { ziggy, tokens, availableAbilities, canCreate, canRevoke } = page.props;
+    const { ziggy, tokens, availableAbilities, canCreate: policyCanCreate, canRevoke: policyCanRevoke } = page.props;
+    const createAllowed = usePermission({ permission: 'system.tokens.create' });
+    const revokeAllowed = usePermission({ permission: 'system.tokens.revoke' });
+    const canCreate = policyCanCreate && createAllowed;
+    const canRevoke = policyCanRevoke && revokeAllowed;
     const flash = page.flash as { issuedToken?: string | null; notice?: string };
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
     const draftKey = `CreateToken:${page.props.auth.user?.id}`;
@@ -46,7 +51,8 @@ export default function Tokens() {
         submit(() => form.post(route('tokens.store'), { preserveScroll: true, onSuccess: () => { discard(); setCreating(false); }, onHttpException: () => { createFailed(); return false; }, onNetworkError: () => { createFailed(); return false; } }));
     };
 
-    return <ApplicationLayout title="Token API"><Head title="Token API" />
+    return <ApplicationLayout title="Token API" commands={[{ id: 'tokens.create', label: 'Buat token API', group: 'Halaman ini', icon: 'key', shortcut: 'n', contexts: ['Account/Tokens'], allOf: ['system.tokens.view', 'system.tokens.create'], available: canCreate, run: () => { setSubmitError(''); setCreating(true); } }]}><Head title="Token API" />
+        <NusaPermissionGuard permission="system.tokens.view" fallback={<NusaEmptyState variant="forbidden" title="Akses token tidak tersedia" description="Hak akses Anda telah berubah. Hubungi administrator bila memerlukan akses." />}>
         <NusaPageHeader icon="key" title="Token API" description="Atur akses layanan yang terhubung ke akun Anda." eyebrow="AKUN / INTEGRASI" actions={canCreate && <NusaFormSheet open={creating} onOpenChange={open => { setSubmitError(''); setCreating(open); }} mode="create" title="Buat token API" description="Berikan akses seperlunya kepada layanan yang Anda percaya. Akses dapat dicabut kapan saja." dirty={form.isDirty} pending={form.processing} errors={form.errors} error={submitError} onSubmit={createToken} onDiscard={discard} submitLabel="Buat token" pendingLabel="Membuat token…" trigger={<button type="button" className="primary-button">Buat token <span aria-hidden="true">+</span></button>}>
             <NusaFormField id="token-name" label="Nama token" required description="Gunakan nama yang mudah dikenali, maksimal 80 karakter." error={form.errors.name}>{control => <input {...control} name="name" autoComplete="off" maxLength={80} placeholder="Contoh: Integrasi laporan" value={form.data.name} onChange={event => form.setData('name', event.target.value)} />}</NusaFormField>
             <NusaFormField id="token-abilities" label="Kemampuan" required group description="Pilih sedikitnya satu kemampuan sesuai kebutuhan integrasi." error={abilityError}>{control => <div className="token-capabilities">{availableAbilities.map((ability, index) => <label className="check-label" key={ability}><input id={index === 0 ? control.id : `${control.id}-${index}`} aria-describedby={control['aria-describedby']} aria-invalid={control['aria-invalid']} type="checkbox" name="abilities[]" value={ability} checked={form.data.abilities.includes(ability)} onChange={event => form.setData('abilities', event.target.checked ? [...form.data.abilities, ability] : form.data.abilities.filter(item => item !== ability))} />{labels[ability] ?? ability}</label>)}</div>}</NusaFormField>
@@ -64,5 +70,6 @@ export default function Tokens() {
                 {tokens.meta.last_page > 1 && <nav className="pagination" aria-label="Halaman token">{tokens.links.prev ? <Link href={tokens.links.prev} preserveScroll>Sebelumnya</Link> : <span>Sebelumnya</span>}<span>{tokens.meta.current_page} dari {tokens.meta.last_page}</span>{tokens.links.next ? <Link href={tokens.links.next} preserveScroll>Berikutnya</Link> : <span>Berikutnya</span>}</nav>}
             </section>
         </div>
+        </NusaPermissionGuard>
     </ApplicationLayout>;
 }

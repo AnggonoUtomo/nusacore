@@ -67,7 +67,7 @@ class ApplicationShellTest extends TestCase
         $other->notify(new WorkspaceNotice('Milik orang lain', 'Pesan privat.'));
         $own = $owner->notifications()->firstOrFail();
         $foreign = $other->notifications()->firstOrFail();
-        $this->actingAs($owner)->get('/account/notifications')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Account/Notifications')->has('notifications.data', 1)->where('ui.notifications.unread_count', 1));
+        $this->actingAs($owner)->get('/account/notifications')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Account/Notifications')->has('table.data', 1)->where('ui.notifications.unread_count', 1));
         $this->patch('/account/notifications/'.$foreign->id.'/read')->assertNotFound();
         $this->patch('/account/notifications/'.$own->id.'/read')->assertRedirect();
         $readAt = $own->fresh()->read_at;
@@ -124,8 +124,8 @@ class ApplicationShellTest extends TestCase
         }
         $user->notifications()->latest()->first()->forceFill(['data' => ['title' => '<script>Judul</script>', 'message' => 'Pesan', 'url' => 'javascript:alert(1)', 'private' => 'Nilai privat']])->save();
         $this->actingAs($user)->get('/dashboard')->assertInertia(fn (Assert $page) => $page->has('ui.notifications.recent', 5)->where('ui.notifications.unread_count', 12)->missing('ui.notifications.recent.0.url')->missing('ui.notifications.recent.0.private'));
-        $this->get('/account/notifications')->assertInertia(fn (Assert $page) => $page->has('notifications.data', 10)->where('notifications.meta.total', 12));
-        $this->get('/account/notifications?page=2')->assertInertia(fn (Assert $page) => $page->has('notifications.data', 2));
+        $this->get('/account/notifications')->assertInertia(fn (Assert $page) => $page->has('table.data', 10)->where('table.meta.total', 12));
+        $this->get('/account/notifications?page=2')->assertInertia(fn (Assert $page) => $page->has('table.data', 2));
         $this->get('/account/notifications?page=invalid')->assertSessionHasErrors('page');
     }
 }

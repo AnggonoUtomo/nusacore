@@ -1,0 +1,11 @@
+{
+  "hasil": "SEBAGIAN_LULUS",
+  "pemeriksaan_lulus": [
+    "Halaman tabel SSR/riwayat privat",
+    "Tangkapan tanpa rahasia",
+    "Dua karakter tanpa permintaan",
+    "Pencarian server sesuai",
+    "Paginasi akhir/nomor server"
+  ],
+  "catatan": "Lima pemeriksaan ini lulus pada stdout sesi 80108. Perintah berakhir gagal pada kutip selector JavaScript helper berikutnya, sebelum asersi penyaring. Bukan kegagalan aplikasi; kelanjutan hanya skenario controls/race. Tidak mengklaim exit 0 atau artefak jaringan lengkap dari percobaan ini."
+}

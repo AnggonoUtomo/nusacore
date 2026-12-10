@@ -1,0 +1,37 @@
+<?php
+
+namespace App\Core\Tables\Http;
+
+use App\Core\Tables\TableExports;
+use App\Core\Tables\TableRegistry;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
+
+class TableExportController
+{
+    public function store(Request $request, string $table, TableExports $exports): RedirectResponse
+    {
+        $id = $exports->start($request->user(), $table, $request->all());
+        $query = $request->only(['search', 'sort', 'direction', 'per_page', 'page', 'columns', 'filters', 'view']);
+
+        return to_route('notifications.index', [...$query, 'export' => $id], 303);
+    }
+
+    public function download(Request $request, string $export, TableExports $exports): BinaryFileResponse
+    {
+        app(TableRegistry::class)->definition(TableRegistry::NOTIFICATIONS, $request->user());
+        $status = $exports->status($request->user(), $export);
+        abort_unless($status && $status['status'] === 'ready', 404);
+        $metadata = Cache::get($exports->key($request->user()->id, $export));
+        $definition = app(TableRegistry::class)->definition(TableRegistry::NOTIFICATIONS, $request->user());
+        abort_unless(array_diff($metadata['columns'], array_column($definition->columnsFor($request->user()), 'key')) === [], 403);
+        $path = 'table-exports/'.$request->user()->id.'/'.$export.'.csv';
+        abort_unless(Storage::disk('local')->exists($path), 404);
+
+        return response()->download($exports->safePath($request->user()->id, $export), 'notifikasi-'.now()->format('Ymd').'.csv',
+            ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
+    }
+}

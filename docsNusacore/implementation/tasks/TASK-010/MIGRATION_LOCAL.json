@@ -1,0 +1,12 @@
+{
+    "target": "nusacore",
+    "langkah": [
+        {
+            "perintah": "migrate",
+            "exit_code": 0,
+            "tabel_ada": true
+        }
+    ],
+    "queue_connection": "sync",
+    "hasil": "LULUS"
+}

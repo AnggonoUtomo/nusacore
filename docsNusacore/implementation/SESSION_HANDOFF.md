@@ -1,6 +1,38 @@
 # SESSION_HANDOFF — Serah Terima Sesi
 
-Tanggal: 9 Desember 2026 (Asia/Jakarta). Acuan [INDEX](../INDEX.md), [AGENTS](../AGENTS.md), [STATUS](STATUS.md), [laporan TASK-008](tasks/TASK-008/REPORT.md) dan [bukti](tasks/TASK-008/EVIDENCE.md).
+Tanggal: 10 Desember 2026 (Asia/Jakarta). Acuan [INDEX](../INDEX.md), [AGENTS](../AGENTS.md), [STATUS](STATUS.md), [laporan TASK-008](tasks/TASK-008/REPORT.md) dan [bukti](tasks/TASK-008/EVIDENCE.md).
+
+## Keadaan aktif — TASK-011 selesai
+
+Pengguna meminta “ok, lanjutkan proses berikutnya bro”, mengizinkan kandidat TASK-011/VS-007 yang telah disampaikan. PLAN/APPROVAL/check-plan tersedia; implementasi selesai lokal. Baca [otorisasi UI](UI_AUTHORIZATION.md), [REPORT](tasks/TASK-011/REPORT.md) dan [EVIDENCE](tasks/TASK-011/EVIDENCE.md). Tidak ada sisa implementasi TASK-009/010/011; belum ada izin pengiriman otomatis. HEAD/origin terakhir 187f00c, hasil tindak lanjut TASK-009 dan TASK-010/011 belum dikomit/dikirim. Kandidat TASK-012/VS-008 belum dimulai/disetujui.
+
+Auth memakai Inertia::always untuk izin efektif terdaftar/Gate, termasuk respons parsial. Jangan memakai role-check atau menganggap penjaga UI sebagai izin server. Menu/token/tindakan tabel memadukan izin terbaru dengan Policy/kapabilitas yang tersedia. NusaPermissionGuard beberapa aturan memakai DAN; anyOf/allOf kosong ditolak; fallback bawaan null.
+
+WorkspaceCommandsProvider/Support/WorkspaceCommands menyediakan registri dan urutan 900 ms; ApplicationLayout commands dipakai token untuk N dan notifikasi untuk /. NusaPageHeader membaca registri. Jangan memasukkan logika halaman notifikasi kembali ke penyedia bersama. Perintah dijalankan pada onCloseAutoFocus setelah jebakan fokus palet dilepas, memakai id yang masih terdaftar; mengeksekusi focus() sebelum dialog tutup menyebabkan fokus pencarian direbut kembali. E/G→U belum didaftarkan karena belum ada tindakan nyata. Ctrl+N/E tidak dicegat. Panduan awal masih belum menyelesaikan VS-008.
+
+Bukti: PHP empat/32 asersi, Node empat, TypeScript/build/Pint/SSR lulus. Browser lengkap 25 pemeriksaan plus penutup final sembilan, bukan pengulangan seluruh suite. BROWSER_INITIAL_PROGRESS/CONTEXT_INITIAL_PROGRESS menyimpan kesalahan pelolosan selector helper; BROWSER_CONTEXT_BEFORE_FOCUS_FIX mencatat masalah produk yang ditutup BROWSER_CONTEXT. Tidak mengklaim perintah gagal itu exit 0. Simulasi pencabutan UI memakai intersepsi props browser saja; DB lokal tidak diubah. Penolakan server memakai testing transaksional. Jangan mengulang bukti yang sumbernya tidak berubah.
+
+Proses lama SSR/pekerja sudah tidak hidup setelah interupsi. Kini SSR NusaCore 13715 dan pekerja database/table-exports dipulihkan, metadata privat diperbarui dan pemilik/waktu proses diverifikasi; log pekerja lama tetap. Jangan sentuh port 13714. Tidak mengklaim layanan OS otomatis/produksi. Snapshot akhir 9 migrasi, user 1/peran 2/izin 5/notifikasi 26, view/token/media/jobs/failed_jobs 0, audit 22/login 100, light/default/tidak terlipat, testing kosong. Kata sandi demo baru/.env/APP_KEY/semua data notifikasi tidak direset; rotasi TASK-009 jangan diulang.
+
+## Rekaman TASK-010 selesai
+
+Pengguna menyetujui tindak lanjut TASK-009 lalu langsung TASK-010. Rotasi demo sudah selesai; jangan mengulangnya. TASK-010/VS-006 juga selesai lokal, baca [REPORT](tasks/TASK-010/REPORT.md), [EVIDENCE](tasks/TASK-010/EVIDENCE.md) dan [TABLES](TABLES.md). Kandidat berikutnya TASK-011/VS-007, belum disetujui/dimulai. Tidak ada sisa implementasi TASK-009/010. Hasil baru belum dikomit/dikirim; HEAD terakhir 187f00c, origin/main sama saat pekerjaan ini dimulai.
+
+Tabel nyata pada account/notifications: Core/Tables memberi definisi/validasi/state/tampilan/ekspor; NotificationTable membatasi pemilik/query/representasi; komponen NusaDataTable/FilterToolbar/Pagination bersama. Konfigurasi ui.table.* bertipe, preferensi pengguna tersaring; GlobalSettings penuh tetap VS-011. saved_table_views menambah migrasi kesembilan, satu bawaan/keunikan/FK/JSONB; tidak ada paket baru. CSV didukung, XLSX/PDF tidak. Bulk notifikasi maksimal 100 dengan hasil per baris/audit; data pengguna/VS-009 belum dibuka. Izin baru system.notifications.export/bulk_read, empat API Identity tetap.
+
+Pencarian batal segera ketika masukan berubah; nomor generasi melindungi callback, bukan mengandalkan beforeUpdate yang tidak dapat dibatalkan. Respons tertahan benar-benar diuji. Label sr-only kepala tabel sempat membuat dokumen 671 piksel pada viewport 320; wadah gulir kini position:relative dan hasil akhir 305 piksel. Pemicu NusaFormSheet kini opsional dengan fallbackFocusRef; token lama dibuktikan buka/tutup sesudah menunggu hidrasi. WorkspaceTools / memfokuskan pencarian tabel. Riwayat privat TASK-009, preferensi tanpa progress/toast, Fortify/Sanctum/CSRF/CSP tetap.
+
+Bukti: 17 PHP baru dan tiga regresi relevan lulus secara terarah, bukan satu suite ulang; Node lima, TypeScript/Pint/build JS 7.740 ms/SSR 508 ms, CSS terakhir build:client 896 ms. Browser dibagi QUERY_INITIAL/CONTROLS/RACE/VIEWS/ACTIONS/QUEUE/MOBILE/FORM-REGRESSION. QUERY_INITIAL dan MOBILE menyimpan hasil parsial dengan kegagalan helper yang dijelaskan, bukan dipalsukan exit 0; bagian tersisa ditutup terpisah. Jangan ulangi kasus hijau yang sumbernya tidak berubah. Notifikasi/pilihan akun demo berubah sepanjang sesi, sehingga perlengkapan bulk disiapkan tepat sebelum tindakan, kemudian hanya dua notifikasi sementara itu dihapus; audit tetap.
+
+Pekerja ekspor lokal Apache dijalankan tersembunyi dengan artisan absolut NusaCore, koneksi database dan antrean table-exports. Metadata privat storage/app/private/table-export-worker.json; periksa PID/command line dan antrean sebelum restart, jangan menghentikan semua PHP. composer dev didaftarkan melalui DevCommands untuk database default,table-exports, karena QUEUE_CONNECTION lokal masih sync. QUEUE_AUTO_VERIFICATION membuktikan pekerjaan otomatis selesai, QUEUE_UI_VERIFICATION membuktikan pending menjadi siap di UI. Pekerja/SSR bukan layanan OS produksi otomatis. SSR 13715, jangan sentuh 13714. Metadata bukan bukti proses masih hidup setelah interupsi.
+
+Snapshot akhir: sembilan migrasi; users 1/roles 2/permissions 5/preferences 1/notifications 26/saved_views 0/token/media/jobs/failed_jobs 0/audit 21/login 92; dark/default/tidak terlipat; testing kosong. Jangan mengembalikan preferensi/baca ke snapshot lama atau seed ulang untuk pengujian ritual. Kredensial baru tetap privat di .env. Log Apache lama tetap memuat kata sandi lama yang kini tidak berlaku; jangan menghapus log atau merotasi lagi.
+
+Bagian di bawah adalah rekaman historis sebelum penyelesaian TASK-010.
+
+## Tindak lanjut terbaru — rotasi demo selesai
+
+Pengguna menyetujui rotasi khusus demo dan pengakhiran sesi lama, kemudian langsung TASK-010. Check-plan tambahan lulus. Operasi lokal selesai: kata sandi demo/.env serta remember_token diganti, tujuh sesi file terenkripsi milik demo diputus, satu audit kritis tanpa rahasia ditambahkan. HTTP membuktikan sesi/remember lama dan kata sandi lama ditolak, kata sandi baru masuk, logout penutup berhasil. APP_KEY, log dan data lain dipertahankan. Guard awal menolak asumsi sesi database; helper kemudian memakai penggerak file aktual dengan pemeriksaan lokasi/pemilik. Tidak mengulang operasi berhasil atau build/tes UI yang tidak berubah. Bukti pada ROTATION_OPERATION/ROTATION_VERIFICATION; rincian REPORT TASK-009. TASK-010 disetujui dan dapat direncanakan sekarang; jangan meminta izin yang sama lagi. Hasil baru belum dikomit/dikirim. Bagian berikut adalah rekaman sebelum tindak lanjut.
 
 ## Revisi terbaru — TASK-009
 

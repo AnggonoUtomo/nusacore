@@ -1,5 +1,25 @@
 # Riwayat Perubahan
 
+## TASK-011 — Otorisasi UI, 10 Desember 2026, selesai lokal
+
+- Izin efektif terdaftar dari Gate selalu dikirim ulang, termasuk respons parsial. Penjaga permission/anyOf/allOf serta menu/token/tindakan tabel mengikuti izin terkini; Policy server tetap memutus akses.
+- Registri menyatukan palet berikon, perintah halaman dan petunjuk pintasan. N untuk buat token berizin, / untuk pencarian notifikasi, G→D untuk beranda; input/editor/dialog/menu dan kombinasi peramban tetap dilindungi.
+- Empat PHP/32 asersi dan empat Node lulus; TypeScript/build/SSR/Pint serta browser terang/gelap/320 piksel lulus. [Laporan](implementation/tasks/TASK-011/REPORT.md) membedakan simulasi props UI dari penolakan server transaksional.
+- Tidak ada migrasi/dependensi/API/penambahan hak akun lokal; hasil TASK-009/010 dipertahankan. Belum dikomit/dikirim. Kandidat berikutnya TASK-012/VS-008 Panduan/Linimasa.
+
+
+## TASK-010 — Infrastruktur Tabel, 9 Desember 2026, selesai lokal
+
+- Pusat notifikasi memakai NusaDataTable/FilterToolbar/Pagination dengan kueri pemilik/server, pencarian berambang/jeda, urutan/penyaring/ukuran dan keadaan gagal/coba lagi. Respons lama dibatalkan; layout 320 piksel diperbaiki tanpa mematikan gulir tabel.
+- Tambah saved_table_views ULID/JSONB/FK/keunikan/satu bawaan, tampilan pribadi dan pemulihan skema/izin, serta dua izin sumber daya dan 24 notifikasi contoh idempoten.
+- Tindakan pilihan berizin/per unsur/audit, sorotan 1,5 detik dan CSV privat maksimal 10.000 baris/15 MiB, URL bertanda tangan 60 menit dan antrean database terenkripsi untuk >500 baris. Pekerja lokal/DevCommands terhubung; pembersihan terarah bersimulasi tersedia.
+- 17 tes PHP baru dan tiga regresi relevan, lima Node, TypeScript/build/Pint/SSR dan penerimaan browser bertahap dibuktikan. Tidak ada paket/REST API baru atau CRUD pengguna. Hasil baru belum dikomit/dikirim.
+
+## Tindak lanjut TASK-009 — Rotasi demo lokal, 9 Desember 2026
+
+- Setelah persetujuan pengguna, ganti hanya kata sandi demo privat/hash/remember dan putus tujuh sesi lama; HTTP menolak kredensial/sesi lama dan menerima yang baru, lalu logout. APP_KEY dan log lama tetap; satu audit kritis tanpa rahasia ditambahkan. Rotasi tidak diulang.
+
+
 ## TASK-009 — Keamanan Riwayat dan Ikon, 9 Desember 2026, selesai lokal
 
 - Memperbaiki salinan halaman privat yang masih terlihat melalui Back sesudah logout: no-store, clearHistory/prefetch, HTTPS terenkripsi dan HTTP dengan penanda/peta memori, validasi ulang dokumen serta logout lintas tab. Fortify tetap membatalkan sesi/CSRF.

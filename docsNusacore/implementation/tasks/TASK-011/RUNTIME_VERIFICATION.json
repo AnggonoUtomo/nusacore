@@ -1,0 +1,9 @@
+{
+  "pekerja_ekspor_aktif": true,
+  "layanan_produksi_otomatis": false,
+  "hasil": "LULUS",
+  "pemilik_dan_waktu_pekerja_diverifikasi": true,
+  "catatan": "Proses lama sudah tidak hidup sesudah interupsi. Proses NusaCore dipulihkan; port proyek lain dan log lama dipertahankan.",
+  "ssr_port": 13715,
+  "ssr_pemilik_diverifikasi": true
+}

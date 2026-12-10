@@ -1,6 +1,6 @@
-import { Bell, BookOpen, Home, KeyRound, ShieldCheck, Sparkles, UserRound } from 'lucide-react';
+import { Bell, BookOpen, Home, KeyRound, Search, ShieldCheck, Sparkles, UserRound } from 'lucide-react';
 
-const icons = { home: Home, user: UserRound, bell: Bell, key: KeyRound, shield: ShieldCheck, guide: BookOpen, sparkles: Sparkles };
+const icons = { home: Home, user: UserRound, bell: Bell, key: KeyRound, search: Search, shield: ShieldCheck, guide: BookOpen, sparkles: Sparkles };
 type Props = { kind: string; size?: 'small' | 'medium' | 'large'; className?: string };
 
 // Pembungkus visual internal; identitas warna yang sama pada semua titik navigasi.

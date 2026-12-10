@@ -1,0 +1,27 @@
+{
+  "hasil": "LULUS",
+  "php": {
+    "command": "php artisan test --compact tests/Feature/UiAuthorizationTest.php",
+    "tests": 4,
+    "assertions": 32,
+    "duration_ms": 13494,
+    "catatan": "Pint hanya merapikan impor; satu nama tes diperjelas tanpa mengubah isi setelah hasil lulus."
+  },
+  "node": {
+    "command": "node --test tests/Unit/UiAuthorization.test.mjs",
+    "tests": 4,
+    "duration_ms": 773.0848
+  },
+  "typecheck": true,
+  "build": {
+    "client_ms": 954,
+    "ssr_ms": 471
+  },
+  "pint": true,
+  "browser": {
+    "authorization": 25,
+    "context_final": 9
+  },
+  "api_operations": 4,
+  "catatan": "Rangkuman stdout aktual; bukan klaim seluruh suite dijalankan ulang."
+}

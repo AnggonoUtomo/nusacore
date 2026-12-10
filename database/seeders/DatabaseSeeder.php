@@ -12,5 +12,6 @@ class DatabaseSeeder extends Seeder
         // Tidak ada akun atau kata sandi bawaan publik.
         Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
         $this->call(IdentityPermissionSeeder::class);
+        $this->call(TablePermissionSeeder::class);
     }
 }
