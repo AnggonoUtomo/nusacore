@@ -1,0 +1,5 @@
+{
+    "fase": "prasyarat",
+    "jenis_galat": "RuntimeException",
+    "transaksi_selesai": false
+}

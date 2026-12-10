@@ -1,5 +1,13 @@
 # REPORT — Keamanan Riwayat dan Ikon Ruang Kerja
 
+## Tindak lanjut rotasi demo — selesai 9 Desember 2026
+
+Pengguna menyetujui rotasi demo dan pengakhiran sesi lama, lalu TASK-010. PLAN tambahan/APPROVAL dicatat dan check-plan lulus sebelum operasi. Kata sandi hanya akun demo@nusacore.test dan NUSACORE_DEMO_PASSWORD privat diganti; remember_token diganti. Tujuh sesi demo lama diputus, nol berkas sesi lama tersisa; APP_KEY/konfigurasi lain dipertahankan byte demi byte selain baris kata sandi demo. Satu audit kritis identity.demo_password_rotated ditambahkan tanpa kata sandi/hash. Log lama tidak dihapus dan tetap dapat memuat kata sandi lama yang kini tidak berlaku.
+
+Perintah tambahan: python docsNusacore/implementation/tasks/TASK-009/verify_demo_rotation.py lulus. HTTP nyata membuktikan sesi/kuki remember lama kembali ke login, kata sandi lama ditolak 422, kata sandi baru masuk ke dashboard 200, lalu logout penutup berhasil. ROTATION_OPERATION/ROTATION_VERIFICATION hanya boolean/jumlah, tanpa kredensial atau kuki. UI/build/tes lain yang sumbernya tidak berubah tidak diulang. Pengujian masuk/keluar menambah log sesuai perilaku aplikasi; data tidak direset.
+
+Penyesuaian berdasarkan lingkungan aktual: guard awal menolak operasi sebelum mutasi karena penggerak sesi aktif ternyata file, bukan database. ROTATION_FAILURE mempertahankan penolakan aman itu. Helper disesuaikan untuk membaca sesi terenkripsi melalui Store Laravel, memeriksa pemilik sebelum menghapus berkas, memverifikasi direktori nyata di storage/framework/sessions, menolak tautan simbolis/perubahan berkas dan memulihkan keadaan dalam kegagalan transaksi. Penghapusan hanya berkas sesi akun demo yang telah diverifikasi; tidak menghapus direktori/sesi akun lain/log. Operasi berhasil berikutnya tidak diputar ulang. Persetujuan tidak mencakup pengiriman hasil baru; TASK-010 boleh dimulai setelah penutupan ini. Isi laporan awal di bawah merekam kondisi sebelum tindak lanjut/pengiriman 3aff3e0.
+
 Task ID: TASK-009
 Vertical Slice: VS-003
 Status: COMPLETE

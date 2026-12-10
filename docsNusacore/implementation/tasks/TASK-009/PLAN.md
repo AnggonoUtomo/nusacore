@@ -1,5 +1,9 @@
 # PLAN — Keamanan Riwayat dan Ikon Ruang Kerja
 
+## Kelanjutan yang disetujui — rotasi demo lokal
+
+Pada 9 Desember 2026 pengguna menyetujui tindak lanjut sebelum TASK-010. Cakupan tambahan tetap mendukung CT-002/BR-017 dan NFR-003/009: ganti hanya kata sandi demo@nusacore.test dan nilai privat NUSACORE_DEMO_PASSWORD, putus sesi basis data akun itu serta token remember, tanpa perubahan APP_KEY, akun lain, token API, preferensi atau log lama. Catat satu audit kritis tanpa nilai kata sandi/hash. Operasi CLI dibatasi lingkungan local dan basis data nusacore; verifikasi kesesuaian kata sandi lama sebelum mutasi, simpan keadaan awal di memori untuk pemulihan kegagalan, lalu buktikan kata sandi lama ditolak/baru diterima dan sesi lama terputus. Bukti hanya memuat boolean/jumlah. Tidak mengulang tes/build UI yang sumbernya tidak berubah. Selesaikan dan laporkan tindak lanjut ini sebelum memulai VS-006. Rencana versi 1 di bawah adalah rekaman cakupan awal.
+
 Task ID: TASK-009
 Vertical Slice: VS-003
 Status: DISETUJUI MELALUI INSTRUKSI PENGGUNA

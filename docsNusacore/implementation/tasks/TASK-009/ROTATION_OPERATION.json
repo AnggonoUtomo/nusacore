@@ -1,0 +1,14 @@
+{
+    "hasil": "LULUS",
+    "akun": "demo@nusacore.test",
+    "kata_sandi_lama_ditolak_hash": true,
+    "kata_sandi_baru_sesuai_hash": true,
+    "remember_token_diganti": true,
+    "penggerak_sesi": "file",
+    "sesi_demo_sebelum": 7,
+    "sesi_demo_lama_tersisa": 0,
+    "konfigurasi_lain_tetap": true,
+    "audit_kritis_ditambahkan": true,
+    "log_lama_dipertahankan": true,
+    "nilai_rahasia_dicetak": false
+}

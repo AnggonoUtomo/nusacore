@@ -9,3 +9,5 @@
 - [Data sebelum](DATABASE_BEFORE.json), [sesudah](DATABASE_AFTER.json), [snapshot hash](WORKTREE_BEFORE.json). PRESERVED_WORK_VERIFICATION.json memastikan bukti TASK-008/dependensi/media tidak berubah; PRIVATE_VERIFICATION.json memeriksa nilai privat tidak berada dalam berkas Git/bukti; DOCUMENTATION_VERIFICATION.json memeriksa kontrak/tautan.
 
 - [Pemeriksaan tambahan portal](BROWSER_PORTAL.json): lima pemeriksaan lulus dengan tab berdraf, aturan CSS/kejadian DOM hidden-inert dan GET login ditahan 1.500 ms; tanpa evaluasi data pada konteks yang telah dibongkar.
+
+Tindak lanjut rotasi yang disetujui: ROTATION_OPERATION.json dan ROTATION_VERIFICATION.json membuktikan pemutusan tujuh sesi/remember serta HTTP kata sandi lama ditolak dan baru diterima. ROTATION_FAILURE.json merekam penolakan prasyarat sebelum mutasi karena sesi file. Helper satu kali rotate_local_demo.php dan verify_demo_rotation.py tidak mengeluarkan rahasia.

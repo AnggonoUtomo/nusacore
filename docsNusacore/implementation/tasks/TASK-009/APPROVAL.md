@@ -1,5 +1,13 @@
 # APPROVAL — Perbaikan Riwayat Logout dan Ikon
 
+## Persetujuan tindak lanjut lokal
+
+Pengguna pada 9 Desember 2026 memberi instruksi:
+
+> ok, tindak lanjuti dulu task 9. setelah selesai kamu bisa langsung kerjakan task 10
+
+Instruksi ini menjawab permintaan rotasi khusus akun demo lokal beserta pengakhiran sesi lama, lalu TASK-010. Cakupan rotasi yang diajukan di NEXT_TASK dan PLAN tambahan kini disetujui; larangan rotasi pada rekaman persetujuan awal di bawah tidak lagi berlaku untuk akun demo ini. APP_KEY, akun lain dan log lama tetap dipertahankan. Instruksi ini tidak mengizinkan commit/push hasil baru secara otomatis. TASK-010 dimulai setelah tindak lanjut ini selesai, dengan PLAN/APPROVAL tersendiri yang merekam instruksi sama.
+
 Decision: APPROVED
 Task ID: TASK-009
 Nama pemberi persetujuan: Pengguna dalam percakapan ini.
@@ -22,3 +30,11 @@ Pada 9 Desember 2026 pengguna memberi instruksi baru:
 > commit/push dulu bro, kemudian lanjut ke task berikutnya atau masih ada kerjaan yang belum selesai?
 
 Instruksi ini mengizinkan commit/push hasil TASK-008 dan TASK-009. Batasan pengiriman sebelumnya telah dicabut oleh instruksi ini; rotasi kredensial tetap memerlukan cakupan tersendiri. Status pengiriman terkini dicatat pada STATUS dan SESSION_HANDOFF. Laporan/bukti awal mempertahankan keadaan historis sebelum pengiriman.
+
+## Persetujuan pengiriman 10 Desember 2026
+
+Instruksi nyata pengguna sesudah laporan penyelesaian TASK-011:
+
+> commit/push dulu bro
+
+Pengguna mengizinkan commit dan push hasil tindak lanjut TASK-009 serta TASK-010/011 yang telah selesai ke origin/main. Persetujuan ini menggantikan batas pengiriman sebelumnya untuk hasil tersebut; tidak mengizinkan memulai TASK-012, mengulang rotasi/migrasi, mengubah data atau menghapus log. Bukti lulus yang masih berlaku dipertahankan; pemeriksaan pengiriman berfokus pada perubahan Git, kerahasiaan dan sinkronisasi remote.
