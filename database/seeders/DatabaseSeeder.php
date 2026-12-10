@@ -13,5 +13,6 @@ class DatabaseSeeder extends Seeder
         Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
         $this->call(IdentityPermissionSeeder::class);
         $this->call(TablePermissionSeeder::class);
+        $this->call(ActivityPermissionSeeder::class);
     }
 }

@@ -1,0 +1,27 @@
+{
+  "hasil": "LULUS",
+  "berkas_identik": 524,
+  "berkas_terlindung_identik": 333,
+  "perubahan_sesuai_cakupan": [
+    "app/Core/ApplicationShell/Application/Queries/UiAuthorization.php",
+    "app/Core/ApplicationShell/Http/ShellController.php",
+    "app/Modules/System/AuditLog/module.php",
+    "database/seeders/DatabaseSeeder.php",
+    "docsNusacore/CHANGELOG.md",
+    "docsNusacore/COMPATIBILITY_MATRIX.md",
+    "docsNusacore/INDEX.md",
+    "docsNusacore/README.md",
+    "docsNusacore/blueprint/INDEX.md",
+    "docsNusacore/implementation/NEXT_TASK.md",
+    "docsNusacore/implementation/SESSION_HANDOFF.md",
+    "docsNusacore/implementation/STATUS.md",
+    "docsNusacore/implementation/TASK_INDEX.md",
+    "docsNusacore/implementation/UI_AUTHORIZATION.md",
+    "docsNusacore/implementation/UI_COMPONENTS.md",
+    "resources/css/components.css",
+    "resources/js/Components/NusaUserGuide.tsx",
+    "resources/js/Components/WorkspaceTools.tsx",
+    "resources/js/Pages/Dashboard.tsx"
+  ],
+  "berkas_hilang": []
+}

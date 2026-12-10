@@ -3,6 +3,7 @@
 namespace App\Core\ApplicationShell\Http;
 
 use App\Core\ApplicationShell\Application\Actions\UpdateUiPreferences;
+use App\Modules\System\AuditLog\Application\Queries\OwnActivityTimeline;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -17,7 +18,8 @@ class ShellController
         Gate::authorize('identity.viewSelf');
         $canViewTokens = Gate::allows('viewAny', PersonalAccessToken::class);
 
-        return Inertia::render('Dashboard', ['summary' => ['active_tokens' => $canViewTokens ? $request->user()->tokens()->where(fn ($query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))->count() : null]]);
+        return Inertia::render('Dashboard', ['activity' => fn () => app(OwnActivityTimeline::class)->for($request->user()),
+            'summary' => ['active_tokens' => $canViewTokens ? $request->user()->tokens()->where(fn ($query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))->count() : null]]);
     }
 
     public function profile(Request $request): Response

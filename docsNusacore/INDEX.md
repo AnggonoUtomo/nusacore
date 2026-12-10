@@ -14,6 +14,7 @@ Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desemb
 | Autentikasi Fortify dan perluasan berikutnya | [AUTHENTICATION.md](implementation/AUTHENTICATION.md) |
 | Privasi riwayat, cache dan logout lintas tab | [SESSION_PRIVACY.md](implementation/SESSION_PRIVACY.md) |
 | Penggunaan komponen dasar dan formulir | [UI_COMPONENTS.md](implementation/UI_COMPONENTS.md) |
+| Panduan ruang kerja dan linimasa | [GUIDES_AND_ACTIVITY.md](implementation/GUIDES_AND_ACTIVITY.md) |
 | Otorisasi UI, palet dan pintasan | [UI_AUTHORIZATION.md](implementation/UI_AUTHORIZATION.md) |
 | Infrastruktur tabel, tampilan dan ekspor | [TABLES.md](implementation/TABLES.md) |
 | Kontrak media yang tersedia | [CORE_MEDIA.md](implementation/CORE_MEDIA.md) |

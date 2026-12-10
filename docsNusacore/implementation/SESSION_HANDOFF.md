@@ -2,7 +2,21 @@
 
 Tanggal: 10 Desember 2026 (Asia/Jakarta). Acuan [INDEX](../INDEX.md), [AGENTS](../AGENTS.md), [STATUS](STATUS.md), [laporan TASK-008](tasks/TASK-008/REPORT.md) dan [bukti](tasks/TASK-008/EVIDENCE.md).
 
-## Keadaan aktif — TASK-011 selesai
+## Keadaan aktif — TASK-012 selesai
+
+Pengguna mengizinkan TASK-012 secara langsung. PLAN/APPROVAL/check-plan tersedia dan VS-008 selesai lokal: baca [panduan pengembang](GUIDES_AND_ACTIVITY.md), [REPORT](tasks/TASK-012/REPORT.md) dan [EVIDENCE](tasks/TASK-012/EVIDENCE.md). Belum dikomit/dikirim, HEAD terakhir 3086be8; TASK-013/VS-009 belum dimulai/disetujui. Jangan meminta izin implementasi TASK-012 lagi atau mengulang seed/bukti lulus yang sumbernya tetap.
+
+AuditLog kini memiliki penyedia Gate, ActivityTimelinePolicy, OwnActivityTimeline dan ActivityPresentation. System.audit.view wajib; query tetap aktivitas yang melibatkan akun, bukan log organisasi. Jangan mengganti daftar izin dengan JSON raw/new_values/context/old_values. Dua aktor berbeda dan sesi hanya direpresentasikan jika tercatat; alur impersonasi VS-014 belum ada. UI Dashboard memadukan hasil server dengan izin auth terbaru agar respons parsial tidak mempertahankan baris setelah hak dicabut.
+
+ActivityPermissionSeeder memberi izin kode pada super-admin; ActivityDemoSeeder terpisah hanya local/testing, sudah dijalankan dua kali pada lokal dengan hash data terlindung tetap. Tidak ada audit palsu atau perubahan kata sandi/preferensi/baca notifikasi. Snapshot akhir sembilan migrasi/user 1/peran 2/izin 6/notifikasi 26, view/token/media/jobs/failed_jobs 0, audit 22/login 106; testing kosong dan light/default/tidak terlipat. Jangan memaksa data ke snapshot ini bila pengguna sudah mengubahnya.
+
+Support/WorkspaceGuides memakai kunci komponen Inertia, langkah sesuai izin dan aset public/guides berisi demo aman. NusaUserGuide memakai pintasan registri, pemicu mengambang/palet/? dan pemulihan gambar gagal. Jangan mengambil ilustrasi dari data produksi atau rahasia token. Gambar aplikasi tetap public karena dipakai UI; dokumentasi/bukti ada di docsNusacore.
+
+Bukti PHP baru lima/54 asersi dalam tiga pemanggilan; regresi UiAuthorization empat/32 dan seeder fondasi satu/2 karena sumber terkait berubah; Node tiga, TypeScript/build 1050/496 ms/Pint/SSR lulus. Browser pertama enam pemeriksaan linimasa lulus sebelum helper terlalu cepat membuka panduan setelah navigasi dokumen; penutup guide-panels menunggu load/hidrasi/pemicu dan lulus 22. Gagal capture awal hanya penanda nama akun pada body yang salah, diperbaiki melalui label menu akun; capture akhir lima pemeriksaan lulus. Simulasi props revokasi UI bukan perubahan hak DB. Jangan mengklaim perintah awal exit 0 atau mengulang seluruh suite untuk menutup sesi.
+
+SSR 13715 dimuat ulang hanya setelah pemilik diverifikasi; port 13714 tidak disentuh. Proses lokal bukan layanan OS/produksi otomatis. Semua sumber Fortify/token/API/tabel/privasi yang tidak terdampak dipertahankan; rujuk verifikasi pelestarian pada tugas ini.
+
+## Rekaman TASK-011 selesai
 
 Pengguna meminta “ok, lanjutkan proses berikutnya bro”, mengizinkan kandidat TASK-011/VS-007 yang telah disampaikan. PLAN/APPROVAL/check-plan tersedia; implementasi selesai lokal. Baca [otorisasi UI](UI_AUTHORIZATION.md), [REPORT](tasks/TASK-011/REPORT.md) dan [EVIDENCE](tasks/TASK-011/EVIDENCE.md). Tidak ada sisa implementasi TASK-009/010/011. Pengguna kemudian menginstruksikan “commit/push dulu bro”: commit 10c8ae5 (rotasi) dan e69c8e9 (tabel/otorisasi UI) berhasil dikirim ke origin/main pada 10 Desember 2026. Bukti pengujian dipertahankan dan data tidak diubah selama pengiriman. Kandidat TASK-012/VS-008 belum dimulai/disetujui.
 

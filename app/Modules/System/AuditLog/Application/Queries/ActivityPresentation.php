@@ -1,0 +1,53 @@
+<?php
+
+namespace App\Modules\System\AuditLog\Application\Queries;
+
+use Carbon\CarbonImmutable;
+
+class ActivityPresentation
+{
+    public const EVENTS = ['token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
+        'notifications.marked_read' => 'Notifikasi ditandai dibaca', 'tables.exported' => 'Tabel diekspor',
+        'identity.demo_password_rotated' => 'Kata sandi demo diperbarui'];
+
+    public function from(object $row, string $viewer): array
+    {
+        $values = json_decode($row->new_values ?? '{}', true);
+        $values = is_array($values) ? $values : [];
+        $changes = [];
+        if ($row->event === 'token.created') {
+            $labels = ['profile:read' => 'Membaca profil sendiri', 'tokens:read' => 'Melihat metadata token',
+                'tokens:create' => 'Menerbitkan token', 'tokens:revoke' => 'Mencabut token'];
+            $abilities = is_array($values['abilities'] ?? null) ? array_keys(array_intersect_key($labels, array_flip(array_filter($values['abilities'], 'is_string')))) : [];
+            if ($abilities) {
+                $changes[] = ['label' => 'Kemampuan', 'after' => implode(', ', array_map(fn ($key) => $labels[$key], $abilities))];
+            }
+            if (is_string($values['expires_at'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/D', $values['expires_at'])) {
+                try {
+                    $changes[] = ['label' => 'Berlaku hingga', 'after' => CarbonImmutable::parse($values['expires_at'])->setTimezone('Asia/Jakarta')->format('d/m/Y H:i').' WIB'];
+                } catch (\Throwable) {
+                    // Nilai historis tidak sah tidak boleh merusak atau membocorkan isi linimasa.
+                }
+            }
+        } elseif ($row->event === 'token.revoked') {
+            $changes[] = ['label' => 'Akses token', 'after' => 'Dicabut'];
+        } elseif ($row->event === 'notifications.marked_read' && ($values['read'] ?? null) === true) {
+            $changes[] = ['label' => 'Status baca', 'before' => 'Belum dibaca', 'after' => 'Sudah dibaca'];
+        } elseif ($row->event === 'tables.exported' && ($values['format'] ?? null) === 'csv') {
+            $changes[] = ['label' => 'Format', 'after' => 'CSV'];
+            if (is_int($values['row_count'] ?? null) && $values['row_count'] >= 0 && $values['row_count'] <= 10000) {
+                $changes[] = ['label' => 'Jumlah baris', 'after' => (string) $values['row_count']];
+            }
+        } elseif ($row->event === 'identity.demo_password_rotated') {
+            $changes[] = ['label' => 'Kredensial', 'after' => 'Diperbarui; nilai dirahasiakan'];
+        }
+
+        return ['id' => $row->id, 'title' => self::EVENTS[$row->event],
+            'occurred_at' => CarbonImmutable::parse($row->created_at, 'UTC')->utc()->toIso8601String(),
+            'source' => ['web' => 'Web', 'api' => 'API', 'console' => 'CLI', 'cli' => 'CLI'][$row->source] ?? 'Sistem',
+            'original_actor' => ['name' => $row->original_name ? mb_substr($row->original_name, 0, 120) : 'Aktor tidak tersedia', 'self' => $row->actor_id === $viewer],
+            'effective_actor' => ['name' => $row->effective_name ? mb_substr($row->effective_name, 0, 120) : 'Aktor tidak tersedia', 'self' => $row->effective_actor_id === $viewer],
+            'actors_differ' => $row->actor_id !== $row->effective_actor_id,
+            'impersonation' => $row->impersonation_session_id !== null, 'changes' => $changes];
+    }
+}

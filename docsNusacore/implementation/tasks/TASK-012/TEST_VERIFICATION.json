@@ -1,0 +1,46 @@
+{
+  "hasil": "LULUS",
+  "php_baru": {
+    "tes": 5,
+    "asersi": 54,
+    "rangkaian": [
+      {
+        "tes": 3,
+        "asersi": 40,
+        "ms": 889
+      },
+      {
+        "tes": 1,
+        "asersi": 6,
+        "ms": 625
+      },
+      {
+        "tes": 1,
+        "asersi": 8,
+        "ms": 461
+      }
+    ]
+  },
+  "regresi": {
+    "tes": 5,
+    "asersi": 34,
+    "ui_authorization_ms": 922,
+    "foundation_seed_ms": 617
+  },
+  "node": {
+    "tes": 3,
+    "ms": 541.9318
+  },
+  "typecheck": true,
+  "build": {
+    "client_ms": 1050,
+    "ssr_ms": 496
+  },
+  "pint": true,
+  "browser": {
+    "linimasa_awal_dipertahankan": 6,
+    "penutup_guide_panels": 22,
+    "pengambilan_ilustrasi": 5
+  },
+  "catatan": "Rangkuman stdout aktual; perintah browser awal tidak exit 0, enam hasil lulus dipertahankan dan penutup dilanjutkan terpisah."
+}

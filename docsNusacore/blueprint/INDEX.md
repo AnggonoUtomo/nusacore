@@ -23,3 +23,5 @@ Catatan pelaksanaan CT-001/002: revisi TASK-007 memakai Fortify sebagai pelaksan
 VS-006 selesai untuk pengembangan lokal melalui TASK-010: infrastruktur tabel bersama dengan konsumen notifikasi, CT-017/020 dan pola hasil massal CT-019. CRUD pengguna/tindakan pengguna khusus tetap VS-009. Baca [panduan tabel](../implementation/TABLES.md) dan [laporan](../implementation/tasks/TASK-010/REPORT.md).
 
 Pelaksanaan VS-007 tersedia melalui TASK-011: [otorisasi UI dan registri perintah](../implementation/UI_AUTHORIZATION.md). Penjaga tampilan mengikuti Gate server dan izin terbaru pada respons parsial; tidak memperluas matriks API atau registri modul/fitur penuh.
+
+Pelaksanaan VS-008 tersedia melalui TASK-012: [panduan bergambar dan linimasa aktivitas akun](../implementation/GUIDES_AND_ACTIVITY.md). Pembacaan audit dibatasi izin system.audit.view dan keterlibatan akun; API/ruang kerja audit penuh serta impersonasi aktif belum diperluas.

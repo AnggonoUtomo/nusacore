@@ -1,0 +1,517 @@
+{
+  "hasil": "LULUS",
+  "checks": [
+    {
+      "pemeriksaan": "Panduan konteks /dashboard",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape panduan memulihkan fokus /dashboard",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panduan konteks /account/profile",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape panduan memulihkan fokus /account/profile",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panduan konteks /account/notifications",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape panduan memulihkan fokus /account/notifications",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panduan konteks /account/tokens",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panduan token memakai pintasan N dari registri",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Escape panduan memulihkan fokus /account/tokens",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Gambar gagal memiliki pengganti dan langkah tetap tersedia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Gambar dapat dimuat ulang",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Respons parsial mencabut tampilan aktivitas lama",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Langkah panduan ikut mengikuti izin terbaru",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: linimasa-dark.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: panduan-dark.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: linimasa-light.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: panduan-light.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Panduan 320 piksel tidak meluapkan halaman",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: panduan-320.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Linimasa 320 piksel tetap di dalam halaman",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Logout menutup linimasa dan portal panduan",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak ada galat JS/CSP/hidrasi atau server 500",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-rSlGbvJV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-BzLsH-NH.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-CjB2GtNs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-BneXsKOQ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Dashboard-CjB2GtNs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-BneXsKOQ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/guides/beranda.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/account/profile",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Profile-CHd8Pc0M.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/guides/profil.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/account/notifications",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-BneXsKOQ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Notifications-dAQLitTk.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-ZvFWFPFS.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-BzLsH-NH.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/guides/notifikasi.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-BzLsH-NH.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-ZvFWFPFS.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-Cr1JS8dN.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/guides/token.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/account/profile",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/Profile-CHd8Pc0M.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/guides/profil.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/refresh-cw-BneXsKOQ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Dashboard-CjB2GtNs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/guides/beranda.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-BneXsKOQ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Dashboard-CjB2GtNs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/guides/beranda.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-BneXsKOQ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Dashboard-CjB2GtNs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/guides/beranda.png",
+      "status": 200,
+      "type": "Image"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/NusaFormField-BzLsH-NH.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-rSlGbvJV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    }
+  ],
+  "catatan": "Pencabutan izin UI melalui simulasi props respons; hak DB lokal tidak dicabut."
+}

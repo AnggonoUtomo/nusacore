@@ -1,0 +1,8 @@
+{
+  "ssr_port": 13715,
+  "pekerja_ekspor_aktif_dan_pemilik_diverifikasi": true,
+  "layanan_produksi_otomatis": false,
+  "ssr_pemilik_diverifikasi": true,
+  "hasil": "LULUS",
+  "catatan": "SSR dimuat ulang setelah build; pekerja ekspor sehat tidak dimulai ulang. Port proyek lain dan log dipertahankan."
+}

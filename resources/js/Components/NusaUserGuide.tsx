@@ -1,25 +1,34 @@
-import { BookOpen, Keyboard, X } from 'lucide-react';
+import { BookOpen, ImageOff, Keyboard, X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { workspaceGuide } from '../Support/WorkspaceGuides';
+import { shortcutLabel, type WorkspaceCommand } from '../Support/WorkspaceCommands';
+import NusaEmptyState from './NusaEmptyState';
 
-const guides: Record<string, { intro: string; steps: string[]; example: string }> = {
-    Beranda: { intro: 'Kenali ringkasan akun dan buka halaman yang Anda perlukan.', steps: ['Kartu ringkasan menampilkan status akun, token yang diizinkan, dan notifikasi belum dibaca.', 'Pilih halaman melalui bilah samping atau cari melalui palet perintah.', 'Gunakan tombol tema atau menu warna aksen di bilah atas. Pilihan tersimpan pada akun Anda.'], example: 'Untuk membaca pembaruan, pilih Notifikasi pada bilah samping atau ketik “notifikasi” di palet perintah.' },
-    'Profil saya': { intro: 'Periksa identitas dan informasi akun Anda.', steps: ['Periksa nama, alamat surel, status, dan peran akun.', 'Avatar menampilkan inisial nama ketika belum tersedia foto.', 'Jika identitas perlu diperbarui, hubungi administrator organisasi. Halaman ini hanya menampilkan informasi.'], example: 'Nama Raka Pratama ditampilkan dengan inisial RP. Peran menjelaskan akses yang diberikan pada akun.' },
-    Notifikasi: { intro: 'Baca pembaruan yang ditujukan kepada akun Anda.', steps: ['Tanda pada ikon lonceng menunjukkan adanya notifikasi belum dibaca.', 'Pilih Tandai dibaca pada pesan atau tandai semua ketika selesai membaca.', 'Gunakan navigasi halaman untuk melihat pesan lain. Pesan milik akun lain tidak ditampilkan.'], example: 'Sesudah pemberitahuan dibaca, jumlah notifikasi baru pada bilah atas dan beranda ikut diperbarui.' },
-    'Token API': { intro: 'Kelola akses aplikasi eksternal yang menggunakan akun Anda.', steps: ['Isi nama yang menjelaskan penggunaan token, pilih kemampuan dan masa berlaku yang dibutuhkan.', 'Salin rahasia token saat pertama kali ditampilkan dan simpan di tempat aman; rahasia tidak ditampilkan kembali.', 'Cabut token yang tidak digunakan. Periksa nama token sebelum menyetujui pencabutan.'], example: 'Gunakan nama “Laporan bulanan” untuk integrasi pembacaan identitas. Pilih kemampuan minimum dan masa berlaku sesuai kebutuhan.' },
-};
+function GuideImage({ image, alt, caption }: { image: string; alt: string; caption: string }) {
+    const [failed, setFailed] = useState(false);
+    return <figure className="guide-screenshot">{failed ? <div className="guide-image-error" role="status"><ImageOff size={24} aria-hidden="true" /><p>Ilustrasi belum dapat dimuat. Langkah penggunaan tetap tersedia.</p><button type="button" className="text-button" onClick={() => setFailed(false)}>Coba muat gambar</button></div> : <img src={`/guides/${image}`} alt={alt} width="1100" height="520" loading="lazy" onError={() => setFailed(true)} />}<figcaption>{caption} Ilustrasi memakai akun demo; tampilan Anda menyesuaikan hak akses.</figcaption></figure>;
+}
 
-export default function NusaUserGuide({ title, open, onOpenChange }: { title: string; open: boolean; onOpenChange: (open: boolean) => void }) {
-    const guide = guides[title] ?? guides.Beranda;
+export default function NusaUserGuide({ title, component, permissions, commands, open, onOpenChange }: {
+    title: string; component: string; permissions: readonly string[]; commands: WorkspaceCommand[]; open: boolean; onOpenChange: (open: boolean) => void;
+}) {
+    const guide = workspaceGuide(component, permissions);
     const [mounted, setMounted] = useState(false);
     useEffect(() => setMounted(true), []);
+    const shortcuts = [{ keys: 'Ctrl K', label: 'Buka palet perintah' }, ...commands.filter(command => command.shortcut).map(command => ({ keys: shortcutLabel(command.shortcut!), label: command.label })),
+        ...(!commands.some(command => command.shortcut === '/') ? [{ keys: '/', label: 'Cari halaman atau perintah' }] : []), { keys: 'Esc', label: 'Tutup panel atau menu' }];
     return <Dialog.Root open={open} onOpenChange={onOpenChange}>{mounted && createPortal(<Dialog.Trigger asChild><button className="user-guide-trigger" aria-label={`Buka panduan ${title}`}><span aria-hidden="true">?</span></button></Dialog.Trigger>, document.body)}
         <Dialog.Portal><Dialog.Overlay className="workspace-dialog-overlay" /><Dialog.Content className="user-guide-panel">
-            <header className="guide-heading"><span className="guide-symbol"><BookOpen size={22} /></span><div><p>PANDUAN RUANG KERJA</p><Dialog.Title>{title}</Dialog.Title></div><Dialog.Close asChild><button className="icon-button" aria-label="Tutup panduan"><X size={20} /></button></Dialog.Close></header>
-            <div className="guide-body"><Dialog.Description>{guide.intro}</Dialog.Description><figure><img src="/guides/tampilan.png" alt="Sebelas pilihan aksen pada menu tampilan NusaCore." width="260" height="644" loading="lazy" /><figcaption>Pilih warna aksen melalui menu tampilan di bilah atas.</figcaption></figure>
-                <h3>Langkah penggunaan</h3><ol>{guide.steps.map(step => <li key={step}>{step}</li>)}</ol><aside className="guide-example"><strong>Contoh penggunaan</strong><p>{guide.example}</p></aside>
-                <h3><Keyboard size={17} />Pintasan papan ketik</h3><dl className="guide-shortcuts"><div><dt><kbd>Ctrl K</kbd></dt><dd>Buka palet perintah</dd></div><div><dt><kbd>/</kbd></dt><dd>Cari halaman atau perintah</dd></div><div><dt><kbd>?</kbd></dt><dd>Buka panduan halaman ini</dd></div><div><dt><kbd>Esc</kbd></dt><dd>Tutup panel atau menu</dd></div></dl><p className="guide-footnote">Pintasan pencarian dan panduan tidak dijalankan saat Anda sedang mengetik pada kolom masukan.</p>
+            <header className="guide-heading"><span className="guide-symbol"><BookOpen size={22} /></span><div><p>PANDUAN RUANG KERJA</p><Dialog.Title>{guide?.title ?? title}</Dialog.Title></div><Dialog.Close asChild><button className="icon-button" aria-label="Tutup panduan"><X size={20} /></button></Dialog.Close></header>
+            <div className="guide-body"><Dialog.Description>{guide?.intro ?? 'Panduan untuk halaman ini belum tersedia bagi akun Anda.'}</Dialog.Description>
+                {guide ? <><GuideImage key={guide.image} image={guide.image} alt={guide.alt} caption={guide.caption} />
+                    <h3>Langkah penggunaan</h3><ol className="guide-steps">{guide.steps.map(step => <li key={step.title}><strong>{step.title}</strong><p>{step.body}</p></li>)}</ol>
+                    <aside className="guide-example"><strong>Contoh penggunaan</strong><p>{guide.example}</p></aside>{guide.note && <p className="guide-note">{guide.note}</p>}
+                </> : <NusaEmptyState variant="forbidden" title="Panduan belum tersedia" description="Buka halaman yang dapat Anda akses melalui bilah samping atau palet perintah." />}
+                <h3><Keyboard size={17} aria-hidden="true" />Pintasan papan ketik</h3><dl className="guide-shortcuts">{shortcuts.map(shortcut => <div key={shortcut.keys}><dt><kbd>{shortcut.keys}</kbd></dt><dd>{shortcut.label}</dd></div>)}</dl>
+                <p className="guide-footnote">Pintasan dijalankan di luar kolom masukan/editor dan dialog/menu. G → D ditekan berurutan dalam 900 ms. Ctrl+N dan Ctrl+E tetap milik peramban.</p>
             </div>
         </Dialog.Content></Dialog.Portal>
     </Dialog.Root>;

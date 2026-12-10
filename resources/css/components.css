@@ -95,6 +95,38 @@ html[data-private-page=hidden] body { display: none !important; }
 .workspace-icon[data-kind=bell] { --workspace-ink: var(--workspace-bell-ink); --workspace-soft: var(--workspace-bell-soft); }
 .workspace-icon[data-kind=search] { --workspace-ink: var(--workspace-bell-ink); --workspace-soft: var(--workspace-bell-soft); }
 .command-option > kbd { flex-shrink: 0; padding: 2px 6px; border: 1px solid var(--app-border); border-radius: 5px; color: var(--app-muted); background: var(--app-card); font: inherit; font-size: 10px; white-space: nowrap; }
+.activity-timeline { margin-top: 24px; padding: 24px; }
+.activity-heading, .activity-event-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.activity-heading h2 { display: flex; align-items: center; gap: 9px; font-size: 16px; margin: 0; }
+.activity-heading h2 svg { color: var(--app-accent); }
+.activity-heading p, .activity-footnote { color: var(--app-muted); font-size: 12px; line-height: 1.7; margin: 6px 0 0; }
+.activity-list { list-style: none; padding: 0; margin: 22px 0 0; }
+.activity-list > li { position: relative; padding: 0 0 25px 25px; border-left: 1px solid var(--app-border); margin-left: 5px; }
+.activity-list > li:last-child { border-color: transparent; padding-bottom: 0; }
+.activity-dot { position: absolute; left: -5px; top: 5px; width: 9px; height: 9px; background: var(--app-accent); border-radius: 50%; box-shadow: 0 0 0 4px var(--app-card); }
+.activity-event-heading h3 { margin: 0; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.activity-list time { display: block; color: var(--app-muted); font-size: 11px; margin-top: 3px; }
+.activity-actors { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 20px; margin: 12px 0; max-width: 600px; }
+.activity-actors dt, .activity-changes dt { color: var(--app-muted); font-size: 10px; }
+.activity-actors dd, .activity-changes dd { margin: 3px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+.activity-actors dd > span { color: var(--app-muted); }
+.activity-changes summary { width: fit-content; color: var(--app-accent); font-size: 11px; cursor: pointer; padding-block: 5px; }
+.activity-changes summary:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 3px; border-radius: 3px; }
+.activity-changes dl { display: grid; gap: 12px; padding: 12px; margin: 5px 0 0; background: var(--app-hover); border: 1px solid var(--app-border); border-radius: 8px; }
+.activity-context { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; color: var(--app-muted); font-size: 11px; }
+.activity-load-status { font-size: 12px; color: var(--app-muted); }
+.activity-load-status:not(:empty) { padding-top: 15px; }
+.activity-error { margin-top: 16px; padding: 12px; border: 1px solid var(--app-border); border-radius: 8px; font-size: 12px; }
+.activity-error p { margin: 0 0 6px; }
+.guide-screenshot { margin: 24px 0; }
+.guide-screenshot img { width: 100%; height: auto; max-height: none; object-fit: contain; background: var(--app-hover); border: 1px solid var(--app-border); border-radius: 9px; }
+.guide-screenshot figcaption { font-size: 11px; line-height: 1.7; color: var(--app-muted); margin-top: 9px; }
+.guide-image-error { display: grid; justify-items: start; gap: 10px; padding: 20px; background: var(--app-hover); border-radius: 9px; color: var(--app-muted); font-size: 12px; }
+.guide-image-error p { margin: 0; }
+.guide-steps li > strong { color: var(--app-text); }
+.guide-steps li > p { margin: 5px 0 0; }
+.guide-note { padding: 14px; border-left: 3px solid var(--app-accent); background: var(--app-accent-soft); font-size: 12px; line-height: 1.8; border-radius: 5px; }
+@media (max-width: 480px) { .activity-timeline { padding: 18px; } .activity-list > li { padding-left: 19px; } .activity-actors { grid-template-columns: 1fr; gap: 8px; } }
 .workspace-icon[data-kind=key] { --workspace-ink: var(--workspace-key-ink); --workspace-soft: var(--workspace-key-soft); }
 .workspace-icon[data-kind=shield] { --workspace-ink: var(--workspace-shield-ink); --workspace-soft: var(--workspace-shield-soft); }
 .workspace-icon[data-kind=guide] { --workspace-ink: var(--workspace-guide-ink); --workspace-soft: var(--workspace-guide-soft); }

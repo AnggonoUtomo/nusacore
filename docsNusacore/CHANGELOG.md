@@ -1,5 +1,13 @@
 # Riwayat Perubahan
 
+## TASK-012 — Panduan/Linimasa, 10 Desember 2026, selesai lokal
+
+- Empat panduan memakai gambar demo nyata, langkah/contoh sesuai izin dan pintasan dari registri. Gambar gagal dapat dicoba ulang; fokus/papan ketik/terang/gelap/320 piksel diperiksa.
+- Dasbor menampilkan sepuluh aktivitas terbaru yang melibatkan akun, dengan izin system.audit.view, kedua aktor, waktu WIB dan perubahan aman. Muat ulang parsial menangani memuat/jaringan gagal/coba lagi tanpa kehilangan data terakhir.
+- Izin kode/pengisi super-admin dan pengisi demo khusus lokal idempoten; tidak ada audit palsu, migrasi, dependensi atau API baru. Kata sandi/log/notifikasi lama dipertahankan.
+- [Laporan dan bukti](implementation/tasks/TASK-012/REPORT.md) memisahkan uji server dari simulasi props browser dan dua aktor testing. Belum dikomit/dikirim; kandidat berikutnya TASK-013/VS-009.
+
+
 ## Pengiriman 10 Desember 2026
 
 - Tindak lanjut rotasi demo TASK-009 dikomit melalui 10c8ae5; tabel notifikasi dan otorisasi UI TASK-010/011 melalui e69c8e9. Keduanya berhasil dikirim ke origin/main sesuai instruksi pengguna.

@@ -13,6 +13,7 @@
 | TASK-009 — Keamanan Riwayat dan Ikon Ruang Kerja | Revisi VS-003 | SELESAI, 3aff3e0; tindak lanjut rotasi dikirim 10c8ae5 | [Instruksi revisi/pengiriman](tasks/TASK-009/APPROVAL.md) | [Laporan](tasks/TASK-009/REPORT.md), [bukti](tasks/TASK-009/EVIDENCE.md) |
 | TASK-010 — Infrastruktur Tabel | VS-006 | SELESAI, dikirim e69c8e9 | [Instruksi kelanjutan](tasks/TASK-010/APPROVAL.md) | [Laporan](tasks/TASK-010/REPORT.md), [bukti](tasks/TASK-010/EVIDENCE.md) |
 | TASK-011 — Otorisasi UI | VS-007 | SELESAI, dikirim e69c8e9 | [Instruksi kelanjutan](tasks/TASK-011/APPROVAL.md) | [Laporan](tasks/TASK-011/REPORT.md), [bukti](tasks/TASK-011/EVIDENCE.md) |
-| TASK-012 — Panduan/Linimasa (kandidat) | VS-008 | BELUM DIMULAI/DISETUJUI | BELUM ADA | BELUM ADA |
+| TASK-012 — Panduan/Linimasa | VS-008 | SELESAI LOKAL, belum dikomit/dikirim | [Instruksi TASK-012](tasks/TASK-012/APPROVAL.md) | [Laporan](tasks/TASK-012/REPORT.md), [bukti](tasks/TASK-012/EVIDENCE.md) |
+| TASK-013 — Manajemen Pengguna (kandidat) | VS-009 | BELUM DIMULAI/DISETUJUI | BELUM ADA | BELUM ADA |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

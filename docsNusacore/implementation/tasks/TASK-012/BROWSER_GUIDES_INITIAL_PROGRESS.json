@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "pemeriksaan": "Dasbor memakai SSR dan menampilkan kejadian audit nyata",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Linimasa menyebut aktor asli/efektif dan waktu WIB",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Rincian perubahan dapat dibuka tanpa data rahasia",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Muat ulang memperlihatkan status memuat dan mempertahankan aktivitas",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Koneksi gagal mempertahankan data dan menyediakan coba lagi",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Coba lagi memulihkan linimasa",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-CRFE-uuC.css",
+      "status": 200,
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-CKFfJ3He.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-BzLsH-NH.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-rSlGbvJV.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/refresh-cw-BneXsKOQ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Dashboard-CjB2GtNs.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-DX4s0nqJ.js",
+      "status": 200,
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "type": "XHR"
+    }
+  ]
+}

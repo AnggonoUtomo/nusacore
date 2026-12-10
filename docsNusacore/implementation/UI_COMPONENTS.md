@@ -42,3 +42,7 @@ NusaDataTable<T> (NC-UI-001), NusaFilterToolbar (NC-UI-013) dan NusaPagination (
 ## Otorisasi dan perintah — VS-007
 
 NusaPermissionGuard (NC-UI-006) dan NusaCommandPalette (NC-UI-007) memakai izin efektif terbaru dan registri konteks bersama. NusaPageHeader mengambil petunjuk dari registri, termasuk N pada token dan / pada notifikasi. Lihat [panduan otorisasi UI](UI_AUTHORIZATION.md) untuk aturan permission/anyOf/allOf, pendaftaran perintah, penanganan fokus dan batas pintasan. Tidak menambah komponen ke-16 atau menyelesaikan panduan/linimasa VS-008.
+
+## Panduan dan linimasa — VS-008
+
+NusaUserGuide (NC-UI-008) menyediakan gambar nyata demo, langkah/contoh sesuai konteks/izin, pemulihan gambar gagal dan pintasan dari registri bersama. NusaActivityTimeline (NC-UI-009) dipakai dasbor dengan kejadian audit nyata milik akun/izin audit, kedua aktor, waktu WIB dan perubahan yang disaring. Keadaan kosong/tanpa akses/memuat/gagal tetap tersedia. Lihat [panduan pengembang](GUIDES_AND_ACTIVITY.md). Impersonasi aktif dan ruang kerja log audit penuh tetap VS masing-masing.

@@ -4,7 +4,7 @@ TASK-011 menyelesaikan VS-007, NC-UI-006/007 dan petunjuk NC-UI-004. [Kontrak be
 
 ## Izin efektif dan penjaga tampilan
 
-`UiAuthorization` mengirim `auth.permissions`: kunci izin yang terdaftar dalam manifest Identity aktif dan TableRegistry, lalu diizinkan Gate untuk aktor aktif/tidak terhapus. Daftar tidak memuat model izin, penugasan pengguna lain, atau nama peran sebagai dasar keputusan UI. Registri modul penuh tetap VS-015; registri penanda fitur tetap VS-011. Jangan menambahkan sakelar di browser untuk mengaktifkan modul/fitur yang ditolak server.
+`UiAuthorization` mengirim `auth.permissions`: kunci izin yang terdaftar dalam manifest Identity/AuditLog aktif dan TableRegistry, lalu diizinkan Gate untuk aktor aktif/tidak terhapus. Daftar tidak memuat model izin, penugasan pengguna lain, atau nama peran sebagai dasar keputusan UI. Registri modul penuh tetap VS-015; registri penanda fitur tetap VS-011. Jangan menambahkan sakelar di browser untuk mengaktifkan modul/fitur yang ditolak server.
 
 `HandleInertiaRequests` memakai `Inertia::always` untuk auth, sehingga respons parsial tabel/preferensi juga membawa izin terbaru. Penjaga menu/palet/tindakan membaca props itu pada setiap render. Perubahan izin terlihat pada respons berikutnya; tidak ada pemantauan perubahan saat halaman sepenuhnya diam. Navigasi token tetap diperiksa Gate pada server dan `permission` pada browser, termasuk ketika daftar navigasi lama dipertahankan oleh pemuatan parsial.
 
@@ -54,7 +54,7 @@ Contoh tersebut bukan modul atau izin baru yang diaktifkan. Setiap modul nyata h
 
 Urutan dibatalkan saat fokus/konteks/izin berubah, jendela kehilangan fokus, tombol tidak cocok, komposisi atau pengulangan tombol. Pintasan tidak berjalan di input/textarea/select/editor, combobox, menu, drawer dan dialog. Penangan membaca daftar perintah terbaru agar izin yang dicabut tidak tertinggal dalam fungsi lama.
 
-Palet menyediakan combobox/listbox, ikon berwarna yang sama dengan ruang kerja, pencarian nama/kelompok, ArrowUp/Down, Enter, Escape, keadaan tanpa hasil, dan petunjuk pintasan. Pilihan aktif digulir ke area terlihat. Escape memulihkan fokus ke pemicu; eksekusi perintah tidak merebut fokus tujuan. Formulir/panduan tetap memakai dialog dan perlindungan draf yang sudah ada. Panduan bergambar dan linimasa lengkap tetap VS-008.
+Palet menyediakan combobox/listbox, ikon berwarna yang sama dengan ruang kerja, pencarian nama/kelompok, ArrowUp/Down, Enter, Escape, keadaan tanpa hasil, dan petunjuk pintasan. Pilihan aktif digulir ke area terlihat. Escape memulihkan fokus ke pemicu; eksekusi perintah tidak merebut fokus tujuan. Formulir/panduan tetap memakai dialog dan perlindungan draf yang sudah ada. Panduan bergambar dan linimasa aktivitas akun tersedia melalui VS-008; lihat [panduan dan aktivitas](GUIDES_AND_ACTIVITY.md).
 
 ## Bukti dan batas
 

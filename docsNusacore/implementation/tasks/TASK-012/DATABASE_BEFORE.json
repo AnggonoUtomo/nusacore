@@ -1,0 +1,44 @@
+{
+    "nusacore": {
+        "migrations": 9,
+        "users": 1,
+        "roles": 2,
+        "permissions": 5,
+        "user_preferences": 1,
+        "notifications": 26,
+        "saved_table_views": 0,
+        "audit_logs": 22,
+        "login_logs": 100,
+        "personal_access_tokens": 0,
+        "media": 0,
+        "jobs": 0,
+        "failed_jobs": 0,
+        "unread_notifications": 0,
+        "preferences": [
+            {
+                "theme": "light",
+                "accent": "default",
+                "sidebar_collapsed": false
+            }
+        ],
+        "browser_fixtures_remaining": 0
+    },
+    "nusacore_testing": {
+        "migrations": 9,
+        "users": 0,
+        "roles": 0,
+        "permissions": 0,
+        "user_preferences": 0,
+        "notifications": 0,
+        "saved_table_views": 0,
+        "audit_logs": 0,
+        "login_logs": 0,
+        "personal_access_tokens": 0,
+        "media": 0,
+        "jobs": 0,
+        "failed_jobs": 0,
+        "unread_notifications": 0,
+        "preferences": [],
+        "browser_fixtures_remaining": 0
+    }
+}

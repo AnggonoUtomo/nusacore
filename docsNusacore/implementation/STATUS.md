@@ -2,7 +2,15 @@
 
 Diperbarui: 10 Desember 2026 (Asia/Jakarta).
 
-## Keadaan terbaru — TASK-011 selesai
+## Keadaan terbaru — TASK-012 selesai
+
+- TASK-012/VS-008 disetujui melalui instruksi “ok, lanjutkan ke task 12 bro” dan selesai lokal. Panduan empat halaman memakai gambar nyata demo, langkah/contoh sesuai izin, pemulihan gambar gagal serta pintasan dari registri bersama.
+- NusaActivityTimeline pada dasbor membaca kejadian audit nyata yang melibatkan akun masuk, memerlukan system.audit.view dan hanya mengirim sepuluh kejadian/atribut yang terdaftar. Dua aktor, waktu WIB, sumber, perubahan aman serta konteks sesi ditampilkan bila tercatat; tanpa membuat sesi/kejadian impersonasi palsu.
+- Lima tes PHP baru/54 asersi, lima regresi/34 asersi, tiga Node, TypeScript/build/Pint/SSR lulus. Browser enam pemeriksaan linimasa awal dipertahankan ditambah 22 penutup panduan/izin/gagal/tema/320 piksel; kegagalan helper dicatat jujur. [Panduan](GUIDES_AND_ACTIVITY.md), [laporan](tasks/TASK-012/REPORT.md).
+- Pengisi izin dan demo khusus local/testing idempoten, tanpa perubahan data terlindung selama pengisian. Snapshot: sembilan migrasi/user 1/peran 2/izin 6/notifikasi 26, view/token/media/jobs/failed_jobs 0, audit 22/login 106; testing kosong, light/default/tidak terlipat. Tidak ada migrasi/dependensi/API/rotasi/penghapusan log.
+- Belum dikomit/dikirim; HEAD/origin terakhir 3086be8. Kandidat TASK-013/VS-009 Manajemen Pengguna belum dimulai/disetujui. Rekaman sebelumnya di bawah bersifat historis.
+
+## Rekaman TASK-011 selesai
 
 - TASK-011/VS-007 disetujui melalui instruksi kelanjutan pengguna 10 Desember 2026 dan selesai lokal. NusaPermissionGuard mendukung permission/anyOf/allOf; auth selalu disegarkan pada respons parsial. Menu, palet, token dan tindakan tabel mengikuti izin efektif Gate terkini. Policy server tetap memeriksa akses langsung.
 - Registri menyatukan perintah berikon, izin/konteks dan petunjuk kepala halaman. Ctrl+K, /, ?, N pada token berizin dan G→D tersedia; E/G→U menunggu tindakan nyata pada VS terkait. Peramban, masukan/editor, komposisi, dialog/menu dan urutan kedaluwarsa dilindungi.
