@@ -31,3 +31,5 @@ Migrasi baru hanya `2026_12_10_000009_create_global_settings.php`. DatabaseSeede
 Untuk migrasi pengujian, tetapkan **DB_DATABASE=nusacore_testing, DB_URL kosong dan APP_ENV=testing** secara tegas pada proses perintah. --env=testing saja bukan jaminan pemilihan database. Jangan menjalankan down/fresh pada database lokal berisi data. Pemulihan runtime memerlukan ekspor nilai baru dan persetujuan sesuai dampak; jangan menghapus log, kredensial, preferensi atau media lama.
 
 API masih sembilan operasi/delapan kemampuan sesuai A04. GET /api/v1/settings belum diterapkan. Usulan khusus hanya settings:read dengan izin baca server dan batas sembilan; menunggu jawaban nyata pengguna sebelum amendemen/implementasi. Tidak ada API mutasi pengaturan atau perluasan peran/izin.
+
+Rekaman pengiriman terbaru: TASK-016 dikomit/dikirim **4a260af** ke origin/main sesuai instruksi pengguna. Keputusan A07 sudah menetapkan seluruh API ditunda sampai base Web selesai, mengesampingkan pernyataan “menunggu jawaban API” pada rekaman sebelumnya. Langkah aktif berikutnya adalah Web TASK-017 / VS-012 Log Masuk.
