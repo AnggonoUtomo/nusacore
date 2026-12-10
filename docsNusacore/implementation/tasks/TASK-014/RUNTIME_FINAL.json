@@ -1,0 +1,8 @@
+{
+  "ssr_command": "\"C:\\Program Files\\nodejs\\\\node.EXE\"  C:\\laragon\\www\\nusacore\\bootstrap/ssr/app.js",
+  "verified_at": "2026-12-10T20:29:40.3884243+07:00",
+  "export_worker_restarted": false,
+  "ssr_port": 13715,
+  "other_app_port_13714_untouched": true,
+  "ssr_pid": 12148
+}

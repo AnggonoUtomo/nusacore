@@ -1,0 +1,8 @@
+
+ INFO Seeding database.
+
+ Database\Seeders\AccessControlDemoSeeder .. RUNNING
+ Database\Seeders\AccessControlPermissionSeeder .. RUNNING
+ Database\Seeders\AccessControlPermissionSeeder .. 229 ms DONE
+
+ Database\Seeders\AccessControlDemoSeeder .. 296 ms DONE

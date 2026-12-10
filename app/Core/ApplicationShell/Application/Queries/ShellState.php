@@ -21,9 +21,16 @@ class ShellState
             if (Gate::forUser($user)->allows('viewAny', User::class)) {
                 $navigation[] = ['route' => 'users.index', 'label' => 'Pengguna', 'icon' => 'users', 'group' => 'Sistem', 'permission' => 'system.users.view'];
             }
+            if (Gate::forUser($user)->allows('system.roles.view')) {
+                $navigation[] = ['route' => 'roles.index', 'label' => 'Peran dan izin', 'icon' => 'shield', 'group' => 'Sistem', 'permission' => 'system.roles.view'];
+            }
+            if (Gate::forUser($user)->allows('system.permissions.view')) {
+                $navigation[] = ['route' => 'permissions.index', 'label' => 'Izin', 'icon' => 'key', 'group' => 'Sistem', 'permission' => 'system.permissions.view'];
+            }
             if (Gate::forUser($user)->allows('viewAny', PersonalAccessToken::class)) {
                 $navigation[] = ['route' => 'tokens.index', 'label' => 'Token API', 'icon' => 'key', 'group' => 'Akun', 'permission' => 'system.tokens.view'];
             }
+            $navigation[] = ['route' => 'access.self', 'label' => 'Akses saya', 'icon' => 'shield', 'group' => 'Akun'];
         }
 
         return ['preferences' => $preferences?->toArray() ?? UiPreferences::DEFAULTS,

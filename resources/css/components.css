@@ -258,3 +258,82 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 .image-upload-field .text-button { display: inline-flex; align-items: center; gap: .4rem; }
 .nusa-form-dialog .field-description { font-size: .75rem; line-height: 1.6; color: var(--app-muted); }
 @media (min-width: 481px) { .image-crop-preview { grid-template-columns: minmax(0, 20rem) 7rem; justify-content: center; } }
+
+/* Pengendalian akses: matriks mengikuti token warna dan popup bersama. */
+.access-stat-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-4,1rem); margin-bottom:1.5rem; }
+.role-table-name { display:flex; align-items:center; gap:.6rem; flex-wrap:wrap; font-weight:600; }
+.permission-matrix,.assignment-options { display:grid; gap:1rem; min-width:0; }
+.permission-search { display:grid; gap:.4rem; font-weight:600; }
+.permission-group { border:1px solid var(--app-border); border-radius:.8rem; padding:.8rem; min-width:0; }
+.permission-group legend { padding:0 .35rem; font-weight:650; }
+.permission-group > .text-button { display:inline-flex; margin:0 0 .6rem; }
+.permission-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.permission-choice { display:flex; gap:.65rem; align-items:flex-start; min-width:0; padding:.5rem; border-radius:.5rem; cursor:pointer; }
+.permission-choice:has(input:checked) { background:var(--app-accent-soft); }
+.permission-choice input { flex:0 0 auto; width:1rem; height:1rem; min-height:0; margin-top:.2rem; accent-color:var(--app-accent); }
+.permission-choice span { display:grid; gap:.25rem; min-width:0; }
+.permission-choice code,.permission-key,.effective-permissions code { font-size:.75rem; overflow-wrap:anywhere; color:var(--app-muted); }
+.permission-choice small { color:var(--app-muted); font-size:.75rem; }
+.effective-access { padding:1.25rem; }
+.effective-access .list-heading { flex-wrap:wrap; gap:1rem; }
+.effective-access .list-heading label { display:grid; gap:.4rem; max-width:100%; }
+.effective-access select { max-width:100%; }
+.effective-permissions { list-style:none; padding:0; display:grid; gap:.75rem; }
+.effective-permissions li { display:flex; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--app-border); padding:.75rem 0; min-width:0; }
+.effective-permissions li > div { display:grid; gap:.25rem; min-width:0; }
+.effective-permissions li > span { color:var(--app-muted); font-size:.8rem; }
+@media(max-width:600px) { .permission-options,.access-stat-grid { grid-template-columns:minmax(0,1fr); } .effective-permissions li { flex-direction:column; } }
+
+/* Acuan menu peran: pratinjau, daftar kiri, matriks kanan. */
+.access-preview,.access-role-matrix { padding:1.25rem; min-width:0; }
+.access-section-heading { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+.access-section-heading h2 { margin:0; font-size:1rem; overflow-wrap:anywhere; }
+.access-preview .field-description,.access-role-matrix .field-description { color:var(--app-muted); font-size:.8rem; line-height:1.7; margin:0 0 1rem; }
+.access-preview-controls { display:flex; align-items:flex-start; flex-wrap:wrap; gap:.75rem; margin:1rem 0; }
+.access-preview-controls label,.access-role-settings label { display:grid; gap:.4rem; min-width:0; font-size:.75rem; font-weight:600; color:var(--app-muted); }
+.access-preview-controls > label { width:12rem; max-width:100%; }
+.access-preview-controls select,.access-preview-controls input,.access-role-settings input { min-height:40px; border:1px solid var(--app-border); border-radius:7px; background:var(--app-card); color:var(--app-text); padding:.6rem .75rem; max-width:100%; width:100%; font:inherit; }
+.access-preview-controls form { display:flex; gap:.5rem; align-items:flex-end; flex-wrap:wrap; max-width:100%; }
+.access-preview-controls small { flex-basis:100%; color:var(--app-muted); font-size:.7rem; }
+.access-preview-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+.access-preview-columns > section { background:var(--app-hover); padding:.9rem; border-radius:10px; min-width:0; }
+.access-preview-columns h3 { font-size:.74rem; font-weight:600; color:var(--app-muted); margin:0 0 .7rem; }
+.access-preview-columns ul { margin:0; padding:0; list-style:none; max-height:8rem; overflow:auto; }
+.access-preview-columns p,.access-preview-columns li { font-size:.8rem; line-height:1.8; margin:0; overflow-wrap:anywhere; }
+.access-shortcuts { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; color:var(--app-muted); font-size:.72rem; margin:1rem 0; }
+.access-shortcuts > span:not(:first-child) { background:var(--app-card); border:1px solid var(--app-border); border-radius:7px; padding:.4rem .6rem; }
+.access-shortcuts kbd { background:var(--app-hover); border:1px solid var(--app-border); border-radius:3px; padding:.1rem .3rem; color:var(--app-text); margin-right:.3rem; }
+.access-role-workspace { display:grid; grid-template-columns:minmax(240px,1fr) minmax(0,3fr); gap:1.25rem; align-items:start; }
+.access-role-list { display:grid; gap:.5rem; padding:0 1.25rem 1.25rem; }
+.access-role-option { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem; min-height:44px; padding:.65rem .85rem; border:1px solid var(--app-border); border-radius:8px; font-size:.85rem; font-weight:600; overflow-wrap:anywhere; }
+.access-role-option[aria-current=true] { color:var(--app-accent); border-color:var(--app-accent); background:var(--app-accent-soft); }
+.nusa-data-list .table-heading { padding:1.25rem 1.25rem .5rem; gap:.5rem; }
+.nusa-data-list .table-heading p { display:none; }
+.nusa-data-list .table-heading-actions .text-button { font-size:.7rem; }
+.nusa-data-list .table-views,.nusa-data-list .nusa-filter-toolbar { padding:1rem 1.25rem; }
+.nusa-data-list .nusa-pagination { padding:1rem 1.25rem; font-size:.7rem; gap:.5rem; }
+.nusa-data-list .pagination-summary { flex-wrap:wrap; gap:.5rem; }
+.nusa-data-list .table-loading:empty { height:.75rem; }
+.access-matrix-scroll { overflow-x:auto; max-width:100%; overscroll-behavior-x:contain; }
+.access-matrix-table { width:100%; border-collapse:collapse; text-align:left; font-size:.78rem; }
+.access-matrix-table thead th { background:var(--app-hover); padding:.85rem .65rem; font-weight:600; color:var(--app-muted); }
+.access-matrix-table thead th:first-child { border-radius:8px 0 0 8px; }
+.access-matrix-table thead th:last-child { border-radius:0 8px 8px 0; }
+.access-matrix-table tbody th,.access-matrix-table td { padding:.65rem; border-bottom:1px solid var(--app-border); }
+.access-matrix-table tbody th { min-width:8rem; font-weight:600; }
+.access-matrix-table td { text-align:center; color:var(--app-muted); }
+.access-matrix-table input[type=checkbox] { width:18px; height:18px; min-height:0; accent-color:var(--app-accent); cursor:pointer; margin:.4rem; }
+.access-matrix-table input:disabled { cursor:default; }
+.access-matrix-table input:focus-visible { outline:2px solid var(--app-accent); outline-offset:3px; }
+.access-matrix-table .access-extra-actions { text-align:left; min-width:9rem; }
+.access-extra-actions label { display:flex; gap:.3rem; align-items:center; font-size:.72rem; }
+.access-matrix-footer { display:flex; gap:1rem; align-items:center; justify-content:space-between; margin-top:1.25rem; flex-wrap:wrap; }
+.access-matrix-footer > span { color:var(--app-muted); font-size:.75rem; }
+.access-role-settings { border-top:1px solid var(--app-border); margin-top:1.25rem; padding-top:1rem; font-size:.8rem; }
+.access-role-settings summary { cursor:pointer; color:var(--app-muted); }
+.access-role-settings label { max-width:24rem; margin:1rem 0; }
+.access-delete-confirm { border:1px solid var(--app-danger); border-radius:8px; padding:1rem; margin-top:.75rem; }
+.access-delete-confirm .text-button { margin-left:1rem; }
+@media(max-width:1100px) { .access-role-workspace { grid-template-columns:minmax(210px,1fr) minmax(0,2.6fr); } }
+@media(max-width:900px) { .access-role-workspace { grid-template-columns:minmax(0,1fr); } .access-role-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .access-preview-columns,.access-stat-grid,.access-role-list { grid-template-columns:minmax(0,1fr); } .access-preview-controls > label { width:100%; } .access-preview,.access-role-matrix { padding:1rem; } .access-matrix-table input[type=checkbox] { width:24px; height:24px; } }

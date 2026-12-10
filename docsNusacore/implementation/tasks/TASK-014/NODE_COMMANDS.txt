@@ -1,0 +1,12 @@
+✔ izin tunggal, salah satu, seluruh dan gabungan menolak aturan kosong atau hak yang kurang (1.2541ms)
+✔ registri menyaring tamu, izin, konteks dan tindakan nonaktif; pintasan tidak ganda (23.4578ms)
+✔ urutan berlaku 900 ms, membaca perintah terbaru dan tidak mengambil kombinasi peramban/editor/dialog (0.5076ms)
+✔ SSR penjaga tidak merender isi terlarang; pengganti aman dan gabungan aturan konsisten (15.8872ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 357.4064

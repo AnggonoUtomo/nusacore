@@ -6,7 +6,7 @@ use Carbon\CarbonImmutable;
 
 class ActivityPresentation
 {
-    public const EVENTS = ['users.created' => 'Pengguna dibuat', 'users.updated' => 'Pengguna diperbarui', 'users.profile_updated' => 'Profil diperbarui', 'users.deleted' => 'Pengguna dihapus sementara', 'users.restored' => 'Pengguna dipulihkan', 'token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
+    public const EVENTS = ['roles.created' => 'Peran dibuat', 'roles.updated' => 'Peran diperbarui', 'roles.deleted' => 'Peran dihapus', 'roles.assigned' => 'Penugasan peran diperbarui', 'permissions.synced' => 'Definisi izin disinkronkan', 'users.created' => 'Pengguna dibuat', 'users.updated' => 'Pengguna diperbarui', 'users.profile_updated' => 'Profil diperbarui', 'users.deleted' => 'Pengguna dihapus sementara', 'users.restored' => 'Pengguna dipulihkan', 'token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
         'notifications.marked_read' => 'Notifikasi ditandai dibaca', 'tables.exported' => 'Tabel diekspor',
         'identity.demo_password_rotated' => 'Kata sandi demo diperbarui'];
 
@@ -15,7 +15,9 @@ class ActivityPresentation
         $values = json_decode($row->new_values ?? '{}', true);
         $values = is_array($values) ? $values : [];
         $changes = [];
-        if (str_starts_with($row->event, 'users.')) {
+        if (str_starts_with($row->event, 'roles.') || $row->event === 'permissions.synced') {
+            $changes[] = ['label' => 'Pengendalian akses', 'after' => 'Diperbarui; rincian hanya tersedia bagi administrator berwenang'];
+        } elseif (str_starts_with($row->event, 'users.')) {
             foreach (['name' => 'Nama', 'email' => 'Surel', 'is_active' => 'Status', 'deleted_at' => 'Keadaan akun'] as $key => $label) {
                 if (array_key_exists($key, $values)) {
                     $changes[] = ['label' => $label, 'after' => $key === 'is_active' ? ($values[$key] ? 'Aktif' : 'Nonaktif') : 'Diperbarui'];

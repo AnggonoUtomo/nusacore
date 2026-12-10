@@ -6,6 +6,7 @@ use App\Core\Media\Contracts\ManageMediaAttachment;
 use App\Core\Tables\TableExports;
 use App\Core\Tables\TableRegistry;
 use App\Core\Tables\TableValidation;
+use App\Modules\System\AccessControl\Application\Queries\AccessData;
 use App\Modules\System\UserManagement\Application\Actions\MutateUser;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
 use App\Modules\System\UserManagement\Application\Queries\UsersTable;
@@ -33,6 +34,7 @@ class UserController
 
         return Inertia::render('Users/Index', [
             'selectedUser' => $selected ? app(UserData::class)->for($selected, $request->user(), true) : null,
+            'roleAssignment' => $selected && Gate::allows('access.assignRoles', $selected) ? app(AccessData::class)->assignment($request->user(), $selected) : null,
             'table' => fn () => app(UsersTable::class)->for($request),
             'tableResult' => fn () => $request->session()->get('tableResult'),
             'tableExport' => fn () => app(TableExports::class)->status($request->user(), $request->query('export'), TableRegistry::USERS),

@@ -1,6 +1,22 @@
 # STATUS — Status Pengembangan
 
-## Keadaan terkini — TASK-013 selesai, 10 Desember 2026
+## Keadaan terkini — TASK-014 Web selesai, 10 Desember 2026
+
+Pengguna menyetujui TASK-014/VS-010 khusus Web dan secara tegas menunda perluasan API. Bagian Web selesai lokal; VS keseluruhan PARTIAL dan check-report tetap menolak status selain COMPLETE. [Laporan](tasks/TASK-014/REPORT.md), [bukti](tasks/TASK-014/EVIDENCE.md), [panduan pengembang](ACCESS_CONTROL.md). API TASK-013 sudah dikirim **df71f67** sebelum pekerjaan ini; hasil TASK-014 belum dikomit/dikirim.
+
+Menu Peran dan izin telah dicocokkan langsung dengan mockup pengguna: pratinjau peran/pengguna di atas, tiga statistik nyata, daftar peran kiri dan matriks kanan. Dialog tambah hanya nama seperti rujukan; baca/ubah izin pada halaman, bukan popup detail/edit. Pilihan pratinjau terpisah dari pilihan matriks. Konfirmasi perubahan, fokus, panduan bergambar, pintasan dan lebar 320/768/1024/1440 diperiksa. Sebelum UI berikutnya, periksa menu terkait pada mockup sesuai AGENTS.
+
+Backend: enam izin baru, Policy/Gate/delegasi subset, guard Web/ULID/versi, peran dilindungi/beranggota/admin aktif terakhir; tambah-cabut-ganti peran dari detail pengguna; pratinjau izin efektif dengan data minimum; registri fondasi dan CLI sinkronisasi dry-run/idempoten/legacy; audit kritis dua aktor dan rollback. Tidak ada Gate bypass super-admin, migrasi atau dependensi baru. Urutan kunci super-admin lalu target/peran tetap konsisten dengan MutateUser.
+
+Sebelas tes fitur baru unik lulus melalui pemanggilan terarah, delapan regresi/97 asersi lulus; tiga tes/80 asersi untuk revisi pratinjau/props termasuk dua kasus terdampak yang diulang. Delapan Node akhir, empat perintah/otorisasi, tipe/build klien-SSR/Pint lulus. Kegagalan awal tercatat; jangan mengulang bukti yang masih berlaku sebagai ritual.
+
+Data akhir: 9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media/audit44/login116; token/view/jobs/failed0, testing kosong. Enam izin dan dua peran contoh ditambah secara aditif; demo tidak menjadi super-admin. Peran uji browser dihapus setelah penugasannya dicabut; contoh Alya tetap nonaktif tanpa peran. Digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Status akun lain yang berubah selama sesi bersama dipertahankan, tidak dipaksa kembali ke snapshot lama.
+
+SSR NusaCore13715 sudah dimuat ulang setelah build dan diverifikasi; metadata privat/RUNTIME_FINAL sesuai PID aktual. Jangan sentuh13714; pekerja ekspor tidak berubah. API tetap sembilan operasi/delapan kemampuan; A06, roles:read/permissions:read dan API peran/izin tidak diterapkan. Tidak meminta ulang keputusan API yang sudah ditunda atau melanjutkan VS lain tanpa instruksi. P95/seluruh konkurensi/TLS/cadangan/produksi belum dibuktikan.
+
+Bagian di bawah mempertahankan riwayat sebelum TASK-014; pernyataan TASK-013 belum dikirim atau TASK-014 belum dimulai bukan status aktif.
+
+## Rekaman historis — TASK-013 selesai, 10 Desember 2026
 
 A04 telah disetujui pengguna dan API VS-009 selesai. [Laporan](tasks/TASK-013/REPORT.md) berstatus COMPLETE untuk pengembangan lokal; [bukti revisi 3](tasks/TASK-013/R3_EVIDENCE.md) mencatat 21 tes unik cakupan API/regresi terdampak, TypeScript/build/Pint serta enam pemeriksaan aplikasi browser yang lulus. Exit helper browser 1 hanya pada respons penutupan CDP, dicatat tanpa mengulang alur hijau. Web/popup/media/tabel/tema yang tidak berubah tidak diuji ulang.
 

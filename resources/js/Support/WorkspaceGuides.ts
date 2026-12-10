@@ -3,6 +3,21 @@ import { allowsPermissions, type PermissionRule } from './Permissions';
 type Step = PermissionRule & { title: string; body: string };
 type Guide = { title: string; intro: string; image: string; alt: string; caption: string; steps: Step[]; example: string; note?: string };
 const guides: Record<string, Guide> = {
+    'Access/Roles': { title: 'Peran dan izin', image: 'peran.png', alt: 'Contoh pratinjau akses, daftar peran dan matriks izin', intro: 'Kelola akses sesuai wewenang akun.', caption: 'Contoh pengendalian akses pada data demo.', example: 'Tinjau izin dan peran sebelum menyimpan perubahan.', steps: [
+        { title: 'Kelompokkan tanggung jawab', body: 'Pilih peran pada daftar kiri untuk meninjau matriks izin di kanan. Saring dan tampilan menyediakan pencarian, paginasi dan tampilan pribadi. Peran sistem ditandai Dilindungi.' },
+        { title: 'Buat dan tinjau matriks', body: 'Pilih Tambah peran (N), isi nama pada dialog ringkas lalu simpan. Pilih peran baru di daftar dan centang tindakan pada matriks, lalu Simpan izin. Anda hanya dapat mendelegasikan izin yang dimiliki.', permission: 'system.roles.create' },
+        { title: 'Tinjau akses', body: 'Gunakan pratinjau di atas untuk memeriksa menu, tindakan dan catatan peran. Pratinjau pengguna tersedia bagi akun berizin; akun nonaktif tidak memiliki akses efektif. Pratinjau tidak mengubah sesi.' },
+        { title: 'Atur peran pengguna', body: 'Buka detail pengguna lalu Atur peran. Tambah, cabut atau ganti daftar peran. Super-admin aktif terakhir dilindungi.', permission: 'system.roles.assign' },
+    ] },
+    'Access/Permissions': { title: 'Daftar izin', image: 'peran.png', alt: 'Contoh ruang kerja pengendalian akses', intro: 'Kelola akses sesuai wewenang akun.', caption: 'Contoh pengendalian akses pada data demo.', example: 'Tinjau izin dan peran sebelum menyimpan perubahan.', steps: [
+        { title: 'Izin berasal dari kode', body: 'Cari kunci izin dan sumber dayanya. Izin tidak dapat dibuat sembarang melalui formulir.' },
+        { title: 'Izin lama dipertahankan', body: 'Definisi yang tidak lagi terdaftar ditandai Izin lama. Sinkronisasi CLI tidak menghapusnya atau mengubah penugasan secara diam-diam.' },
+    ] },
+    'Access/Effective': { title: 'Pratinjau akses', image: 'peran.png', alt: 'Contoh pengendalian akses', intro: 'Kelola akses sesuai wewenang akun.', caption: 'Contoh pengendalian akses pada data demo.', example: 'Tinjau izin dan peran sebelum menyimpan perubahan.', steps: [
+        { title: 'Lihat akses terkini', body: 'Akses saya menampilkan izin efektif Anda. Pratinjau bukan pemberian izin; tindakan tetap diperiksa server.' },
+        { title: 'Tinjau pengguna lain', body: 'Dari detail pengguna, pilih Pratinjau akses. Alasan peran hanya tersedia bagi peminta yang berhak melihat izin.', permission: 'system.permissions.view' },
+    ] },
+
     Dashboard: { title: 'Beranda', intro: 'Temukan halaman yang Anda perlukan dan ikuti aktivitas akun.', image: 'beranda.png', alt: 'Contoh dasbor dengan ringkasan akun dan panel aktivitas.', caption: 'Ringkasan dan aktivitas ditampilkan sesuai hak akun.',
         steps: [{ title: 'Kenali ringkasan', body: 'Kartu menampilkan status akun dan notifikasi belum dibaca. Ringkasan token hanya muncul bila Anda berhak melihatnya.' },
             { title: 'Buka ruang kerja', body: 'Gunakan bilah samping atau palet Ctrl+K untuk mencari halaman yang tersedia.' },
@@ -43,6 +58,6 @@ const guides: Record<string, Guide> = {
 
 export function workspaceGuide(component: string, permissions: readonly string[]): Guide | null {
     const guide = guides[component];
-    if (!guide || component.startsWith('Users/') && !permissions.includes('system.users.view') || component === 'Account/Tokens' && !permissions.includes('system.tokens.view')) return null;
+    if (!guide || component === 'Access/Roles' && !permissions.includes('system.roles.view') || component === 'Access/Permissions' && !permissions.includes('system.permissions.view') || component.startsWith('Users/') && !permissions.includes('system.users.view') || component === 'Account/Tokens' && !permissions.includes('system.tokens.view')) return null;
     return { ...guide, steps: guide.steps.filter(step => allowsPermissions(permissions, step)) };
 }

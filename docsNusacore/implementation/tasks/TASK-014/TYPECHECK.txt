@@ -1,0 +1,11 @@
+
+> typecheck
+> tsc --noEmit
+
+resources/js/Support/WorkspaceGuides.ts(7,48): error TS2353: Object literal may only specify known properties, and 'description' does not exist in type 'Step'.
+resources/js/Support/WorkspaceGuides.ts(8,45): error TS2353: Object literal may only specify known properties, and 'description' does not exist in type 'Step'.
+resources/js/Support/WorkspaceGuides.ts(9,41): error TS2353: Object literal may only specify known properties, and 'description' does not exist in type 'Step'.
+resources/js/Support/WorkspaceGuides.ts(12,44): error TS2353: Object literal may only specify known properties, and 'description' does not exist in type 'Step'.
+resources/js/Support/WorkspaceGuides.ts(13,45): error TS2353: Object literal may only specify known properties, and 'description' does not exist in type 'Step'.
+resources/js/Support/WorkspaceGuides.ts(16,41): error TS2353: Object literal may only specify known properties, and 'description' does not exist in type 'Step'.
+resources/js/Support/WorkspaceGuides.ts(17,42): error TS2353: Object literal may only specify known properties, and 'description' does not exist in type 'Step'.

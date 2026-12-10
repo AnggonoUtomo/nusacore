@@ -14,3 +14,8 @@ Instruksi pengguna: “ok, commit/push dulu, lalu lanjut ke task 13”. Persetuj
 TASK-013 tetap PARTIAL. Pekerjaan berikutnya lima operasi API yang sudah ada pada matriks eksposur, dengan empat kemampuan baru dan batas delapan kemampuan hanya jika A04 disetujui. Pertanyaan keputusan konkret diajukan kembali. Token lama tidak memperoleh hak baru otomatis. Tidak memulai TASK-014 atau mengarang persetujuan A04.
 
 Catatan pengiriman ini dan status terkait disimpan sebagai commit dokumentasi terpisah setelah commit hasil Web, sehingga tidak mengubah bukti pengujian aplikasi.
+
+
+## Pengiriman API revisi 3
+
+Instruksi “commit dan pusshh dulu bro, lalu lanjut ke task 14” telah dilaksanakan: df71f67 berhasil dikirim ke origin/main pada 10 Desember 2026. Pemeriksaan staging bebas rahasia/berkas lokal terlarang; satu baris kosong akhir log typecheck dirapikan tanpa menjalankan ulang pengujian. TASK-014 Web diizinkan, API ditunda sesuai jawaban lanjutan pengguna.

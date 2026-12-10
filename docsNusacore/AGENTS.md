@@ -41,3 +41,7 @@ Gerbang: G01 Arsitektur; G02 Basis data; G03 Otorisasi; G04 Fungsional; G05 UI/U
 ## Standar bahasa A03
 
 Gunakan **bahasa Indonesia baku, jelas, konsisten, dan mudah dipahami** untuk seluruh perencanaan, laporan, pesan pengguna, dan dokumentasi. Nama berkas, kelas, metode, pengenal, titik akhir, serta nama resmi pustaka dipertahankan. Istilah asing yang belum umum dijelaskan pada pemakaian pertama. Hindari campuran bahasa yang tidak perlu.
+
+## Rujukan tampilan wajib
+
+Sebelum mengerjakan antarmuka, periksa menu terkait pada https://nusacore-ui-review-ino-20261127.affectionatecrest3.chatgpt.site/ melalui browser yang terhubung. Ikuti susunan dan interaksi aktualnya; jangan menambahkan popup bila rujukan tidak memakainya. Tombol Tambah Role pada rujukan memakai dialog nama ringkas, sedangkan melihat/mengubah izin langsung di matriks halaman. Instruksi pengguna terbaru mengesampingkan rancangan popup detail/edit peran sebelumnya. Narasi tetap mengikuti A03 dan data/otorisasi mengikuti server, bukan data simulasi mockup.

@@ -29,6 +29,7 @@ class TableExports
 
     public function start(User $actor, string $tableId, array $input): string
     {
+        abort_unless(in_array($tableId, [TableRegistry::USERS, TableRegistry::NOTIFICATIONS], true), 404);
         $definition = app(TableRegistry::class)->definition($tableId, $actor);
         $this->authorize($actor, $tableId);
         validator($input, ['format' => 'required|in:csv'], TableValidation::MESSAGES, TableValidation::ATTRIBUTES)->validate();

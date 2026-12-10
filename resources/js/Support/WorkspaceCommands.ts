@@ -1,6 +1,6 @@
 import { allowsPermissions, type PermissionRule } from './Permissions';
 
-export type Shortcut = '/' | '?' | 'n' | 'e' | 'g d' | 'g u';
+export type Shortcut = '/' | '?' | 'n' | 'e' | 'g d' | 'g u' | 'g r' | 'g i';
 export type WorkspaceCommand = PermissionRule & {
     id: string; label: string; group: string; icon: string; run: () => void;
     shortcut?: Shortcut; contexts?: readonly string[]; available?: boolean;

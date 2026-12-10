@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AccessControl\Providers\AccessControlServiceProvider;
 
 return [
@@ -11,7 +12,7 @@ return [
     'providers' => [AccessControlServiceProvider::class],
     'dependencies' => ['system.user-management'],
     'routes' => [],
-    'permissions' => [],
+    'permissions' => AccessRules::PERMISSIONS,
     'navigation' => [],
     'capabilities' => [],
     'features' => [],

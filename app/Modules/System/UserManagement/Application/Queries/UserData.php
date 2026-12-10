@@ -35,6 +35,7 @@ class UserData
         if ($web && $actor) {
             $data['avatar_url'] = $this->avatarUrl($user);
             $data['can'] = collect(['update', 'delete', 'restore'])->mapWithKeys(fn ($ability) => [$ability => Gate::forUser($actor)->allows($ability, $user)])->all();
+            $data['can']['assign_roles'] = Gate::forUser($actor)->allows('access.assignRoles', $user);
         }
 
         return $data;

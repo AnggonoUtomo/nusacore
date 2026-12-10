@@ -1,0 +1,17 @@
+# REPORT — Pengendalian Akses Web
+
+Task ID: TASK-014
+Vertical Slice: VS-010
+Status: PARTIAL
+
+Perintah pengujian dan hasil aktual: sebelas tes fitur baru unik memiliki bukti lulus terarah; delapan regresi/97 asersi lulus. Revisi pratinjau terpadu menjalankan tiga tes/80 asersi yang terdampak. Delapan Node akhir serta empat perintah/otorisasi yang tidak berubah lulus. Pemeriksaan tipe dan build klien/SSR akhir lulus; Pint pada PHP terdampak. Browser nyata membuktikan penyimpanan matriks, tambah/cabut peran, akun nonaktif tanpa akses, konfirmasi perubahan, dialog tambah ringkas, panduan/gambar, empat ukuran layar dan konsol bersih. Kegagalan awal produk/perlengkapan/alat disimpan dalam EVIDENCE, tidak disamakan dengan pemanggilan hijau.
+
+Gerbang penerimaan G01–G09: G01 aksi/kueri/domain bersama dengan pengendali Web tipis; G02 pivot/model ULID tanpa migrasi dan data lama terjaga; G03 Policy/Gate/delegasi/admin aktif terakhir/guard/versi; G04 CRUD/penugasan/registri sinkronisasi/pratinjau/tabel berfungsi; G05 susunan dan interaksi mengikuti mockup, Indonesia, panduan, fokus, responsif dan perubahan belum tersimpan; G06 build/hidrasi/SSR 13715 lulus; G07 audit kritis dua aktor/source dan rollback saat audit gagal; G08 persetujuan nyata, PLAN/check-plan, dokumentasi/bukti/serah terima; G09 BELUM SELESAI karena pengguna memilih Web dahulu dan menunda perluasan API. Bagian Web selesai lokal; VS-010 keseluruhan tetap PARTIAL dan check-report menolak Status selain COMPLETE sesuai desainnya.
+
+Pemetaan BR-021–030/037/039/094/095, NFR-001–009/011–015; CT-006/007/008/009/017/022, VS-010 dan A02/A03/A05. A06 tidak diterapkan. Tidak menambah kemampuan roles:read/permissions:read, batas token tetap delapan dan API tetap sembilan operasi yang telah disetujui sebelumnya.
+
+Hasil: /system/access/roles menyediakan dialog tambah nama ringkas dan matriks lihat/ubah di halaman menurut rujukan nyata. Daftar kiri, tiga statistik, pratinjau peran/pengguna dan daftar izin terdaftar. Peran dilindungi tidak diubah/dihapus, peran beranggota tidak dihapus; penghapusan kosong dikonfirmasi di tempat. Popup detail/edit peran dari rancangan awal dihapus sesuai koreksi pengguna. Penugasan tambah/cabut/ganti dari detail pengguna, konflik versi dan perlindungan admin terakhir berlaku. Pratinjau diri sendiri terbatas; pengguna lain/alasan memerlukan izin server. Izin yang dapat didelegasikan dibatasi izin efektif aktor. Sinkronisasi dry-run/idempoten mempertahankan legacy dan penugasan.
+
+Seed lokal aditif menambah enam izin dan dua peran contoh, tanpa akun baru/reset hak lama. Peran demo tidak menjadi super-admin. Peran uji browser sudah dihapus setelah penugasannya dicabut; contoh Alya tetap nonaktif tanpa peran. DATA_AFTER: 9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media/audit44/login116; token/view/jobs/failed0 dan testing kosong. Konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Status akun lain yang berubah selama sesi bersama tidak dipaksa ke snapshot lama.
+
+[Pengembang](../../ACCESS_CONTROL.md), [bukti](EVIDENCE.md), [rencana](PLAN.md), [persetujuan](APPROVAL.md). Web TASK-013/API sudah dikirim df71f67 sebelum tugas ini. Hasil TASK-014 belum dikomit/dikirim. Tidak melanjutkan VS lain atau menanyakan ulang API yang sudah ditunda. Batas bukti: bukan kesiapan produksi/p95/TLS/cadangan/seluruh konkurensi; ekspor matriks simulasi belum menjadi fitur kontrak tugas ini. SSR hanya13715, 13714 dan pekerja ekspor tidak diubah.

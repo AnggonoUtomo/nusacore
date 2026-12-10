@@ -2,6 +2,8 @@
 
 namespace App\Core\Tables;
 
+use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
+use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Gate;
@@ -10,12 +12,36 @@ class TableRegistry
 {
     public const USERS = 'system.users';
 
+    public const ROLES = 'system.roles';
+
+    public const ACCESS_PERMISSIONS = 'system.permissions';
+
     public const NOTIFICATIONS = 'account.notifications';
 
     public const PERMISSIONS = ['system.notifications.export', 'system.notifications.bulk_read'];
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if ($tableId === self::ROLES) {
+            Gate::forUser($actor)->authorize('viewAny', Role::class);
+
+            return new TableDefinition($tableId, [
+                ['key' => 'name', 'label' => 'Peran', 'sortable' => true, 'required' => true],
+                ['key' => 'permissions_count', 'label' => 'Izin', 'sortable' => false],
+                ['key' => 'users_count', 'label' => 'Anggota', 'sortable' => false],
+                ['key' => 'created_at', 'label' => 'Dibuat', 'sortable' => true],
+            ], [], 'name');
+        }
+        if ($tableId === self::ACCESS_PERMISSIONS) {
+            Gate::forUser($actor)->authorize('system.permissions.view');
+
+            return new TableDefinition($tableId, [
+                ['key' => 'name', 'label' => 'Kunci izin', 'sortable' => true, 'required' => true],
+                ['key' => 'group', 'label' => 'Sumber daya', 'sortable' => false],
+                ['key' => 'label', 'label' => 'Tindakan', 'sortable' => false],
+                ['key' => 'registered', 'label' => 'Registri kode', 'sortable' => false],
+            ], [], 'name');
+        }
         if ($tableId === self::USERS) {
             Gate::forUser($actor)->authorize('viewAny', User::class);
 
@@ -44,14 +70,14 @@ class TableRegistry
     public function indexRoute(string $tableId): string
     {
         return match ($tableId) {
-            self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', default => abort(404)
+            self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
         };
     }
 
     public function subject(string $tableId): string
     {
         return match ($tableId) {
-            self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, default => abort(404)
+            self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
         };
     }
 }
