@@ -42,7 +42,7 @@ class WorkspacePreview
         }
         $names = array_column($items, 'name');
         $menus = $active ? ['Beranda', 'Profil saya', 'Notifikasi', 'Akses saya'] : [];
-        foreach (['system.users.view' => 'Pengguna', 'system.roles.view' => 'Role & permission', 'system.permissions.view' => 'Daftar izin', 'system.tokens.view' => 'Token API'] as $permission => $label) {
+        foreach (['system.settings.view' => 'Pengaturan Global', 'system.users.view' => 'Pengguna', 'system.roles.view' => 'Role & permission', 'system.permissions.view' => 'Daftar izin', 'system.tokens.view' => 'Token API'] as $permission => $label) {
             if (in_array($permission, $names, true)) {
                 $menus[] = $label;
             }

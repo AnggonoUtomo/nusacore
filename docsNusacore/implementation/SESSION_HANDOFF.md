@@ -1,5 +1,23 @@
 # SESSION_HANDOFF — Serah Terima Sesi
 
+## Keputusan terbaru — Web dahulu, 10 Desember 2026
+
+Pengguna menyetujui [A07](../blueprint/amendments/AMENDMENT-A07.md): seluruh pengembangan API ditunda sampai base Web selesai. TASK-016 Web selesai dan diizinkan commit/push, lalu lanjut TASK-017 / VS-012 Log Masuk khusus Web. API yang sudah ada tetap berjalan; kemampuan/endpoint baru tidak diterapkan atau ditanyakan ulang. Status VS tetap PARTIAL untuk pekerjaan API, sementara Web bergerak satu VS pada satu waktu. Bagian berikut merekam keadaan sebelum keputusan A07.
+
+## Keadaan terkini — TASK-016 Pengaturan Global Web selesai, 10 Desember 2026
+
+TASK-015 telah dikomit/dikirim **e3ec4fe**, catatan **b214922** ke origin/main sebelum pekerjaan berikutnya. Pengguna menginstruksikan “commit/push dulu bro, kemudian ke langkah berikutnya”; TASK-016/VS-011 dilanjutkan dengan PLAN/APPROVAL/check-plan. [Laporan](tasks/TASK-016/REPORT.md) **PARTIAL untuk VS**, bagian Web selesai lokal; [bukti](tasks/TASK-016/EVIDENCE.md), [panduan](GLOBAL_SETTINGS.md).
+
+/system/settings menyediakan5kelompok/13nilai bertipe, izin baca/ubah/penanda terpisah, transaksi/versi/audit, efek pengaturan tabel global dan bawaan tampilan tanpa menimpa preferensi pribadi. Penanda ekspor mengikuti modul/dependensi/Policy pada UI/URL/pekerja/unduhan; keamanan inti tidak dapat dimatikan. UI mengikuti susunan mockup yang dibaca langsung: statistik, kelompok kiri/formulir di halaman, Ctrl+S, guard/fokus, pratinjau dan panduan bergambar. Sembilan tes fitur baru unik, sembilan regresi terdampak, sembilan Node, tipe/Pint/build akhir dan browser terarah lulus; kegagalan awal serta koreksi lingkungan/waktu audit dicatat, bukti hijau tidak diulang sebagai ritual.
+
+API pengaturan membutuhkan settings:read dan batas token9; pertanyaan khusus sudah dikirim, belum ada jawaban saat penutupan Web. **Jangan menganggap diam sebagai persetujuan.** API tetap9operasi/8kemampuan; check-report menolak status PARTIAL sebagaimana adanya. API Role & permission tetap ditunda pengguna; tidak menanyakan ulang A06 lama atau menerapkannya. Tidak memulai VS-012/VS lain. Hasil TASK-016 belum dikomit/dikirim.
+
+Data akhir10migrasi/15pengguna/4peran/22izin/13pengaturan/1preferensi/26notifikasi/1media/audit53/login116; token/view/jobs/failed0 dan testing kosong. Semua nilai pengaturan akhir kembali ke bawaan; digest .env/demo/preferensi/notifikasi/log lama terjaga. Jangan reset/seed keseluruhan/rotasi/hapus log-media. Catatan --env=testing awal: tabel baru masih kosong saat migrasi lokal; uji DB yang benar memakai DB_DATABASE=nusacore_testing, DB_URL kosong, APP_ENV=testing. Writer audit baru memakai UTC ISO8601; penulis dan catatan log historis tidak diubah.
+
+SSR13715 diverifikasi dan dimuat ulang setelah bundle berubah; metadata privat/RUNTIME_FINAL sesuai proses aktual.13714 tidak disentuh. Listener ekspor baru10832 memakai jalur artisan absolut NusaCore dan proses segar per pekerjaan; metadata lama tidak lagi menunjuk listener aktif dan tidak ada proses aplikasi lain dihentikan. Browser berada pada /system/settings1440, terhidrasi, tanpa perubahan belum disimpan/galat konsol. Tidak mengklaim retensi otomatis, impersonasi tersedia, p95 atau produksi.
+
+Bagian di bawah adalah riwayat sebelum TASK-016; status mutakhir di atas menjadi acuan.
+
 ## Keadaan terkini — TASK-015 revisi halaman pengguna selesai, 10 Desember 2026
 
 Instruksi evaluasi pengguna telah diterapkan: menu **Role & permission**, istilah **Email/email**, dan tambah/lihat/edit pengguna menjadi **halaman biasa** melalui users.create/show/edit. Daftar /system/users hanya memuat tabel; tambah/edit disimpan menuju detail, jejak halaman dan tombol kembali membawa konteks daftar lokal. N/E, tautan, validasi/fokus, guard perubahan dan panduan bergambar sudah diperbarui. Profil tetap dialog, pengolahan avatar/crop/pratinjau/Spatie tetap. A03/A05 dan AGENTS mencatat instruksi terbaru sebagai pengganti popup pengguna sebelumnya.

@@ -4,6 +4,7 @@ namespace App\Core\Tables;
 
 use App\Core\ApplicationShell\Application\Queries\NotificationData;
 use App\Core\ApplicationShell\Application\Queries\NotificationTable;
+use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\UserManagement\Application\Queries\UsersTable;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Carbon;
@@ -148,6 +149,8 @@ class TableExports
 
     public function authorize(User $actor, string $tableId): void
     {
+        // Pekerja yang panjang membaca ulang nilai fitur ketika memeriksa izin.
+        app(SettingsValues::class)->forget();
         $registry = app(TableRegistry::class);
         $registry->definition($tableId, $actor);
         Gate::forUser($actor)->authorize('export', $registry->subject($tableId));

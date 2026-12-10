@@ -3,6 +3,7 @@
 namespace App\Core\Tables;
 
 use App\Core\ApplicationShell\Infrastructure\UserPreference;
+use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -12,7 +13,11 @@ class TableSettings
 {
     public function for(User $user, string $tableId): array
     {
-        $global = $this->validate(config('ui.table'));
+        $global = [];
+        foreach (array_keys(config('ui.table')) as $key) {
+            $global[$key] = app(SettingsValues::class)->get('ui.table.'.$key);
+        }
+        $global = $this->validate($global);
         $preferences = UserPreference::where('user_id', $user->id)->value('preferences');
         $preferences = is_string($preferences) ? json_decode($preferences, true) : $preferences;
         $overrides = data_get($preferences, 'tables.'.$tableId, []);

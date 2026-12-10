@@ -51,3 +51,10 @@ test('keadaan tanpa akses, kosong, memuat dan gagal tetap dapat dipahami saat SS
     assert.match(render({state:'ready',data:[],has_more:false},{loading:true}),/Memuat aktivitas/);
     assert.match(render({state:'ready',data:[],has_more:false},{error:'Koneksi terputus'}),/Coba lagi/);
 });
+
+
+test('panduan pengaturan memisahkan izin baca, ubah dan penanda fitur', () => {
+    assert.equal(workspaceGuide('Settings/Index', []), null);
+    assert.equal(workspaceGuide('Settings/Index', ['system.settings.view']).steps.length, 1);
+    assert.equal(workspaceGuide('Settings/Index', ['system.settings.view', 'system.features.update']).steps.length, 2);
+});

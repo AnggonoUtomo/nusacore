@@ -1,0 +1,14 @@
+
+   INFO  Running migrations.
+
+  2026_12_10_000009_create_global_settings .................................................................. 1dt DONE
+
+
+   INFO  Rolling back migrations.
+
+  2026_12_10_000009_create_global_settings ............................................................. 136.05ms DONE
+
+
+   INFO  Running migrations.
+
+  2026_12_10_000009_create_global_settings ............................................................. 224.73ms DONE

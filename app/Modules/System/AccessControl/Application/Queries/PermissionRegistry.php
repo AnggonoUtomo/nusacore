@@ -15,7 +15,7 @@ class PermissionRegistry
             return $this->definitions;
         }
         $result = [];
-        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity'] as $name) {
+        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings'] as $name) {
             $manifest = require app_path('Modules/System/'.$name.'/module.php');
             if ($manifest['enabled']) {
                 foreach ($manifest['permissions'] as $permission) {
@@ -38,7 +38,7 @@ class PermissionRegistry
         $resource = implode('.', $parts);
         $labels = ['view' => 'Lihat', 'create' => 'Buat', 'update' => 'Ubah', 'delete' => 'Hapus', 'restore' => 'Pulihkan', 'assign' => 'Tetapkan peran',
             'export' => 'Ekspor', 'bulk_update' => 'Ubah massal', 'bulk_read' => 'Tandai dibaca massal', 'revoke' => 'Cabut'];
-        $resources = ['system.users' => 'Pengguna', 'system.roles' => 'Peran', 'system.permissions' => 'Izin', 'system.tokens' => 'Token API', 'system.audit' => 'Log audit', 'system.notifications' => 'Notifikasi'];
+        $resources = ['system.settings' => 'Pengaturan Global', 'system.features' => 'Penanda fitur', 'system.users' => 'Pengguna', 'system.roles' => 'Peran', 'system.permissions' => 'Izin', 'system.tokens' => 'Token API', 'system.audit' => 'Log audit', 'system.notifications' => 'Notifikasi'];
 
         return ['id' => $permission->id, 'name' => $permission->name, 'label' => $labels[$action] ?? $action,
             'group' => $resources[$resource] ?? $resource, 'module' => $this->definitions()[$permission->name] ?? null,

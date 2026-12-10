@@ -3,7 +3,9 @@
 namespace App\Core\ApplicationShell\Application\Queries;
 
 use App\Core\Tables\TableRegistry;
+use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
+use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +24,10 @@ class UiAuthorization
         if ($access['enabled']) {
             $permissions = [...$permissions, ...$access['permissions']];
         }
+        $settings = require app_path('Modules/System/GlobalSettings/module.php');
+        if ($settings['enabled']) {
+            $permissions = [...$permissions, ...$settings['permissions']];
+        }
         $users = require app_path('Modules/System/UserManagement/module.php');
         if ($users['enabled']) {
             $permissions = [...$permissions, ...$users['permissions']];
@@ -35,7 +41,15 @@ class UiAuthorization
             $permissions = [...$permissions, ...$identity['permissions']];
         }
 
-        return collect($permissions)->unique()->filter(fn (string $permission) => Gate::forUser($actor)->allows($permission))
+        return collect($permissions)->unique()->filter(fn (string $permission) => Gate::forUser($actor)->allows($permission)
+                && match ($permission) {
+                    'system.users.export' => Gate::forUser($actor)->allows('export', User::class),
+                    'system.notifications.export' => Gate::forUser($actor)->allows('export', DatabaseNotification::class),
+                    'system.settings.view' => Gate::forUser($actor)->allows('viewAny', GlobalSetting::class),
+                    'system.features.update' => Gate::forUser($actor)->allows('updateFeatures', GlobalSetting::class),
+                    'system.settings.update' => Gate::forUser($actor)->allows('update', GlobalSetting::class),
+                    default => true,
+                })
             ->sort()->values()->all();
     }
 }

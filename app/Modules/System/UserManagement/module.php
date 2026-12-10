@@ -15,6 +15,6 @@ return [
     'permissions' => UserPolicy::PERMISSIONS,
     'navigation' => [],
     'capabilities' => [],
-    'features' => [],
+    'features' => ['users.export' => ['label' => 'Ekspor pengguna', 'default' => true, 'editable' => true, 'dependencies' => ['system.access-control'], 'description' => 'Mengizinkan ekspor pengguna bagi akun yang memiliki izin melihat dan mengekspor.']],
     'health' => [],
 ];

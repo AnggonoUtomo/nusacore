@@ -27,3 +27,5 @@ VS-006 selesai untuk pengembangan lokal melalui TASK-010: infrastruktur tabel be
 Pelaksanaan VS-007 tersedia melalui TASK-011: [otorisasi UI dan registri perintah](../implementation/UI_AUTHORIZATION.md). Penjaga tampilan mengikuti Gate server dan izin terbaru pada respons parsial; tidak memperluas matriks API atau registri modul/fitur penuh.
 
 Pelaksanaan VS-008 tersedia melalui TASK-012: [panduan bergambar dan linimasa aktivitas akun](../implementation/GUIDES_AND_ACTIVITY.md). Pembacaan audit dibatasi izin system.audit.view dan keterlibatan akun; API/ruang kerja audit penuh serta impersonasi aktif belum diperluas.
+
+Urutan implementasi terbaru mengikuti [A07](amendments/AMENDMENT-A07.md), disetujui pengguna: selesaikan base Web dahulu, seluruh pengembangan API ditunda; kontrak dan API yang sudah berjalan dipertahankan.

@@ -3,6 +3,11 @@ import { allowsPermissions, type PermissionRule } from './Permissions';
 type Step = PermissionRule & { title: string; body: string };
 type Guide = { title: string; intro: string; image: string; alt: string; caption: string; steps: Step[]; example: string; note?: string };
 const guides: Record<string, Guide> = {
+    'Settings/Index': { title: 'Pengaturan Global', intro: 'Atur bawaan aplikasi sesuai kebutuhan organisasi.', image: 'pengaturan.png', alt: 'Kelompok pengaturan dan formulir bertipe pada halaman Pengaturan Global.', caption: 'Perubahan berlaku pada permintaan berikutnya; preferensi pribadi tetap diutamakan.', example: 'Pilih Tabel dan pencarian, tentukan minimum tiga karakter dan jeda 350 ms, lalu simpan.', steps: [
+        { title: 'Pilih kelompok', body: 'Pilih kelompok di sebelah kiri, lalu tinjau keterangan setiap nilai. Statistik menunjukkan data nyata yang dikelola aplikasi.' },
+        { title: 'Simpan perubahan', body: 'Ubah nilai lalu pilih Simpan perubahan atau Ctrl+S. Jika isian salah, periksa pesan dan fokus pada kolom yang ditandai. Perubahan belum disimpan dilindungi saat berpindah halaman atau kelompok.', permission: 'system.settings.update' },
+        { title: 'Kelola fitur dengan hati-hati', body: 'Penanda fitur hanya membuka atau menutup fitur yang terdaftar. Fitur aktif tetap memerlukan hak akses. Pemeriksaan keamanan inti tidak dapat dimatikan.', permission: 'system.features.update' },
+    ], note: 'Retensi log belum menjalankan pembersihan otomatis. Batas impersonasi dipakai setelah modul tersebut tersedia.' },
     'Access/Roles': { title: 'Role & permission', image: 'peran.png', alt: 'Contoh pratinjau akses, daftar peran dan matriks izin', intro: 'Kelola akses sesuai wewenang akun.', caption: 'Contoh pengendalian akses pada data demo.', example: 'Tinjau izin dan peran sebelum menyimpan perubahan.', steps: [
         { title: 'Kelompokkan tanggung jawab', body: 'Pilih peran pada daftar kiri untuk meninjau matriks izin di kanan. Saring dan tampilan menyediakan pencarian, paginasi dan tampilan pribadi. Peran sistem ditandai Dilindungi.' },
         { title: 'Buat dan tinjau matriks', body: 'Pilih Tambah peran (N), isi nama pada dialog ringkas lalu simpan. Pilih peran baru di daftar dan centang tindakan pada matriks, lalu Simpan izin. Anda hanya dapat mendelegasikan izin yang dimiliki.', permission: 'system.roles.create' },
@@ -59,6 +64,6 @@ const guides: Record<string, Guide> = {
 
 export function workspaceGuide(component: string, permissions: readonly string[]): Guide | null {
     const guide = guides[component];
-    if (!guide || component === 'Access/Roles' && !permissions.includes('system.roles.view') || component === 'Access/Permissions' && !permissions.includes('system.permissions.view') || component.startsWith('Users/') && !permissions.includes('system.users.view') || component === 'Account/Tokens' && !permissions.includes('system.tokens.view')) return null;
+    if (!guide || component === 'Settings/Index' && !permissions.includes('system.settings.view') || component === 'Access/Roles' && !permissions.includes('system.roles.view') || component === 'Access/Permissions' && !permissions.includes('system.permissions.view') || component.startsWith('Users/') && !permissions.includes('system.users.view') || component === 'Account/Tokens' && !permissions.includes('system.tokens.view')) return null;
     return { ...guide, steps: guide.steps.filter(step => allowsPermissions(permissions, step)) };
 }

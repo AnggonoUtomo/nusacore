@@ -28,7 +28,7 @@ export default function NusaUserGuide({ title, component, permissions, commands,
                     <aside className="guide-example"><strong>Contoh penggunaan</strong><p>{guide.example}</p></aside>{guide.note && <p className="guide-note">{guide.note}</p>}
                 </> : <NusaEmptyState variant="forbidden" title="Panduan belum tersedia" description="Buka halaman yang dapat Anda akses melalui bilah samping atau palet perintah." />}
                 <h3><Keyboard size={17} aria-hidden="true" />Pintasan papan ketik</h3><dl className="guide-shortcuts">{shortcuts.map(shortcut => <div key={shortcut.keys}><dt><kbd>{shortcut.keys}</kbd></dt><dd>{shortcut.label}</dd></div>)}</dl>
-                <p className="guide-footnote">Pintasan dijalankan di luar kolom masukan/editor dan dialog/menu. G → D ditekan berurutan dalam 900 ms. Ctrl+N dan Ctrl+E tetap milik peramban.</p>
+                <p className="guide-footnote">Pintasan huruf dijalankan di luar kolom masukan/editor dan dialog/menu. Ctrl+S dapat dipakai saat mengisi formulir bila perintah simpan tersedia. G → D ditekan berurutan dalam 900 ms. Ctrl+N dan Ctrl+E tetap milik peramban.</p>
             </div>
         </Dialog.Content></Dialog.Portal>
     </Dialog.Root>;

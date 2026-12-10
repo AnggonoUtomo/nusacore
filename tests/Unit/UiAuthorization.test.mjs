@@ -60,3 +60,14 @@ test('SSR penjaga tidak merender isi terlarang; pengganti aman dan gabungan atur
         assert.doesNotMatch(render({permission:'read'}),/Rahasia/);
     } finally { delete globalThis.__nusaPermissionPage; }
 });
+
+
+test('Ctrl S hanya berlaku bila perintah simpan tersedia dan tidak saat komposisi atau overlay', () => {
+    const sequence = new WorkspaceShortcutSequence();
+    const save = [command('settings.save', 'ctrl+s')];
+    assert.equal(sequence.resolve({ key: 's', ctrlKey: true }, save, false, 1), 'settings.save');
+    assert.equal(sequence.resolve({ key: 's', metaKey: true }, save, false, 1), 'settings.save');
+    assert.equal(sequence.resolve({ key: 's', ctrlKey: true }, [], false, 1), null);
+    assert.equal(sequence.resolve({ key: 's', ctrlKey: true, isComposing: true }, save, false, 1), null);
+    assert.equal(sequence.resolve({ key: 's', ctrlKey: true }, save, true, 1), null);
+});

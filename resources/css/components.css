@@ -365,3 +365,29 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 
 .user-form-page .field { margin-bottom:0; }
 .user-form-page .field input:not([type=checkbox]),.user-form-page .field select { font-size:16px; }
+
+/* Pengaturan: kelompok kiri dan formulir langsung pada halaman. */
+.workspace-icon[data-kind=settings] { --workspace-ink:var(--workspace-shield-ink); --workspace-soft:var(--workspace-shield-soft); }
+.settings-workspace { display:grid; grid-template-columns:220px minmax(0,1fr); gap:1.25rem; align-items:start; }
+.settings-groups { padding:.5rem; display:grid; gap:.25rem; }
+.settings-groups button { display:flex; align-items:center; gap:.65rem; width:100%; min-height:44px; padding:.8rem; border:0; border-radius:6px; text-align:left; font-size:.8rem; background:transparent; color:var(--app-muted); cursor:pointer; }
+.settings-groups button small { margin-left:auto; }
+.settings-groups button[aria-current=page] { background:var(--app-accent-soft); color:var(--app-accent); font-weight:650; }
+.settings-groups button:focus-visible { outline:2px solid var(--app-accent); outline-offset:1px; }
+.settings-editor { padding:1.5rem; min-width:0; }
+.settings-fields { padding:0; margin:1.5rem 0; border:0; min-width:0; display:grid; gap:1.25rem; }
+.settings-fields .field { margin:0; min-width:0; }
+.settings-fields input:not([type=checkbox]),.settings-fields select { width:100%; max-width:32rem; font-size:16px; min-height:44px; }
+.settings-fields input[type=checkbox] { min-height:24px; width:24px; height:24px; margin:0; accent-color:var(--app-accent); }
+.settings-toggle { display:flex; align-items:center; gap:.75rem; font-size:.85rem; min-height:44px; width:fit-content; cursor:pointer; }
+.settings-feature-summary { display:flex; gap:.5rem; margin:1.25rem 0; }
+.settings-readonly { color:var(--app-muted); font-size:.8rem; margin-top:1rem; }
+.settings-preview,.settings-table-preview { border:1px solid var(--app-border); background:var(--app-background); border-radius:8px; padding:1rem; display:grid; gap:.7rem; margin-bottom:1.25rem; font-size:.8rem; overflow-wrap:anywhere; }
+.settings-preview[data-preview-theme=dark] { background:#111827; color:#f1f5f9; border-color:#334155; }
+.settings-preview[data-preview-theme=light] { background:#fff; color:#1e293b; border-color:#e5e9ef; }
+.settings-preview .settings-preview-accent { width:fit-content; height:auto; padding:.65rem .9rem; background:var(--app-accent); color:#fff; border-radius:6px; font-weight:600; }
+.settings-footer { border-top:1px solid var(--app-border); padding-top:1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+.settings-footer p { font-size:.75rem; color:var(--app-muted); }
+.settings-footer > div { display:flex; gap:.75rem; flex-wrap:wrap; }
+@media(max-width:800px) { .settings-workspace { grid-template-columns:minmax(0,1fr); } .settings-groups { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:480px) { .settings-groups { grid-template-columns:minmax(0,1fr); } .settings-editor { padding:1rem; } .settings-footer > div { width:100%; } .settings-footer button { width:100%; } }

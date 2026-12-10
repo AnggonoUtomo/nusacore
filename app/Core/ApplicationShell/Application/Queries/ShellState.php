@@ -4,6 +4,8 @@ namespace App\Core\ApplicationShell\Application\Queries;
 
 use App\Core\ApplicationShell\Domain\UiPreferences;
 use App\Core\ApplicationShell\Infrastructure\UserPreference;
+use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
+use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -30,10 +32,13 @@ class ShellState
             if (Gate::forUser($user)->allows('viewAny', PersonalAccessToken::class)) {
                 $navigation[] = ['route' => 'tokens.index', 'label' => 'Token API', 'icon' => 'key', 'group' => 'Akun', 'permission' => 'system.tokens.view'];
             }
+            if (Gate::forUser($user)->allows('viewAny', GlobalSetting::class)) {
+                $navigation[] = ['route' => 'settings.index', 'label' => 'Pengaturan Global', 'icon' => 'settings', 'group' => 'Sistem', 'permission' => 'system.settings.view'];
+            }
             $navigation[] = ['route' => 'access.self', 'label' => 'Akses saya', 'icon' => 'shield', 'group' => 'Akun'];
         }
 
-        return ['preferences' => $preferences?->toArray() ?? UiPreferences::DEFAULTS,
+        return ['preferences' => $preferences?->toArray() ?? [...UiPreferences::DEFAULTS, 'theme' => app(SettingsValues::class)->get('ui.theme'), 'accent' => app(SettingsValues::class)->get('ui.accent')],
             'accents' => UiPreferences::ACCENTS, 'navigation' => $navigation,
             'notifications' => ['unread_count' => $user?->unreadNotifications()->count() ?? 0,
                 'recent' => $user ? $user->notifications()->limit(5)->get()->map(fn ($item) => NotificationData::from($item))->all() : []]];

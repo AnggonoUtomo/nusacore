@@ -18,6 +18,7 @@ Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desemb
 | Otorisasi UI, palet dan pintasan | [UI_AUTHORIZATION.md](implementation/UI_AUTHORIZATION.md) |
 | Pengendalian akses, matriks dan pratinjau | [ACCESS_CONTROL.md](implementation/ACCESS_CONTROL.md) |
 | Manajemen pengguna, profil dan avatar | [USER_MANAGEMENT.md](implementation/USER_MANAGEMENT.md) |
+| Pengaturan Global dan penanda fitur | [GLOBAL_SETTINGS.md](implementation/GLOBAL_SETTINGS.md) |
 | Infrastruktur tabel, tampilan dan ekspor | [TABLES.md](implementation/TABLES.md) |
 | Kontrak media yang tersedia | [CORE_MEDIA.md](implementation/CORE_MEDIA.md) |
 | Indeks tugas dan bukti | [TASK_INDEX.md](implementation/TASK_INDEX.md) |

@@ -1,11 +1,11 @@
 import { allowsPermissions, type PermissionRule } from './Permissions';
 
-export type Shortcut = '/' | '?' | 'n' | 'e' | 'g d' | 'g u' | 'g r' | 'g i';
+export type Shortcut = '/' | '?' | 'n' | 'e' | 'g d' | 'g u' | 'g r' | 'g i' | 'ctrl+s';
 export type WorkspaceCommand = PermissionRule & {
     id: string; label: string; group: string; icon: string; run: () => void;
     shortcut?: Shortcut; contexts?: readonly string[]; available?: boolean;
 };
-export const shortcutLabel = (shortcut: Shortcut) => shortcut.startsWith('g ') ? shortcut.toUpperCase().replace(' ', ' → ') : shortcut.toUpperCase();
+export const shortcutLabel = (shortcut: Shortcut) => shortcut === 'ctrl+s' ? 'Ctrl S' : shortcut.startsWith('g ') ? shortcut.toUpperCase().replace(' ', ' → ') : shortcut.toUpperCase();
 
 export function availableCommands(commands: readonly WorkspaceCommand[], actor: { authenticated: boolean; permissions: readonly string[]; context: string }): WorkspaceCommand[] {
     const identifiers = new Set<string>();
@@ -29,7 +29,7 @@ export class WorkspaceShortcutSequence {
     resolve(event: ShortcutEvent, commands: readonly WorkspaceCommand[], blocked: boolean, now: number): string | null {
         if (blocked || event.defaultPrevented || event.isComposing || event.repeat || event.altKey) { this.reset(); return null; }
         const key = event.key.toLowerCase();
-        if (event.ctrlKey || event.metaKey) { this.reset(); return key === 'k' && !event.shiftKey ? 'palette' : null; }
+        if (event.ctrlKey || event.metaKey) { this.reset(); return !event.shiftKey ? key === 'k' ? 'palette' : key === 's' ? commands.find(command => command.shortcut === 'ctrl+s')?.id ?? null : null : null; }
         if (event.shiftKey && event.key !== '?') { this.reset(); return null; }
         const continuation = this.startedAt !== null && now - this.startedAt <= 900;
         this.reset();

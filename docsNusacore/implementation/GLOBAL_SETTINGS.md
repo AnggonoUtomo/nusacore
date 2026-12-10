@@ -1,0 +1,33 @@
+# Pengaturan Global
+
+TASK-016 / VS-011 menyediakan ruang kerja Web **/system/settings**. Bagian Web selesai lokal; VS keseluruhan PARTIAL karena API baca pengaturan menunggu keputusan perluasan kontrak token. API Role & permission tetap ditunda pengguna. [Rencana](tasks/TASK-016/PLAN.md), [laporan](tasks/TASK-016/REPORT.md), [bukti](tasks/TASK-016/EVIDENCE.md).
+
+## Penggunaan
+
+Buka Pengaturan Global melalui bilah samping atau palet Ctrl+K. Susunan mengikuti mockup yang diperiksa langsung: tiga statistik nyata, kelompok di kiri, formulir sesuai tipe di kanan. Tidak memakai popup untuk isian. Tersedia 13 pengaturan dalam lima kelompok: Tampilan, Tabel dan pencarian, Keamanan, Retensi log, dan Penanda fitur. Pilih kelompok, ubah nilai dan Simpan perubahan atau Ctrl+S. Ctrl+S juga bekerja pada kolom isian. Isian salah menerima fokus dan pesan berbahasa Indonesia. Perpindahan halaman/kelompok dilindungi dari kehilangan perubahan. Batalkan perubahan hanya membuang isian lokal.
+
+Pratinjau tema/aksen tidak mengubah preferensi pribadi atau nilai tersimpan sampai disimpan. Preferensi pribadi yang sudah ada diutamakan. Pengaturan tabel berlaku pada seluruh konsumen TableSettings, termasuk Pengguna, Notifikasi, Peran dan Izin; preferensi tabel pribadi yang valid hanya berlaku bagi pemiliknya. Pada preferensi tampilan pertama, bidang yang belum diubah mengambil bawaan global, bukan menimpa tema/aksen yang sedang dipakai dengan nilai lama.
+
+Tema tersedia Terang/Gelap, nama sebelas aksen tetap bahasa Inggris sesuai instruksi pengguna. Nilai awal tabel: minimum tiga karakter (1–10), jeda350ms (100–2000), baris10 dan pilihan[10,25,50,100] (unik, terurut, 1–100, maksimal sepuluh). Baris bawaan harus tercantum dalam pilihan. Retensi audit365 dan masuk180 hari disimpan untuk tahap log; **belum ada pembersihan otomatis**. Durasi impersonasi15 menit dibatasi1–15 dan dipakai ketika modul impersonasi diterapkan. Bidang SMTP, organisasi, URL aplikasi, atau penyimpanan simulasi mockup belum dijadikan pengaturan yang seolah berfungsi.
+
+## Otorisasi dan penanda fitur
+
+- `system.settings.view`: membaca ruang kerja.
+- `system.settings.update`: mengubah kelompok biasa; tetap memerlukan izin melihat.
+- `system.features.update`: mengubah penanda fitur; tetap memerlukan izin melihat. Izin ini terpisah dari izin mengubah kelompok biasa, sesuai CT-026.
+
+`Core/Features` membaca manifest kode eksplisit fondasi yang tersedia. Ini belum penemuan modul lengkap VS-015. Fitur efektif memerlukan modul/dependensinya aktif, nilai penanda aktif dan Policy sumber daya mengizinkan. Manifest hilang/nonaktif gagal tertutup. Fitur opsional awal: `users.export` serta `notifications.export`. `security.authorization` dilindungi dan tidak dapat disunting; nilai DB palsu tidak menonaktifkan aturan keamanan. Penanda tidak pernah memberikan izin baru.
+
+Policy pengguna/notifikasi, props tabel dan daftar izin UI/palet mengikuti fitur efektif. TableExports memakai pemeriksaan yang sama pada pembuatan, pekerjaan antrean, status dan unduhan; membaca ulang nilai saat otorisasi pekerja yang panjang. URL langsung ditolak ketika fitur mati. Listener ekspor berjalan memakai jalur artisan absolut NusaCore dan proses segar per pekerjaan. Jangan menghentikan pekerja aplikasi lain.
+
+## Penyimpanan dan pengembangan
+
+Registri `GlobalSettings/Domain/SettingsRegistry` adalah sumber tipe, label, bawaan, pilihan, editabilitas, kelompok dan daftar izin API. Metadata DB tidak boleh memperluas registri. `global_settings` memakai ULID, key unik, value JSONB dan updated_by FK yang boleh kosong. Nilai tidak dikenal, lintas kelompok, tipe/rentang salah dan atribut tambahan ditolak. Aksi UpdateSettings mengambil kunci advisory transaksi PostgreSQL, mengunci akun dan memeriksa kembali Policy, serta mencocokkan versi seluruh nilai. Perubahan serentak ditolak; penyimpanan nilai dan audit kritis dua aktor berada dalam transaksi yang sama. Nilai sama tidak membuat audit tambahan.
+
+SettingsValues disimpan dalam lingkup satu permintaan/pekerjaan Laravel, bukan tembolok global lintas pengguna/proses. Aksi menghapus tembolok tersebut setelah transaksi, termasuk ketika gagal. Permintaan baru melihat nilai terbaru. Laravel mendokumentasikan [binding scoped](https://laravel.com/docs/13.x/container#binding-scoped-singletons) dan [transaksi](https://laravel.com/docs/13.x/database#database-transactions). Writer audit pengaturan mengirim waktu ISO8601 dengan zona UTC eksplisit, sehingga sesi PostgreSQL non-UTC tidak menggeser waktu kejadian. Writer log lama dari VS lain tidak diubah; catatan historis tidak ditulis ulang.
+
+Migrasi baru hanya `2026_12_10_000009_create_global_settings.php`. DatabaseSeeder memanggil GlobalSettingsPermissionSeeder secara aditif. GlobalSettingsDemoSeeder dibatasi lokal/pengujian; menambah tiga izin pada super-admin dan peran pengguna-demo yang sudah sah, tanpa menjadikannya super-admin; nilai awal memakai firstOrCreate dan tidak menimpa override. Produksi dapat memakai nilai awal registri tanpa membuat seluruh baris bawaan terlebih dahulu.
+
+Untuk migrasi pengujian, tetapkan **DB_DATABASE=nusacore_testing, DB_URL kosong dan APP_ENV=testing** secara tegas pada proses perintah. --env=testing saja bukan jaminan pemilihan database. Jangan menjalankan down/fresh pada database lokal berisi data. Pemulihan runtime memerlukan ekspor nilai baru dan persetujuan sesuai dampak; jangan menghapus log, kredensial, preferensi atau media lama.
+
+API masih sembilan operasi/delapan kemampuan sesuai A04. GET /api/v1/settings belum diterapkan. Usulan khusus hanya settings:read dengan izin baca server dan batas sembilan; menunggu jawaban nyata pengguna sebelum amendemen/implementasi. Tidak ada API mutasi pengaturan atau perluasan peran/izin.

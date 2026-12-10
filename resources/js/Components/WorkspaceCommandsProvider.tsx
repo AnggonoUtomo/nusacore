@@ -31,7 +31,7 @@ export default function WorkspaceCommandsProvider({ children, commands: contextu
             const target = event.target;
             const editing = target instanceof HTMLElement && !!target.closest('input,textarea,select,[role="textbox"],[role="combobox"],[contenteditable]:not([contenteditable="false"])');
             const overlay = !!document.querySelector('[role="dialog"],[role="alertdialog"],[role="menu"],[data-radix-popper-content-wrapper]');
-            const id = sequence.current.resolve(event, current.current, editing || overlay, Date.now());
+            const id = sequence.current.resolve(event, current.current, (editing && !((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's')) || overlay, Date.now());
             if (id === 'palette') { event.preventDefault(); setPaletteOpen(true); }
             else if (id) { event.preventDefault(); current.current.find(command => command.id === id)?.run(); }
             else if (!editing && !overlay && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.altKey && !event.isComposing && !event.repeat && event.key === '/') {

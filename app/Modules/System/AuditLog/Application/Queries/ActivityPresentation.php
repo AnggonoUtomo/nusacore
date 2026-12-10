@@ -6,7 +6,7 @@ use Carbon\CarbonImmutable;
 
 class ActivityPresentation
 {
-    public const EVENTS = ['roles.created' => 'Peran dibuat', 'roles.updated' => 'Peran diperbarui', 'roles.deleted' => 'Peran dihapus', 'roles.assigned' => 'Penugasan peran diperbarui', 'permissions.synced' => 'Definisi izin disinkronkan', 'users.created' => 'Pengguna dibuat', 'users.updated' => 'Pengguna diperbarui', 'users.profile_updated' => 'Profil diperbarui', 'users.deleted' => 'Pengguna dihapus sementara', 'users.restored' => 'Pengguna dipulihkan', 'token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
+    public const EVENTS = ['settings.updated' => 'Pengaturan global diperbarui', 'roles.created' => 'Peran dibuat', 'roles.updated' => 'Peran diperbarui', 'roles.deleted' => 'Peran dihapus', 'roles.assigned' => 'Penugasan peran diperbarui', 'permissions.synced' => 'Definisi izin disinkronkan', 'users.created' => 'Pengguna dibuat', 'users.updated' => 'Pengguna diperbarui', 'users.profile_updated' => 'Profil diperbarui', 'users.deleted' => 'Pengguna dihapus sementara', 'users.restored' => 'Pengguna dipulihkan', 'token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
         'notifications.marked_read' => 'Notifikasi ditandai dibaca', 'tables.exported' => 'Tabel diekspor',
         'identity.demo_password_rotated' => 'Kata sandi demo diperbarui'];
 
@@ -15,7 +15,9 @@ class ActivityPresentation
         $values = json_decode($row->new_values ?? '{}', true);
         $values = is_array($values) ? $values : [];
         $changes = [];
-        if (str_starts_with($row->event, 'roles.') || $row->event === 'permissions.synced') {
+        if ($row->event === 'settings.updated') {
+            $changes[] = ['label' => 'Pengaturan global', 'after' => 'Diperbarui; rincian hanya tersedia bagi administrator berwenang'];
+        } elseif (str_starts_with($row->event, 'roles.') || $row->event === 'permissions.synced') {
             $changes[] = ['label' => 'Pengendalian akses', 'after' => 'Diperbarui; rincian hanya tersedia bagi administrator berwenang'];
         } elseif (str_starts_with($row->event, 'users.')) {
             foreach (['name' => 'Nama', 'email' => 'Email', 'is_active' => 'Status', 'deleted_at' => 'Keadaan akun'] as $key => $label) {

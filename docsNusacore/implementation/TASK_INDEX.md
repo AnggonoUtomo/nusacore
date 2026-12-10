@@ -18,4 +18,6 @@
 | TASK-014 — Pengendalian Akses | VS-010 | PARTIAL; Web selesai mengikuti mockup, dikirim 7d2174b; API ditunda pengguna | [Persetujuan](tasks/TASK-014/APPROVAL.md) | [Laporan](tasks/TASK-014/REPORT.md), [bukti](tasks/TASK-014/EVIDENCE.md) |
 | TASK-015 — Halaman pengguna dan istilah untuk evaluasi pemula | Revisi VS-009 | SELESAI; dikirim e3ec4fe; API VS-010 tetap ditunda | [Persetujuan](tasks/TASK-015/APPROVAL.md) | [Laporan](tasks/TASK-015/REPORT.md), [bukti](tasks/TASK-015/EVIDENCE.md) |
 
+| TASK-016 — Pengaturan Global | VS-011 | PARTIAL; Web selesai lokal, API menunggu keputusan khusus, belum dikirim | [Persetujuan langkah berikutnya](tasks/TASK-016/APPROVAL.md) | [Laporan](tasks/TASK-016/REPORT.md), [bukti](tasks/TASK-016/EVIDENCE.md) |
+
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

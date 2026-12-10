@@ -1,0 +1,8 @@
+
+ INFO Seeding database.
+
+ Database\Seeders\GlobalSettingsDemoSeeder .. RUNNING
+ Database\Seeders\GlobalSettingsPermissionSeeder .. RUNNING
+ Database\Seeders\GlobalSettingsPermissionSeeder .. 139 ms DONE
+
+ Database\Seeders\GlobalSettingsDemoSeeder .. 195 ms DONE

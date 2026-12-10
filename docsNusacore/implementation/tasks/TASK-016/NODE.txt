@@ -1,0 +1,17 @@
+✔ panduan setiap halaman memiliki gambar/keterangan/contoh dan hanya langkah yang diizinkan (1.5517ms)
+✔ linimasa SSR menyatakan kedua aktor, waktu, sumber, perubahan dan konteks tanpa HTML tersisip (34.8011ms)
+✔ keadaan tanpa akses, kosong, memuat dan gagal tetap dapat dipahami saat SSR (7.544ms)
+✔ panduan pengaturan memisahkan izin baca, ubah dan penanda fitur (0.3953ms)
+✔ izin tunggal, salah satu, seluruh dan gabungan menolak aturan kosong atau hak yang kurang (1.4268ms)
+✔ registri menyaring tamu, izin, konteks dan tindakan nonaktif; pintasan tidak ganda (1.7151ms)
+✔ urutan berlaku 900 ms, membaca perintah terbaru dan tidak mengambil kombinasi peramban/editor/dialog (0.5147ms)
+✔ SSR penjaga tidak merender isi terlarang; pengganti aman dan gabungan aturan konsisten (14.7863ms)
+✔ Ctrl S hanya berlaku bila perintah simpan tersedia dan tidak saat komposisi atau overlay (14.4928ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 670.0163

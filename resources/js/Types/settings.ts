@@ -1,0 +1,3 @@
+export type SettingValue = string | number | boolean | number[];
+export type SettingDefinition = { key: string; group: string; label: string; type: 'integer' | 'boolean' | 'enum' | 'integer_array'; default: SettingValue; options: Record<string, string> | number[]; description: string; public: boolean; editable: boolean };
+export type SettingsWorkspace = { definitions: SettingDefinition[]; values: Record<string, SettingValue>; version: string; groups: Record<string, string>; canUpdate: boolean; canUpdateFeatures: boolean; summary: { groups: number; settings: number; updated_at: string | null; features_enabled: number; features_disabled: number }; features: Record<string, { module: string; dependencies: string[]; enabled: boolean }> };

@@ -1,0 +1,8 @@
+{
+  "export_worker_pid": 10832,
+  "port": 13715,
+  "pid": 6212,
+  "verified_at": "2026-12-10T21:31:23.6005126+07:00",
+  "workspace": "C:\\laragon\\www\\nusacore",
+  "command": "\"C:\\Program Files\\nodejs\\\\node.EXE\"  C:\\laragon\\www\\nusacore\\bootstrap/ssr/app.js"
+}

@@ -4,6 +4,7 @@ namespace App\Core\ApplicationShell\Application\Actions;
 
 use App\Core\ApplicationShell\Domain\UiPreferences;
 use App\Core\ApplicationShell\Infrastructure\UserPreference;
+use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
@@ -28,6 +29,10 @@ class UpdateUiPreferences
             $locked = User::whereKey($actor->id)->lockForUpdate()->firstOrFail();
             Gate::forUser($locked)->authorize('shell.updatePreferences');
             $preference = UserPreference::firstOrNew(['user_id' => $locked->id]);
+            if (! $preference->exists) {
+                $settings = app(SettingsValues::class);
+                $preference->fill([...UiPreferences::DEFAULTS, 'theme' => $settings->get('ui.theme'), 'accent' => $settings->get('ui.accent')]);
+            }
             $preference->fill($validated)->save();
         });
     }

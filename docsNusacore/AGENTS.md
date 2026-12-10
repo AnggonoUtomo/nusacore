@@ -47,3 +47,7 @@ Gunakan **bahasa Indonesia baku, jelas, konsisten, dan mudah dipahami** untuk se
 Sebelum mengerjakan antarmuka, periksa menu terkait pada https://nusacore-ui-review-ino-20261127.affectionatecrest3.chatgpt.site/ melalui browser yang terhubung. Ikuti susunan dan interaksi aktualnya; jangan menambahkan popup bila rujukan tidak memakainya. Tombol Tambah Role pada rujukan memakai dialog nama ringkas, sedangkan melihat/mengubah izin langsung di matriks halaman. Instruksi pengguna terbaru mengesampingkan rancangan popup detail/edit peran sebelumnya. Narasi tetap mengikuti A03 dan data/otorisasi mengikuti server, bukan data simulasi mockup.
 
 Instruksi evaluasi terbaru pada TASK-015: menu bernama **Role & permission**, istilah alamat akun **Email/email**, dan tambah/lihat/edit pada /system/users memakai **halaman biasa**, mengesampingkan popup pengguna sebelumnya serta variasi rujukan untuk tiga alur ini. Edit profil dan pengolahan avatar tetap. Baca pembaruan A03/A05 dan USER_MANAGEMENT.md sebelum mengubah alur tersebut.
+
+## Urutan Web dahulu — A07
+
+Pengguna menginstruksikan seluruh pengembangan API ditahan sampai base Web selesai. Ikuti [A07](blueprint/amendments/AMENDMENT-A07.md): satu VS Web aktif; API menjadi pekerjaan tertunda, bukan penghalang melanjutkan Web VS berikutnya yang diminta. Status keseluruhan VS tetap PARTIAL bila G09 ditunda. Jangan menambah kemampuan token/endpoint atau menanyakan ulang perluasan API pada fase ini. API yang sudah tersedia tetap berjalan.

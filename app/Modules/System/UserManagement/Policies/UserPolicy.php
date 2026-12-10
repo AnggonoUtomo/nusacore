@@ -2,6 +2,7 @@
 
 namespace App\Modules\System\UserManagement\Policies;
 
+use App\Core\Features\FeatureRegistry;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 
 class UserPolicy
@@ -45,7 +46,7 @@ class UserPolicy
 
     public function export(User $actor): bool
     {
-        return $this->viewAny($actor) && $this->allowed($actor, 'export');
+        return app(FeatureRegistry::class)->enabled('users.export') && $this->viewAny($actor) && $this->allowed($actor, 'export');
     }
 
     public function bulkUpdate(User $actor): bool

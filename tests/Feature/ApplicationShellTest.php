@@ -113,7 +113,8 @@ class ApplicationShellTest extends TestCase
             'X-Inertia-Version' => app(HandleInertiaRequests::class)->version(request()),
         ])->get('/account/profile')->assertOk()
             ->assertJsonStructure(['props' => ['ui' => ['preferences', 'accents', 'navigation', 'notifications']]])
-            ->assertJsonMissingPath('props.profile')->assertJsonMissingPath('props.auth')->assertJsonMissingPath('props.ziggy');
+            ->assertJsonMissingPath('props.profile')->assertJsonPath('props.auth.user.id', $user->id)
+            ->assertJsonPath('props.auth.permissions', [])->assertJsonMissingPath('props.ziggy');
     }
 
     public function test_notification_output_is_bounded_and_filters_private_or_executable_fields(): void

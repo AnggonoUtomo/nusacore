@@ -53,3 +53,7 @@ Pembersihan hanya menghapus CSV kedaluwarsa beserta manifest yang ditandatangani
 Pengisi `TableDemoSeeder` terpisah hanya untuk local/testing: menambah 24 notifikasi manusiawi secara idempoten tanpa mereset kredensial/preferensi/notifikasi lama. Bukti migrasi/testing, pengisian ulang, PHP/Node, browser, antrean nyata dan pembersihan data uji ada pada [TASK-010](tasks/TASK-010/REPORT.md).
 
 Sumber resmi: [kunjungan dan pembatalan Inertia](https://laravel.com/inertia/docs/manual-visits), [URL bertanda tangan Laravel](https://laravel.com/php/docs/13.x/urls#signed-urls), [antrean Laravel](https://laravel.com/php/docs/13.x/queues), serta sumber Inertia 3.11/Laravel 13.45 yang terpasang.
+
+## Pengaturan global TASK-016
+
+TableSettings kini mengambil lima nilai ui.table.* dari registri Pengaturan Global dan menggabungkan preferensi tabel pribadi yang valid. Semua konsumen menggunakan jalur yang sama. Penanda ekspor diperiksa Policy pada tabel dan TableExports (termasuk pekerja/unduhan); nilai fitur dibaca ulang saat pemeriksaan pekerja yang panjang. [Panduan pengaturan](GLOBAL_SETTINGS.md) dan [bukti](tasks/TASK-016/EVIDENCE.md).
