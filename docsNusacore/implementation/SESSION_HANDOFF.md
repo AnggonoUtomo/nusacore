@@ -1,11 +1,32 @@
 # SESSION_HANDOFF — Serah Terima Sesi
 
-Catatan terbaru 10 Desember 2026: TASK-012 telah dikirim melalui **6ac04b1** sesuai instruksi “commit push lalu lanjut task berikutnya.” TASK-013/VS-009 kini diizinkan untuk direncanakan dan dikerjakan sampai selesai; tidak perlu meminta izin kelanjutan yang sama lagi. Rekaman belum dikirim/belum disetujui pada tahap sebelumnya di bawah merupakan keadaan historis.
+Catatan revisi 2 yang berlaku: tambah/lihat/edit pengguna dan edit profil kini popup tengah, dengan crop/pratinjau gambar dan kompresi WebP melalui Spatie Media Library 11.23.16/Core-Media bersama. [A05](../blueprint/amendments/AMENDMENT-A05.md) disetujui sesuai instruksi langsung; [bukti revisi 2](tasks/TASK-013/R2_EVIDENCE.md) memuat 14 PHP/95 asersi, dua Node dan 24 pengamatan browser lulus. Data akhir 15 pengguna (satu perlengkapan baru nonaktif), audit 35/login 113, media kembali 0; data/kredensial/log lama terjaga. R2_RUNTIME_FINAL berisi proses; SSR tetap 13715. Bagian API/A04 tetap menunggu keputusan terpisah, hasil belum dikomit/dikirim. Tampilan panel/halaman detail pada catatan sebelumnya merupakan riwayat.
 
+Diperbarui: 10 Desember 2026 (Asia/Jakarta).
+
+TASK-012 sudah dikomit dan push ke origin/main melalui 6ac04b1, dengan catatan pengiriman 03e5021. Instruksi “commit push lalu lanjut task berikutnya.” mengizinkan kelanjutan TASK-013/VS-009. Hasil baru TASK-013 belum dikomit/dikirim.
+
+## Keadaan aktif TASK-013
+
+Web VS-009 selesai lokal; task keseluruhan PARTIAL karena API menunggu A04. Acuan utama [USER_MANAGEMENT](USER_MANAGEMENT.md), [NEXT_TASK](NEXT_TASK.md), [PLAN/APPROVAL](tasks/TASK-013/PLAN.md), [REPORT/EVIDENCE](tasks/TASK-013/REPORT.md). Pertanyaan persetujuan A04 sudah diajukan tetapi belum dijawab. Jangan mengimplementasikan empat kemampuan baru, menaikkan batas token atau membuka lima rute API baru sebelum jawaban nyata. Jangan mengerjakan VS-010 atau mengirim worktree baru otomatis.
+
+UserManagement memiliki UserPolicy, MutateUser, UserData, UsersTable dan UserController Web. HasMedia/InteractsWithMedia memakai koleksi avatar privat tanpa singleFile agar transaksi Core/Media tetap aman. Atribut peran/izin/password edit/avatar_path ditolak. Kata sandi awal kuat dibatasi 72 bita/no-null. Semua mutasi memakai kunci peran super-admin lalu target, versi SHA-256, Policy dan audit kritis; pertahankan urutan ini untuk VS-010 kelak. Tidak ada hard delete.
+
+Core/Tables sekarang mendaftarkan pengguna/notifikasi secara tegas, termasuk rute tampilan/kueri/Policy/CSV/metadata table_id. RecordTableAudit menerima tableId opsional agar ekspor pengguna tidak dicatat sebagai notifikasi. Status ekspor memeriksa tabel konteks dan tetap mengirim expired bagi pengguna berizin tanpa memerlukan izin notifikasi. Jangan mengganti dispatch dengan input kelas/tabel bebas. Batas antrean/berkas/tanda tangan/pruning lama tetap berlaku.
+
+NusaDataTable menerima defaultViewLabel agar teks generik tidak menyebut notifikasi. UserEditor hanya mengingat identitas per aktor/target/versi; password/berkas tidak masuk remember. Pilihan avatar dibersihkan saat status Nonaktif. Setelah soft delete URL avatar tidak tersedia; restore mempertahankan media. Profil sendiri dapat mengubah identitas/avatar tanpa status/peran. Sidebar grup Sistem, G → U, N, E, / dan panduan daftar/detail baru berizin. Ziggy harus mengizinkan users.* dan profile.* agar SSR tidak gagal.
+
+Bukti unik yang telah lulus: 12 tes PHP baru, 17 regresi terkait, delapan Node (satu diperbarui dan diuji ulang secara terarah), TypeScript/build/Pint dan 27 pengamatan browser. USER_PROGRESS 11 dan FINISH_PROGRESS enam adalah hasil sebelum kegagalan helper yang disimpan; PANELS tujuh serta PRIVACY tiga exit 0. Jangan mengklaim kedua pemanggilan awal exit 0 atau mengulang CRUD hanya untuk menutup sesi. Tangkapan terang/gelap/320 diperiksa; public/guides adalah aset demo aplikasi, bukan lokasi dokumentasi baru.
+
+Pengisi lokal sekali, pengisi dua kali diuji di testing: tujuh izin baru, 12 contoh nonaktif .test, tanpa mengubah demo menjadi super-admin/mereset akun lama. Browser membuat satu pengguna uji, CRUD/restore nyata, melepas avatar dan meninggalkannya nonaktif. Profil demo diperbarui lalu dikembalikan melalui UI; audit mutasi dipertahankan; satu kejadian users.deleted tambahan tercatat sesudah rangkaian utama dan tidak dibatalkan. Data akhir dipantau lewat DATA_AFTER: 9 migrasi/14 pengguna/2 peran/13 izin/26 notifikasi, view/token/media/jobs/failed 0; hash .env/notifikasi/log lama tetap. Hash gabungan akun berubah sesudah logout normal mengganti remember_token; identitas/status dan kecocokan kata sandi privat tetap benar, tanpa rotasi kata sandi Hash baris preferensi berubah hanya karena updated_at saat uji tema; nilai light/default/tidak terlipat. Testing kosong.
+
+SSR dan pekerja hanya milik NusaCore; metadata lokal bukan layanan OS produksi. Periksa RUNTIME_FINAL dan storage/app/private/{ssr-process,table-export-worker}.json. Gunakan teks ISO mentah saat menghitung umur CreationDate (parser JSON dapat mengonversinya menjadi objek DateTime dengan format budaya berbeda). Snapshot helper memakai import sebelum Kernel::class. Jangan sentuh proses/port 13714, .env/APP_KEY/password/log. P95/seluruh konkurensi/TLS/cadangan/produksi belum dibuktikan.
+
+Bagian di bawah adalah rekaman historis dan tidak menggantikan keadaan aktif di atas.
 
 Tanggal: 10 Desember 2026 (Asia/Jakarta). Acuan [INDEX](../INDEX.md), [AGENTS](../AGENTS.md), [STATUS](STATUS.md), [laporan TASK-008](tasks/TASK-008/REPORT.md) dan [bukti](tasks/TASK-008/EVIDENCE.md).
 
-## Keadaan aktif — TASK-012 selesai
+## Rekaman historis — TASK-012 selesai
 
 Pengguna mengizinkan TASK-012 secara langsung. PLAN/APPROVAL/check-plan tersedia dan VS-008 selesai lokal: baca [panduan pengembang](GUIDES_AND_ACTIVITY.md), [REPORT](tasks/TASK-012/REPORT.md) dan [EVIDENCE](tasks/TASK-012/EVIDENCE.md). Belum dikomit/dikirim, HEAD terakhir 3086be8; TASK-013/VS-009 belum dimulai/disetujui. Jangan meminta izin implementasi TASK-012 lagi atau mengulang seed/bukti lulus yang sumbernya tetap.
 

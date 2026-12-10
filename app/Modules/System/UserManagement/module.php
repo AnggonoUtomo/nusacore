@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\System\UserManagement\Policies\UserPolicy;
 use App\Modules\System\UserManagement\Providers\UserManagementServiceProvider;
 
 return [
@@ -11,7 +12,7 @@ return [
     'providers' => [UserManagementServiceProvider::class],
     'dependencies' => [],
     'routes' => [],
-    'permissions' => [],
+    'permissions' => UserPolicy::PERMISSIONS,
     'navigation' => [],
     'capabilities' => [],
     'features' => [],

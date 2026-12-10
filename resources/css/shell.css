@@ -366,3 +366,14 @@
 @media (max-width: 1250px) { .command-trigger { width: 40px; padding: 10px; } .command-trigger > span, .command-trigger kbd { display: none; } }
 @media (max-width: 850px) { .workspace-main { padding: 27px 20px 36px; } .workspace-topbar { height: 66px; padding-inline: 18px; } .dashboard-content-grid { grid-template-columns: 1fr; } }
 @media (max-width: 650px) { .workspace-main { padding-inline: 17px; } .topbar-actions > .icon-button, .command-trigger { width: 32px; height: 36px; min-height: 36px; padding: 6px; } .accent-trigger { padding: 7px; height: 36px; } .accent-trigger-label, .accent-trigger > svg { display: none; } .topbar-actions { gap: 4px; } .topbar-leading { gap: 4px; } .workspace-shortcuts { gap: 5px; font-size: 10px; } .workspace-shortcuts > span:not(:first-child) { padding: 5px 6px; } .guide-heading h2 { font-size: 20px; } }
+
+/* Identitas ruang kerja dan pengelolaan pengguna. */
+.workspace-icon[data-kind="users"] { color: #a24ad4; background: color-mix(in srgb, #a24ad4 13%, var(--app-card)); }
+.user-stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.user-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.user-table-identity { display: inline-flex; align-items: center; gap: 10px; color: var(--app-text); text-decoration: none; min-width: 160px; }
+.user-table-identity:hover strong { color: var(--app-accent); }
+.user-email { overflow-wrap: anywhere; }
+.user-back { margin-bottom: 18px; }
+@media (max-width: 1000px) { .user-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .user-stat-grid { grid-template-columns: 1fr; } }

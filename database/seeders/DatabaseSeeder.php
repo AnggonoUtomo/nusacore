@@ -14,5 +14,6 @@ class DatabaseSeeder extends Seeder
         $this->call(IdentityPermissionSeeder::class);
         $this->call(TablePermissionSeeder::class);
         $this->call(ActivityPermissionSeeder::class);
+        $this->call(UserManagementPermissionSeeder::class);
     }
 }

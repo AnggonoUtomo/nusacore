@@ -11,7 +11,7 @@ export interface ShellUiState {
 
 export interface FoundationPageProps {
     appName: string;
-    auth: { user: { id: string; name: string; email: string } | null; canManageTokens: boolean; permissions: string[] };
+    auth: { user: { id: string; name: string; email: string; avatar_url?: string | null } | null; canManageTokens: boolean; permissions: string[] };
     ziggy: Config & { location: string };
     ui: ShellUiState;
     [key: string]: unknown;

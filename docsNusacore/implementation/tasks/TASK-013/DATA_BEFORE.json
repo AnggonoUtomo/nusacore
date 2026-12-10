@@ -1,0 +1,31 @@
+{
+    "environment": "local",
+    "database": "nusacore",
+    "counts": {
+        "migrations": 9,
+        "users": 1,
+        "roles": 2,
+        "permissions": 6,
+        "user_preferences": 1,
+        "notifications": 26,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0,
+        "media": 0,
+        "audit_logs": 22,
+        "login_logs": 106,
+        "jobs": 0,
+        "failed_jobs": 0
+    },
+    "env_digest": "757ae7c5700cb0cdb6a600a60c1ee3c80d8bb26d98b639b5a1b4189f6af2afa0",
+    "existing_account_digest": "7a586a1590dab5616ccedbdc11503efda912fde8332aa20fea5fd65793b5f46b",
+    "preferences_digest": "84b20794ac96623673fe0003202ea939d9935b2603fb817a9504ece797ba8885",
+    "notifications_digest": "b0a9ce3e2894e6784cd060b5b35116a2b8a9ff399d01fa3f6c0cfacbb8d358f6",
+    "audit_logs": {
+        "max_id": "01M9DKCE5K7K173FCBFNFWPAAZ",
+        "digest": "43f2edaf6144d9c83e00d8d1c1ff72e18c044fd31c429d19da135e5a741bf81a"
+    },
+    "login_logs": {
+        "max_id": "01M9FFJMG031C4PF1MHZH4KJCH",
+        "digest": "5b664a4df9f07a6e1f3d37ba3800b8b9f88af72bfb8c82891f8a5d14b5b72590"
+    }
+}

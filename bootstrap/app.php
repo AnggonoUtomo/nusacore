@@ -41,7 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'token', 'authorization']);
         $exceptions->report(function (Throwable $exception) {
-            if (request()->is('api/*') || request()->routeIs('login*', 'logout', 'tokens.*', 'dashboard')) {
+            if (request()->is('api/*') || request()->routeIs('login*', 'logout', 'tokens.*', 'dashboard', 'users.*', 'profile.*')) {
                 Log::error('Permintaan identitas gagal diproses.', ['exception_type' => get_class($exception)]);
 
                 return false;

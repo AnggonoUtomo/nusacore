@@ -223,3 +223,38 @@ html[data-private-page=hidden] body { display: none !important; }
     .table-notice, .table-error, .table-export-status, .table-result, .table-selection { margin-left: 1rem; margin-right: 1rem; }
 }
 @media (max-width: 380px) { .table-filter-controls { grid-template-columns: 1fr; } }
+
+/* Varian popup mempertahankan perilaku formulir dan jebakan fokus yang sama. */
+.nusa-form-sheet.nusa-form-dialog { inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: min(44rem, calc(100vw - 2rem)); height: auto; max-height: calc(100dvh - 2rem); border: 1px solid var(--app-border); border-radius: var(--nusa-radius-card); box-shadow: 0 24px 80px #0004; animation: nusa-dialog-in .14s ease-out; }
+.nusa-form-dialog .form-sheet-body { padding-top: 1.25rem; }
+.nusa-form-dialog .form-sheet-footer { border-radius: 0 0 var(--nusa-radius-card) var(--nusa-radius-card); }
+.image-upload-picker { display: flex; gap: .75rem; align-items: center; color: var(--app-muted); }
+.image-upload-picker input { min-width: 0; }
+.image-upload-field { margin-bottom: 1.5rem; }
+.image-crop-editor { margin-top: 1rem; padding: 1rem; background: var(--app-background); border: 1px solid var(--app-border); border-radius: var(--nusa-radius-control); }
+.image-crop-preview { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; gap: 1rem; }
+.image-crop-preview > div { min-width: 0; }
+.image-crop-preview span { display: block; font-size: .75rem; font-weight: 600; margin-bottom: .5rem; }
+.image-crop-canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: .5rem; cursor: grab; touch-action: none; background: repeating-conic-gradient(#9ca3af33 0 25%, transparent 0 50%) 0 / 16px 16px; }
+.image-crop-canvas:active { cursor: grabbing; }
+.image-crop-preview small { display: block; color: var(--app-muted); font-size: .7rem; margin-top: .5rem; }
+.image-avatar-preview canvas { display: block; width: 6rem; height: 6rem; border-radius: 50%; border: 2px solid var(--app-border); }
+.image-crop-controls { display: grid; gap: .5rem; margin-top: 1rem; }
+.image-crop-controls label { display: block; font-size: .75rem; }
+.image-crop-controls label > span { display: flex; justify-content: space-between; }
+.image-crop-controls input[type=range] { width: 100%; min-height: 44px; padding: 0; accent-color: var(--app-accent); }
+.image-existing-preview { display: block; margin-top: .75rem; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+.user-popup-identity { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.user-popup-identity > div { min-width: 0; overflow-wrap: anywhere; }
+.user-popup-identity h3 { margin: 0 0 .5rem; }
+.user-popup-details { margin: 0 0 1.5rem; }
+.user-popup-details > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; border-bottom: 1px solid var(--app-border); padding: .8rem 0; }
+.user-popup-details dt { color: var(--app-muted); }
+.user-popup-details dd { margin: 0; overflow-wrap: anywhere; }
+button.user-table-identity { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; text-align: left; }
+@media (max-width: 480px) { .nusa-form-sheet.nusa-form-dialog { width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); } .image-crop-preview { grid-template-columns: minmax(0, 1fr); } .image-avatar-preview { display: none; } .user-popup-details > div { grid-template-columns: 1fr; gap: .3rem; } }
+@media (prefers-reduced-motion: reduce) { .nusa-form-sheet.nusa-form-dialog { animation: none; } }
+
+.image-upload-field .text-button { display: inline-flex; align-items: center; gap: .4rem; }
+.nusa-form-dialog .field-description { font-size: .75rem; line-height: 1.6; color: var(--app-muted); }
+@media (min-width: 481px) { .image-crop-preview { grid-template-columns: minmax(0, 20rem) 7rem; justify-content: center; } }

@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-12-10T16:00:43.0565505+07:00",
+  "ssr": {
+    "workspace": "C:\\laragon\\www\\nusacore",
+    "pid": 9660,
+    "verified_at": "2026-12-10T16:00:42.9404042+07:00",
+    "port": 13715
+  },
+  "ssr_command": "\"C:\\Program Files\\nodejs\\\\node.EXE\"  C:\\laragon\\www\\nusacore\\bootstrap/ssr/app.js",
+  "ssr_bundle_sha256": "48C4D7BC97D7A40363B66A145496B77A6A998603D0AFC2E1A44488CD7FB34C7B",
+  "css_only_ssr_unchanged": true,
+  "worker": {
+    "pid": 1232,
+    "queue": "table-exports",
+    "verified": true,
+    "creation_delta_seconds": 0.0033419,
+    "command": "\"C:\\laragon\\bin\\php\\php-8.4.16-Win32-vs17-x64\\php.exe\" C:\\laragon\\www\\nusacore/artisan queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60",
+    "restarted": false
+  },
+  "port_13714_touched": false
+}

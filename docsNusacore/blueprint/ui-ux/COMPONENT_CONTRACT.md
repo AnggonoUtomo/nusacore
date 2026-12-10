@@ -43,3 +43,7 @@ Jangan mengakses `window`, `document`, atau `localStorage` saat perenderan serve
 `NusaAvatar` memakai layanan media bersama. Tabel, palet perintah, dan menu mengikuti penanda fitur efektif bersama izin, dengan pemeriksaan ulang pada server. Kesehatan Sistem memakai `NusaStatCard`/`NusaStatusBadge`. Tidak ada komponen ke-16 atau pengelola media umum.
 
 [Purwarupa tampilan yang disetujui](https://nusacore-ui-review-ino-20261127.affectionatecrest3.chatgpt.site) merupakan acuan desain, bukan bukti implementasi basis data atau keamanan. Perubahan UI ditinjau terhadap acuan ini.
+
+## Penerapan A05 pada TASK-013
+
+[Amendemen A05](../amendments/AMENDMENT-A05.md) menambah varian presentation=dialog pada NC-UI-002 untuk popup tengah tambah/lihat/edit pengguna dan edit profil. mode view menyajikan informasi dan tombol Tutup; perlindungan fokus/draf tetap. ImageUploadField merupakan bagian formulir bersama di dalam NC-UI-010/015, bukan pengenal komponen ke-16. Crop/pratinjau gambar memakai sumber lokal sementara, dan kompresi WebP dilakukan saat simpan melalui layanan media bersama/Spatie.

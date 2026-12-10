@@ -4,8 +4,8 @@ namespace App\Core\Tables;
 
 use App\Core\ApplicationShell\Application\Queries\NotificationData;
 use App\Core\ApplicationShell\Application\Queries\NotificationTable;
+use App\Modules\System\UserManagement\Application\Queries\UsersTable;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Gate;
@@ -30,15 +30,15 @@ class TableExports
     public function start(User $actor, string $tableId, array $input): string
     {
         $definition = app(TableRegistry::class)->definition($tableId, $actor);
-        Gate::forUser($actor)->authorize('export', DatabaseNotification::class);
+        $this->authorize($actor, $tableId);
         validator($input, ['format' => 'required|in:csv'], TableValidation::MESSAGES, TableValidation::ATTRIBUTES)->validate();
         $state = app(TableState::class)->parse($input, $definition, app(TableSettings::class)->for($actor, $tableId), $actor);
-        $count = app(NotificationTable::class)->query($actor, $state)->count();
+        $count = $this->query($actor, $tableId, $state)->count();
         if ($count > self::MAX_ROWS) {
             throw ValidationException::withMessages(['export' => 'Ekspor maksimal 10.000 baris. Persempit penyaring terlebih dahulu.']);
         }
         $id = (string) Str::ulid();
-        Cache::put($this->key($actor->id, $id), ['status' => 'queued', 'expires_at' => now()->addHour()->timestamp], now()->addHour());
+        Cache::put($this->key($actor->id, $id), ['table_id' => $tableId, 'status' => 'queued', 'expires_at' => now()->addHour()->timestamp], now()->addHour());
         if ($count > self::INLINE_ROWS) {
             BuildTableExport::dispatch($actor->id, $id, $tableId, $state)->onConnection('database')->onQueue('table-exports');
         } else {
@@ -65,9 +65,9 @@ class TableExports
             $this->safePath($owner, $id);
             $actor = User::findOrFail($owner);
             $definition = app(TableRegistry::class)->definition($tableId, $actor);
-            Gate::forUser($actor)->authorize('export', DatabaseNotification::class);
+            $this->authorize($actor, $tableId);
             $state = app(TableState::class)->parse($state, $definition, app(TableSettings::class)->for($actor, $tableId), $actor);
-            $query = app(NotificationTable::class)->query($actor, $state);
+            $query = $this->query($actor, $tableId, $state);
             if ((clone $query)->count() > self::MAX_ROWS) {
                 throw new \RuntimeException('Batas ekspor terlampaui.');
             }
@@ -83,17 +83,23 @@ class TableExports
                 // Izin dapat dicabut ketika pekerjaan berlangsung.
                 if ($count === 1 || $count % 200 === 0) {
                     $actor->refresh()->unsetRelation('roles')->unsetRelation('permissions');
-                    Gate::forUser($actor)->authorize('export', DatabaseNotification::class);
+                    $this->authorize($actor, $tableId);
                 }
-                $data = NotificationData::from($notification);
-                $data['category'] = ['info' => 'Informasi', 'success' => 'Berhasil', 'warning' => 'Perhatian'][$data['category']];
-                $data['read_at'] = $data['read_at'] ? 'Sudah dibaca' : 'Belum dibaca';
+                if ($tableId === TableRegistry::USERS) {
+                    $data = $notification->only('name', 'email', 'created_at');
+                    $data['created_at'] = $notification->created_at?->utc()->toIso8601String();
+                    $data['is_active'] = $notification->trashed() ? 'Terhapus' : ($notification->is_active ? 'Aktif' : 'Nonaktif');
+                } else {
+                    $data = NotificationData::from($notification);
+                    $data['category'] = ['info' => 'Informasi', 'success' => 'Berhasil', 'warning' => 'Perhatian'][$data['category']];
+                    $data['read_at'] = $data['read_at'] ? 'Sudah dibaca' : 'Belum dibaca';
+                }
                 fputcsv($stream, array_map(fn ($column) => $this->safeCell((string) ($data[$column] ?? '')), $state['columns']), ',', '"', '');
                 if (ftell($stream) > self::MAX_BYTES) {
                     throw new \RuntimeException('Batas ukuran ekspor terlampaui.');
                 }
             }
-            Gate::forUser($actor->refresh()->unsetRelation('roles')->unsetRelation('permissions'))->authorize('export', DatabaseNotification::class);
+            $this->authorize($actor->refresh()->unsetRelation('roles')->unsetRelation('permissions'), $tableId);
             rewind($stream);
             if (! Storage::disk('local')->put($path, $stream, 'private')) {
                 throw new \RuntimeException('Penyimpanan ekspor gagal.');
@@ -106,7 +112,7 @@ class TableExports
                 throw new \RuntimeException('Metadata ekspor gagal disimpan.');
             }
             app(RecordTableAudit::class)->execute($actor, 'tables.exported', 'table_export', $id,
-                ['format' => 'csv', 'row_count' => $count, 'columns' => $state['columns']]);
+                ['format' => 'csv', 'row_count' => $count, 'columns' => $state['columns']], $tableId);
             Cache::put($key, [...$metadata, 'status' => 'ready', 'columns' => $state['columns'], 'row_count' => $count], $metadata['expires_at'] - now()->timestamp);
         } catch (\Throwable) {
             if ($written) {
@@ -121,14 +127,15 @@ class TableExports
         }
     }
 
-    public function status(User $actor, mixed $id): ?array
+    public function status(User $actor, mixed $id, ?string $expectedTable = null): ?array
     {
         if ($id === null || $id === '') {
             return null;
         }
         abort_unless(is_string($id) && Str::isUlid($id), 404);
-        Gate::forUser($actor)->authorize('export', DatabaseNotification::class);
         $metadata = Cache::get($this->key($actor->id, $id));
+        abort_if($metadata && $expectedTable !== null && ($metadata['table_id'] ?? TableRegistry::NOTIFICATIONS) !== $expectedTable, 404);
+        $this->authorize($actor, $metadata['table_id'] ?? $expectedTable ?? TableRegistry::NOTIFICATIONS);
         if (! $metadata || $metadata['expires_at'] <= now()->timestamp) {
             return ['id' => $id, 'status' => 'expired', 'download_url' => null];
         }
@@ -136,6 +143,24 @@ class TableExports
         return ['id' => $id, 'status' => $metadata['status'], 'row_count' => $metadata['row_count'] ?? null,
             'download_url' => $metadata['status'] === 'ready' ? URL::temporarySignedRoute('table-exports.download',
                 Carbon::createFromTimestamp($metadata['expires_at']), ['export' => $id]) : null];
+    }
+
+    public function authorize(User $actor, string $tableId): void
+    {
+        $registry = app(TableRegistry::class);
+        $registry->definition($tableId, $actor);
+        Gate::forUser($actor)->authorize('export', $registry->subject($tableId));
+    }
+
+    private function query(User $actor, string $tableId, array $state)
+    {
+        $query = match ($tableId) {
+            TableRegistry::NOTIFICATIONS => app(NotificationTable::class),
+            TableRegistry::USERS => app(UsersTable::class),
+            default => abort(404),
+        };
+
+        return $query->query($actor, $state);
     }
 
     public function safeCell(string $value): string

@@ -49,7 +49,7 @@ class MediaFoundationTest extends TestCase
         $this->assertTrue(Str::isUlid($media->model_id));
         $this->assertSame($owner->id, $media->model->id);
         $this->assertSame('media_private', $media->disk);
-        $this->assertSame('image/png', $data->mimeType);
+        $this->assertSame('image/webp', $data->mimeType);
         $this->assertSame(['id', 'name', 'mimeType', 'size'], array_keys((array) $data));
         Storage::disk('media_private')->assertExists($media->getPathRelativeToRoot());
         $response = $service->download($owner, $owner, $data->id);
@@ -206,7 +206,7 @@ class MediaFoundationTest extends TestCase
         $service = app(ManageMediaAttachment::class);
         foreach (['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'] as $extension => $mime) {
             $data = $service->attach($owner, $owner, UploadedFile::fake()->image('foto.'.$extension));
-            $this->assertSame($mime, $data->mimeType);
+            $this->assertSame('image/webp', $data->mimeType);
         }
         Gate::policy(MediaTestOwner::class, \stdClass::class);
         $this->expectException(AuthorizationException::class);

@@ -1,10 +1,10 @@
 # Infrastruktur Tabel
 
-TASK-010 menyelesaikan VS-006 dengan pusat notifikasi sebagai konsumen nyata pertama pada `/account/notifications`. `NusaDataTable<T>`, `NusaFilterToolbar` dan `NusaPagination` memenuhi NC-UI-001/013/014. CRUD pengguna, log organisasi, penjaga izin UI penuh serta pengaturan global lengkap tetap mengikuti VS masing-masing.
+TASK-010 menyelesaikan VS-006 dengan pusat notifikasi sebagai konsumen nyata pertama pada `/account/notifications`. `NusaDataTable<T>`, `NusaFilterToolbar` dan `NusaPagination` memenuhi NC-UI-001/013/014. TASK-013 menambahkan pengguna sebagai konsumen kedua; log organisasi dan pengaturan global lengkap tetap mengikuti VS masing-masing.
 
 ## Jalur data dan konfigurasi
 
-Web memakai rute bernama Laravel/Inertia langsung; tidak ada REST API tabel baru. `NotificationTable` membentuk kueri dari relasi notifikasi milik akun. `TableRegistry` hanya menerima `account.notifications`; `TableDefinition` membatasi kolom/penyaring dan izin kolom. `TableState` memvalidasi pencarian, pengurutan, penyaring, ukuran dan kolom. Data baris diproyeksikan ke kolom yang diizinkan, bukan isi JSON notifikasi mentah.
+Web memakai rute bernama Laravel/Inertia langsung; tidak ada REST API tabel baru. `NotificationTable` membentuk kueri dari relasi notifikasi milik akun. `TableRegistry` menerima `account.notifications` dan `system.users` secara tegas dengan Policy/kueri/kolom masing-masing; `TableDefinition` membatasi kolom/penyaring dan izin kolom. `TableState` memvalidasi pencarian, pengurutan, penyaring, ukuran dan kolom. Data baris diproyeksikan ke kolom yang diizinkan, bukan isi JSON notifikasi mentah.
 
 Konfigurasi bertipe berada di `config/ui.php`, dengan kunci `ui.table.search_min_chars=3`, `search_debounce_ms=350`, `page_size_default=10`, `page_size_options=[10,25,50,100]`, `show_total_records=true`. `TableSettings` memvalidasi rentang/keunikan/urutan/keanggotaan bawaan dan dapat membaca pengganti milik pengguna pada `user_preferences.preferences.tables[tableId]`. Pengganti tidak sah kembali ke konfigurasi sah; konfigurasi aplikasi yang salah harus diperbaiki. UI registri Pengaturan Global tetap VS-011, bukan diam-diam dianggap selesai oleh berkas konfigurasi ini.
 
@@ -18,7 +18,7 @@ Tampilan memulihkan pencarian, penyaring, urutan, kolom dan ukuran, tanpa nomor 
 
 ## Pemakaian komponen
 
-`NusaDataTable<T>` menerima `table: TablePayload<T>`, `result`, `tableExport`, `title`, fungsi `renderCell` dan tindakan baris opsional. Deskripsi/petunjuk pencarian serta kontrak `bulkAction` berasal dari konsumen. Kolom dan URL tindakan berasal dari definisi server/rute bernama. Jangan menambahkan akses sumber daya tanpa Policy/kueri pemilik pada server.
+`NusaDataTable<T>` menerima `table: TablePayload<T>`, `result`, `tableExport`, `title`, `defaultViewLabel`, fungsi `renderCell` dan tindakan baris opsional. Deskripsi/petunjuk pencarian serta kontrak `bulkAction` berasal dari konsumen. Kolom dan URL tindakan berasal dari definisi server/rute bernama. Jangan menambahkan akses sumber daya tanpa Policy/kueri pemilik pada server.
 
 Paginasi menyediakan awal/sebelumnya/nomor/elipsis/berikutnya/akhir dan menu ukuran, dengan `aria-current`. Kepala pengurutan memakai `aria-sort`. Pilihan maksimal 100 baris dapat melintasi halaman. Hasil `success/unchanged/failed` menghapus pilihan yang selesai dan mempertahankan pilihan gagal, termasuk di luar halaman. Baris `success` yang masih tampak disorot 1,5 detik. Satu tindakan baca juga mengirim hasil baris yang sama. HTTP tidak menaruh props privat pada `history.state`; adaptor TASK-009 tetap dipertahankan.
 
@@ -26,13 +26,17 @@ Toolbar/tampilan/paginasi tetap dapat digunakan pada 320 piksel. Penyaring disus
 
 ## Izin, tindakan massal dan ekspor
 
-Izin sumber daya tambahan berasal dari kode: `system.notifications.bulk_read` dan `system.notifications.export`. Pengisi izin idempoten menambahkan izin pada super-admin; pengisi demo lokal secara tegas memberikannya pada peran demo. API Identity tetap empat operasi. Mutasi pengguna massal CT-019 baru diterapkan pada VS-009; VS-006 membuktikan pola hasil per unsur dengan tindakan baca notifikasi yang nyata.
+Izin sumber daya tambahan berasal dari kode: `system.notifications.bulk_read` dan `system.notifications.export`. Pengisi izin idempoten menambahkan izin pada super-admin; pengisi demo lokal secara tegas memberikannya pada peran demo. API Identity tetap empat operasi. Mutasi pengguna massal CT-019 kini tersedia pada bagian Web TASK-013 (lihat [panduan pengguna](USER_MANAGEMENT.md)); VS-006 membuktikan pola hasil per unsur dengan tindakan baca notifikasi yang nyata.
 
 Tandai pilihan dibaca memeriksa izin dan pemilik/keadaan terkini setiap baris, maksimal 100 ULID unik. Transaksi per unsur memungkinkan hasil parsial. Baris asing/hilang ditandai gagal tanpa membuka data; pengulangan pada baris dibaca tidak membuat audit ganda. Setiap perubahan massal berhasil mencatat audit. Tandai satu/semua yang sudah ada mempertahankan kontrak CT-021.
 
 Konsumen notifikasi mendukung **CSV** saja melalui menu format berikon; belum mendukung XLSX/PDF. Ekspor mengikuti kueri pemilik/penyaring/urutan dan kolom yang sama, membatasi 10.000 baris/15 MiB serta melindungi formula lembar kerja. Maksimal 500 baris dibuat langsung; lebih besar masuk koneksi `database`, antrean `table-exports`, walaupun antrean bawaan lokal `sync`. Muatan pekerjaan terenkripsi, status diperbarui melalui props halaman Inertia dan pekerjaan memeriksa ulang akun/izin. Tidak membuat titik akhir status REST internal.
 
 Berkas berada pada cakram lokal privat, bukan direktori publik. Unduhan memakai URL bertanda tangan maksimal 60 menit sejak permintaan dan tetap memerlukan sesi pemilik/izin terkini serta kolom yang masih tersedia. Audit ekspor menyimpan format/jumlah/kolom, tanpa isi notifikasi. Format ekspor, sumber kueri, pemetaan kolom dan Policy modul berikutnya harus didaftarkan secara tegas; nama komponen generik tidak otomatis mengekspos data modul lain.
+
+## Konsumen pengguna pada TASK-013
+
+UsersTable mencari nama/surel secara literal dan mendukung status all/active/inactive/deleted. Tampilan serta ekspor diarahkan ke users.index, bukan notifikasi. Ekspor memeriksa system.users.view DAN export pada permintaan, pekerjaan dan unduhan; metadata status menyimpan table_id. Konteks halaman tetap diperiksa ketika status kedaluwarsa sehingga tidak menuntut izin modul lain. CSV pengguna hanya memuat kolom yang diizinkan, bukan password/remember_token/roles/avatar/version. Audit ekspor menyebut table_id yang benar. Batas dan keamanan berkas fondasi tetap berlaku. Status baris/sorotan dan izin bulk_update khusus mengikuti [USER_MANAGEMENT](USER_MANAGEMENT.md).
 
 ## Pekerja dan pembersihan
 

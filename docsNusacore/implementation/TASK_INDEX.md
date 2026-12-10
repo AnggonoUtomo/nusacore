@@ -14,6 +14,6 @@
 | TASK-010 — Infrastruktur Tabel | VS-006 | SELESAI, dikirim e69c8e9 | [Instruksi kelanjutan](tasks/TASK-010/APPROVAL.md) | [Laporan](tasks/TASK-010/REPORT.md), [bukti](tasks/TASK-010/EVIDENCE.md) |
 | TASK-011 — Otorisasi UI | VS-007 | SELESAI, dikirim e69c8e9 | [Instruksi kelanjutan](tasks/TASK-011/APPROVAL.md) | [Laporan](tasks/TASK-011/REPORT.md), [bukti](tasks/TASK-011/EVIDENCE.md) |
 | TASK-012 — Panduan/Linimasa | VS-008 | SELESAI, dikirim 6ac04b1 | [Instruksi TASK-012](tasks/TASK-012/APPROVAL.md) | [Laporan](tasks/TASK-012/REPORT.md), [bukti](tasks/TASK-012/EVIDENCE.md) |
-| TASK-013 — Manajemen Pengguna | VS-009 | KELANJUTAN DISETUJUI; persiapan PLAN | Instruksi pengguna setelah TASK-012 | BELUM ADA |
+| TASK-013 — Manajemen Pengguna | VS-009 | PARSIAL: Web/revisi popup-gambar selesai lokal; API menunggu A04; belum dikirim | [Persetujuan](tasks/TASK-013/APPROVAL.md) | [Laporan](tasks/TASK-013/REPORT.md), [bukti](tasks/TASK-013/EVIDENCE.md), [revisi 2](tasks/TASK-013/R2_EVIDENCE.md) |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

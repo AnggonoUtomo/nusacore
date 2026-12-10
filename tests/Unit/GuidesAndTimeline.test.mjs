@@ -27,6 +27,12 @@ test('panduan setiap halaman memiliki gambar/keterangan/contoh dan hanya langkah
     for(const component of ['Dashboard','Account/Profile','Account/Notifications','Account/Tokens']) {
         const guide=workspaceGuide(component,['system.tokens.view']);assert.ok(guide.image.endsWith('.png'));assert.ok(guide.alt && guide.caption && guide.example && guide.steps.length);
     }
+    for (const component of ['Users/Index','Users/Show']) {
+        assert.equal(workspaceGuide(component,[]),null);
+        const guide=workspaceGuide(component,['system.users.view']);
+        assert.equal(guide.steps.length,1); assert.ok(guide.image && guide.example);
+    }
+    assert.equal(workspaceGuide('Users/Index',['system.users.view','system.users.create','system.users.update','system.users.bulk_update','system.users.export']).steps.length,5);
     assert.equal(workspaceGuide('Unknown',[]),null);assert.equal(workspaceGuide('Account/Tokens',[]),null);
     assert.equal(workspaceGuide('Account/Tokens',['system.tokens.view']).steps.length,1);
     assert.equal(workspaceGuide('Account/Tokens',['system.tokens.view','system.tokens.create','system.tokens.revoke']).steps.length,3);

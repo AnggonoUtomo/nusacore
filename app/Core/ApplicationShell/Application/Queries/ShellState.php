@@ -18,6 +18,9 @@ class ShellState
             $navigation = [['route' => 'dashboard', 'label' => 'Beranda', 'icon' => 'home', 'group' => 'Ruang kerja'],
                 ['route' => 'profile.show', 'label' => 'Profil saya', 'icon' => 'user', 'group' => 'Akun'],
                 ['route' => 'notifications.index', 'label' => 'Notifikasi', 'icon' => 'bell', 'group' => 'Akun']];
+            if (Gate::forUser($user)->allows('viewAny', User::class)) {
+                $navigation[] = ['route' => 'users.index', 'label' => 'Pengguna', 'icon' => 'users', 'group' => 'Sistem', 'permission' => 'system.users.view'];
+            }
             if (Gate::forUser($user)->allows('viewAny', PersonalAccessToken::class)) {
                 $navigation[] = ['route' => 'tokens.index', 'label' => 'Token API', 'icon' => 'key', 'group' => 'Akun', 'permission' => 'system.tokens.view'];
             }

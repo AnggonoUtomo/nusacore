@@ -1,0 +1,15 @@
+{
+  "worker": {
+    "queue": "table-exports",
+    "connection": "database",
+    "pid": 1232,
+    "command": "\"C:\\laragon\\bin\\php\\php-8.4.16-Win32-vs17-x64\\php.exe\" C:\\laragon\\www\\nusacore/artisan queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60"
+  },
+  "verified_at": "2026-12-10T15:35:50.6604145+07:00",
+  "ssr": {
+    "name": "node.exe",
+    "command": "\"C:\\Program Files\\nodejs\\\\node.EXE\"  C:\\laragon\\www\\nusacore\\bootstrap/ssr/app.js",
+    "pid": 11212,
+    "port": 13715
+  }
+}

@@ -1,0 +1,98 @@
+{
+    "environment": "local",
+    "database": "nusacore",
+    "counts": {
+        "migrations": 9,
+        "users": 14,
+        "roles": 2,
+        "permissions": 13,
+        "user_preferences": 1,
+        "notifications": 26,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0,
+        "media": 0,
+        "audit_logs": 31,
+        "login_logs": 111,
+        "jobs": 0,
+        "failed_jobs": 0
+    },
+    "user_status_counts": {
+        "active": 1,
+        "inactive": 12,
+        "deleted": 1
+    },
+    "env_digest": "757ae7c5700cb0cdb6a600a60c1ee3c80d8bb26d98b639b5a1b4189f6af2afa0",
+    "demo_identity_state": {
+        "name_is_original": true,
+        "email_is_original": true,
+        "is_active": true,
+        "password_matches_private_configuration": true
+    },
+    "recent_audit_structure": [
+        {
+            "event": "users.deleted",
+            "source": "web",
+            "created_at": "2026-12-10 08:31:21+07",
+            "changed_fields": [
+                "deleted_at"
+            ]
+        },
+        {
+            "event": "users.profile_updated",
+            "source": "web",
+            "created_at": "2026-12-10 08:27:44+07",
+            "changed_fields": [
+                "name"
+            ]
+        },
+        {
+            "event": "users.profile_updated",
+            "source": "web",
+            "created_at": "2026-12-10 08:27:42+07",
+            "changed_fields": [
+                "name"
+            ]
+        },
+        {
+            "event": "users.updated",
+            "source": "web",
+            "created_at": "2026-12-10 08:27:37+07",
+            "changed_fields": [
+                "is_active"
+            ]
+        }
+    ],
+    "existing_account_digest": "8fa203eecb1e0c761695bac774f2ce42dfc2ae095cb968a7b472b0a74e5a9834",
+    "preferences_digest": "cc177a53168ba6ade1c252fc6b9c49ace93cb9eb58794d6ad9fdb8508444e8de",
+    "preference_values": {
+        "theme": "light",
+        "accent": "default",
+        "sidebar_collapsed": false
+    },
+    "notifications_digest": "b0a9ce3e2894e6784cd060b5b35116a2b8a9ff399d01fa3f6c0cfacbb8d358f6",
+    "audit_logs": {
+        "max_id": "01M9DKCE5K7K173FCBFNFWPAAZ",
+        "digest": "43f2edaf6144d9c83e00d8d1c1ff72e18c044fd31c429d19da135e5a741bf81a"
+    },
+    "login_logs": {
+        "max_id": "01M9FFJMG031C4PF1MHZH4KJCH",
+        "digest": "5b664a4df9f07a6e1f3d37ba3800b8b9f88af72bfb8c82891f8a5d14b5b72590"
+    },
+    "preserved": {
+        "env_digest": true,
+        "existing_account_digest": false,
+        "preferences_digest": false,
+        "notifications_digest": true,
+        "audit_logs": true,
+        "login_logs": true
+    },
+    "testing_counts": {
+        "users": 0,
+        "roles": 0,
+        "permissions": 0,
+        "audit_logs": 0,
+        "media": 0,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0
+    }
+}

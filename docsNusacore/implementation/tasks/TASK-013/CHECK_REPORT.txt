@@ -1,0 +1,2 @@
+Laporan belum berstatus COMPLETE
+exit_code=1 (PARTIAL: API menunggu persetujuan A04)

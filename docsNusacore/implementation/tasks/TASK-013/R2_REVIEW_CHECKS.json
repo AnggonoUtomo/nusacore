@@ -1,0 +1,9 @@
+{
+  "text_files_checked": 102,
+  "secret_matches_files": [],
+  "broken_relative_markdown_links": [],
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": "",
+  "report_check": "PARTIAL: G09/API menunggu keputusan A04; penolakan COMPLETE dicatat pada R2_CHECK_REPORT.txt",
+  "runtime_guard_note": "Pemisah jalur Windows dinormalisasi saat mencocokkan command line; PID dan waktu pembuatan pekerja sesuai metadata. Tidak ada restart tambahan."
+}

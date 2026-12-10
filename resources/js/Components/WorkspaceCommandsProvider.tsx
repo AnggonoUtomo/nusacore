@@ -17,7 +17,7 @@ export default function WorkspaceCommandsProvider({ children, commands: contextu
     const openGuide = useCallback(() => setGuideOpen(true), []);
     const commands = availableCommands([
         ...ui.navigation.map(item => ({ id: item.route, label: item.label, group: item.group, icon: item.icon, permission: item.permission,
-            shortcut: item.route === 'dashboard' ? 'g d' as const : undefined, run: () => router.visit(route(item.route)) })),
+            shortcut: item.route === 'dashboard' ? 'g d' as const : item.route === 'users.index' ? 'g u' as const : undefined, run: () => router.visit(route(item.route)) })),
         ...contextual,
         { id: 'workspace.guide', label: 'Panduan halaman ini', group: 'Bantuan', icon: 'guide', shortcut: '?' as const, run: openGuide },
     ], { authenticated: !!auth.user, permissions: auth.permissions, context: page.component });

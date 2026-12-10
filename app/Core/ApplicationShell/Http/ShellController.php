@@ -4,6 +4,7 @@ namespace App\Core\ApplicationShell\Http;
 
 use App\Core\ApplicationShell\Application\Actions\UpdateUiPreferences;
 use App\Modules\System\AuditLog\Application\Queries\OwnActivityTimeline;
+use App\Modules\System\UserManagement\Application\Queries\UserData;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -26,7 +27,7 @@ class ShellController
     {
         Gate::authorize('identity.viewSelf');
 
-        return Inertia::render('Account/Profile', ['profile' => ['roles' => $request->user()->getRoleNames()->values(),
+        return Inertia::render('Account/Profile', ['profile' => [...app(UserData::class)->for($request->user(), $request->user(), true), 'roles' => $request->user()->getRoleNames()->values(),
             'last_login_at' => $request->user()->last_login_at?->utc()->toIso8601String(), 'created_at' => $request->user()->created_at?->utc()->toIso8601String()]]);
     }
 

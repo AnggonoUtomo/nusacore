@@ -1,5 +1,13 @@
 # Riwayat Perubahan
 
+## Revisi 2 TASK-013 — Popup dan gambar bersama, 10 Desember 2026
+
+Tambah/lihat/edit pengguna dan edit profil memakai popup tengah. Avatar pengguna/profil memperoleh crop, pembesaran/posisi serta pratinjau sebelum Simpan; Spatie Media Library 11.23.16 tetap menyimpan hasil privat, melalui kompresi WebP bersama 80/max512 tanpa pembesaran. Empat tes baru, 14 PHP/95 asersi pada cakupan terdampak, dua Node dan 24 pengamatan browser lulus. [Bukti](implementation/tasks/TASK-013/R2_EVIDENCE.md). Tidak ada migrasi/dependensi/seed/konversi media lama/rotasi/commit/push; API/A04 tetap terpisah.
+
+## TASK-013 — Manajemen Pengguna, 10 Desember 2026, bagian Web selesai lokal
+
+Tabel/CRUD/soft delete/pemulihan/profil/avatar privat, izin server, versi data/admin terakhir, CSV/tampilan pribadi/bulk parsial/audit serta panduan/pintasan tersedia. Data/kredensial/log lama dipertahankan. API menunggu keputusan A04 sehingga VS-009 masih parsial dan hasil ini belum dikomit/dikirim. [Laporan](implementation/tasks/TASK-013/REPORT.md). TASK-012 sebelumnya sudah dikirim melalui 6ac04b1/03e5021; status belum dikirim pada catatan lama merupakan riwayat.
+
 ## Pengiriman TASK-012 — 10 Desember 2026
 
 Panduan/linimasa TASK-012 berhasil dikirim ke origin/main melalui 6ac04b1. Pengguna sekaligus mengizinkan kelanjutan TASK-013; kode baru menunggu PLAN/APPROVAL/check-plan sesuai aturan.

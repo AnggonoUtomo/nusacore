@@ -6,6 +6,7 @@ use App\Core\ApplicationShell\Application\Actions\BulkReadNotifications;
 use App\Core\ApplicationShell\Application\Actions\MarkNotificationsRead;
 use App\Core\ApplicationShell\Application\Queries\NotificationTable;
 use App\Core\Tables\TableExports;
+use App\Core\Tables\TableRegistry;
 use App\Core\Tables\TableValidation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class NotificationController
         return Inertia::render('Account/Notifications', [
             'table' => fn () => app(NotificationTable::class)->for($request),
             'tableResult' => fn () => $request->session()->get('tableResult'),
-            'tableExport' => fn () => app(TableExports::class)->status($request->user(), $request->query('export')),
+            'tableExport' => fn () => app(TableExports::class)->status($request->user(), $request->query('export'), TableRegistry::NOTIFICATIONS),
         ]);
     }
 

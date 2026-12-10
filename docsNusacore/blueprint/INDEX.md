@@ -12,6 +12,7 @@
 | Tahapan dan pengujian | `vertical-slices/VS_CATALOG.md`, `testing/ACCEPTANCE_GATES.md` |
 | Pengoperasian | `deployment/RUNBOOK.md`, `../agent/workflow/WORKFLOW.md` |
 | Amendemen A02 | `amendments/AMENDMENT-A02.md`, `operations/SETUP_AND_DIAGNOSTICS.md`, `domains/MEDIA_AND_FEATURE_FLAGS.md`, `deployment/UPGRADE_COMPATIBILITY.md` |
+| Popup dan pengolahan gambar A05 | [AMENDMENT-A05](amendments/AMENDMENT-A05.md), disetujui untuk revisi 2 TASK-013; A04 token tetap usulan terpisah |
 | Standar bahasa A03 | `amendments/AMENDMENT-A03.md` |
 
 **Urutan kewenangan:** amendemen dan ADR yang disetujui lebih tinggi daripada aturan CT, kemudian kontrak domain, lalu preferensi tampilan UI. Apabila terdapat pertentangan nyata, agen wajib melaporkannya dan meminta keputusan; jangan menyelesaikan konflik secara diam-diam.

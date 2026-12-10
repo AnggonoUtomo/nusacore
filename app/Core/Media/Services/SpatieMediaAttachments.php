@@ -4,7 +4,6 @@ namespace App\Core\Media\Services;
 
 use App\Core\Media\Contracts\ManageMediaAttachment;
 use App\Core\Media\DTOs\MediaData;
-use App\Core\Media\Rules\AvatarUpload;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
@@ -37,26 +36,27 @@ final class SpatieMediaAttachments implements ManageMediaAttachment
     private function store(User $actor, Model&HasMedia $owner, UploadedFile $file, ?int $id = null): MediaData
     {
         $owner = $this->authorize($actor, $owner, 'updateMedia');
-        $extension = AvatarUpload::extension($file);
         $collection = $owner->getRegisteredMediaCollections()->firstWhere('name', 'avatar');
         if (! $collection || $collection->collectionSizeLimit || ($collection->diskName && $collection->diskName !== OwnedMediaFiles::DISK) || ($collection->conversionsDiskName && $collection->conversionsDiskName !== OwnedMediaFiles::DISK)) {
             throw new LogicException('Koleksi avatar harus privat dan tidak menghapus media lama otomatis.');
         }
         $uuid = (string) Str::uuid();
 
-        return DB::transaction(function () use ($actor, $owner, $file, $id, $extension, $uuid) {
-            $locked = $owner->newQuery()->whereKey($owner->getKey())->lockForUpdate()->firstOrFail();
-            $this->authorize($actor, $locked, 'updateMedia');
-            $old = $id === null ? null : $this->find($locked, $id);
-            DB::afterRollBack(fn () => $this->compensate($uuid));
-            $this->files->mark($uuid);
-            $new = $locked->addMedia($file)->preservingOriginal()->usingName('Avatar')->usingFileName(Str::uuid().'.'.$extension)
-                ->withProperties(['uuid' => $uuid])->toMediaCollection('avatar', OwnedMediaFiles::DISK);
-            if ($old) {
-                $this->retire($old);
-            }
+        return app(OptimizeImageUpload::class)->using($file, function (UploadedFile $prepared) use ($actor, $owner, $id, $uuid) {
+            return DB::transaction(function () use ($actor, $owner, $prepared, $id, $uuid) {
+                $locked = $owner->newQuery()->whereKey($owner->getKey())->lockForUpdate()->firstOrFail();
+                $this->authorize($actor, $locked, 'updateMedia');
+                $old = $id === null ? null : $this->find($locked, $id);
+                DB::afterRollBack(fn () => $this->compensate($uuid));
+                $this->files->mark($uuid);
+                $new = $locked->addMedia($prepared)->preservingOriginal()->usingName('Avatar')->usingFileName(Str::uuid().'.webp')
+                    ->withProperties(['uuid' => $uuid])->toMediaCollection('avatar', OwnedMediaFiles::DISK);
+                if ($old) {
+                    $this->retire($old);
+                }
 
-            return MediaData::from($new);
+                return MediaData::from($new);
+            });
         });
     }
 

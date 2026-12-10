@@ -6,7 +6,7 @@ use Carbon\CarbonImmutable;
 
 class ActivityPresentation
 {
-    public const EVENTS = ['token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
+    public const EVENTS = ['users.created' => 'Pengguna dibuat', 'users.updated' => 'Pengguna diperbarui', 'users.profile_updated' => 'Profil diperbarui', 'users.deleted' => 'Pengguna dihapus sementara', 'users.restored' => 'Pengguna dipulihkan', 'token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
         'notifications.marked_read' => 'Notifikasi ditandai dibaca', 'tables.exported' => 'Tabel diekspor',
         'identity.demo_password_rotated' => 'Kata sandi demo diperbarui'];
 
@@ -15,7 +15,13 @@ class ActivityPresentation
         $values = json_decode($row->new_values ?? '{}', true);
         $values = is_array($values) ? $values : [];
         $changes = [];
-        if ($row->event === 'token.created') {
+        if (str_starts_with($row->event, 'users.')) {
+            foreach (['name' => 'Nama', 'email' => 'Surel', 'is_active' => 'Status', 'deleted_at' => 'Keadaan akun'] as $key => $label) {
+                if (array_key_exists($key, $values)) {
+                    $changes[] = ['label' => $label, 'after' => $key === 'is_active' ? ($values[$key] ? 'Aktif' : 'Nonaktif') : 'Diperbarui'];
+                }
+            }
+        } elseif ($row->event === 'token.created') {
             $labels = ['profile:read' => 'Membaca profil sendiri', 'tokens:read' => 'Melihat metadata token',
                 'tokens:create' => 'Menerbitkan token', 'tokens:revoke' => 'Mencabut token'];
             $abilities = is_array($values['abilities'] ?? null) ? array_keys(array_intersect_key($labels, array_flip(array_filter($values['abilities'], 'is_string')))) : [];

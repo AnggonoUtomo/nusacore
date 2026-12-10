@@ -1,11 +1,23 @@
 # STATUS — Status Pengembangan
 
-Catatan terbaru 10 Desember 2026: TASK-012 telah dikirim melalui **6ac04b1** sesuai instruksi “commit push lalu lanjut task berikutnya.” TASK-013/VS-009 kini diizinkan untuk direncanakan dan dikerjakan sampai selesai; tidak perlu meminta izin kelanjutan yang sama lagi. Rekaman belum dikirim/belum disetujui pada tahap sebelumnya di bawah merupakan keadaan historis.
-
+Catatan revisi 2 yang berlaku: tambah/lihat/edit pengguna dan edit profil kini popup tengah, dengan crop/pratinjau gambar dan kompresi WebP melalui Spatie Media Library 11.23.16/Core-Media bersama. [A05](../blueprint/amendments/AMENDMENT-A05.md) disetujui sesuai instruksi langsung; [bukti revisi 2](tasks/TASK-013/R2_EVIDENCE.md) memuat 14 PHP/95 asersi, dua Node dan 24 pengamatan browser lulus. Data akhir 15 pengguna (satu perlengkapan baru nonaktif), audit 35/login 113, media kembali 0; data/kredensial/log lama terjaga. R2_RUNTIME_FINAL berisi proses; SSR tetap 13715. Bagian API/A04 tetap menunggu keputusan terpisah, hasil belum dikomit/dikirim. Tampilan panel/halaman detail pada catatan sebelumnya merupakan riwayat.
 
 Diperbarui: 10 Desember 2026 (Asia/Jakarta).
 
-## Keadaan terbaru — TASK-012 selesai
+TASK-012 sudah dikomit dan push ke origin/main melalui 6ac04b1, dengan catatan pengiriman 03e5021. Instruksi “commit push lalu lanjut task berikutnya.” mengizinkan kelanjutan TASK-013/VS-009. Hasil baru TASK-013 belum dikomit/dikirim.
+
+## Keadaan aktif — TASK-013 parsial, bagian Web selesai
+
+- Tabel/CRUD/hapus sementara/pemulihan/profil/avatar privat, izin server, tampilan pribadi/CSV/bulk parsial/audit/panduan dan pintasan tersedia lokal pada /system/users. [Panduan](USER_MANAGEMENT.md), [REPORT](tasks/TASK-013/REPORT.md), [EVIDENCE](tasks/TASK-013/EVIDENCE.md).
+- Data versi tertinggal, atribut keamanan/peran, akun sendiri dan super-admin aktif terakhir dilindungi. Akun nonaktif kehilangan akses Web/Bearer pada permintaan berikutnya. Draf tidak menyimpan password/berkas; logout/Kembali tidak menampilkan pengguna lagi.
+- Dua belas tes PHP baru dan 17 regresi terkait lulus terarah; delapan Node, TypeScript/Pint/build/HTML SSR dan 27 pengamatan browser lulus. Dua helper awal yang berhenti tetap dicatat sebagai kegagalan, bukan disamarkan sebagai exit 0. Semua bukti di direktori TASK-013.
+- Sembilan migrasi, 14 pengguna (12 contoh baru + satu perlengkapan browser nonaktif), dua peran, 13 izin, 26 notifikasi; view/token/media/jobs/failed 0. Kata sandi/identitas akun lama/notifikasi/log dipertahankan; token ingat saya berganti melalui logout normal; timestamp preferensi berubah karena uji tema, nilai akhir light/default/tidak terlipat. DATA_AFTER mencatat hitungan dan hash akhir.
+- API-AUTH-001 tetap empat kemampuan dan empat operasi Identity. [Usulan A04](../blueprint/amendments/AMENDMENT-A04-DRAFT.md) memerlukan keputusan pengguna untuk profile:write/users:read/create/update dan batas delapan kemampuan. Pertanyaan persetujuan sudah diajukan, belum dijawab; API baru belum diimplementasikan. G09/check-report tugas lengkap belum lulus. Jangan melanjutkan VS-010 atau mengklaim VS-009 selesai.
+- SSR hanya 13715 dan pekerja ekspor NusaCore diperbarui setelah verifikasi pemilik. Tidak ada migrasi/dependensi/reset/rotasi/penghapusan log. P95, seluruh persaingan transaksi, TLS/cadangan dan layanan produksi belum dibuktikan.
+
+Bagian di bawah menyimpan keadaan pada tahap sebelumnya; bukan status aktif.
+
+## Rekaman historis — TASK-012 selesai
 
 - TASK-012/VS-008 disetujui melalui instruksi “ok, lanjutkan ke task 12 bro” dan selesai lokal. Panduan empat halaman memakai gambar nyata demo, langkah/contoh sesuai izin, pemulihan gambar gagal serta pintasan dari registri bersama.
 - NusaActivityTimeline pada dasbor membaca kejadian audit nyata yang melibatkan akun masuk, memerlukan system.audit.view dan hanya mengirim sepuluh kejadian/atribut yang terdaftar. Dua aktor, waktu WIB, sumber, perubahan aman serta konteks sesi ditampilkan bila tercatat; tanpa membuat sesi/kejadian impersonasi palsu.

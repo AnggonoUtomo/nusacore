@@ -4,11 +4,11 @@ TASK-012 menyelesaikan VS-008: NC-UI-008 NusaUserGuide dan NC-UI-009 NusaActivit
 
 ## Panduan per halaman
 
-`Support/WorkspaceGuides.ts` mengikat panduan pada komponen Inertia: Dashboard, Account/Profile, Account/Notifications dan Account/Tokens. Judul yang diterjemahkan tidak menjadi kunci registri. Setiap panduan memiliki pengantar, langkah, contoh, gambar dan keterangan. Langkah membaca aktivitas, membuat/mencabut token, tindakan massal dan ekspor disaring menggunakan aturan izin bersama. Panduan token tidak tersedia ketika izin melihat token hilang; konteks tidak dikenal tidak diam-diam memakai panduan beranda.
+`Support/WorkspaceGuides.ts` mengikat panduan pada komponen Inertia: Dashboard, Account/Profile, Account/Notifications, Account/Tokens, Users/Index dan Users/Show. Judul yang diterjemahkan tidak menjadi kunci registri. Setiap panduan memiliki pengantar, langkah, contoh, gambar dan keterangan. Langkah membaca aktivitas, membuat/mencabut token, tindakan massal dan ekspor disaring menggunakan aturan izin bersama. Panduan token tidak tersedia ketika izin melihat token hilang; konteks tidak dikenal tidak diam-diam memakai panduan beranda.
 
-Pemicu mengambang, `?` dan perintah panduan pada palet tetap menuju panel yang sama. Daftar pintasan mengambil perintah yang telah lolos registri WorkspaceCommandsProvider. `N` hanya muncul pada konteks token berizin; `/` memfokuskan pencarian pada notifikasi, dan membuka palet pada halaman lain. Escape menutup panel dan mengembalikan fokus. Panduan menjelaskan aktor asli/efektif serta batas penggunaan pintasan saat mengetik atau berada dalam dialog/menu.
+Pemicu mengambang, `?` dan perintah panduan pada palet tetap menuju panel yang sama. Daftar pintasan mengambil perintah yang telah lolos registri WorkspaceCommandsProvider. `N` muncul pada konteks token/pengguna berizin; `E` mengubah profil/detail pengguna, `G → U` membuka daftar pengguna, dan `/` memfokuskan pencarian pada notifikasi/pengguna, dan membuka palet pada halaman lain. Escape menutup panel dan mengembalikan fokus. Panduan menjelaskan aktor asli/efektif serta batas penggunaan pintasan saat mengetik atau berada dalam dialog/menu.
 
-Gambar `public/guides/{beranda,profil,notifikasi,token}.png` berasal dari aplikasi lokal dengan akun demo `demo@nusacore.test`. Semuanya telah ditinjau; tidak ada formulir kata sandi atau rahasia token yang terlihat. Ini aset aplikasi yang dibaca publik dan sengaja hanya berisi ilustrasi demo, bukan tangkapan data pengguna produksi. Keterangan menjelaskan bahwa kontrol pada akun nyata mengikuti izin. Dokumen/bukti pengembangan tetap berada di docsNusacore. Jika gambar gagal, langkah tetap tampil dan tersedia tombol coba muat gambar.
+Gambar `public/guides/{beranda,profil,notifikasi,token,pengguna,pengguna-detail}.png` berasal dari aplikasi lokal dengan akun demo `demo@nusacore.test`. Semuanya telah ditinjau; tidak ada formulir kata sandi atau rahasia token yang terlihat. Ini aset aplikasi yang dibaca publik dan sengaja hanya berisi ilustrasi demo, bukan tangkapan data pengguna produksi. Keterangan menjelaskan bahwa kontrol pada akun nyata mengikuti izin. Dokumen/bukti pengembangan tetap berada di docsNusacore. Jika gambar gagal, langkah tetap tampil dan tersedia tombol coba muat gambar.
 
 Untuk menambah panduan, daftarkan komponen yang benar, berikan gambar contoh yang aman, teks alternatif, keterangan dan langkah berizin. Jangan mengambil gambar saat token baru sedang ditampilkan. Ambil ulang ilustrasi hanya bila perubahan antarmuka membuatnya tidak sesuai; jangan mengganti gambar dengan data pribadi pengguna.
 
@@ -20,6 +20,7 @@ Kueri dibatasi pada kejadian yang aktor asli **atau** aktor efektifnya adalah ak
 
 | Kejadian terdaftar | Perubahan aman yang ditampilkan |
 |---|---|
+| users.created/updated/profile_updated/deleted/restored | Label nama/surel/keadaan yang diperbarui dan status aktif; tidak membuka nilai identitas mentah |
 | token.created | Kemampuan dari daftar resmi dan waktu berakhir yang valid |
 | token.revoked | Status dicabut; tidak mengasumsikan token sebelumnya masih aktif |
 | notifications.marked_read | Belum dibaca → Sudah dibaca bila nilai read tepat true |

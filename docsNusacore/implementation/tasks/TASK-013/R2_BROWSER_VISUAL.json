@@ -1,0 +1,418 @@
+{
+  "hasil": "LULUS",
+  "checks": [
+    {
+      "pemeriksaan": "Popup/crop akhir 1440 piksel berada di layar",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: R2-popup-crop-final.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Popup/crop akhir 320 piksel berada di layar",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: R2-popup-crop-320-final.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Penyesuaian visual tanpa galat JS/CSP/hidrasi",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "mime": "text/html",
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-QOF-iCZi.css",
+      "status": 200,
+      "mime": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Z5O3egPm.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-DdNl7so_.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/NusaFormField-St4d23Kl.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "mime": "application/json",
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-Ci0LiuDU.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaPermissionGuard-D0sem0fX.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaAvatar-BIq4aT0Z.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatCard-BtidtReX.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-Byk__xVZ.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-vaKNRl22.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "type": "Other"
+    },
+    {
+      "path": "/system/users",
+      "status": 200,
+      "mime": "text/html",
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-QOF-iCZi.css",
+      "status": 200,
+      "mime": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Z5O3egPm.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Index-Cwoj9YMN.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaDataTable-N218lFRF.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaAvatar-BIq4aT0Z.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-Byk__xVZ.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaPermissionGuard-D0sem0fX.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-vaKNRl22.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/trash-BzNHhWgz.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-St4d23Kl.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-DBWp8gZo.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/UserDetailsPopup-CneUmgFE.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/UserActions-DQEnWHNF.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatCard-BtidtReX.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/UserEditor-CYaspGjT.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/system/users",
+      "status": 200,
+      "mime": "text/html",
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-QOF-iCZi.css",
+      "status": 200,
+      "mime": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Z5O3egPm.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaAvatar-BIq4aT0Z.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaDataTable-N218lFRF.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Index-Cwoj9YMN.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-Byk__xVZ.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaPermissionGuard-D0sem0fX.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-vaKNRl22.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/trash-BzNHhWgz.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-St4d23Kl.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/UserDetailsPopup-CneUmgFE.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatCard-BtidtReX.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/UserActions-DQEnWHNF.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-DBWp8gZo.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/UserEditor-CYaspGjT.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/system/users",
+      "status": 200,
+      "mime": "text/html",
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-QOF-iCZi.css",
+      "status": 200,
+      "mime": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Z5O3egPm.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Index-Cwoj9YMN.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaAvatar-BIq4aT0Z.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaDataTable-N218lFRF.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-Byk__xVZ.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaPermissionGuard-D0sem0fX.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-vaKNRl22.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/trash-BzNHhWgz.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-DBWp8gZo.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-St4d23Kl.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/UserDetailsPopup-CneUmgFE.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/UserActions-DQEnWHNF.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/NusaStatCard-BtidtReX.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/UserEditor-CYaspGjT.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    }
+  ]
+}

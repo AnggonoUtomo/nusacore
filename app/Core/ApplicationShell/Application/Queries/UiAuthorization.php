@@ -18,6 +18,10 @@ class UiAuthorization
 
         // Daftar eksplisit mengikuti modul tersedia; registri lengkap tetap VS-015.
         $permissions = TableRegistry::PERMISSIONS;
+        $users = require app_path('Modules/System/UserManagement/module.php');
+        if ($users['enabled']) {
+            $permissions = [...$permissions, ...$users['permissions']];
+        }
         $audit = require app_path('Modules/System/AuditLog/module.php');
         if ($audit['enabled']) {
             $permissions = [...$permissions, ...$audit['permissions']];
