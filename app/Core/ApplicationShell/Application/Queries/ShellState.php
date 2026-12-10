@@ -22,7 +22,7 @@ class ShellState
                 $navigation[] = ['route' => 'users.index', 'label' => 'Pengguna', 'icon' => 'users', 'group' => 'Sistem', 'permission' => 'system.users.view'];
             }
             if (Gate::forUser($user)->allows('system.roles.view')) {
-                $navigation[] = ['route' => 'roles.index', 'label' => 'Peran dan izin', 'icon' => 'shield', 'group' => 'Sistem', 'permission' => 'system.roles.view'];
+                $navigation[] = ['route' => 'roles.index', 'label' => 'Role & permission', 'icon' => 'shield', 'group' => 'Sistem', 'permission' => 'system.roles.view'];
             }
             if (Gate::forUser($user)->allows('system.permissions.view')) {
                 $navigation[] = ['route' => 'permissions.index', 'label' => 'Izin', 'icon' => 'key', 'group' => 'Sistem', 'permission' => 'system.permissions.view'];

@@ -1,4 +1,4 @@
-import { router, usePage } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { Pencil, RotateCcw, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -7,12 +7,10 @@ import NusaConfirmDialog from '../../Components/NusaConfirmDialog';
 import { usePermission } from '../../Components/NusaPermissionGuard';
 import type { FoundationPageProps } from '../../Types';
 import type { ManagedUser } from '../../Types/users';
-import UserEditor from './UserEditor';
 
-export default function UserActions({ user, hideEdit = false }: { user: ManagedUser; hideEdit?: boolean }) {
+export default function UserActions({ user, hideEdit = false, editUrl }: { user: ManagedUser; hideEdit?: boolean; editUrl?: string }) {
     const { ziggy } = usePage<FoundationPageProps>().props;
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
-    const [edit, setEdit] = useState(false);
     const [confirm, setConfirm] = useState(false);
     const [busy, setBusy] = useState(false);
     const [error, setError] = useState('');
@@ -29,7 +27,7 @@ export default function UserActions({ user, hideEdit = false }: { user: ManagedU
         if (user.deleted_at) router.post(route('users.restore', user.id), data, options);
         else router.delete(route('users.destroy', user.id), { ...options, data });
     };
-    return <div className="user-actions">{!hideEdit && user.can.update && update && <UserEditor user={user} open={edit} onOpenChange={setEdit} trigger={<button className="icon-button" aria-label={`Ubah ${user.name}`}><Pencil size={17} /></button>} />}
-        {canMutate && <NusaConfirmDialog open={confirm} onOpenChange={value => { setError(''); setConfirm(value); }} title={user.deleted_at ? `Pulihkan ${user.name}?` : `Hapus sementara ${user.name}?`} description={user.deleted_at ? 'Pengguna kembali ke status sebelumnya. Periksa kembali akses sebelum mengaktifkan akun.' : 'Akses pengguna dihentikan. Datanya dipertahankan dan dapat dipulihkan. Surel tetap dicadangkan.'} confirmLabel={user.deleted_at ? 'Ya, pulihkan pengguna' : 'Ya, hapus sementara'} severity={user.deleted_at ? 'info' : 'danger'} pending={busy} error={error} fallbackFocusRef={fallback} onConfirm={execute} trigger={<button ref={fallback} className={`icon-button ${user.deleted_at ? '' : 'danger-text'}`} aria-label={`${user.deleted_at ? 'Pulihkan' : 'Hapus sementara'} ${user.name}`}>{user.deleted_at ? <RotateCcw size={17} /> : <Trash2 size={17} />}</button>} />}
+    return <div className="user-actions">{!hideEdit && user.can.update && update && <Link className="icon-button" href={editUrl ?? route('users.edit', user.id)} aria-label={`Edit ${user.name}`}><Pencil size={17} /></Link>}
+        {canMutate && <NusaConfirmDialog open={confirm} onOpenChange={value => { setError(''); setConfirm(value); }} title={user.deleted_at ? `Pulihkan ${user.name}?` : `Hapus sementara ${user.name}?`} description={user.deleted_at ? 'Pengguna kembali ke status sebelumnya. Periksa kembali akses sebelum mengaktifkan akun.' : 'Akses pengguna dihentikan. Datanya dipertahankan dan dapat dipulihkan. Email tetap dicadangkan.'} confirmLabel={user.deleted_at ? 'Ya, pulihkan pengguna' : 'Ya, hapus sementara'} severity={user.deleted_at ? 'info' : 'danger'} pending={busy} error={error} fallbackFocusRef={fallback} onConfirm={execute} trigger={<button ref={fallback} className={`icon-button ${user.deleted_at ? '' : 'danger-text'}`} aria-label={`${user.deleted_at ? 'Pulihkan' : 'Hapus sementara'} ${user.name}`}>{user.deleted_at ? <RotateCcw size={17} /> : <Trash2 size={17} />}</button>} />}
     </div>;
 }

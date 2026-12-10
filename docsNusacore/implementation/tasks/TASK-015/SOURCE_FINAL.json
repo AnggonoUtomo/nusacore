@@ -1,0 +1,39 @@
+{
+  "head": "83baec9129cf01fa887d3fdc8de7cdde490d56bb",
+  "files": {
+    "app/Core/ApplicationShell/Application/Queries/ShellState.php": "b4daabbb2cfb26a54e69896330c3d8150c0d25a1c09ade3718f31c641f4019cc",
+    "app/Core/Console/Commands/SetupCommand.php": "5a2fed09fa64ee89b169351027470fbf4a56c485dd976695636e04dc3845ca53",
+    "app/Core/Tables/TableRegistry.php": "4842a30ef91519090413820223fecd035622902570b1b46ad15d414b2828a6d4",
+    "app/Modules/System/AccessControl/Application/Queries/WorkspacePreview.php": "da1f8dd036153c114a17036b8fb93397dea09a4006a3ffdc8fd9182f07b9d4ff",
+    "app/Modules/System/AuditLog/Application/Queries/ActivityPresentation.php": "bf9863681d505ebfc046eea050f38d77843597ca2a832dd72ab4953634b33ae2",
+    "app/Modules/System/Identity/Http/Requests/SessionLoginRequest.php": "32883e68395ca3867afa1fbb854fec4f4bbac6c2ba497cdba67b68bb63863237",
+    "app/Modules/System/UserManagement/Application/Actions/MutateUser.php": "3a43c29dc458363ec12d1ff068bd866d3d6bfebe3d87ff06666bc472c3208b62",
+    "app/Modules/System/UserManagement/Http/Web/UserController.php": "78e3ad8ec595b6c2685228d8ac367601feff88c7c8912baa2d477e1b42811bc2",
+    "app/Modules/System/UserManagement/Routes/web.php": "3cd8f3199c5cce46a143ff829306ab5b84e2a7ad26570bad130d2faa2cd2d0d4",
+    "lang/id/auth.php": "6d6db10b3f28ff73ee4ae15f5944f8d27b1030b94c983f8d0e2fdc7ecd8bea5b",
+    "public/guides/pengguna-detail.png": "8d6a9e44ac58249024186306861aa7475b2136c838e86994ed69ea16fbc59f53",
+    "public/guides/pengguna-form.png": "9f719e2e82b801ed61172f9b6fd672343c6bdc4e749dc37e29635aa919eb36c2",
+    "public/guides/pengguna.png": "1e4ca1447010c62ae617a3216cbb855276a76651b02498ca7a6b53dab42f5784",
+    "public/guides/peran.png": "82f3f498e6cdeb3c20d758f1097d57fcc6b769d6fb85319e321c5b0892a42c2f",
+    "public/guides/profil.png": "a67ddbeb3cde5fe66557e9308b706f84c38e8aa86f08dae2002fe4b0439ba99d",
+    "resources/css/components.css": "1cf830337a6e2e3464dcd09925a0c54773a6ad3710eaaa2e71510d96259d243f",
+    "resources/js/Pages/Access/Roles.tsx": "c605cb78909a6a38f25d4f49dca4beff226e314de8eba6d6d0440c7dc90100d4",
+    "resources/js/Pages/Account/Profile.tsx": "7f07aa4ed0edde688e734024f3d748ce4d7ac8a629d88bda3a6fbce0f5038a9e",
+    "resources/js/Pages/Auth/Login.tsx": "cfefe3880f4f4754e71d4530882973cb889f8400f78262adc8d04ce5e7a1d936",
+    "resources/js/Pages/Users/Form.tsx": "30d6111e522c2641e1f19eaa8939328d8fa78863b00651b89f8d81dbd542eff9",
+    "resources/js/Pages/Users/Index.tsx": "70366631765abf44a6d9a72de1940aa730cf74b2efd2abca4aa01d3699c0a151",
+    "resources/js/Pages/Users/Show.tsx": "88ad5dad944185c48218fd4cdc4de09b48c27cfcdd955f9e9f0b52ae5e3c0957",
+    "resources/js/Pages/Users/UserActions.tsx": "b22110234eca1ab50d17b31fb62442f4de5a59957a05a2668ad6aae7d345ffb0",
+    "resources/js/Pages/Users/UserEditor.tsx": "4a3ab3a344f961f20b08700fb4b48c993f7e5444814f196e3a228c978197a330",
+    "resources/js/Pages/Users/UserFormContainer.tsx": "29e23884cb8e70f4765e8330982c76f319f837898a2a711f39cc33470898743b",
+    "resources/js/Support/WorkspaceGuides.ts": "4751ac3d623173a590ad42b3fe1ed8ee96cfad348fba0ac6278bccdf367b3720",
+    "resources/js/Types/users.ts": "ae5d0a39dddfbd4639dfe7962aea85ab4e68d716c633f3bf2998fa74ba6cc900",
+    "tests/Feature/FoundationDatabaseTest.php": "b60dac39411c67620bd27d8fb8a0e879d731e194a499baa860b35bdd47cb7ccf",
+    "tests/Feature/IdentityTest.php": "a10119db98a2fea4f37fcb43f26454f0e50544a425093734161678dca21d6f9f",
+    "tests/Feature/UserImagesAndDialogsTest.php": "f0a61eaef0044a173c2c4f0ef7ca5c3c4bc1fbd72bf4854ac880c8447b45ba87",
+    "tests/Feature/UserPagesTest.php": "14c1ac59c7b1931c32ee31a602e919693be61d8595917d42ba1427f2d508e424"
+  },
+  "deleted": [
+    "resources/js/Pages/Users/UserDetailsPopup.tsx"
+  ]
+}

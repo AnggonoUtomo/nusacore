@@ -89,7 +89,7 @@ class MutateUser
                 return $target;
             });
         } catch (UniqueConstraintViolationException) {
-            throw ValidationException::withMessages(['email' => 'Surel ini sudah digunakan, termasuk oleh akun yang terhapus.']);
+            throw ValidationException::withMessages(['email' => 'Email ini sudah digunakan, termasuk oleh akun yang terhapus.']);
         }
     }
 
@@ -133,10 +133,10 @@ class MutateUser
                 }
             }, 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).+$/sD']] : ['version' => 'required|string|size:64']),
         ];
-        $data = Validator::make($input, $rules, ['required' => 'Kolom :attribute wajib diisi.', 'string' => 'Kolom :attribute harus berupa teks.', 'email' => 'Masukkan surel yang sah.',
-            'unique' => 'Surel ini sudah digunakan, termasuk oleh akun yang terhapus.', 'max' => 'Kolom :attribute melebihi batas.', 'min' => 'Kolom :attribute terlalu pendek.',
+        $data = Validator::make($input, $rules, ['required' => 'Kolom :attribute wajib diisi.', 'string' => 'Kolom :attribute harus berupa teks.', 'email' => 'Masukkan email yang sah.',
+            'unique' => 'Email ini sudah digunakan, termasuk oleh akun yang terhapus.', 'max' => 'Kolom :attribute melebihi batas.', 'min' => 'Kolom :attribute terlalu pendek.',
             'regex' => 'Kata sandi harus memuat huruf besar, huruf kecil, angka dan simbol.', 'boolean' => 'Pilihan :attribute tidak sah.', 'file' => 'Unggahan avatar tidak sah.',
-            'accepted' => 'Konfirmasi tindakan wajib diberikan.', 'size' => 'Versi data tidak sah. Muat ulang halaman.'], ['name' => 'nama', 'email' => 'surel', 'password' => 'kata sandi', 'version' => 'versi data', 'is_active' => 'status akun', 'avatar' => 'avatar', 'remove_avatar' => 'hapus avatar'])->validate();
+            'accepted' => 'Konfirmasi tindakan wajib diberikan.', 'size' => 'Versi data tidak sah. Muat ulang halaman.'], ['name' => 'nama', 'email' => 'email', 'password' => 'kata sandi', 'version' => 'versi data', 'is_active' => 'status akun', 'avatar' => 'avatar', 'remove_avatar' => 'hapus avatar'])->validate();
         if (! empty($data['avatar']) && ! empty($data['remove_avatar'])) {
             throw ValidationException::withMessages(['avatar' => 'Pilih unggah atau hapus avatar, bukan keduanya.']);
         }

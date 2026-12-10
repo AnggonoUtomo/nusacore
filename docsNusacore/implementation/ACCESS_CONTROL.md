@@ -4,7 +4,7 @@ TASK-014/VS-010: bagian Web selesai lokal. API baca peran/izin ditunda sesuai pi
 
 ## Penggunaan
 
-Menu Peran dan izin mengikuti [mockup](https://nusacore-ui-review-ino-20261127.affectionatecrest3.chatgpt.site/): pratinjau di atas, tiga statistik, daftar peran kiri dan matriks kanan. Tambah peran membuka dialog nama ringkas seperti rujukan. Pilih peran untuk melihat/mengubah izin langsung di matriks, lalu Simpan izin. Bagian Kelola peran menyediakan perubahan nama dan konfirmasi penghapusan kosong di tempat. Tidak ada popup detail/edit peran. Kolom Lainnya memuat tindakan nyata di luar CRUD; tanda pisah berarti tidak terdaftar. Ekspor matriks simulasi pada mockup belum diimplementasikan sebagai kontrak baru.
+Menu Role & permission mengikuti [mockup](https://nusacore-ui-review-ino-20261127.affectionatecrest3.chatgpt.site/): pratinjau di atas, tiga statistik, daftar peran kiri dan matriks kanan. Tambah peran membuka dialog nama ringkas seperti rujukan. Pilih peran untuk melihat/mengubah izin langsung di matriks, lalu Simpan izin. Bagian Kelola peran menyediakan perubahan nama dan konfirmasi penghapusan kosong di tempat. Tidak ada popup detail/edit peran. Kolom Lainnya memuat tindakan nyata di luar CRUD; tanda pisah berarti tidak terdaftar. Ekspor matriks simulasi pada mockup belum diimplementasikan sebagai kontrak baru.
 
 Saring dan tampilan menyediakan pencarian minimal tiga karakter, paginasi serta tampilan pribadi melalui infrastruktur tabel bersama. N menambah peran, / membuka pencarian, G→R membuka ruang kerja, G→I daftar izin dan ? panduan bergambar. Daftar izin juga dapat dicari; entri lama tetap terlihat sebagai legacy tanpa diberikan sebagai opsi delegasi baru.
 

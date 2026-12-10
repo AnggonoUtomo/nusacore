@@ -4,7 +4,11 @@ Status: DISETUJUI PENGGUNA melalui instruksi berikut pada 10 Desember 2026.
 
 > bro, tambah, lihat dan edit jadikan popup bukan sheet. kemudian upload avatar tambahkan image crop, review dan gambar yang dikompres saat simpan (implementasikan juga hal itu jika ada mosul yang memiliki upload gambar).
 
-## Keputusan
+## Revisi yang berlaku — halaman pengguna, 10 Desember 2026
+
+Instruksi pengguna terbaru: “url http://nusacore.test/system/users diatur jangan gunakan popup, gunakan halaman biasa saja untuk tambah, lihat dan editnya”. Tambah/lihat/edit pengguna kini memakai halaman biasa melalui users.create/show/edit. Instruksi ini menggantikan keputusan popup khusus tiga alur pengguna di bawah. Edit profil tetap popup; crop/pratinjau/kompresi/privasi gambar, konfirmasi hapus/pulih dan aturan data tidak berubah. Bukti [TASK-015](../../implementation/tasks/TASK-015/APPROVAL.md). Tidak membuka API/kemampuan baru atau mengizinkan pengiriman otomatis.
+
+## Keputusan awal dan pengolahan gambar yang dipertahankan
 
 NC-UI-002 tetap NusaFormSheet dengan varian dialog popup aditif. Tambah/lihat/edit pengguna dan edit profil memakai popup tengah; kontrak fokus/draf/validasi tetap dan tidak menambah pengenal komponen ke-16. Bagian unggahan gambar bersama menyediakan crop/pratinjau di klien dan kompresi saat simpan. Berlaku pada seluruh konsumen unggahan gambar yang tersedia/ditambahkan kelak, tidak hanya satu formulir.
 

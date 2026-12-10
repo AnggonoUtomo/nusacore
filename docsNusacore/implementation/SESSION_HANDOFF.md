@@ -1,6 +1,18 @@
 # SESSION_HANDOFF — Serah Terima Sesi
 
-## Keadaan terkini — TASK-014 Web selesai, 10 Desember 2026
+## Keadaan terkini — TASK-015 revisi halaman pengguna selesai, 10 Desember 2026
+
+Instruksi evaluasi pengguna telah diterapkan: menu **Role & permission**, istilah **Email/email**, dan tambah/lihat/edit pengguna menjadi **halaman biasa** melalui users.create/show/edit. Daftar /system/users hanya memuat tabel; tambah/edit disimpan menuju detail, jejak halaman dan tombol kembali membawa konteks daftar lokal. N/E, tautan, validasi/fokus, guard perubahan dan panduan bergambar sudah diperbarui. Profil tetap dialog, pengolahan avatar/crop/pratinjau/Spatie tetap. A03/A05 dan AGENTS mencatat instruksi terbaru sebagai pengganti popup pengguna sebelumnya.
+
+[Laporan](tasks/TASK-015/REPORT.md) COMPLETE hanya untuk revisi VS-009 dan label editorial terkait; [bukti](tasks/TASK-015/EVIDENCE.md), [pengguna](USER_MANAGEMENT.md). Tujuh tes fitur/100 asersi, satu regresi multipart/14 asersi, lima Node, tipe/Pint dan satu build klien/SSR lulus. Browser alur halaman/validasi/guard/penyimpanan/pemulihan contoh, empat ukuran layar, gambar panduan dan konsol bersih. Bukti yang tidak terdampak tidak diulang.
+
+Data tetap9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media; audit44→46, login116 tetap. Contoh Alya kembali ke identitas/kredensial semula, tetap nonaktif tanpa peran; updated_at/version dan dua audit mutasi dipertahankan. Konfigurasi/demo/preferensi/notifikasi/log lama sama dan testing kosong. Tidak ada reset/seed/rotasi/migrasi/dependensi baru. SSR13715 sudah diverifikasi/dimuat ulang;13714 dan pekerja ekspor tidak disentuh.
+
+HEAD/origin83baec9 merupakan pengiriman Web TASK-014 dan catatannya. Hasil TASK-015 belum dikomit/dikirim; pengguna saat ini hendak mengevaluasi UI/UX dari /system/users. Tidak memulai VS berikutnya tanpa instruksi. VS-010 tetap PARTIAL karena API ditunda pengguna; tidak menanyakan ulang atau mengimplementasikan A06/kemampuan baru.
+
+Bagian di bawah adalah riwayat sebelum revisi TASK-015. Pernyataan alur pengguna memakai popup digantikan keputusan terbaru di atas.
+
+## Rekaman pengiriman — TASK-014 Web selesai, 10 Desember 2026
 
 Pengguna menyetujui TASK-014/VS-010 khusus Web dan secara tegas menunda perluasan API. Bagian Web selesai lokal; VS keseluruhan PARTIAL dan check-report tetap menolak status selain COMPLETE. [Laporan](tasks/TASK-014/REPORT.md), [bukti](tasks/TASK-014/EVIDENCE.md), [panduan pengembang](ACCESS_CONTROL.md). API TASK-013 sudah dikirim **df71f67** sebelum pekerjaan ini; hasil Web TASK-014 telah dikomit dan dikirim **7d2174b** ke origin/main sesuai instruksi pengguna “commit/push dulu bro”.
 

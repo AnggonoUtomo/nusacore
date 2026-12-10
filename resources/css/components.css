@@ -337,3 +337,31 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 @media(max-width:1100px) { .access-role-workspace { grid-template-columns:minmax(210px,1fr) minmax(0,2.6fr); } }
 @media(max-width:900px) { .access-role-workspace { grid-template-columns:minmax(0,1fr); } .access-role-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .access-preview-columns,.access-stat-grid,.access-role-list { grid-template-columns:minmax(0,1fr); } .access-preview-controls > label { width:100%; } .access-preview,.access-role-matrix { padding:1rem; } .access-matrix-table input[type=checkbox] { width:24px; height:24px; } }
+
+/* Halaman pengguna: satu alur daftar, formulir, detail. */
+.user-form-page { max-width:64rem; padding:1.5rem; }
+.user-form-intro { margin-bottom:1.5rem; }
+.user-form-intro p,.user-detail-card .field-description { color:var(--app-muted); font-size:.8rem; line-height:1.7; margin:.5rem 0 1.25rem; }
+.user-form-page .form-sheet-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; padding:0; margin:0; border:0; min-width:0; }
+.user-form-page .form-sheet-fields > :last-child { grid-column:1/-1; }
+.user-form-footer { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--app-border); padding-top:1.25rem; margin-top:1.5rem; }
+.user-form-footer > p { font-size:.75rem; color:var(--app-muted); }
+.user-form-footer > div { display:flex; flex-wrap:wrap; gap:.75rem; }
+.user-detail-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:1.25rem; align-items:start; }
+.user-detail-card { padding:1.5rem; }
+.user-page-identity { display:flex; align-items:center; gap:1rem; padding-bottom:1.25rem; border-bottom:1px solid var(--app-border); }
+.user-page-identity h2 { overflow-wrap:anywhere; }
+.user-page-details { margin:1rem 0; }
+.user-page-details > div { display:grid; grid-template-columns:minmax(8rem,1fr) minmax(0,2fr); gap:1rem; padding:.85rem 0; border-bottom:1px solid var(--app-border); font-size:.85rem; }
+.user-page-details dt { color:var(--app-muted); }
+.user-page-details dd { margin:0; overflow-wrap:anywhere; }
+.user-page-actions { display:flex; align-items:center; flex-wrap:wrap; gap:.75rem; }
+.user-assigned-roles { margin:1.25rem 0; font-size:.85rem; }
+.user-assigned-roles h3 { font-size:.85rem; margin-bottom:.75rem; }
+.user-assigned-roles ul { padding-left:1.25rem; }
+.user-assigned-roles p { color:var(--app-muted); }
+@media(max-width:900px) { .user-detail-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) { .user-form-page,.user-detail-card { padding:1rem; } .user-form-page .form-sheet-fields { grid-template-columns:minmax(0,1fr); } .user-page-details > div { grid-template-columns:minmax(0,1fr); gap:.4rem; } .user-form-footer > div { width:100%; } .user-form-footer button { flex:1; } }
+
+.user-form-page .field { margin-bottom:0; }
+.user-form-page .field input:not([type=checkbox]),.user-form-page .field select { font-size:16px; }

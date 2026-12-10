@@ -31,3 +31,7 @@ Narasi, label diagram, pesan skrip, dan deskripsi OpenAPI memakai bahasa Indones
 Pengguna secara tegas meminta nama pada menu warna aksen berbahasa Inggris dalam penyelesaian TASK-005: Default, Clean Default, Grey, Stone, Forest, Ruby, Quartz, Aurora, Cooper, Safron, Plum. Pengecualian ini hanya berlaku pada nama aksen; kunci teknis beku, jumlah komponen/VS, kontrak bisnis, narasi, tombol dan panduan Indonesia tetap berlaku. Instruksi nyata tercatat pada [persetujuan TASK-005](../../implementation/tasks/TASK-005/APPROVAL.md).
 
 Pemulihan mencakup kunci izin, struktur tabel/pengaturan, skema CT, perilaku komponen/pintasan, hasil tindakan massal, dan catatan keputusan tertunda. Sasaran p95, pilihan jalur penerbitan token, dan penetapan operasional cadangan tidak berubah menjadi keputusan disetujui karena revisi ini.
+
+## Istilah antarmuka sesuai evaluasi pengguna — 10 Desember 2026
+
+Pengguna meminta “peran dan izin ganti aja namanya jadi Role & permission” dan “kata surel ganti jadi email”. Nama menu/judul/palet/panduan AccessControl memakai **Role & permission** persis; label dan pesan alamat akun memakai **Email/email**, termasuk login/profil/tabel/validasi/CLI. Ini pengecualian editorial yang disetujui langsung, tanpa menerjemahkan ulang kunci izin atau mengubah perilaku/kontrak API. Penjelasan umum tentang peran/izin tetap bahasa Indonesia. Bukti [TASK-015](../../implementation/tasks/TASK-015/APPROVAL.md).

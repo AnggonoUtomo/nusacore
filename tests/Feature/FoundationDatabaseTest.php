@@ -110,7 +110,7 @@ class FoundationDatabaseTest extends TestCase
             ->expectsConfirmation('Jalankan migrasi yang tertunda pada basis data terkonfigurasi?', 'yes')
             ->expectsConfirmation('Buat administrator pertama?', 'yes')
             ->expectsQuestion('Nama administrator', 'Administrator Uji')
-            ->expectsQuestion('Surel administrator', 'admin@example.test')
+            ->expectsQuestion('Email administrator', 'admin@example.test')
             ->expectsQuestion('Kata sandi minimal 12 karakter, huruf besar/kecil, angka, dan simbol', $password)
             ->expectsOutputToContain('Administrator pertama berhasil dibuat')
             ->assertSuccessful();

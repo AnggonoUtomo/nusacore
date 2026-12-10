@@ -77,7 +77,7 @@ class IdentityTest extends TestCase
         $deleted = User::factory()->create(['email' => 'deleted@example.test', 'password' => 'Rahasia-aman123!']);
         $deleted->delete();
         foreach (['unknown@example.test', 'inactive@example.test', 'deleted@example.test'] as $email) {
-            $this->post('/login', ['email' => $email, 'password' => 'Rahasia-aman123!'])->assertSessionHasErrors(['email' => 'Surel atau kata sandi tidak sesuai.']);
+            $this->post('/login', ['email' => $email, 'password' => 'Rahasia-aman123!'])->assertSessionHasErrors(['email' => 'Email atau kata sandi tidak sesuai.']);
             $this->assertGuest();
         }
         $this->assertSame(3, DB::table('login_logs')->where('outcome', 'failure')->count());

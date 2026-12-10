@@ -1,10 +1,18 @@
 # Manajemen Pengguna — TASK-013 / VS-009
 
-Status: SELESAI untuk pengembangan lokal, termasuk API setelah pengguna menyetujui [A04](../blueprint/amendments/AMENDMENT-A04.md). Hasil Web/revisi popup-gambar sudah dikirim melalui 3d7a7db/3b4e55a; hasil API revisi 3 belum dikomit/dikirim. Acuan [PLAN](tasks/TASK-013/PLAN.md), [persetujuan](tasks/TASK-013/APPROVAL.md), [laporan](tasks/TASK-013/REPORT.md) dan [bukti API](tasks/TASK-013/R3_EVIDENCE.md).
+## Keadaan aktif — halaman pengguna untuk evaluasi pemula
 
-## Popup dan gambar — revisi 2 yang berlaku
+Sejak TASK-015, instruksi terbaru pengguna menggantikan popup tambah/lihat/edit pengguna: daftar /system/users, tambah /system/users/create, detail /system/users/{user}, edit /system/users/{user}/edit. Tombol Tambah pengguna/N, klik nama/Lihat dan Edit/E menavigasi halaman. Jejak halaman dan Kembali/Batal membawa konteks daftar yang terdiri dari pencarian, penyaring, urutan, kolom, ukuran, halaman dan view; tidak menerima URL kembali bebas. Setelah tambah/edit berhasil, server mengarahkan ke halaman detail. Kesalahan mempertahankan isian, memfokuskan kolom tidak sah, dan navigasi formulir kotor dikonfirmasi.
 
-Instruksi pengguna meminta tambah/lihat/edit menjadi popup. Formulir pengguna dan edit profil kini memakai dialog tengah; tautan nama/Lihat serta URL detail langsung menampilkan popup di atas daftar, dengan izin server yang sama. Escape/Tutup kembali ke daftar serta fokus pemicu. E pada popup baca membuka popup edit. Draf, validasi dan tombol tunggu tetap.
+UserEditor mempertahankan jalur yang sama untuk validasi/crop/pratinjau/avatar privat. UserFormContainer memilih wadah halaman untuk administrasi pengguna; profil sendiri tetap dialog. Formulir halaman memakai POST dengan kontrol SSR nonaktif sampai hidrasi. Kata sandi dan berkas tidak masuk draf/riwayat. Pengendali mengambil atribut mutasi hanya dari badan permintaan dan berkas, sehingga query konteks daftar tidak masuk ke aksi domain. Policy tetap memeriksa view/create/update pada rute halaman maupun mutasi.
+
+Istilah pada antarmuka/pesan kini Email/email. Menu terkait AccessControl bernama Role & permission. Rujuk [laporan TASK-015](tasks/TASK-015/REPORT.md); instruksi popup di catatan revisi sebelumnya bersifat historis. Penugasan peran dan pratinjau VS-010 Web tersedia melalui TASK-014; API peran/izin masih ditunda.
+
+Status: SELESAI untuk pengembangan lokal, termasuk API setelah pengguna menyetujui [A04](../blueprint/amendments/AMENDMENT-A04.md). Hasil Web/revisi popup-gambar sudah dikirim melalui 3d7a7db/3b4e55a; hasil API revisi 3 sudah dikirim df71f67. Acuan [PLAN](tasks/TASK-013/PLAN.md), [persetujuan](tasks/TASK-013/APPROVAL.md), [laporan](tasks/TASK-013/REPORT.md) dan [bukti API](tasks/TASK-013/R3_EVIDENCE.md).
+
+## Riwayat popup dan gambar — revisi 2; alur pengguna diganti TASK-015
+
+Pada revisi 2, instruksi pengguna meminta tambah/lihat/edit menjadi popup. Implementasi saat itu memakai dialog tengah di atas daftar. TASK-015 menggantikan alur pengguna ini dengan halaman biasa sesuai instruksi terbaru; edit profil tetap dialog. Draf, validasi, crop dan tombol tunggu dipertahankan.
 
 Spatie Laravel Media Library 11.23.16 tetap digunakan. Avatar pada pengguna/profil memakai ImageUploadField bersama: crop persegi, pembesaran/posisi melalui drag atau papan ketik, pratinjau potongan dan avatar. Simpan memangkas gambar lalu server mengompres WebP kualitas 80 maksimal 512 piksel tanpa pembesaran; metadata sumber tidak diarsipkan. Kebijakan input 2 MiB/4096 piksel, hak akses, privasi dan transaksi tetap. Semua jalur gambar yang tersedia sudah memakai pola ini; modul selanjutnya harus menggunakannya kembali. [A05](../blueprint/amendments/AMENDMENT-A05.md), [bukti revisi 2](tasks/TASK-013/R2_EVIDENCE.md).
 
@@ -12,13 +20,13 @@ Revisi popup/gambar sudah dikirim melalui 3d7a7db. Tidak ada seed/migrasi/depend
 
 ## Jalur Web dan izin
 
-Ruang kerja `/system/users` menggunakan tabel `system.users`, rute bernama Laravel/Ziggy dan Inertia langsung. UsersTable membatasi kolom nama/surel/status/tanggal, urutan, pencarian literal nama/surel, penyaring aktif/nonaktif/terhapus dan paginasi di server. Status Semua pengguna mengecualikan yang terhapus; pilih Terhapus untuk melihat dan memulihkannya. Tampilan pribadi/default serta CSV menggunakan fondasi tabel yang sama dengan notifikasi; setiap tabel memiliki Policy dan pengalihan rutenya sendiri.
+Ruang kerja `/system/users` menggunakan tabel `system.users`, rute bernama Laravel/Ziggy dan Inertia langsung. UsersTable membatasi kolom nama/email/status/tanggal, urutan, pencarian literal nama/email, penyaring aktif/nonaktif/terhapus dan paginasi di server. Status Semua pengguna mengecualikan yang terhapus; pilih Terhapus untuk melihat dan memulihkannya. Tampilan pribadi/default serta CSV menggunakan fondasi tabel yang sama dengan notifikasi; setiap tabel memiliki Policy dan pengalihan rutenya sendiri.
 
 UserPolicy mendaftarkan `system.users.view/create/update/delete/restore/export/bulk_update`. Izin ekspor juga memerlukan view; tindakan massal memerlukan view, update dan bulk_update, lalu pemeriksaan setiap target. Sidebar, palet, tombol dan panduan mengikuti snapshot izin terbaru; server tetap memeriksa permintaan langsung/parsial. Tidak ada pemberian izin otomatis hanya karena nama peran. Penetapan peran/izin tetap VS-010.
 
-Pembuatan memerlukan nama, surel unik, kata sandi 12–72 karakter dan maksimal 72 bita dengan huruf besar/kecil/angka/simbol, tanpa karakter nol. Surel dinormalkan ke huruf kecil; akun terhapus tetap mencadangkan surel. Pengubahan hanya menerima nama/surel/status dan versi data, serta avatar khusus Web. Status bawaan akun baru aktif; pilih Nonaktif bila akun belum boleh masuk. Kata sandi hanya dapat diisi saat membuat akun, tidak muncul dalam respons/audit, tidak disimpan dalam draf/riwayat, dan dibersihkan saat formulir ditutup atau sesi berakhir.
+Pembuatan memerlukan nama, email unik, kata sandi 12–72 karakter dan maksimal 72 bita dengan huruf besar/kecil/angka/simbol, tanpa karakter nol. Email dinormalkan ke huruf kecil; akun terhapus tetap mencadangkan email. Pengubahan hanya menerima nama/email/status dan versi data, serta avatar khusus Web. Status bawaan akun baru aktif; pilih Nonaktif bila akun belum boleh masuk. Kata sandi hanya dapat diisi saat membuat akun, tidak muncul dalam respons/audit, tidak disimpan dalam draf/riwayat, dan dibersihkan saat formulir ditutup atau sesi berakhir.
 
-Profil sendiri `/account/profile` dapat mengubah nama/surel/avatar tanpa izin administrasi pengguna. Status/peran/izin/kata sandi bukan atribut profil. Perubahan surel mengosongkan email_verified_at. Tidak membuka registrasi publik atau mengaktifkan fitur Fortify tambahan.
+Profil sendiri `/account/profile` dapat mengubah nama/email/avatar tanpa izin administrasi pengguna. Status/peran/izin/kata sandi bukan atribut profil. Perubahan email mengosongkan email_verified_at. Tidak membuka registrasi publik atau mengaktifkan fitur Fortify tambahan.
 
 ## Integritas dan tindakan
 
@@ -28,7 +36,7 @@ Versi SHA-256 mencakup identitas/status/waktu pengubahan/penghapusan dan avatar 
 
 Nonaktifkan pilihan menerima maksimal 100 ULID unik. Transaksi setiap unsur menghasilkan success/unchanged/failed; akun sendiri/target hilang/izin dicabut tetap gagal tanpa membocorkan datanya. Pilihan gagal dipertahankan dan perubahan yang masih terlihat disorot 1,5 detik. Akun nonaktif/terhapus kehilangan akses Web/Bearer pada permintaan berikutnya; token/sesi pengguna lain tidak dihapus massal oleh fitur ini.
 
-Audit menyimpan selisih nama/surel/status/penghapusan yang diizinkan, aktor asli/efektif, sumber dan penanda critical. Tidak ada password/remember_token/jalur berkas. Linimasa mengakui users.created/updated/profile_updated/deleted/restored dan menampilkan label perubahan aman, tanpa menampilkan nilai identitas mentah. Impersonasi belum diaktifkan. Ekspor mencatat table_id yang benar.
+Audit menyimpan selisih nama/email/status/penghapusan yang diizinkan, aktor asli/efektif, sumber dan penanda critical. Tidak ada password/remember_token/jalur berkas. Linimasa mengakui users.created/updated/profile_updated/deleted/restored dan menampilkan label perubahan aman, tanpa menampilkan nilai identitas mentah. Impersonasi belum diaktifkan. Ekspor mencatat table_id yang benar.
 
 ## Avatar dan formulir
 
@@ -46,6 +54,6 @@ UserManagementPermissionSeeder dipanggil DatabaseSeeder dan idempoten memberi tu
 
 A04 disetujui: empat API Identity tetap tersedia; lima operasi baru adalah PATCH /api/v1/me, GET/POST /api/v1/users, GET/PATCH /api/v1/users/{user}. Gunakan Bearer dengan profile:write/users:read/create/update sesuai operasi serta Policy/izin pengguna terkini. GET /me menambah version secara aditif. Token baru dapat memuat 1–8 kemampuan unik; kemampuan baru tidak dipilih otomatis dan token lama tidak diberi hak tambahan. Token turunan tetap subset kemampuan/kedaluwarsa asal, izin diperiksa ulang di transaksi penerbitan.
 
-JSON pengguna hanya identitas/status/waktu UTC/versi, tanpa peran/izin/password/jalur avatar. PATCH memerlukan version; konflik menghasilkan 409/code conflict dan tidak menyimpan perubahan. Profil hanya nama/surel. Gambar, kata sandi edit, penugasan peran, hapus/pulih/massal API tidak tersedia. Daftar memakai kueri UsersTable bersama, per_page 10/25/50/100 bawaan 10 serta penyaring/urut daftar izin terpisah dari preferensi Web. Detail lengkap dan contoh ada pada [API-USERS-001](../blueprint/contracts/API-USERS-001.md) serta OpenAPI.
+JSON pengguna hanya identitas/status/waktu UTC/versi, tanpa peran/izin/password/jalur avatar. PATCH memerlukan version; konflik menghasilkan 409/code conflict dan tidak menyimpan perubahan. Profil hanya nama/email. Gambar, kata sandi edit, penugasan peran, hapus/pulih/massal API tidak tersedia. Daftar memakai kueri UsersTable bersama, per_page 10/25/50/100 bawaan 10 serta penyaring/urut daftar izin terpisah dari preferensi Web. Detail lengkap dan contoh ada pada [API-USERS-001](../blueprint/contracts/API-USERS-001.md) serta OpenAPI.
 
-Pengujian hanya cakupan API/kemampuan/kontrak, dua regresi Web terdampak dan label token. Bukti popup/media/tabel/tema/SSR yang tidak berubah tetap berlaku; lihat [R3_EVIDENCE](tasks/TASK-013/R3_EVIDENCE.md). VS-010 belum dimulai.
+Pengujian hanya cakupan API/kemampuan/kontrak, dua regresi Web terdampak dan label token. Bukti popup/media/tabel/tema/SSR yang tidak berubah tetap berlaku; lihat [R3_EVIDENCE](tasks/TASK-013/R3_EVIDENCE.md). VS-010 Web tersedia melalui TASK-014; perluasan API ditunda pengguna.

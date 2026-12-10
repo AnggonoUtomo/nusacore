@@ -18,7 +18,7 @@ class ActivityPresentation
         if (str_starts_with($row->event, 'roles.') || $row->event === 'permissions.synced') {
             $changes[] = ['label' => 'Pengendalian akses', 'after' => 'Diperbarui; rincian hanya tersedia bagi administrator berwenang'];
         } elseif (str_starts_with($row->event, 'users.')) {
-            foreach (['name' => 'Nama', 'email' => 'Surel', 'is_active' => 'Status', 'deleted_at' => 'Keadaan akun'] as $key => $label) {
+            foreach (['name' => 'Nama', 'email' => 'Email', 'is_active' => 'Status', 'deleted_at' => 'Keadaan akun'] as $key => $label) {
                 if (array_key_exists($key, $values)) {
                     $changes[] = ['label' => $label, 'after' => $key === 'is_active' ? ($values[$key] ? 'Aktif' : 'Nonaktif') : 'Diperbarui'];
                 }

@@ -19,6 +19,6 @@ class SessionLoginRequest extends LoginRequest
 
     public function messages(): array
     {
-        return ['email.*' => 'Masukkan surel yang sah.', 'password.*' => 'Masukkan kata sandi.', 'remember.*' => 'Pilihan ingat saya tidak sah.'];
+        return ['email.*' => 'Masukkan email yang sah.', 'password.*' => 'Masukkan kata sandi.', 'remember.*' => 'Pilihan ingat saya tidak sah.'];
     }
 }

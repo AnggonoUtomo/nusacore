@@ -47,7 +47,7 @@ class TableRegistry
 
             return new TableDefinition($tableId, [
                 ['key' => 'name', 'label' => 'Pengguna', 'sortable' => true, 'required' => true],
-                ['key' => 'email', 'label' => 'Surel', 'sortable' => true],
+                ['key' => 'email', 'label' => 'Email', 'sortable' => true],
                 ['key' => 'is_active', 'label' => 'Status', 'sortable' => true],
                 ['key' => 'created_at', 'label' => 'Dibuat', 'sortable' => true],
             ], [['key' => 'status', 'label' => 'Status', 'options' => ['all' => 'Semua pengguna', 'active' => 'Aktif', 'inactive' => 'Nonaktif', 'deleted' => 'Terhapus']]]);

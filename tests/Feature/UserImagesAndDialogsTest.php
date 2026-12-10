@@ -76,13 +76,13 @@ class UserImagesAndDialogsTest extends TestCase
         $this->assertFileExists($source->getPathname());
     }
 
-    public function test_direct_user_detail_returns_the_table_with_an_authorized_popup_target(): void
+    public function test_direct_user_detail_returns_an_authorized_page_without_loading_the_table(): void
     {
         $actor = User::factory()->create();
         $actor->givePermissionTo(Permission::findOrCreate('system.users.view', 'web'));
         $target = User::factory()->create();
         $this->actingAs($actor)->get('/system/users/'.$target->id)->assertInertia(fn (Assert $page) => $page
-            ->component('Users/Index')->where('selectedUser.id', $target->id)->where('table.tableId', 'system.users')->missing('selectedUser.password'));
+            ->component('Users/Show')->where('user.id', $target->id)->missing('table')->missing('user.password'));
         $actor->revokePermissionTo('system.users.view');
         $this->get('/system/users/'.$target->id)->assertForbidden();
     }

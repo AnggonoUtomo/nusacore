@@ -6,7 +6,7 @@ Nama pada kolom pengenal modul adalah nama teknis. Judul dan petunjuk yang ditam
 |---|---|---|---|
 | Dasbor | `Application Shell` | Pengguna aktif, peran, aktivitas keamanan, tren masuk | Ringkasan operasional, linimasa, pusat notifikasi, pintasan |
 | Pengguna | `UserManagement` | Total, aktif, nonaktif, terhapus | Tabel, foto/inisial, formulir halaman/panel/dialog, tindakan massal, ekspor, tampilan tersimpan, sorotan baris, perlindungan perubahan |
-| Peran dan Izin | `AccessControl` | Jumlah peran dan izin | Tabel peran, matriks izin, pratinjau efektif, peringatan peran terlindungi, otorisasi server |
+| Role & permission | `AccessControl` | Jumlah peran dan izin | Tabel peran, matriks izin, pratinjau efektif, peringatan peran terlindungi, otorisasi server |
 | Pengaturan Global | `GlobalSettings` | Kelompok dan perubahan pengaturan | Formulir menurut tipe, pratinjau aksen/pencarian/paginasi, penanda fitur terdaftar A02 dan kartu jumlah aktif/nonaktif |
 | Impersonasi | `Impersonation` | Sesi aktif dan kedaluwarsa | Alasan, pemilihan target, riwayat, spanduk tetap, hitung mundur durasi, tombol berhenti |
 | Log Audit | `AuditLog` | Kejadian harian dan perubahan keamanan | Tabel hanya-baca, pencarian/penyaring, linimasa dua aktor, penyamaran data, ekspor berizin tersendiri |

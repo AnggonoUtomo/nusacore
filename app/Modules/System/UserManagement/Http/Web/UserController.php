@@ -28,13 +28,11 @@ class UserController
         return $this->workspace($request);
     }
 
-    private function workspace(Request $request, ?User $selected = null): Response
+    private function workspace(Request $request): Response
     {
         Gate::authorize('viewAny', User::class);
 
         return Inertia::render('Users/Index', [
-            'selectedUser' => $selected ? app(UserData::class)->for($selected, $request->user(), true) : null,
-            'roleAssignment' => $selected && Gate::allows('access.assignRoles', $selected) ? app(AccessData::class)->assignment($request->user(), $selected) : null,
             'table' => fn () => app(UsersTable::class)->for($request),
             'tableResult' => fn () => $request->session()->get('tableResult'),
             'tableExport' => fn () => app(TableExports::class)->status($request->user(), $request->query('export'), TableRegistry::USERS),
@@ -47,40 +45,83 @@ class UserController
         $target = User::withTrashed()->findOrFail($user);
         Gate::authorize('view', $target);
 
-        return $this->workspace($request, $target);
+        return Inertia::render('Users/Show', ['user' => app(UserData::class)->for($target, $request->user(), true),
+            'roleAssignment' => Gate::allows('access.assignRoles', $target) ? app(AccessData::class)->assignment($request->user(), $target) : null,
+            'links' => $this->links($request, $target)]);
+    }
+
+    public function create(Request $request): Response
+    {
+        Gate::authorize('viewAny', User::class);
+        Gate::authorize('create', User::class);
+
+        return Inertia::render('Users/Form', ['user' => null, 'links' => $this->links($request)]);
+    }
+
+    public function edit(Request $request, string $user): Response
+    {
+        $target = User::withTrashed()->findOrFail($user);
+        Gate::authorize('view', $target);
+        Gate::authorize('update', $target);
+
+        return Inertia::render('Users/Form', ['user' => app(UserData::class)->for($target, $request->user(), true), 'links' => $this->links($request, $target)]);
+    }
+
+    private function context(Request $request): array
+    {
+        return $request->only(['search', 'filters', 'sort', 'direction', 'page', 'per_page', 'columns', 'view']);
+    }
+
+    private function links(Request $request, ?User $target = null): array
+    {
+        $context = $this->context($request);
+
+        return ['index' => route('users.index', $context),
+            'submit' => route($target ? 'users.update' : 'users.store', [...$context, ...($target ? ['user' => $target->id] : [])]),
+            'show' => $target ? route('users.show', ['user' => $target->id, ...$context]) : null,
+            'edit' => $target ? route('users.edit', ['user' => $target->id, ...$context]) : null];
+    }
+
+    private function mutationInput(Request $request): array
+    {
+        // Konteks daftar berada di query, bukan atribut mutasi pengguna.
+        $input = [...($request->isJson() ? $request->json()->all() : $request->request->all()), ...$request->allFiles()];
+        unset($input['_token'], $input['_method']);
+
+        return $input;
     }
 
     public function store(Request $request, MutateUser $action): RedirectResponse
     {
-        $target = $action->execute($request->user(), 'create', $request->except('_token', '_method'));
+        $target = $action->execute($request->user(), 'create', $this->mutationInput($request));
 
-        return to_route('users.index', [], 303)->with('tableResult', $this->result($target->id, 'Pengguna berhasil dibuat.'));
+        return to_route('users.show', ['user' => $target->id, ...$this->context($request)], 303)->with('tableResult', $this->result($target->id, 'Pengguna berhasil dibuat.'));
     }
 
     public function update(Request $request, string $user, MutateUser $action): RedirectResponse
     {
-        $action->execute($request->user(), 'update', $request->except('_token', '_method'), $user);
+        $action->execute($request->user(), 'update', $this->mutationInput($request), $user);
 
-        return back(303)->with('tableResult', $this->result($user, 'Perubahan pengguna disimpan.'));
+        return to_route('users.show', ['user' => $user, ...$this->context($request)], 303)->with('tableResult', $this->result($user, 'Perubahan pengguna disimpan.'));
     }
 
     public function destroy(Request $request, string $user, MutateUser $action): RedirectResponse
     {
-        $action->execute($request->user(), 'delete', $request->except('_token', '_method'), $user);
+        $action->execute($request->user(), 'delete', $this->mutationInput($request), $user);
 
         return back(303)->with('tableResult', $this->result($user, 'Pengguna dihapus sementara.'));
     }
 
     public function restore(Request $request, string $user, MutateUser $action): RedirectResponse
     {
-        $action->execute($request->user(), 'restore', $request->except('_token', '_method'), $user);
+        $action->execute($request->user(), 'restore', $this->mutationInput($request), $user);
 
         return back(303)->with('tableResult', $this->result($user, 'Pengguna dipulihkan.'));
     }
 
     public function profile(Request $request, MutateUser $action): RedirectResponse
     {
-        $action->execute($request->user(), 'profile', $request->except('_token', '_method'), $request->user()->id);
+        $action->execute($request->user(), 'profile', $this->mutationInput($request), $request->user()->id);
 
         return back(303);
     }

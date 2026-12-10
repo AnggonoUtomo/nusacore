@@ -5,14 +5,14 @@ import { useRoute } from 'ziggy-js';
 import ImageUploadField from '../../Components/ImageUploadField';
 import { DEFAULT_CROP, prepareImageCrop, type ImageCrop } from '../../Support/ImageUpload';
 import NusaFormField from '../../Components/NusaFormField';
-import NusaFormSheet from '../../Components/NusaFormSheet';
+import UserFormContainer from './UserFormContainer';
 import { usePermission } from '../../Components/NusaPermissionGuard';
 import useUnsavedChanges from '../../Hooks/useUnsavedChanges';
 import type { FoundationPageProps } from '../../Types';
 import type { ManagedUser } from '../../Types/users';
 
-type Props = { user?: ManagedUser; profile?: boolean; open: boolean; onOpenChange: (value: boolean) => void; trigger?: ReactElement; fallbackFocusRef?: RefObject<HTMLElement | null> };
-export default function UserEditor({ user, profile = false, open, onOpenChange, trigger, fallbackFocusRef }: Props) {
+type Props = { user?: ManagedUser; profile?: boolean; open: boolean; onOpenChange: (value: boolean) => void; trigger?: ReactElement; fallbackFocusRef?: RefObject<HTMLElement | null>; page?: boolean; backUrl?: string; submitUrl?: string };
+export default function UserEditor({ user, profile = false, open, onOpenChange, trigger, fallbackFocusRef, page = false, backUrl, submitUrl }: Props) {
     const { auth, ziggy } = usePage<FoundationPageProps>().props;
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
     const canUpload = usePermission({ permission: 'system.users.update' }) || profile;
@@ -52,17 +52,17 @@ export default function UserEditor({ user, profile = false, open, onOpenChange, 
         if (controller.signal.aborted) return;
         form.transform(data => ({ name: data.name, email: data.email, ...(profile ? {} : { is_active: data.is_active }), ...(user ? { version: data.version, _method: 'patch' } : { password: data.password }), ...(avatar ? { avatar } : {}), ...(data.remove_avatar ? { remove_avatar: true } : {}) }));
         const failed = () => { setError('Perubahan belum tersimpan. Periksa isian atau coba kembali.'); return false as const; };
-        submitOwn(() => form.post(route(profile ? 'profile.update' : user ? 'users.update' : 'users.store', user && !profile ? user.id : undefined), { forceFormData: true, preserveScroll: true,
+        submitOwn(() => form.post(submitUrl ?? route(profile ? 'profile.update' : user ? 'users.update' : 'users.store', user && !profile ? user.id : undefined), { forceFormData: true, preserveScroll: !page,
             onSuccess: () => { discard(); onOpenChange(false); toast.success(profile ? 'Profil berhasil diperbarui.' : user ? 'Perubahan pengguna disimpan.' : 'Pengguna berhasil dibuat.'); },
             onError: errors => { setError(errors.version ?? 'Periksa isian yang ditandai.'); }, onNetworkError: failed,
         }));
     };
     const avatarEnabled = canUpload && (profile || form.data.is_active) && !user?.deleted_at;
-    return <NusaFormSheet presentation="dialog" submitDisabled={!imageReady} open={open} onOpenChange={value => { if (!value) { preparation.current?.abort(); setPreparing(false); form.setData('password', ''); form.setData('avatar', null); setFileKey(value => value + 1); } setError(''); onOpenChange(value); }} mode={user ? 'edit' : 'create'} title={profile ? 'Ubah profil saya' : user ? 'Ubah pengguna' : 'Buat pengguna'} description={profile ? 'Perbarui identitas dan avatar akun Anda.' : 'Kelola identitas dan status akses. Penetapan peran dilakukan secara terpisah.'} trigger={trigger} fallbackFocusRef={fallbackFocusRef} dirty={form.isDirty} pending={form.processing || preparing} pendingLabel={preparing ? 'Menyiapkan gambar…' : 'Menyimpan…'} errors={form.errors} error={error || form.errors.version} onSubmit={save} onDiscard={discard} submitLabel={user ? 'Simpan perubahan' : 'Buat pengguna'}>
+    return <UserFormContainer page={page} backUrl={backUrl} submitUrl={submitUrl} presentation="dialog" submitDisabled={!imageReady} open={open} onOpenChange={value => { if (!value) { preparation.current?.abort(); setPreparing(false); form.setData('password', ''); form.setData('avatar', null); setFileKey(value => value + 1); } setError(''); onOpenChange(value); }} mode={user ? 'edit' : 'create'} title={profile ? 'Ubah profil saya' : user ? 'Ubah pengguna' : 'Buat pengguna'} description={profile ? 'Perbarui identitas dan avatar akun Anda.' : 'Kelola identitas dan status akses. Penetapan peran dilakukan secara terpisah.'} trigger={trigger} fallbackFocusRef={fallbackFocusRef} dirty={form.isDirty} pending={form.processing || preparing} pendingLabel={preparing ? 'Menyiapkan gambar…' : 'Menyimpan…'} errors={form.errors} error={error || form.errors.version} onSubmit={save} onDiscard={discard} submitLabel={user ? 'Simpan perubahan' : 'Buat pengguna'}>
         <NusaFormField id="user-name" label="Nama lengkap" required error={form.errors.name}>{control => <input {...control} name="name" maxLength={255} autoComplete="name" value={form.data.name} onChange={event => form.setData('name', event.target.value)} />}</NusaFormField>
-        <NusaFormField id="user-email" label="Surel" required description="Gunakan alamat unik, termasuk terhadap akun yang terhapus." error={form.errors.email}>{control => <input {...control} type="email" name="email" maxLength={255} autoComplete="email" value={form.data.email} onChange={event => form.setData('email', event.target.value)} />}</NusaFormField>
+        <NusaFormField id="user-email" label="Email" required description="Gunakan alamat unik, termasuk terhadap akun yang terhapus." error={form.errors.email}>{control => <input {...control} type="email" name="email" maxLength={255} autoComplete="email" value={form.data.email} onChange={event => form.setData('email', event.target.value)} />}</NusaFormField>
         {!user && <NusaFormField id="user-password" label="Kata sandi awal" required description="12–72 karakter, dengan huruf besar, huruf kecil, angka dan simbol. Tidak disimpan dalam draf." error={form.errors.password}>{control => <input {...control} type="password" name="password" autoComplete="new-password" maxLength={72} value={form.data.password} onChange={event => form.setData('password', event.target.value)} />}</NusaFormField>}
         {!profile && <NusaFormField id="user-active" label="Status akun" error={form.errors.is_active}>{control => <select {...control} value={form.data.is_active ? '1' : '0'} onChange={event => { const active = event.target.value === '1'; form.setData('is_active', active); if (!active) { form.setData('avatar', null); form.setData('remove_avatar', false); setFileKey(value => value + 1); } }}><option value="1">Aktif</option><option value="0">Nonaktif</option></select>}</NusaFormField>}
         {canUpload && <NusaFormField id="user-avatar" label="Avatar" description={avatarEnabled ? 'JPEG, PNG atau WebP; maksimal 2 MiB dan 4096 piksel. Atur potongan dan tinjau hasil sebelum menyimpan.' : 'Aktifkan akun untuk mengelola avatar.'} error={form.errors.avatar}>{control => <><ImageUploadField key={fileKey} id={control.id} value={form.data.avatar} crop={crop} onCropChange={setCrop} onReadyChange={setImageReady} onChange={file => { form.setData('avatar', file); if (file) form.setData('remove_avatar', false); }} disabled={!avatarEnabled || preparing || form.processing} describedBy={control['aria-describedby']} invalid={control['aria-invalid']} existingUrl={form.data.remove_avatar ? null : user?.avatar_url} />{user?.avatar_url && avatarEnabled && <label className="check-label"><input type="checkbox" checked={form.data.remove_avatar} onChange={event => { form.setData('remove_avatar', event.target.checked); form.setData('avatar', null); setFileKey(value => value + 1); }} />Hapus avatar saat disimpan</label>}</>}</NusaFormField>}
-    </NusaFormSheet>;
+    </UserFormContainer>;
 }

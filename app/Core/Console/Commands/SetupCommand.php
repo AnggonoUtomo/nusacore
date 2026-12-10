@@ -77,7 +77,7 @@ class SetupCommand extends Command
 
             $input = [
                 'name' => (string) $this->ask('Nama administrator'),
-                'email' => (string) $this->ask('Surel administrator'),
+                'email' => (string) $this->ask('Email administrator'),
                 'password' => (string) $this->secret('Kata sandi minimal 12 karakter, huruf besar/kecil, angka, dan simbol'),
             ];
 
@@ -87,7 +87,7 @@ class SetupCommand extends Command
 
             return self::SUCCESS;
         } catch (ValidationException) {
-            $this->error('Data administrator belum valid. Periksa nama, surel unik, dan kekuatan kata sandi. Jalankan ulang untuk melanjutkan.');
+            $this->error('Data administrator belum valid. Periksa nama, email unik, dan kekuatan kata sandi. Jalankan ulang untuk melanjutkan.');
         } catch (Throwable) {
             $this->error('Pemasangan belum selesai. Periksa konfigurasi dan tahap terakhir; rincian rahasia tidak ditampilkan.');
         }
