@@ -1,5 +1,7 @@
 # NEXT_TASK — Tugas Berikutnya
 
+Catatan pengiriman 10 Desember 2026: hasil Web TASK-013 termasuk revisi popup/gambar telah dikomit melalui **3d7a7db** dan berhasil dikirim ke origin/main sesuai instruksi “ok, commit/push dulu, lalu lanjut ke task 13”. Bukti pengujian lama dipertahankan tanpa pengulangan; tidak ada perubahan kode/data saat pengiriman. Kelanjutan tetap API TASK-013 setelah keputusan A04; pertanyaan konkret telah dikirim ulang. Rincian pada [catatan pengiriman](tasks/TASK-013/SHIPMENT.md). Catatan belum dikirim di bawah merupakan riwayat sebelum pengiriman ini.
+
 Catatan revisi 2 yang berlaku: tambah/lihat/edit pengguna dan edit profil kini popup tengah, dengan crop/pratinjau gambar dan kompresi WebP melalui Spatie Media Library 11.23.16/Core-Media bersama. [A05](../blueprint/amendments/AMENDMENT-A05.md) disetujui sesuai instruksi langsung; [bukti revisi 2](tasks/TASK-013/R2_EVIDENCE.md) memuat 14 PHP/95 asersi, dua Node dan 24 pengamatan browser lulus. Data akhir 15 pengguna (satu perlengkapan baru nonaktif), audit 35/login 113, media kembali 0; data/kredensial/log lama terjaga. R2_RUNTIME_FINAL berisi proses; SSR tetap 13715. Bagian API/A04 tetap menunggu keputusan terpisah, hasil belum dikomit/dikirim. Tampilan panel/halaman detail pada catatan sebelumnya merupakan riwayat.
 
 Diperbarui: 10 Desember 2026 (Asia/Jakarta).
