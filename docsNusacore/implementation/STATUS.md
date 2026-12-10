@@ -2,7 +2,7 @@
 
 ## Keadaan terkini — TASK-014 Web selesai, 10 Desember 2026
 
-Pengguna menyetujui TASK-014/VS-010 khusus Web dan secara tegas menunda perluasan API. Bagian Web selesai lokal; VS keseluruhan PARTIAL dan check-report tetap menolak status selain COMPLETE. [Laporan](tasks/TASK-014/REPORT.md), [bukti](tasks/TASK-014/EVIDENCE.md), [panduan pengembang](ACCESS_CONTROL.md). API TASK-013 sudah dikirim **df71f67** sebelum pekerjaan ini; hasil TASK-014 belum dikomit/dikirim.
+Pengguna menyetujui TASK-014/VS-010 khusus Web dan secara tegas menunda perluasan API. Bagian Web selesai lokal; VS keseluruhan PARTIAL dan check-report tetap menolak status selain COMPLETE. [Laporan](tasks/TASK-014/REPORT.md), [bukti](tasks/TASK-014/EVIDENCE.md), [panduan pengembang](ACCESS_CONTROL.md). API TASK-013 sudah dikirim **df71f67** sebelum pekerjaan ini; hasil Web TASK-014 telah dikomit dan dikirim **7d2174b** ke origin/main sesuai instruksi pengguna “commit/push dulu bro”.
 
 Menu Peran dan izin telah dicocokkan langsung dengan mockup pengguna: pratinjau peran/pengguna di atas, tiga statistik nyata, daftar peran kiri dan matriks kanan. Dialog tambah hanya nama seperti rujukan; baca/ubah izin pada halaman, bukan popup detail/edit. Pilihan pratinjau terpisah dari pilihan matriks. Konfirmasi perubahan, fokus, panduan bergambar, pintasan dan lebar 320/768/1024/1440 diperiksa. Sebelum UI berikutnya, periksa menu terkait pada mockup sesuai AGENTS.
 

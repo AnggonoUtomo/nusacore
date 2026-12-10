@@ -2,9 +2,9 @@
 
 Diperbarui: 10 Desember 2026 (Asia/Jakarta).
 
-**TASK-014/VS-010: Web selesai lokal, keseluruhan PARTIAL karena API ditunda atas pilihan pengguna.** [Laporan](tasks/TASK-014/REPORT.md), [bukti](tasks/TASK-014/EVIDENCE.md), [pengendalian akses](ACCESS_CONTROL.md). Pengguna memilih “Kerjakan Web dulu, tunda perluasan API”; jangan menanyakan ulang, menerapkan A06 atau menambah kemampuan/rute API secara otomatis. Batas delapan dan sembilan operasi tetap. TASK-013 API telah dikirim df71f67; TASK-014 belum dikomit/dikirim.
+**TASK-014/VS-010: Web selesai lokal, keseluruhan PARTIAL karena API ditunda atas pilihan pengguna.** [Laporan](tasks/TASK-014/REPORT.md), [bukti](tasks/TASK-014/EVIDENCE.md), [pengendalian akses](ACCESS_CONTROL.md). Pengguna memilih “Kerjakan Web dulu, tunda perluasan API”; jangan menanyakan ulang, menerapkan A06 atau menambah kemampuan/rute API secara otomatis. Batas delapan dan sembilan operasi tetap. TASK-013 API telah dikirim df71f67; Web TASK-014 telah dikomit dan dikirim 7d2174b ke origin/main.
 
-Belum ada instruksi melanjutkan VS lain. Tindakan berikutnya mengikuti arahan pengguna, termasuk pengiriman hasil Web bila diminta. Bila API VS-010 hendak dikerjakan kelak, rumuskan keputusan kontrak secara tegas lebih dahulu; jangan memakai users:read sebagai izin sumber daya lain.
+Belum ada instruksi melanjutkan VS lain. Tindakan berikutnya mengikuti arahan pengguna; hasil Web sudah dikirim sesuai instruksi “commit/push dulu bro”. Bila API VS-010 hendak dikerjakan kelak, rumuskan keputusan kontrak secara tegas lebih dahulu; jangan memakai users:read sebagai izin sumber daya lain.
 
 UI berikutnya wajib memeriksa menu pada mockup yang ditautkan di AGENTS. Peran dan izin mengikuti pratinjau atas/daftar kiri/matriks kanan; dialog tambah nama saja, tanpa popup detail/edit peran. Instruksi terbaru pengguna mengesampingkan rancangan popup sebelumnya untuk menu ini.
 
