@@ -2,8 +2,8 @@
 
 Task ID: TASK-013
 Vertical Slice: VS-009
-Status: WEB DISETUJUI; perluasan kemampuan token menunggu keputusan A04
-Versi: 1, 10 Desember 2026 (Asia/Jakarta).
+Status: APPROVED; revisi 3 Web dan API sesuai persetujuan A04
+Versi: 3, 10 Desember 2026 (Asia/Jakarta). Bagian versi 1/2 dipertahankan sebagai riwayat cakupan; keputusan revisi 3 di bawah berlaku untuk API.
 
 ## Persetujuan dan acuan
 
@@ -48,3 +48,17 @@ Server Core/Media memvalidasi sumber asli terlebih dahulu, lalu selalu menyandik
 Berkas: komponen formulir/CSS, Support/ImageUpload, ImageUploadField, UserEditor/Index/Show/detail popup, controller detail, layanan optimizer Core/Media, panduan/dokumentasi dan tes. Tanpa migrasi/dependensi/seed/rotasi/password/reset/pembersihan data lama/commit/push. API/A04 tetap menunggu keputusan terpisah.
 
 Bukti terarah: tes merah pemrosesan gambar dan rute popup sebelum kode, kemudian tes kompresi/dimensi/transparansi/masukan tidak sah/rollback/temp-file, regresi Core/Media yang sumbernya terdampak; Node perhitungan crop dan formulir varian; TypeScript/build SSR. Browser nyata popup tambah/lihat/edit/profile, crop/preview/simpan/download MIME-dimensi, fokus/Escape/draf, gambar gagal, 320 piksel/tema/konsol/SSR. Gunakan pengguna perlengkapan nonaktif yang ada bila aman (aktifkan sementara hanya perlengkapan milik pengujian dan kembalikan statusnya), jangan mengubah data pengguna lain. Perbarui bukti/dokumen akhir; VS tetap PARTIAL selama API belum diselesaikan.
+
+## Revisi 3 — API dan A04 disetujui
+
+Status: APPROVED, 10 Desember 2026. Jawaban “ok, setuju. lanjutkan pekerjaanmu” secara langsung mengesahkan pertanyaan A04. Revisi ini mengakhiri penundaan API pada catatan versi 1/2; cakupan Web yang telah dikirim tetap berlaku.
+
+Pemetaan: VS-009; BR-019/020/028–040, CT-002/003/004/022, ADR-003/004/007/009/014/019/021/023, NFR keamanan/otorisasi/SSR yang relevan, API-AUTH-001 dan API-USERS-001, A02/A03/A04/A05. UI tetap 15 komponen; formulir token hanya menambah label Indonesia bagi kemampuan baru.
+
+Hasil: PATCH /api/v1/me; GET/POST /api/v1/users; GET/PATCH /api/v1/users/{user}. GET /me menambah version secara aditif. Bearer nyata, akun aktif, kemampuan DAN Policy terkini, kueri/mutasi/DTO bersama dengan Web; JSON daftar izin, tidak ada gambar/peran/password edit/delete/restore/bulk API. Paginasi API 10/25/50/100 bawaan 10, page 1–100000, pencarian literal minimal 3 maksimal 160; sort name/email/is_active/created_at, direction asc/desc, filters[status] all/active/inactive/deleted. Parameter asing ditolak, preferensi Web tidak dibaca. ULID, UTC, data/meta/links, detail akun terhapus dapat dibaca admin tetapi tidak diubah.
+
+TokenCapabilities memetakan delapan kemampuan, IssueToken menerima 1–8 unik dan memeriksa izin lagi di transaksi; token turunan tetap subset kemampuan/kedaluwarsa asal. Token lama tidak diubah. Konflik versi memakai pengecualian turunan ValidationException: Web tetap kesalahan formulir, API 409/code conflict. Kesalahan 415 hanya untuk mutasi non-JSON; status aman lain tetap sama.
+
+Berkas terdampak: Identity/Domain/TokenCapabilities, IssueToken, ProfileController baca versi; UserManagement Routes/api, Provider, Http/Api/V1/UserController, Application/Queries/ListUsersApi, Domain/UserVersionConflict, MutateUser; pemetaan kesalahan bootstrap/app.php; label Account/Tokens; API-AUTH-001/API-USERS-001/OpenAPI/indeks/status/laporan/tes. Tanpa migrasi, dependensi, seed atau perubahan data lokal. Pemulihan kode selektif; token lama dan tabel tidak dimigrasi.
+
+Batas verifikasi: satu tes merah pendek untuk jalur baru sebelum kode, lalu tes baru lengkap API (autentikasi/izin/CRUD/versi/atribut/token turunan/audit/paginasi/rute-kontrak). Regresi hanya IdentityTokenApiTest dan IdentityApiContractTest yang kontraknya berubah, satu Web CRUD untuk shared exception dan satu penerbitan Web untuk IssueToken. Pint hanya PHP berubah; pemeriksaan tipe dan satu build klien/SSR karena label UI berubah. Periksa label token lewat HTML SSR/runtime terarah, tidak mengulang browser CRUD/avatar/tema/media atau suite lain yang buktinya masih sah. Berhenti ketika cakupan ini hijau; ulang hanya kegagalan pada sumber yang diperbaiki.

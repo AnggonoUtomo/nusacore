@@ -1,5 +1,12 @@
 # Riwayat Perubahan
 
+## 10 Desember 2026 — API manajemen pengguna (TASK-013 revisi 3)
+
+- Profil sendiri dapat diubah dan pengguna dapat didaftar/dilihat/dibuat/diubah melalui API JSON berizin.
+- Kemampuan token baru dipilih secara tegas sesuai A04; token lama tidak mendapat hak tambahan. Batas token menjadi delapan kemampuan, turunan tetap tidak melampaui asal.
+- Konflik versi API memberi 409; profil/tabel Web memakai logika bersama yang sama. OpenAPI mencakup sembilan operasi tersedia.
+- Bukti API terarah diselesaikan tanpa mengulang pengujian Web/media yang masih berlaku. Hasil API belum dikirim.
+
 ## Revisi 2 TASK-013 — Popup dan gambar bersama, 10 Desember 2026
 
 Tambah/lihat/edit pengguna dan edit profil memakai popup tengah. Avatar pengguna/profil memperoleh crop, pembesaran/posisi serta pratinjau sebelum Simpan; Spatie Media Library 11.23.16 tetap menyimpan hasil privat, melalui kompresi WebP bersama 80/max512 tanpa pembesaran. Empat tes baru, 14 PHP/95 asersi pada cakupan terdampak, dua Node dan 24 pengamatan browser lulus. [Bukti](implementation/tasks/TASK-013/R2_EVIDENCE.md). Tidak ada migrasi/dependensi/seed/konversi media lama/rotasi/commit/push; API/A04 tetap terpisah.

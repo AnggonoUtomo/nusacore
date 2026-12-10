@@ -4,6 +4,7 @@ use App\Http\Middleware\EnsureActiveWebAccount;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTokenAbility;
 use App\Http\Middleware\SecurityHeaders;
+use App\Modules\System\UserManagement\Domain\UserVersionConflict;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
@@ -71,6 +72,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 $exception instanceof AuthenticationException => 401,
                 $exception instanceof AuthorizationException => 403,
                 $exception instanceof ModelNotFoundException => 404,
+                $exception instanceof UserVersionConflict => 409,
                 $exception instanceof ValidationException => 422,
                 $exception instanceof HttpExceptionInterface => $exception->getStatusCode(),
                 default => 500,
@@ -78,6 +80,8 @@ return Application::configure(basePath: dirname(__DIR__))
             [$code, $message] = match ($status) {
                 401 => ['unauthenticated', 'Autentikasi token diperlukan.'], 403 => ['forbidden', 'Akses tidak diizinkan.'],
                 404 => ['not_found', 'Data tidak ditemukan.'], 422 => ['validation_failed', 'Periksa kembali masukan Anda.'],
+                409 => ['conflict', 'Data telah berubah. Muat ulang sebelum menyimpan kembali.'],
+                415 => ['unsupported_media_type', 'Gunakan permintaan JSON untuk operasi ini.'],
                 429 => ['too_many_requests', 'Terlalu banyak permintaan. Coba kembali sebentar lagi.'],
                 405 => ['method_not_allowed', 'Metode permintaan tidak diizinkan.'],
                 default => ['server_error', 'Permintaan tidak dapat diproses.'],

@@ -19,7 +19,8 @@ interface TokenProps extends FoundationPageProps {
     canCreate: boolean;
     canRevoke: boolean;
 }
-const labels: Record<string, string> = { 'profile:read': 'Membaca profil sendiri', 'tokens:read': 'Melihat metadata token', 'tokens:create': 'Menerbitkan token', 'tokens:revoke': 'Mencabut token' };
+const labels: Record<string, string> = { 'profile:read': 'Membaca profil sendiri', 'tokens:read': 'Melihat metadata token', 'tokens:create': 'Menerbitkan token', 'tokens:revoke': 'Mencabut token',
+    'profile:write': 'Mengubah profil sendiri', 'users:read': 'Melihat pengguna', 'users:create': 'Membuat pengguna', 'users:update': 'Mengubah pengguna' };
 const dateLabel = (value: string | null) => value ? new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(value)) : 'Belum pernah';
 
 export default function Tokens() {

@@ -1,6 +1,6 @@
 # Manajemen Pengguna — TASK-013 / VS-009
 
-Status: bagian Web selesai lokal; API menunggu persetujuan [usulan A04](../blueprint/amendments/AMENDMENT-A04-DRAFT.md). VS-009 belum dinyatakan selesai penuh dan hasil TASK-013 belum dikomit/dikirim. Acuan [PLAN](tasks/TASK-013/PLAN.md), [persetujuan](tasks/TASK-013/APPROVAL.md), [laporan](tasks/TASK-013/REPORT.md) dan [bukti](tasks/TASK-013/EVIDENCE.md).
+Status: SELESAI untuk pengembangan lokal, termasuk API setelah pengguna menyetujui [A04](../blueprint/amendments/AMENDMENT-A04.md). Hasil Web/revisi popup-gambar sudah dikirim melalui 3d7a7db/3b4e55a; hasil API revisi 3 belum dikomit/dikirim. Acuan [PLAN](tasks/TASK-013/PLAN.md), [persetujuan](tasks/TASK-013/APPROVAL.md), [laporan](tasks/TASK-013/REPORT.md) dan [bukti API](tasks/TASK-013/R3_EVIDENCE.md).
 
 ## Popup dan gambar — revisi 2 yang berlaku
 
@@ -8,7 +8,7 @@ Instruksi pengguna meminta tambah/lihat/edit menjadi popup. Formulir pengguna da
 
 Spatie Laravel Media Library 11.23.16 tetap digunakan. Avatar pada pengguna/profil memakai ImageUploadField bersama: crop persegi, pembesaran/posisi melalui drag atau papan ketik, pratinjau potongan dan avatar. Simpan memangkas gambar lalu server mengompres WebP kualitas 80 maksimal 512 piksel tanpa pembesaran; metadata sumber tidak diarsipkan. Kebijakan input 2 MiB/4096 piksel, hak akses, privasi dan transaksi tetap. Semua jalur gambar yang tersedia sudah memakai pola ini; modul selanjutnya harus menggunakannya kembali. [A05](../blueprint/amendments/AMENDMENT-A05.md), [bukti revisi 2](tasks/TASK-013/R2_EVIDENCE.md).
 
-Revisi ini selesai lokal; tidak ada seed/migrasi/dependensi/rotasi atau commit/push. API/A04 tetap menunggu keputusan tersendiri. Bukti alur popup/crop baru menggantikan bukti tampilan panel/halaman detail yang terdampak; bukti tabel/izin/ekspor lain tetap berlaku.
+Revisi popup/gambar sudah dikirim melalui 3d7a7db. Tidak ada seed/migrasi/dependensi/rotasi pada revisi itu. API kemudian diselesaikan sesuai A04 yang telah disetujui. Bukti alur popup/crop baru menggantikan bukti tampilan panel/halaman detail yang terdampak; bukti tabel/izin/ekspor lain tetap berlaku.
 
 ## Jalur Web dan izin
 
@@ -42,4 +42,10 @@ Draf identitas saja diingat per aktor/target/versi. Unggahan dan kata sandi hany
 
 UserManagementPermissionSeeder dipanggil DatabaseSeeder dan idempoten memberi tujuh izin kode pada super-admin. UserManagementDemoSeeder terpisah, hanya local/testing, memverifikasi akun demo aktif/peran pengguna-demo, memberi tujuh izin pada peran tersebut tanpa menjadikannya super-admin, dan menambahkan 12 akun contoh nonaktif berdomain .test dengan kata sandi acak yang tidak dicetak. Akun contoh yang sudah ada, termasuk yang terhapus, tidak diatur ulang. Tidak ada migrasi/dependensi/rotasi/reset/log yang dihapus.
 
-Empat API Identity tetap berlaku. A04 mengusulkan profile:write, users:read/create/update dan batas token 1–8 kemampuan; token lama tidak ditingkatkan otomatis. Jangan menerapkan kemampuan/rute API baru sebelum jawaban nyata atas permintaan persetujuan A04. Setelah disetujui, perbarui kontrak/OpenAPI/PLAN/APPROVAL/check-plan, implementasikan hanya lima operasi yang sudah berada pada matriks VS-009 dan uji risiko API yang terkait. Jangan mengulang bukti Web yang masih berlaku atau melanjutkan VS-010.
+## API profil dan pengguna
+
+A04 disetujui: empat API Identity tetap tersedia; lima operasi baru adalah PATCH /api/v1/me, GET/POST /api/v1/users, GET/PATCH /api/v1/users/{user}. Gunakan Bearer dengan profile:write/users:read/create/update sesuai operasi serta Policy/izin pengguna terkini. GET /me menambah version secara aditif. Token baru dapat memuat 1–8 kemampuan unik; kemampuan baru tidak dipilih otomatis dan token lama tidak diberi hak tambahan. Token turunan tetap subset kemampuan/kedaluwarsa asal, izin diperiksa ulang di transaksi penerbitan.
+
+JSON pengguna hanya identitas/status/waktu UTC/versi, tanpa peran/izin/password/jalur avatar. PATCH memerlukan version; konflik menghasilkan 409/code conflict dan tidak menyimpan perubahan. Profil hanya nama/surel. Gambar, kata sandi edit, penugasan peran, hapus/pulih/massal API tidak tersedia. Daftar memakai kueri UsersTable bersama, per_page 10/25/50/100 bawaan 10 serta penyaring/urut daftar izin terpisah dari preferensi Web. Detail lengkap dan contoh ada pada [API-USERS-001](../blueprint/contracts/API-USERS-001.md) serta OpenAPI.
+
+Pengujian hanya cakupan API/kemampuan/kontrak, dua regresi Web terdampak dan label token. Bukti popup/media/tabel/tema/SSR yang tidak berubah tetap berlaku; lihat [R3_EVIDENCE](tasks/TASK-013/R3_EVIDENCE.md). VS-010 belum dimulai.

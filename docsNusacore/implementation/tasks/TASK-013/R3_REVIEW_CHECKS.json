@@ -1,0 +1,9 @@
+{
+  "text_files_checked": 49,
+  "secret_match_files": [],
+  "broken_relative_markdown_links": [],
+  "git_diff_check_exit": 0,
+  "git_diff_check_output": "",
+  "application_checks_repeated_without_source_change": false,
+  "review": "Aksi/kueri/Policy bersama; izin dan kemampuan terpisah; atribut/JSON aman; versi konflik; audit; input token berupa larik berurutan; batas cakupan dan bukti gagal dipertahankan."
+}

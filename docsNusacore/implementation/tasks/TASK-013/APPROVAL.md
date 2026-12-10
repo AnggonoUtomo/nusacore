@@ -30,3 +30,19 @@ Instruksi nyata pengguna:
 > ok, commit/push dulu, lalu lanjut ke task 13
 
 Instruksi mengizinkan commit/push seluruh hasil Web TASK-013 beserta revisi popup/gambar A05 dan bukti yang sudah lulus. Tidak mengubah status keseluruhan menjadi COMPLETE. Kelanjutan TASK-013 adalah API; keputusan A04 tentang kemampuan token tetap ditanyakan secara tegas karena kontrak beku berubah. Tidak menjalankan ulang pengujian yang sumbernya tidak berubah.
+
+## Persetujuan A04 dan kelanjutan API — 10 Desember 2026
+
+Decision: APPROVED untuk PLAN revisi 3 dan amendemen A04.
+
+Pertanyaan konkret yang diajukan: “Apakah Anda menyetujui usulan A04: menambah kemampuan token profile:write, users:read, users:create, users:update dan batas maksimal 8 kemampuan? Token lama tetap tanpa hak baru; setiap operasi tetap memeriksa izin pengguna.”
+
+Jawaban nyata pengguna:
+
+> ok, setuju. lanjutkan pekerjaanmu
+
+Persetujuan ini mengizinkan perubahan kontrak kemampuan token, lima operasi API pada matriks VS-009 dan pengujian terarahnya, tanpa migrasi/dependensi/reset/data demo/rotasi atau VS lain. A04 tidak lagi menunggu keputusan. Instruksi commit/push sebelumnya telah dilaksanakan pada hasil Web 3d7a7db/3b4e55a; hasil API baru tidak otomatis dikirim.
+
+## Pengiriman hasil API — 10 Desember 2026
+
+Instruksi nyata pengguna: “commit dan pusshh dulu bro, lalu lanjut ke task 14”. Pengguna mengizinkan commit/push hasil API TASK-013 yang telah selesai, kemudian implementasi TASK-014/VS-010 sesuai kontrak dan rencana. Bukti lulus dipertahankan tanpa pengujian ulang. Hasil baru TASK-014 tidak otomatis diizinkan untuk dikirim.

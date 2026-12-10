@@ -1,5 +1,19 @@
 # STATUS — Status Pengembangan
 
+## Keadaan terkini — TASK-013 selesai, 10 Desember 2026
+
+A04 telah disetujui pengguna dan API VS-009 selesai. [Laporan](tasks/TASK-013/REPORT.md) berstatus COMPLETE untuk pengembangan lokal; [bukti revisi 3](tasks/TASK-013/R3_EVIDENCE.md) mencatat 21 tes unik cakupan API/regresi terdampak, TypeScript/build/Pint serta enam pemeriksaan aplikasi browser yang lulus. Exit helper browser 1 hanya pada respons penutupan CDP, dicatat tanpa mengulang alur hijau. Web/popup/media/tabel/tema yang tidak berubah tidak diuji ulang.
+
+Lima operasi baru sesuai matriks: PATCH /me, GET/POST /users, GET/PATCH /users/{user}. Delapan kemampuan token dipilih secara tegas, token lama tidak berubah, Policy/izin tetap sumber kebenaran. GET /me menambah version; konflik API 409. Tidak ada API gambar/hapus/pulih/massal/peran. Rujuk API-USERS-001/A04/OpenAPI.
+
+Web telah dikirim 3d7a7db/3b4e55a; hasil API baru belum dikomit/dikirim. Kandidat TASK-014/VS-010 Pengendalian Akses belum disetujui/dimulai. SSR 13715 diverifikasi dan dimuat ulang sesudah build, port 13714 tidak disentuh; pekerja ekspor tidak direstart. Jangan ulang rotasi/reset/migrasi/seeder/pengujian lama sebagai ritual.
+
+Data aktual revisi 3 tetap 9 migrasi/15 pengguna/2 peran/13 izin/26 notifikasi/1 media/audit 36, token/view/jobs/failed 0; login 114 setelah satu login normal. Hash konfigurasi/demo/preferensi/notifikasi/prefix log lama sama; testing kosong. Media/akun aktif tambahan sudah ada sebelum verifikasi dan tidak diubah. Jangan memaksakan snapshot lama. Versi peran VS-010 harus mempertahankan urutan kunci super-admin lalu target.
+
+## Riwayat sebelum penutupan API
+
+Pernyataan A04 menunggu keputusan atau TASK-013 parsial di bawah merupakan keadaan sebelum persetujuan/implementasi revisi 3, bukan instruksi aktif.
+
 Catatan pengiriman 10 Desember 2026: hasil Web TASK-013 termasuk revisi popup/gambar telah dikomit melalui **3d7a7db** dan berhasil dikirim ke origin/main sesuai instruksi “ok, commit/push dulu, lalu lanjut ke task 13”. Bukti pengujian lama dipertahankan tanpa pengulangan; tidak ada perubahan kode/data saat pengiriman. Kelanjutan tetap API TASK-013 setelah keputusan A04; pertanyaan konkret telah dikirim ulang. Rincian pada [catatan pengiriman](tasks/TASK-013/SHIPMENT.md). Catatan belum dikirim di bawah merupakan riwayat sebelum pengiriman ini.
 
 Catatan revisi 2 yang berlaku: tambah/lihat/edit pengguna dan edit profil kini popup tengah, dengan crop/pratinjau gambar dan kompresi WebP melalui Spatie Media Library 11.23.16/Core-Media bersama. [A05](../blueprint/amendments/AMENDMENT-A05.md) disetujui sesuai instruksi langsung; [bukti revisi 2](tasks/TASK-013/R2_EVIDENCE.md) memuat 14 PHP/95 asersi, dua Node dan 24 pengamatan browser lulus. Data akhir 15 pengguna (satu perlengkapan baru nonaktif), audit 35/login 113, media kembali 0; data/kredensial/log lama terjaga. R2_RUNTIME_FINAL berisi proses; SSR tetap 13715. Bagian API/A04 tetap menunggu keputusan terpisah, hasil belum dikomit/dikirim. Tampilan panel/halaman detail pada catatan sebelumnya merupakan riwayat.

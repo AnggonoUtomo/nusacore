@@ -5,6 +5,7 @@ namespace App\Modules\System\UserManagement\Application\Actions;
 use App\Core\Media\Contracts\ManageMediaAttachment;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
+use App\Modules\System\UserManagement\Domain\UserVersionConflict;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
@@ -30,7 +31,7 @@ class MutateUser
                 $data = $this->validate($input, $target, $operation);
                 $before = $target->exists ? $target->only('name', 'email', 'is_active', 'deleted_at') : [];
                 if ($target->exists && ! hash_equals(app(UserData::class)->version($target), $data['version'])) {
-                    throw ValidationException::withMessages(['version' => 'Data telah berubah. Muat ulang sebelum menyimpan kembali.']);
+                    throw UserVersionConflict::withMessages(['version' => 'Data telah berubah. Muat ulang sebelum menyimpan kembali.']);
                 }
                 if (($operation === 'delete' || ($data['is_active'] ?? true) === false || ($data['is_active'] ?? true) === 0 || ($data['is_active'] ?? true) === '0') && $target->exists) {
                     $this->protectAccess($actor, $target);

@@ -1,0 +1,88 @@
+{
+    "environment": "local",
+    "database": "nusacore",
+    "counts": {
+        "migrations": 9,
+        "users": 15,
+        "roles": 2,
+        "permissions": 13,
+        "user_preferences": 1,
+        "notifications": 26,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0,
+        "media": 1,
+        "audit_logs": 36,
+        "login_logs": 113,
+        "jobs": 0,
+        "failed_jobs": 0
+    },
+    "user_status_counts": {
+        "active": 2,
+        "inactive": 12,
+        "deleted": 1
+    },
+    "env_digest": "757ae7c5700cb0cdb6a600a60c1ee3c80d8bb26d98b639b5a1b4189f6af2afa0",
+    "demo_identity_state": {
+        "name_is_original": true,
+        "email_is_original": true,
+        "is_active": true,
+        "password_matches_private_configuration": true
+    },
+    "recent_audit_structure": [
+        {
+            "event": "users.updated",
+            "source": "web",
+            "created_at": "2026-12-10 09:02:22+07",
+            "changed_fields": [
+                "is_active"
+            ]
+        },
+        {
+            "event": "users.updated",
+            "source": "web",
+            "created_at": "2026-12-10 08:49:01+07",
+            "changed_fields": [
+                "is_active"
+            ]
+        },
+        {
+            "event": "users.updated",
+            "source": "web",
+            "created_at": "2026-12-10 08:49:00+07",
+            "changed_fields": []
+        },
+        {
+            "event": "users.updated",
+            "source": "web",
+            "created_at": "2026-12-10 08:48:48+07",
+            "changed_fields": [
+                "name"
+            ]
+        }
+    ],
+    "existing_account_digest": "8fa203eecb1e0c761695bac774f2ce42dfc2ae095cb968a7b472b0a74e5a9834",
+    "preferences_digest": "1322fe4449c41bd2cdd9d26bc970fa11503839a1349c64b3e82bcca3033fc886",
+    "preference_values": {
+        "theme": "light",
+        "accent": "default",
+        "sidebar_collapsed": false
+    },
+    "notifications_digest": "b0a9ce3e2894e6784cd060b5b35116a2b8a9ff399d01fa3f6c0cfacbb8d358f6",
+    "audit_logs": {
+        "max_id": "01M9FK0YPMAZQJH02XE59F1BS3",
+        "digest": "5573cd13fb4a2450992f6421201017607061b7aefb8dc00b3808b2c6c9e6b9bf"
+    },
+    "login_logs": {
+        "max_id": "01M9FJM7AE88RAM8999XTHG4R5",
+        "digest": "64998a030684247889c617f4343b7d6fef5923f2d1be4814c152a45e56bad18b"
+    },
+    "testing_counts": {
+        "users": 0,
+        "roles": 0,
+        "permissions": 0,
+        "audit_logs": 0,
+        "media": 0,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0
+    }
+}

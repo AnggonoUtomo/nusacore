@@ -1,0 +1,175 @@
+{
+  "checks": [
+    {
+      "pemeriksaan": "Halaman token terhidrasi dari navigasi dokumen",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Delapan pilihan kemampuan dengan empat label baru",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Kemampuan tambahan tidak terpilih otomatis",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Pilihan kemampuan 320 piksel tanpa luapan horizontal",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tangkapan tanpa rahasia: R3-token-kemampuan-320.png",
+      "lulus": true
+    },
+    {
+      "pemeriksaan": "Tidak menerbitkan token dan tanpa galat JS/CSP/hidrasi/HTTP 500",
+      "lulus": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    {
+      "path": "/login",
+      "status": 200,
+      "mime": "text/html",
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-QOF-iCZi.css",
+      "status": 200,
+      "mime": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Dq1FG9gB.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Login-DCt4LM8m.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-CbNOPhay.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "type": "Other"
+    },
+    {
+      "path": "/dashboard",
+      "status": 200,
+      "mime": "application/json",
+      "type": "XHR"
+    },
+    {
+      "path": "/build/assets/Dashboard-CnKTPD8H.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaAvatar-Ch8MlOE1.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaStatCard-S_tZE9Jk.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/refresh-cw-BIIF_kw8.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaPermissionGuard-eqStTqKS.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-ALVm8qeB.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "type": "Other"
+    },
+    {
+      "path": "/account/tokens",
+      "status": 200,
+      "mime": "text/html",
+      "type": "Document"
+    },
+    {
+      "path": "/build/assets/app-QOF-iCZi.css",
+      "status": 200,
+      "mime": "text/css",
+      "type": "Stylesheet"
+    },
+    {
+      "path": "/build/assets/app-Dq1FG9gB.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/ApplicationLayout-ALVm8qeB.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaPermissionGuard-eqStTqKS.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaAvatar-Ch8MlOE1.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/NusaFormField-CbNOPhay.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/build/assets/Tokens-CdWV57xW.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    },
+    {
+      "path": "/favicon.ico",
+      "status": 200,
+      "mime": "image/x-icon",
+      "type": "Other"
+    },
+    {
+      "path": "/build/assets/NusaFormSheet-BQZSDuTr.js",
+      "status": 200,
+      "mime": "text/javascript",
+      "type": "Script"
+    }
+  ]
+}

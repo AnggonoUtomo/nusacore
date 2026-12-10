@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Modules\System\AuditLog\Application\Actions\RecordSecurityAudit;
 use App\Modules\System\Identity\Application\Actions\IssueToken;
+use App\Modules\System\UserManagement\Application\Queries\UserData;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Database\Seeders\IdentityPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -42,15 +43,15 @@ class IdentityTokenApiTest extends TestCase
         $this->api('POST', '/auth/tokens')->assertUnauthorized()->assertJsonPath('code', 'unauthenticated');
         $user = $this->actor();
         $this->actingAs($user, 'web')->getJson('/api/v1/me')->assertUnauthorized();
-        $this->api('GET', '/users')->assertNotFound();
-        $this->api('PATCH', '/me')->assertStatus(405);
+        $this->api('GET', '/users')->assertUnauthorized();
+        $this->api('PATCH', '/me')->assertUnauthorized();
     }
 
     public function test_profile_requires_valid_bearer_and_does_not_expose_private_attributes(): void
     {
         $user = $this->actor();
         $token = $user->createToken('Profil', ['profile:read'], now()->addDays(7));
-        $this->api('GET', '/me', $token->plainTextToken)->assertOk()->assertJsonPath('data.id', $user->id)->assertExactJson(['data' => $user->only('id', 'name', 'email', 'is_active')]);
+        $this->api('GET', '/me', $token->plainTextToken)->assertOk()->assertJsonPath('data.id', $user->id)->assertExactJson(['data' => [...$user->only('id', 'name', 'email', 'is_active'), 'version' => app(UserData::class)->version($user)]]);
         $this->api('GET', '/auth/tokens', $token->plainTextToken)->assertForbidden();
     }
 

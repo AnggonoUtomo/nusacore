@@ -203,3 +203,6 @@ Butir berikut dipulihkan dari catatan peninjauan sebelumnya dan **belum diputusk
 | Operasional cadangan | Apakah penetapan jadwal dan penanggung jawab mengikuti panduan operasional aplikasi turunan? | MENUNGGU PENETAPAN per penerapan. Panduan tetap mewajibkan penanggung jawab, jadwal, retensi, enkripsi, dan uji pemulihan |
 
 Arsitektur/UI, A01/A02, B01–B03, ADR-023–028, dan matriks API telah dicatat sebagai keputusan yang disetujui pada acuan sebelumnya. Persetujuan itu tidak mengizinkan implementasi tugas aplikasi. Versi PHP/Node/Laravel/PostgreSQL/Spatie/Sanctum/Inertia dan perintah operasional nyata diverifikasi saat pekerjaan implementasi terkait disetujui, bukan dianggap telah diuji oleh rilis dokumen.
+
+
+Pelaksanaan kemampuan token VS-009 mengikuti [A04](amendments/AMENDMENT-A04.md), disetujui pengguna 10 Desember 2026: profile:write, users:read/create/update dan maksimal delapan kemampuan dipilih secara tegas; token lama tidak berubah. [API-USERS-001](contracts/API-USERS-001.md) merinci jalur profil/pengguna yang sudah ada pada matriks; tidak menambah API media, hapus/pulih atau penugasan peran.

@@ -55,3 +55,8 @@ Web lokal memiliki bukti fungsional/otorisasi/privasi/SSR; bukan bukti p95, selu
 ## Bukti terbaru revisi 2
 
 Popup/crop/pratinjau/kompresi bersama menggantikan pilihan tampilan sebelumnya; baca [R2_EVIDENCE](R2_EVIDENCE.md). Bukti lama yang menyangkut panel/detail terpisah bersifat historis; bukti yang tidak terdampak tetap berlaku. TASK-013 tetap parsial hanya pada kelanjutan API/A04.
+
+
+## Penutupan API revisi 3
+
+A04 telah disetujui dan G09 diselesaikan. [R3_EVIDENCE](R3_EVIDENCE.md) memuat pengujian hanya cakupan terdampak, pelestarian data dan batas exit helper browser; bukti awal/revisi 2 yang tidak berubah tetap berlaku. REPORT saat ini COMPLETE untuk cakupan lokal.

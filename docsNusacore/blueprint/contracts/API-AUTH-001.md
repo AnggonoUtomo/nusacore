@@ -1,6 +1,6 @@
 # API-AUTH-001 — Siklus Token Identitas
 
-Status: DISETUJUI untuk TASK-004 / VS-002, 9 Desember 2026. Dasar keputusan: [APPROVAL TASK-004](../../implementation/tasks/TASK-004/APPROVAL.md). Pemilik: Identity; kebutuhan BR-019/020, CT-001/002 dan batas API pada matriks tetap berlaku.
+Status: DISETUJUI untuk TASK-004 / VS-002, 9 Desember 2026, dengan perluasan A04/TASK-013 pada 10 Desember 2026. Dasar keputusan: [APPROVAL TASK-004](../../implementation/tasks/TASK-004/APPROVAL.md). Pemilik: Identity; kebutuhan BR-019/020, CT-001/002 dan batas API pada matriks tetap berlaku.
 
 ## Aktor, prasyarat dan otorisasi
 
@@ -17,7 +17,7 @@ Web memakai aksi/kueri aplikasi yang sama, sesi Laravel dan CSRF; kemampuan Bear
 
 ## Masukan, validasi dan proses
 
-POST menerima name berupa teks setelah pemangkasan, 1–80 karakter; abilities berupa 1–4 pengenal unik dari profile:read, tokens:read, tokens:create, tokens:revoke; expires_at wajib ISO 8601 dengan zona waktu, di masa depan dan paling lama 30 hari. Kemampuan yang memerlukan izin hanya dapat diterbitkan jika pengguna memiliki izin terkait. Wildcard dan pengenal lain ditolak. Token turunan API tidak boleh melampaui kemampuan maupun kedaluwarsa token asal; token asal tanpa kedaluwarsa tidak dapat menerbitkan token turunan melalui API.
+POST menerima name berupa teks setelah pemangkasan, 1–80 karakter; abilities berupa larik berurutan dengan 1–8 pengenal unik dari profile:read, tokens:read, tokens:create, tokens:revoke, profile:write, users:read, users:create, users:update sesuai A04; expires_at wajib ISO 8601 dengan zona waktu, di masa depan dan paling lama 30 hari. Kemampuan yang memerlukan izin hanya dapat diterbitkan jika pengguna memiliki izin terkait. Wildcard dan pengenal lain ditolak. Token turunan API tidak boleh melampaui kemampuan maupun kedaluwarsa token asal; token asal tanpa kedaluwarsa tidak dapat menerbitkan token turunan melalui API.
 
 Pembuatan berlangsung dalam transaksi dengan penguncian akun, pemeriksaan Policy, hash Sanctum dan audit token.created. Hasil 201 berisi data.token, data.token_type=Bearer dan data.metadata. Token bukan operasi idempoten: pengulangan POST membuat kredensial baru. Pencabutan menemukan token melalui relasi pemilik, memeriksa Policy, menulis audit token.revoked dan menghapus token dalam satu transaksi; berhasil 204 tanpa isi. Token yang sudah dicabut mendapat 404 jika dicabut lagi, dan 401 jika dipakai sebagai kredensial.
 
@@ -33,4 +33,9 @@ Rahasia hanya ada pada respons pembuatan. Web memakai flash Inertia v3 yang tida
 
 ## Pengujian dan keterlacakan
 
-IdentityTest menguji sesi, pesan seragam, pembatasan, status akun, ingat saya, Web Policy dan log. IdentityTokenApiTest menguji Bearer tanpa kuki, kemampuan DAN izin, pembatasan masa berlaku, penolakan eskalasi/kepemilikan, metadata tanpa rahasia dan pencabutan. IdentityDemoTest menguji pengisi lokal berulang, tidak mereset kata sandi/menaikkan akun lama, dan penolakan produksi. Kontrak OpenAPI merinci empat operasi di atas; 16 operasi lain tetap rancangan untuk VS terkait. Bukti browser/SSR dan hasil aktual terdapat dalam [laporan TASK-004](../../implementation/tasks/TASK-004/REPORT.md).
+IdentityTest menguji sesi, pesan seragam, pembatasan, status akun, ingat saya, Web Policy dan log. IdentityTokenApiTest menguji Bearer tanpa kuki, kemampuan DAN izin, pembatasan masa berlaku, penolakan eskalasi/kepemilikan, metadata tanpa rahasia dan pencabutan. IdentityDemoTest menguji pengisi lokal berulang, tidak mereset kata sandi/menaikkan akun lama, dan penolakan produksi. Empat operasi Identity dipertahankan; A04/TASK-013 melengkapi lima operasi profil/pengguna sehingga sembilan operasi tersedia. Operasi modul lain tetap rancangan untuk VS terkait. Bukti browser/SSR dan hasil aktual terdapat dalam [laporan TASK-004](../../implementation/tasks/TASK-004/REPORT.md).
+
+
+## Pelaksanaan A04 — TASK-013
+
+[A04](../amendments/AMENDMENT-A04.md) disetujui pengguna pada 10 Desember 2026. Kemampuan baru hanya diberikan secara tegas saat penerbitan, sesuai izin terkini dan batas token asal. Token lama tidak dimigrasi. GET /me menambah version secara aditif; [API-USERS-001](API-USERS-001.md) merinci lima operasi pengguna/profil baru. OpenAPI versi 1.1.0 (tetap jalur /api/v1) mencakup sembilan operasi; operasi modul lain masih rancangan.

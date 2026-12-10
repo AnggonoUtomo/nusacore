@@ -14,6 +14,7 @@ class UserManagementServiceProvider extends ServiceProvider
     {
         Gate::policy(User::class, UserPolicy::class);
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
         Relation::morphMap(['user' => User::class]);
     }
 }

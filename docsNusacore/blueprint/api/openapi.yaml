@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: API Sumber Daya Inti NusaCore
-  version: 1.0.0
-  description: Empat operasi identitas dirinci pada TASK-004 sesuai API-AUTH-001. Operasi lain masih kerangka untuk VS berikutnya; bukan titik akhir yang sudah tersedia.
+  version: 1.1.0
+  description: Sembilan operasi Identity dan UserManagement tersedia melalui TASK-004/013, API-AUTH-001/API-USERS-001 dan A04. Operasi modul lain tetap kerangka.
 servers:
   - url: /api/v1
 security:
@@ -22,9 +22,9 @@ components:
         abilities:
           type: array
           minItems: 1
-          maxItems: 4
+          maxItems: 8
           uniqueItems: true
-          items: {type: string, enum: ['profile:read', 'tokens:read', 'tokens:create', 'tokens:revoke']}
+          items: {type: string, enum: ['profile:read', 'tokens:read', 'tokens:create', 'tokens:revoke', 'profile:write', 'users:read', 'users:create', 'users:update']}
         expires_at: {type: string, format: date-time, description: Masa depan maksimal 30 hari dan tidak melampaui token asal, example: '2026-12-10T01:00:00Z'}
     TokenMetadata:
       type: object
@@ -75,21 +75,95 @@ components:
         message: {type: string}
         code: {type: string}
         errors: {type: object, additionalProperties: true}
-    User:
+    Profile:
       type: object
-      required: [id, name, email]
+      required: [id, name, email, is_active, version]
+      additionalProperties: false
       properties:
-        id: {type: string, description: ULID}
+        id: {type: string, pattern: '^[0-9A-HJKMNP-TV-Z]{26}$', description: ULID}
         name: {type: string}
         email: {type: string, format: email}
         is_active: {type: boolean}
-    UserInput:
+        version: {type: string, pattern: '^[a-f0-9]{64}$', description: Versi wajib dikirim saat mengubah data}
+    User:
       type: object
-      required: [name, email]
+      required: [id, name, email, is_active, created_at, updated_at, deleted_at, version]
+      additionalProperties: false
       properties:
+        id: {type: string, pattern: '^[0-9A-HJKMNP-TV-Z]{26}$'}
         name: {type: string}
         email: {type: string, format: email}
+        is_active: {type: boolean}
+        created_at: {type: [string, 'null'], format: date-time}
+        updated_at: {type: [string, 'null'], format: date-time}
+        deleted_at: {type: [string, 'null'], format: date-time}
+        version: {type: string, pattern: '^[a-f0-9]{64}$'}
+    UserInput:
+      type: object
+      additionalProperties: false
+      required: [name, email, password]
+      properties:
+        name: {type: string, minLength: 1, maxLength: 255}
+        email: {type: string, format: email, maxLength: 255}
+        password: {type: string, minLength: 12, maxLength: 72, writeOnly: true, description: Maksimal 72 bita; huruf besar dan kecil serta angka dan simbol wajib}
+        is_active: {type: boolean, default: true}
+    UserUpdateInput:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        version: {type: string, minLength: 64, maxLength: 64}
+        name: {type: string, minLength: 1, maxLength: 255}
+        email: {type: string, format: email, maxLength: 255}
+        is_active: {type: boolean}
+    ProfileUpdateInput:
+      type: object
+      additionalProperties: false
+      required: [version]
+      properties:
+        version: {type: string, minLength: 64, maxLength: 64}
+        name: {type: string, minLength: 1, maxLength: 255}
+        email: {type: string, format: email, maxLength: 255}
+    ProfileResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {$ref: '#/components/schemas/Profile'}
+    UserResponse:
+      type: object
+      required: [data]
+      properties:
+        data: {$ref: '#/components/schemas/User'}
+    UserPage:
+      type: object
+      required: [data, meta, links]
+      properties:
+        data: {type: array, items: {$ref: '#/components/schemas/User'}}
+        meta:
+          type: object
+          required: [current_page, per_page, total, last_page]
+          properties:
+            current_page: {type: integer, minimum: 1, maximum: 100000}
+            per_page: {type: integer, enum: [10, 25, 50, 100]}
+            total: {type: integer, minimum: 0}
+            last_page: {type: integer, minimum: 1}
+        links:
+          type: object
+          required: [prev, next]
+          properties:
+            prev: {type: [string, 'null'], format: uri}
+            next: {type: [string, 'null'], format: uri}
   responses:
+    Conflict:
+      description: Versi data tertinggal, code conflict dan errors.version; tidak ada perubahan disimpan
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
+    UnsupportedMediaType:
+      description: Mutasi wajib memakai JSON, code unsupported_media_type
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/ApiError'}
     NotFound:
       description: Data tidak ditemukan
       content:
@@ -186,52 +260,143 @@ paths:
   /me:
     get:
       operationId: getProfile
-      summary: Melihat profil sendiri
+      summary: Melihat profil sendiri beserta versi untuk perubahan
       x-implemented-by: TASK-004
       x-token-ability: profile:read
       x-policy: identity.viewSelf
       responses:
         '200':
-          description: Identitas pemilik token, tanpa atribut privat
+          description: Identitas pemilik token; version ditambah secara aditif oleh A04
           content:
             application/json:
-              schema:
-                type: object
-                required: [data]
-                properties:
-                  data: {$ref: '#/components/schemas/User'}
+              schema: {$ref: '#/components/schemas/ProfileResponse'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '429': {$ref: '#/components/responses/TooManyRequests'}
         '500': {$ref: '#/components/responses/ServerError'}
     patch:
       operationId: updateProfile
-      summary: Mengubah atribut profil sendiri yang diizinkan
-      responses: {'200': {description: Profil telah diperbarui}}
+      summary: CT-022 mengubah profil sendiri
+      x-implemented-by: TASK-013
+      x-token-ability: profile:write
+      x-policy: UserPolicy.updateProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ProfileUpdateInput'}
+            example: {version: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef', name: Raka Pratama}
+      responses:
+        '200':
+          description: Profil disimpan melalui aksi bersama dan audit source api
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ProfileResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /users:
     get:
       operationId: listUsers
-      summary: Melihat daftar pengguna sesuai cakupan izin
-      responses: {'200': {description: Daftar pengguna dengan paginasi}}
+      summary: Melihat daftar pengguna berizin dengan paginasi independen dari Web
+      x-implemented-by: TASK-013
+      x-token-ability: users:read
+      x-permission: system.users.view
+      x-policy: UserPolicy.viewAny
+      parameters:
+        - {name: page, in: query, schema: {type: integer, minimum: 1, maximum: 100000, default: 1}}
+        - {name: per_page, in: query, schema: {type: integer, enum: [10, 25, 50, 100], default: 10}}
+        - {name: search, in: query, schema: {type: string, maxLength: 160}, description: Kosong atau 3–160 karakter setelah pemangkasan; nama atau surel literal}
+        - {name: sort, in: query, schema: {type: string, enum: [name, email, is_active, created_at], default: created_at}}
+        - {name: direction, in: query, schema: {type: string, enum: [asc, desc], default: desc}}
+        - {name: 'filters[status]', in: query, schema: {type: string, enum: [all, active, inactive, deleted], default: all}}
+      responses:
+        '200':
+          description: Daftar aman, tanpa atribut rahasia atau jalur avatar; all mengecualikan akun terhapus
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UserPage'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
     post:
       operationId: createUser
-      summary: CT-003 membuat pengguna
+      summary: CT-003 membuat pengguna tanpa penugasan peran atau gambar
+      x-implemented-by: TASK-013
+      x-token-ability: users:create
+      x-permission: system.users.create
+      x-policy: UserPolicy.create
       requestBody:
         required: true
         content:
           application/json:
             schema: {$ref: '#/components/schemas/UserInput'}
-      responses: {'201': {description: Pengguna dibuat}, '422': {description: Validasi gagal}}
+            example: {name: Hana Putri, email: hana@example.test, password: 'Contoh!Aman2026', is_active: true}
+      responses:
+        '201':
+          description: Pengguna dibuat dan diaudit; kata sandi tidak dikembalikan
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UserResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /users/{user}:
-    parameters: [{name: user, in: path, required: true, schema: {type: string, description: ULID}}]
+    parameters: [{name: user, in: path, required: true, schema: {type: string, pattern: '^[0-9A-HJKMNP-TV-Z]{26}$', description: ULID}}]
     get:
       operationId: getUser
-      summary: Melihat pengguna sesuai izin
-      responses: {'200': {description: Data pengguna}}
+      summary: Melihat detail pengguna termasuk yang terhapus dengan izin
+      x-implemented-by: TASK-013
+      x-token-ability: users:read
+      x-permission: system.users.view
+      x-policy: UserPolicy.view
+      responses:
+        '200':
+          description: Data pengguna aman beserta versi
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UserResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
     patch:
       operationId: updateUser
-      summary: CT-004 mengubah pengguna
-      responses: {'200': {description: Data pengguna diperbarui}}
+      summary: CT-004 mengubah pengguna dengan pemeriksaan versi dan admin terakhir
+      x-implemented-by: TASK-013
+      x-token-ability: users:update
+      x-permission: system.users.update
+      x-policy: UserPolicy.update
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/UserUpdateInput'}
+            example: {version: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef', name: Hana Putri}
+      responses:
+        '200':
+          description: Atribut yang diizinkan disimpan; akun terhapus tidak dapat diubah
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/UserResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '415': {$ref: '#/components/responses/UnsupportedMediaType'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /roles:
     get:
       operationId: listRoles

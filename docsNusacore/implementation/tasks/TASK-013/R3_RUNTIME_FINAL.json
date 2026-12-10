@@ -1,0 +1,15 @@
+{
+  "ssr": {
+    "workspace": "C:\\laragon\\www\\nusacore",
+    "pid": 1648,
+    "verified_at": "2026-12-10T16:15:24.8646962+07:00",
+    "port": 13715
+  },
+  "command": "\"C:\\Program Files\\nodejs\\\\node.EXE\"  C:\\laragon\\www\\nusacore\\bootstrap/ssr/app.js",
+  "bundle_sha256": "6B7FC81A8333B50A8EE7DE8887ADC7703296154C50B71AC9F526FC08C63C9990",
+  "port_13714_touched": false,
+  "export_worker_restarted": false,
+  "browser_checks_passed": 6,
+  "browser_exit_code": 1,
+  "browser_exit_reason": "Semua pemeriksaan lulus; CDP Browser.close memutus sambungan tanpa respons. Profil sementara dibersihkan oleh finally; alur aplikasi tidak diulang."
+}
