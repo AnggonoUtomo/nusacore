@@ -1,5 +1,8 @@
 # SESSION_HANDOFF — Serah Terima Sesi
 
+Catatan terbaru 10 Desember 2026: TASK-012 telah dikirim melalui **6ac04b1** sesuai instruksi “commit push lalu lanjut task berikutnya.” TASK-013/VS-009 kini diizinkan untuk direncanakan dan dikerjakan sampai selesai; tidak perlu meminta izin kelanjutan yang sama lagi. Rekaman belum dikirim/belum disetujui pada tahap sebelumnya di bawah merupakan keadaan historis.
+
+
 Tanggal: 10 Desember 2026 (Asia/Jakarta). Acuan [INDEX](../INDEX.md), [AGENTS](../AGENTS.md), [STATUS](STATUS.md), [laporan TASK-008](tasks/TASK-008/REPORT.md) dan [bukti](tasks/TASK-008/EVIDENCE.md).
 
 ## Keadaan aktif — TASK-012 selesai

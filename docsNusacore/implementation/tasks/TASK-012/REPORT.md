@@ -19,3 +19,7 @@ Dua aktor berbeda/konteks sesi dibuktikan dengan perlengkapan testing transaksio
 Data akhir: sembilan migrasi, pengguna 1/peran 2/izin 6/notifikasi 26, view/token/media/jobs/failed_jobs 0, audit 22/login 106; testing kosong. Tema light/default/tidak terlipat. SSR lokal 13715 menggunakan bundel baru setelah verifikasi pemilik; port proyek lain/log lama tidak disentuh. Layanan OS terkelola, p95/TLS/cadangan produksi belum dibuktikan. Pemulihan selektif mengikuti WORKTREE_BEFORE; izin baru pada demo dapat dicabut tanpa menghapus audit atau hak lainnya.
 
 Commit/push belum dilakukan: instruksi pengguna mengizinkan TASK-012, tanpa pengiriman otomatis. HEAD terakhir 3086be8. Kandidat berikutnya TASK-013/VS-009 Manajemen Pengguna; belum dimulai/disetujui. Tidak ada sisa implementasi TASK-012.
+
+## Pengiriman dan kelanjutan — 10 Desember 2026
+
+Pengguna menginstruksikan “commit push lalu lanjut task berikutnya.” Hasil TASK-012 dikomit melalui `6ac04b1538464da01f2a51dab4f01f9ef80f495b` dan push origin/main berhasil. Pemeriksaan staging/check-report/Git lulus tanpa nilai rahasia atau berkas lokal terlarang. Data dan pengujian aplikasi yang masih berlaku tidak diulang. Instruksi yang sama mengizinkan TASK-013/VS-009 berikutnya; PLAN/APPROVAL tersendiri disiapkan sebelum kode. Status belum dikirim pada laporan awal bersifat historis.

@@ -1,5 +1,10 @@
 # Riwayat Perubahan
 
+## Pengiriman TASK-012 — 10 Desember 2026
+
+Panduan/linimasa TASK-012 berhasil dikirim ke origin/main melalui 6ac04b1. Pengguna sekaligus mengizinkan kelanjutan TASK-013; kode baru menunggu PLAN/APPROVAL/check-plan sesuai aturan.
+
+
 ## TASK-012 — Panduan/Linimasa, 10 Desember 2026, selesai lokal
 
 - Empat panduan memakai gambar demo nyata, langkah/contoh sesuai izin dan pintasan dari registri. Gambar gagal dapat dicoba ulang; fokus/papan ketik/terang/gelap/320 piksel diperiksa.

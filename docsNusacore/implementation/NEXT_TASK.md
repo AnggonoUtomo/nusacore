@@ -1,5 +1,8 @@
 # NEXT_TASK — Tugas Berikutnya
 
+Catatan terbaru 10 Desember 2026: TASK-012 telah dikirim melalui **6ac04b1** sesuai instruksi “commit push lalu lanjut task berikutnya.” TASK-013/VS-009 kini diizinkan untuk direncanakan dan dikerjakan sampai selesai; tidak perlu meminta izin kelanjutan yang sama lagi. Rekaman belum dikirim/belum disetujui pada tahap sebelumnya di bawah merupakan keadaan historis.
+
+
 **Kandidat: TASK-013 / VS-009 — Manajemen Pengguna. Belum dimulai/disetujui.**
 
 VS-001 sampai VS-008 selesai untuk pengembangan lokal. TASK-012 memiliki empat panduan bergambar serta linimasa aktivitas akun yang nyata/berizin; tidak ada sisa implementasi. Baca [STATUS](STATUS.md), [serah terima](SESSION_HANDOFF.md), [laporan TASK-012](tasks/TASK-012/REPORT.md), [panduan dan aktivitas](GUIDES_AND_ACTIVITY.md), [otorisasi UI](UI_AUTHORIZATION.md), [tabel](TABLES.md), [komponen](UI_COMPONENTS.md), [privasi](SESSION_PRIVACY.md), [Fortify](AUTHENTICATION.md) dan [media](CORE_MEDIA.md).

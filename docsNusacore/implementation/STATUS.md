@@ -1,5 +1,8 @@
 # STATUS — Status Pengembangan
 
+Catatan terbaru 10 Desember 2026: TASK-012 telah dikirim melalui **6ac04b1** sesuai instruksi “commit push lalu lanjut task berikutnya.” TASK-013/VS-009 kini diizinkan untuk direncanakan dan dikerjakan sampai selesai; tidak perlu meminta izin kelanjutan yang sama lagi. Rekaman belum dikirim/belum disetujui pada tahap sebelumnya di bawah merupakan keadaan historis.
+
+
 Diperbarui: 10 Desember 2026 (Asia/Jakarta).
 
 ## Keadaan terbaru — TASK-012 selesai
