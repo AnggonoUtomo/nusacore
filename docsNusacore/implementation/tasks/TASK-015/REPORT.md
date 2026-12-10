@@ -14,4 +14,4 @@ GET users.create (/system/users/create), users.show dan users.edit (/system/user
 
 Data akhir9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media/audit46/login116, token/view/jobs/failed0 dan testing kosong. Identitas/kredensial contoh Alya dipulihkan dan tetap nonaktif tanpa peran; dua audit disimpan. Konfigurasi/demo/preferensi/notifikasi/log lama terjaga. Tidak ada seed/reset/rotasi/migrasi/dependensi baru.
 
-[Pengguna](../../USER_MANAGEMENT.md), [bukti](EVIDENCE.md), [persetujuan](APPROVAL.md). HEAD/origin sebelum revisi83baec9; hasil baru belum dikomit/dikirim. Browser ditinggalkan pada /system/users untuk evaluasi pengguna. Batas: bukan pembuktian produksi/p95/seluruh konkurensi; API VS-010 tetap PARTIAL sesuai keputusan pengguna.
+[Pengguna](../../USER_MANAGEMENT.md), [bukti](EVIDENCE.md), [persetujuan](APPROVAL.md). HEAD/origin sebelum revisi83baec9; hasil telah dikomit dan dikirim **e3ec4fe** ke origin/main atas instruksi pengguna berikutnya. Browser ditinggalkan pada /system/users untuk evaluasi pengguna. Batas: bukan pembuktian produksi/p95/seluruh konkurensi; API VS-010 tetap PARTIAL sesuai keputusan pengguna.

@@ -8,7 +8,7 @@ Instruksi evaluasi pengguna telah diterapkan: menu **Role & permission**, istila
 
 Data tetap9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media; audit44→46, login116 tetap. Contoh Alya kembali ke identitas/kredensial semula, tetap nonaktif tanpa peran; updated_at/version dan dua audit mutasi dipertahankan. Konfigurasi/demo/preferensi/notifikasi/log lama sama dan testing kosong. Tidak ada reset/seed/rotasi/migrasi/dependensi baru. SSR13715 sudah diverifikasi/dimuat ulang;13714 dan pekerja ekspor tidak disentuh.
 
-HEAD/origin83baec9 merupakan pengiriman Web TASK-014 dan catatannya. Hasil TASK-015 belum dikomit/dikirim; pengguna saat ini hendak mengevaluasi UI/UX dari /system/users. Tidak memulai VS berikutnya tanpa instruksi. VS-010 tetap PARTIAL karena API ditunda pengguna; tidak menanyakan ulang atau mengimplementasikan A06/kemampuan baru.
+TASK-015 telah dikomit dan dikirim **e3ec4fe** ke origin/main sesuai instruksi pengguna “commit/push dulu bro, kemudian ke langkah berikutnya.” Pemeriksaan berikutnya diarahkan ke VS-011 Pengaturan Global; rencana dan batas kontraknya diperiksa sebelum implementasi. VS-010 tetap PARTIAL karena API ditunda pengguna; tidak menanyakan ulang atau mengimplementasikan A06/kemampuan baru.
 
 Bagian di bawah adalah riwayat sebelum revisi TASK-015. Pernyataan alur pengguna memakai popup digantikan keputusan terbaru di atas.
 
