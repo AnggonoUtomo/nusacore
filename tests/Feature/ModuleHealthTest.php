@@ -228,8 +228,8 @@ class ModuleHealthTest extends TestCase
         $this->post('/system/health')->assertStatus(405);
         $this->assertSame($before, array_map(fn ($table) => DB::table($table)->count(), ['audit_logs', 'global_settings', 'users', 'jobs', 'personal_access_tokens']));
         $this->artisan('nusacore:doctor')->expectsOutputToContain('Pemeriksaan hanya baca')->assertSuccessful();
-        $this->get('/api/v1/modules')->assertNotFound();
-        $this->get('/api/v1/health')->assertNotFound();
+        $this->get('/api/v1/modules')->assertUnauthorized();
+        $this->get('/api/v1/health')->assertUnauthorized();
     }
 
     public function test_diagnostics_and_its_navigation_are_denied_during_impersonation(): void

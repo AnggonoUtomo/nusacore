@@ -1,3 +1,19 @@
+# TASK-027 — VS-016 selesai, 13 Desember 2026
+
+**Status: COMPLETE untuk penerimaan fondasi lokal Web+API.** Seluruh cakupan VS-001–016 yang disetujui sudah diterima sesuai bukti tugas pemilik; bagian akhir konsolidasi yang tertunda pada TASK-021 ditutup oleh [REPORT TASK-027](tasks/TASK-027/REPORT.md) dan [G01–G09](tasks/TASK-027/GATES.md). Ini bukan pernyataan siap produksi.
+
+API TASK-022–026 sudah dikomit/dikirim **5d94c8a** ke origin/main; HEAD lokal/remote sama dan worktree bersih sebelum TASK-027. Penerimaan sesudah push menghasilkan 5 integrasi baru/188 asersi dan 2 regresi/41 asersi lulus. Dua kasus lama masih mengharapkan API belum tersedia; empat asersi dikoreksi ke 401/405 sesuai A08. Tidak ada perubahan kode produk, dependensi, UI, migrasi atau kontrak API pada penerimaan ini.
+
+Bukti 307 berkas lama yang tetap,22 kasus baru/5 regresi API,20 operasi OpenAPI,15 kemampuan token, tipe/build klien-SSR/browser dan pemulihan lokal digunakan kembali. [EVIDENCE](tasks/TASK-027/EVIDENCE.md), [tinjauan](tasks/TASK-027/REVIEW.md), [keterlacakan 130 BR/28 NFR](IMPLEMENTATION_TRACEABILITY.md).
+
+Doctor mutakhir 12 sehat/2 peringatan/0 kritis; SSR dan worker sehat. Data tetap 13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/134 Log Masuk/26 notifikasi/1 media; token/view/jobs/failed 0. Enam sidik lama cocok; sembilan tabel testing kosong. Tidak membuat token/login runtime, reset/rotasi/seed penuh/retensi apply atau menghapus log/media. Port13714 tidak disentuh.
+
+**Pengiriman TASK-027 sudah disetujui pengguna dan disertakan pada commit penutupan ini.** Keberhasilan push diperiksa melalui Git sesudah commit. Pekerjaan penerapan produksi tetap terpisah: penjadwal/pengelola layanan OS, HTTPS, cadangan luar server, pemulihan server tujuan, dukungan PostgreSQL dan target beban yang disetujui. [NEXT_TASK](NEXT_TASK.md), [SESSION_HANDOFF](SESSION_HANDOFF.md).
+
+---
+
+## Riwayat sebelum penerimaan terpadu
+
 # TASK-022–026 — Lima cakupan API selesai, 13 Desember 2026
 
 **Status lima cakupan: COMPLETE lokal.** Role & permission, Pengaturan Global, Log Masuk, Log Audit, Registri Modul/Kesehatan Sistem menyediakan11 GET baru, total 20 operasi. G09 tertunda pada VS-010/011/012/013/015 ditutup. [A08](../blueprint/amendments/AMENDMENT-A08.md), [kontrak](../blueprint/contracts/API-SYSTEM-001.md), [bukti bersama](tasks/TASK-026/EVIDENCE.md).
@@ -6,7 +22,7 @@ Pengguna mengizinkan kelima cakupan lalu meminta melanjutkan pekerjaan yang teri
 
 Data lama cocok 6 sidik; testing kosong.13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/26 notifikasi/1 media; token/view/jobs/failed 0. Log Masuk 133→134 karena login browser sah. Tidak reset/rotasi/seed penuh/retensi apply/hapus log-media. SSR 13715 PID 8812, worker 12560; periksa pemilik absolut sebelum operasi lain, port 13714 tidak disentuh.
 
-Pengiriman perubahan API disetujui pengguna13 Desember 2026 dan disertakan pada commit ini; baseline sebelumnya5ee42a1. Keberhasilan push diperiksa melalui Git sesudah commit. VS-016 tetap PARTIAL untuk penerimaan terpadu akhir yang belum dilaksanakan; target beban dan operasional produksi belum dibuktikan. [Tugas berikutnya](NEXT_TASK.md), [serah terima](SESSION_HANDOFF.md).
+Pengiriman perubahan API disetujui pengguna 13 Desember 2026 dan disertakan pada commit ini; baseline sebelumnya 5ee42a1. Keberhasilan push diperiksa melalui Git sesudah commit. VS-016 tetap PARTIAL untuk penerimaan terpadu akhir yang belum dilaksanakan; target beban dan operasional produksi belum dibuktikan. [Tugas berikutnya](NEXT_TASK.md), [serah terima](SESSION_HANDOFF.md).
 
 ---
 
@@ -22,7 +38,7 @@ Bukti pengujian yang masih sesuai dipertahankan, termasuk7 kasus kompatibilitas,
 
 SSR 13715 dan worker database/table-exports dipulihkan tersembunyi; identitas proses, port dan heartbeat diverifikasi. inertia:check-ssr, HTML formulir/login dan React dashboard lulus; nol galat/peringatan konsol. Doctor terakhir 12 sehat/2 peringatan/0 kritis. PID saat penutupan: SSR12988, worker 12560; periksa pemilik absolut sebelum operasi berikutnya karena PID dapat berubah. Port 13714 tidak disentuh. Layanan OS/penjadwal dan kesiapan produksi belum dinyatakan tersedia.
 
-Data tetap13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/132 Log Masuk/26 notifikasi/1 media/1 sesi lama selesai; token/view/jobs/failed kosong. Enam sidik pelestarian true dan9 tabel pengujian kosong. Tidak reset/rotasi/seed penuh/retensi apply/hapus log atau media. Bukti pemulihan23 tabel/2 berkas/1 referensi media dipertahankan; arsip terenkripsi/media privat tidak dikirim Git.
+Data tetap 13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/132 Log Masuk/26 notifikasi/1 media/1 sesi lama selesai; token/view/jobs/failed kosong. Enam sidik pelestarian true dan9 tabel pengujian kosong. Tidak reset/rotasi/seed penuh/retensi apply/hapus log atau media. Bukti pemulihan23 tabel/2 berkas/1 referensi media dipertahankan; arsip terenkripsi/media privat tidak dikirim Git.
 
 Berikutnya setelah pengiriman: rencana fase API yang mencakup VS-010/011/012/013/015, dimulai hanya atas instruksi dan persetujuan cakupan tersendiri. Penerimaan terpadu Web+API, target beban serta operasional produksi tetap terbuka. Gunakan [panduan kelanjutan](../agent/workflow/CODEX_CONTINUITY.md); jangan meminta ulang izin integrasi Spatie/pembaruan Laravel atau mengulang bukti lulus tanpa alasan.
 

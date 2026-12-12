@@ -205,8 +205,8 @@ class AccessControlTest extends TestCase
         $this->get('/system/access/permissions')->assertInertia(fn (Assert $page) => $page->component('Access/Permissions')->has('table.data', 10));
         $this->post('/account/tables/system.roles/exports', ['format' => 'csv'])->assertNotFound();
         $this->app['auth']->forgetGuards();
-        $this->getJson('/api/v1/roles')->assertNotFound();
-        $this->postJson('/api/v1/roles', [])->assertNotFound();
+        $this->getJson('/api/v1/roles')->assertUnauthorized();
+        $this->postJson('/api/v1/roles', [])->assertStatus(405);
         $demo = User::factory()->create(['email' => 'demo@nusacore.test']);
         $demo->assignRole(Role::create(['name' => 'pengguna-demo', 'guard_name' => 'web']));
         $password = $demo->password;

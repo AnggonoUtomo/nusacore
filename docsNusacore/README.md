@@ -2,13 +2,13 @@
 
 NusaCore adalah templat fondasi aplikasi satu organisasi berbasis Laravel 13, Fortify, Sanctum, PostgreSQL, Inertia React TypeScript dengan SSR, Ziggy dan Spatie. Seluruh dokumentasi berada di docsNusacore; mulai dari [indeks](INDEX.md) dan [aturan kerja](AGENTS.md).
 
-## Status aktual — 12 Desember 2026
+## Status aktual — 13 Desember 2026
 
-Base Web VS-001–016 sudah diimplementasikan dan bagian Web TASK-021 ditutup. Integrasi Spatie Activitylog 5.1.7 dan Laravel 13.46.0 terverifikasi. Hasil konsolidasi disertakan pada commit penutupan sesuai persetujuan pengguna. Lima cakupan API tetap ditunda A07; keseluruhan fondasi dan kesiapan produksi belum dinyatakan selesai. Lihat [status](implementation/STATUS.md), [laporan akhir](implementation/tasks/TASK-021/REPORT.md) dan [keterlacakan](implementation/IMPLEMENTATION_TRACEABILITY.md).
+Fondasi lokal VS-001–016 selesai, termasuk penerimaan terpadu Web+API melalui TASK-027 pada 13 Desember 2026. Spatie Activitylog 5.1.7/Laravel 13.46.0 terverifikasi; API dikirim 5d94c8a. Hasil penerimaan akhir disertakan pada commit penutupan sesuai instruksi pengiriman pengguna. Lihat [status](implementation/STATUS.md), [laporan akhir](implementation/tasks/TASK-027/REPORT.md), [gerbang](implementation/tasks/TASK-027/GATES.md) dan [keterlacakan](implementation/IMPLEMENTATION_TRACEABILITY.md). Ini bukan pernyataan siap produksi.
 
 Fitur Web meliputi Fortify login/logout, privasi Back/logout lintas tab, kerangka responsif dengan tema/sebelas aksen, palet/panduan, tabel server, profil/avatar privat dengan crop/pratinjau/WebP, pengelolaan pengguna melalui halaman, Role & permission, pengaturan global/fitur, Log Masuk, Log Audit, impersonasi terkendali, Registri Modul dan Kesehatan Sistem. Profil sendiri dapat disunting. Label aksen Inggris dan Email mengikuti pengecualian A03. 2FA/passkeys/reset/verifikasi email belum aktif.
 
-API yang sudah tersedia tetap dipertahankan: empat operasi identitas/token dan lima operasi profil/pengguna, sesuai OpenAPI dan [matriks eksposur](blueprint/api/API_EXPOSURE_MATRIX.md). API tertunda bukan alasan menambah endpoint/kemampuan tanpa kontrak dan persetujuan fase API. Web memakai rute Inertia langsung.
+API menyediakan 20 operasi: identitas/token, profil/pengguna, peran/izin, pengaturan yang diizinkan, log, metadata modul dan kesehatan minimum. Gunakan Bearer berkemampuan sesuai [OpenAPI](blueprint/api/openapi.yaml), [kontrak sistem](blueprint/contracts/API-SYSTEM-001.md) dan [matriks eksposur](blueprint/api/API_EXPOSURE_MATRIX.md). Token lama tidak diperluas; Web tetap memakai rute Inertia langsung.
 
 ## Workspace lokal
 

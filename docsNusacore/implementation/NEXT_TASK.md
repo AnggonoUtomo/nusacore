@@ -1,11 +1,9 @@
-# NEXT_TASK — Setelah lima cakupan API
+# NEXT_TASK — Fondasi lokal selesai
 
-13 Desember 2026 (Asia/Jakarta). TASK-022–026 selesai lokal;11 GET baru melengkapi20 operasi dan 15 kemampuan token opsional. [Bukti akhir](tasks/TASK-026/EVIDENCE.md), [status](STATUS.md), [serah terima](SESSION_HANDOFF.md).
+13 Desember 2026 (Asia/Jakarta). **VS-016 COMPLETE**, penerimaan terpadu Web+API ditutup melalui [TASK-027](tasks/TASK-027/REPORT.md). Tidak ada cakupan implementasi API atau penerimaan lokal dari instruksi terakhir yang tertinggal.
 
-Tidak ada implementasi API dari lima cakupan tersebut yang tertinggal. Pengguna telah mengizinkan commit/push perubahan API, lalu penyelesaian penerimaan terpadu VS-016. Jalankan urutan tersebut tanpa meminta ulang persetujuan dan tanpa mengulang pengujian yang masih cocok.
+API TASK-022–026 sudah dikirim 5d94c8a ke origin/main. Pengiriman hasil penerimaan TASK-027 sudah disetujui pengguna dan disertakan pada commit penutupan ini: satu kelas integrasi baru, empat asersi historis yang disesuaikan, laporan/status/panduan. Periksa keberhasilan push melalui Git; tidak perlu mengulang7 kasus/229 asersi yang masih sesuai.
 
-Cakupan berikutnya adalah penerimaan terpadu akhir Web+API pada VS-016: gunakan bukti Web yang tersimpan dan hasil API terbaru, identifikasi hanya celah integrasi nyata, tulis rencana/persetujuan yang sesuai dan lakukan pemeriksaan terarah. Jangan mengartikan langkah ini sebagai alasan mengulang seluruh suite, build, browser semua modul atau latihan pemulihan yang sudah lulus.
+Penerapan produksi merupakan keputusan/cakupan tersendiri: server sasaran dan PostgreSQL yang didukung, HTTPS/kuki/debug, pengelola SSR/worker/penjadwal OS, operator serta jadwal/retensi/enkripsi cadangan luar server, pemulihan pada server tujuan dan target p95/data besar yang ditetapkan. Pilih satu hasil operasional nyata berikutnya; jangan memperluas ke 2FA/passkeys atau modul bisnis tanpa kebutuhan.
 
-Operasional produksi terpisah: HTTPS, pengelola layanan/penjadwal OS, cadangan di luar server, pemulihan pada server tujuan, dukungan versi PostgreSQL dan target beban. Tidak mengklaim siap produksi dari hasil lokal ini.
-
-SSR 13715/worker table-exports tetap tersedia; periksa pemilik absolut sebelum menghentikan proses. Jangan menyentuh 13714 atau mereset/merotasi/seed penuh/menerapkan retensi pada data runtime.
+Pertahankan bukti tersimpan dan data lokal. Tidak reset/rotasi/seed penuh/retensi apply/hapus log-media, tidak menyentuh port 13714. Periksa pemilik absolut layanan sebelum operasi.

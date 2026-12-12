@@ -1,6 +1,6 @@
 # Panduan Pengoperasian NusaCore
 
-Acuan TASK-021 / VS-016, 12 Desember 2026. Pengembangan lokal sudah berjalan langsung pada Windows/Laragon. Petunjuk Linux adalah prosedur penerapan yang harus disesuaikan dan diuji pada server tujuan; bukan bukti penerapan produksi.
+Acuan operasional TASK-021 dan penerimaan lokal TASK-027 / VS-016, 13 Desember 2026. Pengembangan lokal sudah berjalan langsung pada Windows/Laragon. Petunjuk Linux adalah prosedur penerapan yang harus disesuaikan dan diuji pada server tujuan; bukan bukti penerapan produksi.
 
 ## Pemeriksaan dan diagnosis
 

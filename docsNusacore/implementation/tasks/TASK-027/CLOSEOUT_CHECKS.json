@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-13",
+  "api_commit": "5d94c8aaac93eddcf5594007cdae385012541425",
+  "relative_links_checked": 710,
+  "broken_links": [],
+  "production_source_changes": [],
+  "known_private_secret_matches": [],
+  "forbidden_packages_absent": true,
+  "requirement_ids_and_wording_preserved": true,
+  "BR_rows": 130,
+  "NFR_rows": 28,
+  "obsolete_api_deferred_rows": 0,
+  "report_complete_and_required_fields": true,
+  "current_tests": 7,
+  "current_assertions": 229,
+  "current_test_results": [
+    "passed",
+    "passed"
+  ],
+  "legacy_boundary_failures_preserved": true,
+  "data_counts_identical": true,
+  "six_data_fingerprints_preserved": true,
+  "testing_tables_empty": true,
+  "runtime_tokens": 0,
+  "doctor_summary": {
+    "healthy": 12,
+    "warning": 2,
+    "critical": 0
+  },
+  "schema_matches_applied_migrations": true,
+  "release_or_production_claimed": false,
+  "acceptance_changes_pushed": false,
+  "passed": true,
+  "shipping_authorized": true,
+  "shipping_instruction": "commit/push dulu bro",
+  "shipping_date": "2026-12-13",
+  "shipping_note": "Pemeriksaan sebelum commit; hasil push diverifikasi melalui Git sesudah commit."
+}

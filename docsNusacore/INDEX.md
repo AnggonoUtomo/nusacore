@@ -26,7 +26,8 @@ Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desemb
 | Infrastruktur tabel, tampilan dan ekspor | [TABLES.md](implementation/TABLES.md) |
 | Lima cakupan API baca dan kemampuan token A08 | [API-SYSTEM-001](blueprint/contracts/API-SYSTEM-001.md), [OpenAPI](blueprint/api/openapi.yaml) |
 | Kontrak media yang tersedia | [CORE_MEDIA.md](implementation/CORE_MEDIA.md) |
-| Konsolidasi base Web dan temuan penutupan | [CONSOLIDATION.md](implementation/CONSOLIDATION.md) |
+| Konsolidasi dan penerimaan terpadu VS-016 | [CONSOLIDATION.md](implementation/CONSOLIDATION.md) |
+| Laporan penerimaan akhir G01–G09 | [TASK-027](implementation/tasks/TASK-027/REPORT.md), [gerbang](implementation/tasks/TASK-027/GATES.md) |
 | Operasional SSR, antrean, cadangan dan pemulihan | [OPERATIONS.md](implementation/OPERATIONS.md) |
 | Keterlacakan 130 BR dan 28 NFR | [IMPLEMENTATION_TRACEABILITY.md](implementation/IMPLEMENTATION_TRACEABILITY.md) |
 | Indeks tugas dan bukti | [TASK_INDEX.md](implementation/TASK_INDEX.md) |
