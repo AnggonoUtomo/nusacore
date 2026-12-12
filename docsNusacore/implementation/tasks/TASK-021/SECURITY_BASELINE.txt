@@ -1,0 +1,60 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: C:\laragon\www\nusacore\phpunit.xml
+
+[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m[41;37mF[0m.                                                             7 / 7 (100%)
+
+Time: 00:00.892, Memory: 52.00 MB
+
+There were 6 failures:
+
+1) Tests\Feature\FrameworkSecurityPatchTest::test_relation_two_argument_values_cannot_become_operators
+Failed asserting that true is false.
+
+C:\laragon\www\nusacore\tests\Feature\FrameworkSecurityPatchTest.php:26
+
+2) Tests\Feature\FrameworkSecurityPatchTest::test_pivot_two_argument_values_cannot_expand_matches
+Failed asserting that true is false.
+
+C:\laragon\www\nusacore\tests\Feature\FrameworkSecurityPatchTest.php:37
+
+3) Tests\Feature\FrameworkSecurityPatchTest::test_where_not_treats_operator_strings_as_literal_values
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => '01m9nbmk0r4hvtmpn05298kzyk',
+-]
++Array &0 []
+
+C:\laragon\www\nusacore\tests\Feature\FrameworkSecurityPatchTest.php:47
+
+4) Tests\Feature\FrameworkSecurityPatchTest::test_wildcard_validation_placeholders_are_not_expanded_recursively
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'Kolom items.:ATTRIBUTE:ATTRIBUTE.name wajib.'
++'Kolom items.ITEMS.:ATTRIBUTE:ATTRIBUTE.NAMEITEMS.:ATTRIBUTE:ATTRIBUTE.NAME.name wajib.'
+
+C:\laragon\www\nusacore\tests\Feature\FrameworkSecurityPatchTest.php:55
+
+5) Tests\Feature\FrameworkSecurityPatchTest::test_trusted_proxy_rejects_non_path_prefixes_and_preserves_path_prefix
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-''
++'https://luar.example'
+
+C:\laragon\www\nusacore\tests\Feature\FrameworkSecurityPatchTest.php:68
+
+6) Tests\Feature\FrameworkSecurityPatchTest::test_vite_asset_attribute_escaping_preserves_legitimate_tags
+Failed asserting that '<script type="module" src="https://nusacore.test/"><img src=x>"></script>' [ASCII](length: 73) does not contain ""><img" [ASCII](length: 6).
+
+C:\laragon\www\nusacore\tests\Feature\FrameworkSecurityPatchTest.php:81
+
+[37;41mFAILURES![0m
+[37;41mTests: 7[0m[37;41m, Assertions: 9[0m[37;41m, Failures: 6[0m[37;41m.[0m

@@ -26,7 +26,7 @@ class PruneAuditLogs
                     return 0;
                 }
                 $deleted = DB::table('audit_logs')->whereIn('id', $ids)->delete();
-                DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => null, 'effective_actor_id' => null,
+                app(RecordAudit::class)->execute(['id' => (string) Str::ulid(), 'actor_id' => null, 'effective_actor_id' => null,
                     'impersonation_session_id' => null, 'source' => 'console', 'module' => 'AuditLog', 'event' => 'audit_logs.pruned',
                     'subject_type' => 'audit_log_retention', 'subject_id' => 'audit-logs-retention', 'old_values' => null,
                     'new_values' => json_encode(['deleted' => $deleted, 'retention_days' => $result['retention_days'], 'cutoff_utc' => $result['cutoff_utc']]),

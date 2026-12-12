@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-12",
+  "scope": "Penutupan base Web dan calon berkas commit TASK-021",
+  "candidate_files": 137,
+  "unexpected_scope": [],
+  "forbidden_artifacts": [],
+  "private_values_compared_in_memory": 2,
+  "secret_findings": [],
+  "local_links_checked": 612,
+  "broken_links": [],
+  "source_files_checked": 234,
+  "source_mismatches": [
+    "app/Core/Application/Queries/ApplicationVersion.php",
+    "app/Core/Application/Queries/CheckInstallation.php"
+  ],
+  "preserved": {
+    "env_digest": true,
+    "existing_account_digest": true,
+    "preferences_digest": true,
+    "notifications_digest": true,
+    "audit_logs": true,
+    "login_logs": true
+  },
+  "testing_empty": true,
+  "doctor": {
+    "healthy": 12,
+    "warning": 2,
+    "critical": 0
+  },
+  "web_status": "COMPLETE",
+  "vs_status": "PARTIAL",
+  "check_report_exit": 1,
+  "check_report_reason": "A07 mewajibkan PARTIAL selama G09 ditunda; validator tidak diubah",
+  "push_authorization": "Instruksi pengguna: ok, lanjut penutupan, lalu commit/push dulu."
+}

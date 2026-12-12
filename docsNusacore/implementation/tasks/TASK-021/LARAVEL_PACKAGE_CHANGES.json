@@ -1,0 +1,12 @@
+[
+  {
+    "name": "laravel/framework",
+    "version": "v13.46.0",
+    "SideIndicator": "=>"
+  },
+  {
+    "name": "laravel/framework",
+    "version": "v13.45.0",
+    "SideIndicator": "<="
+  }
+]

@@ -1,0 +1,2 @@
+Pemeriksaan struktur PLAN lulus; kebenaran persetujuan dan cakupan wajib ditinjau manusia.
+Catatan: keluaran pemeriksaan Git Bash setelah cakupan penutupan dan persetujuan pengguna ditambahkan, sebelum pemulihan layanan/perapian laporan. Tidak dijalankan ulang tanpa perubahan rencana.

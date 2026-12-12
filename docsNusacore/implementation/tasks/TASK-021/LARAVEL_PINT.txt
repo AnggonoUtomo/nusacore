@@ -1,0 +1,1 @@
+{"tool":"pint","result":"fixed","files":[{"path":"tests\\Feature\\FrameworkSecurityPatchTest.php","fixers":["class_attributes_separation","braces_position","statement_indentation"]}]}

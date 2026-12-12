@@ -1,0 +1,1821 @@
+{
+  "source": "https://api.github.com/repos/laravel/framework/compare/v13.45.0...v13.46.0",
+  "limitation": "API membatasi daftar berkas pada 300 pertama; bukan tinjauan seluruh diff.",
+  "returned_files": 300,
+  "files": [
+    {
+      "filename": ".github/workflows/releases.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": ".github/workflows/tests.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": ".github/workflows/update-assets.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "CHANGELOG.md",
+      "status": "modified",
+      "additions": 38,
+      "deletions": 1
+    },
+    {
+      "filename": "rector.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0
+    },
+    {
+      "filename": "src/Illuminate/Auth/Access/AuthorizationException.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Auth/Access/Events/GateEvaluated.php",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 38
+    },
+    {
+      "filename": "src/Illuminate/Auth/Access/Gate.php",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 27
+    },
+    {
+      "filename": "src/Illuminate/Auth/Access/Response.php",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 29
+    },
+    {
+      "filename": "src/Illuminate/Auth/AuthManager.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Auth/AuthenticationException.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Auth/DatabaseUserProvider.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Auth/EloquentUserProvider.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Auth/Events/Lockout.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Auth/GenericUser.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Auth/GuardHelpers.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Auth/Listeners/SendEmailVerificationNotification.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Auth/Middleware/Authenticate.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Auth/Middleware/AuthenticateWithBasicAuth.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Auth/Middleware/Authorize.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Auth/Middleware/EnsureEmailIsVerified.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Auth/Middleware/RedirectIfAuthenticated.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Auth/Middleware/RequirePassword.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Auth/Passwords/CacheTokenRepository.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Auth/Passwords/DatabaseTokenRepository.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Auth/Passwords/PasswordBroker.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 15
+    },
+    {
+      "filename": "src/Illuminate/Auth/Passwords/PasswordBrokerManager.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Auth/Passwords/TokenRepositoryInterface.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Auth/RequestGuard.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": "src/Illuminate/Auth/SessionGuard.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 28
+    },
+    {
+      "filename": "src/Illuminate/Auth/TokenGuard.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/BroadcastController.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/BroadcastEvent.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 6
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/BroadcastManager.php",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 29
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Broadcasters/Ably2Broadcaster.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Broadcasters/AblyBroadcaster.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Broadcasters/Broadcaster.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Broadcasters/LogBroadcaster.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Broadcasters/MercureBroadcaster.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Broadcasters/PusherBroadcaster.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Broadcasters/RedisBroadcaster.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Mercure/CachingTokenProvider.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Mercure/ChannelEncrypter.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/Mercure/CreatesMercureDrivers.php",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 13
+    },
+    {
+      "filename": "src/Illuminate/Broadcasting/PendingBroadcast.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Bus/Batch.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Bus/BatchFactory.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 13
+    },
+    {
+      "filename": "src/Illuminate/Bus/BatchRepository.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Bus/Batchable.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Bus/ChainedBatch.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 12
+    },
+    {
+      "filename": "src/Illuminate/Bus/DatabaseBatchRepository.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 21
+    },
+    {
+      "filename": "src/Illuminate/Bus/DebounceLock.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Bus/Dispatcher.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Bus/DynamoBatchRepository.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 21
+    },
+    {
+      "filename": "src/Illuminate/Bus/PendingBatch.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Bus/PrunableBatchRepository.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Bus/UniqueLock.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Bus/UpdatedBatchJobCounts.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Cache/ApcStore.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/ArrayStore.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 24
+    },
+    {
+      "filename": "src/Illuminate/Cache/CacheManager.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 31
+    },
+    {
+      "filename": "src/Illuminate/Cache/Console/ClearCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Cache/Console/ForgetCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Cache/Console/PruneStaleTagsCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/DatabaseLock.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/DatabaseStore.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 12
+    },
+    {
+      "filename": "src/Illuminate/Cache/DynamoDbLock.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/DynamoDbStore.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/CacheEvent.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/CacheFlushFailed.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/CacheFlushed.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/CacheFlushing.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/CacheHit.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/CacheLocksFlushFailed.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/CacheLocksFlushed.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/CacheLocksFlushing.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Cache/Events/RetrievingManyKeys.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/FailoverStore.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Cache/FileStore.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Cache/Limiters/ConcurrencyLimiter.php",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 38
+    },
+    {
+      "filename": "src/Illuminate/Cache/Limiters/ConcurrencyLimiterBuilder.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Cache/Lock.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Cache/MemcachedConnector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Cache/MemcachedStore.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Cache/MemoizedTaggedCache.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 12
+    },
+    {
+      "filename": "src/Illuminate/Cache/NoLock.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Cache/PhpRedisLock.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Cache/RateLimiter.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Cache/RateLimiting/GlobalLimit.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Cache/RateLimiting/Limit.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Cache/RedisStore.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Cache/RedisTagSet.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Cache/RedisTaggedCache.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/Repository.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Cache/RetrievesMultipleKeys.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Cache/SessionStore.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 20
+    },
+    {
+      "filename": "src/Illuminate/Cache/StorageStore.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cache/TagSet.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Cache/TaggedCache.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Collections/Arr.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Collections/Collection.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Collections/Enumerable.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 8
+    },
+    {
+      "filename": "src/Illuminate/Collections/LazyCollection.php",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 13
+    },
+    {
+      "filename": "src/Illuminate/Collections/Traits/EnumeratesValues.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Collections/Traits/TransformsToResourceCollection.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Collections/helpers.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Concurrency/Console/InvokeSerializedClosureCommand.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Conditionable/HigherOrderWhenProxy.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Config/Repository.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 16
+    },
+    {
+      "filename": "src/Illuminate/Console/Application.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Console/Attributes/Description.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/Attributes/Help.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/Attributes/Signature.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Console/Attributes/Usage.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/CacheCommandMutex.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/Command.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Console/CommandInput.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Console/Concerns/CallsCommands.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": "src/Illuminate/Console/Concerns/ConfiguresPrompts.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 6
+    },
+    {
+      "filename": "src/Illuminate/Console/Concerns/InteractsWithIO.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/Concerns/PromptsForMissingInput.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Console/ConfirmableTrait.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Console/ContainerCommandLoader.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Console/MigrationGeneratorCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/OutputStyle.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Console/Parser.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Console/Prohibitable.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Console/QuestionHelper.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/CacheEventMutex.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/CacheSchedulingMutex.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/CallbackEvent.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/CommandBuilder.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/CronExpressionTimezoneConverter.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 26
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/Event.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 21
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/EventMutex.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/Schedule.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/ScheduleClearCacheCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/ScheduleFinishCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/ScheduleInterruptCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/ScheduleListCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/ScheduleRunCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/ScheduleTestCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Console/Scheduling/SchedulingMutex.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Console/View/Components/Component.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Console/View/Components/Factory.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Console/View/Components/Task.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Auth.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Authenticated.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/BindWhen.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 20
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Cache.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Config.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Context.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Database.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Give.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Log.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/RequestAttribute.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/RouteParameter.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Storage.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/Attributes/Tag.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Container/BoundMethod.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Container/Container.php",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Container/ContextualBindingBuilder.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Container/RewindableGenerator.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Auth/Access/Gate.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Auth/Guard.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Auth/PasswordBroker.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Auth/StatefulGuard.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Auth/UserProvider.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Broadcasting/Broadcaster.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Bus/Dispatcher.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Bus/QueueingDispatcher.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Cache/CanFlushLocks.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Cache/Store.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Console/Application.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Console/Kernel.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Container/Container.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/ConcurrencyErrorDetector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/Eloquent/CastsAttributes.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/Eloquent/CastsInboundAttributes.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/Eloquent/ComparesCastableAttributes.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/Eloquent/DeviatesCastableAttributes.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/Eloquent/SerializesCastableAttributes.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/LostConnectionDetector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/ModelIdentifier.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Database/Query/Expression.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Debug/ExceptionHandler.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Filesystem/Filesystem.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Foundation/Application.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Foundation/MaintenanceMode.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Hashing/Hasher.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Mail/Mailable.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Mail/Mailer.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Notifications/Dispatcher.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Pipeline/Pipeline.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Process/InvokedProcess.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Process/ProcessResult.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Queue/Interruptible.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Redis/Connection.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Redis/Connector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Routing/Registrar.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Routing/ResponseFactory.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 14
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Session/Session.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Translation/Translator.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Validation/DataAwareRule.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Validation/Factory.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Validation/InvokableRule.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Validation/ParameterizedRule.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Validation/ValidationRule.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Validation/Validator.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/Validation/ValidatorAwareRule.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Contracts/View/Engine.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cookie/CookieValuePrefix.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Cookie/Middleware/EncryptCookies.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Database/Capsule/Manager.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Database/ClassMorphViolationException.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Concerns/BuildsQueries.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Concerns/ManagesTransactions.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Database/ConcurrencyErrorDetector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Database/Connection.php",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 28
+    },
+    {
+      "filename": "src/Illuminate/Database/ConnectionInterface.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Database/ConnectionResolver.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/Concerns/ConfiguresPooledConnections.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 6
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/ConnectionFactory.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 19
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/Connector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/ConnectorInterface.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/MariaDbConnector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/MySqlConnector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/PostgresConnector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 8
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/SQLiteConnector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 13
+    },
+    {
+      "filename": "src/Illuminate/Database/Connectors/SqlServerConnector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/DatabaseInspectionCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/DbCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 15
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/DumpCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Migrations/FreshCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Migrations/InstallCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Migrations/MigrateCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Migrations/MigrateMakeCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Migrations/ResetCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Migrations/RollbackCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Migrations/StatusCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/MonitorCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/PruneCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Seeds/SeedCommand.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/Seeds/WithoutModelEvents.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/ShowCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 10
+    },
+    {
+      "filename": "src/Illuminate/Database/Console/TableCommand.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Database/DatabaseManager.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Database/DatabaseTransactionRecord.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/DatabaseTransactionsManager.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/DetectsConcurrencyErrors.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/DetectsLostConnections.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Attributes/Connection.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Attributes/DateFormat.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Attributes/ObservedBy.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Attributes/ScopedBy.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Attributes/Table.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/BroadcastableModelEventOccurred.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 21
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/BroadcastsEvents.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Builder.php",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 44
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/ArrayObject.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsArrayObject.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsCollection.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsEncryptedArrayObject.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsEncryptedCollection.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsFluent.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsHtmlString.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsStringable.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsUri.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/AsVector.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Casts/Attribute.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 9
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Collection.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 7
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/GuardsAttributes.php",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/HasAttributes.php",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 19
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/HasEvents.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/HasGlobalScopes.php",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/HasRelationships.php",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 17
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/HasUlids.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/HasUniqueStringIds.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/HasUuids.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/PreventsCircularRecursion.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/QueriesRelationships.php",
+      "status": "modified",
+      "additions": 38,
+      "deletions": 11
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/TransformsToResource.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 4
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Factories/Attributes/UseModel.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Factories/BelongsToManyRelationship.php",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 30
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Factories/BelongsToRelationship.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 21
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Factories/Factory.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 29
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Factories/Relationship.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Factories/Sequence.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/InvalidCastException.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/JsonEncodingException.php",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/MassPrunable.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/MissingAttributeException.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Model.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 36
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/ModelInspector.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/PendingHasThroughRelationship.php",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 21
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Prunable.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/RelationNotFoundException.php",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Relations/BelongsToMany.php",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 44
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Relations/Concerns/AsPivot.php",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 3
+    }
+  ],
+  "relevant_patches": [
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Builder.php",
+      "patch": "@@ -184,7 +184,6 @@ public function __construct(QueryBuilder $query)\n     /**\n      * Create and return an un-saved model instance.\n      *\n-     * @param  array  $attributes\n      * @return TModel\n      */\n     public function make(array $attributes = [])\n@@ -219,7 +218,7 @@ public function withGlobalScope($identifier, $scope)\n     public function withoutGlobalScope($scope)\n     {\n         if (is_object($scope)) {\n-            $scope = get_class($scope);\n+            $scope = $scope::class;\n         }\n \n         unset($this->scopes[$scope]);\n@@ -232,7 +231,6 @@ public function withoutGlobalScope($scope)\n     /**\n      * Remove all or passed registered global scopes.\n      *\n-     * @param  array|null  $scopes\n      * @return $this\n      */\n     public function withoutGlobalScopes(?array $scopes = null)\n@@ -251,7 +249,6 @@ public function withoutGlobalScopes(?array $scopes = null)\n     /**\n      * Remove all global scopes except the given scopes.\n      *\n-     * @param  array  $scopes\n      * @return $this\n      */\n     public function withoutGlobalScopesExcept(array $scopes = [])\n@@ -437,6 +434,10 @@ public function orWhere($column, $operator = null, $value = null)\n      */\n     public function whereNot($column, $operator = null, $value = null, $boolean = 'and')\n     {\n+        if (func_num_args() === 2) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         if (is_array($column)) {\n             $this->query->whereNot($column, $operator, $value, $boolean);\n \n@@ -456,6 +457,10 @@ public function whereNot($column, $operator = null, $value = null, $boolean = 'a\n      */\n     public function orWhereNot($column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 2) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->whereNot($column, $operator, $value, 'or');\n     }\n \n@@ -504,7 +509,6 @@ public function oldest($column = null)\n     /**\n      * Create a collection of models from plain arrays.\n      *\n-     * @param  array  $items\n      * @return \\Illuminate\\Database\\Eloquent\\Collection<int, TModel>\n      */\n     public function hydrate(array $items)\n@@ -666,7 +670,7 @@ public function findOrFail($id, $columns = ['*'])\n \n             if (count($result) !== count(array_unique($id))) {\n                 throw (new ModelNotFoundException)->setModel(\n-                    get_class($this->model), array_diff($id, $result->modelKeys())\n+                    $this->model::class, array_diff($id, $result->modelKeys())\n                 );\n             }\n \n@@ -675,7 +679,7 @@ public function findOrFail($id, $columns = ['*'])\n \n         if (is_null($result)) {\n             throw (new ModelNotFoundException)->setModel(\n-                get_class($this->model), $id\n+                $this->model::class, $id\n             );\n         }\n \n@@ -730,7 +734,6 @@ public function findOr($id, $columns = ['*'], ?Closure $callback = null)\n     /**\n      * Get the first record matching the attributes or instantiate it.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n      * @return TModel\n      */\n@@ -746,7 +749,6 @@ public function firstOrNew(array $attributes = [], Closure|array $values = [])\n     /**\n      * Get the first record matching the attributes. If the record is not found, create it.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n      * @return TModel\n      */\n@@ -762,7 +764,6 @@ public function firstOrCreate(array $attributes = [], Closure|array $values = []\n     /**\n      * Attempt to create the record. If a unique constraint violation occurs, attempt to find the matching record.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n      * @return TModel\n      *\n@@ -780,7 +781,6 @@ public function createOrFirst(array $attributes = [], Closure|array $values = []\n     /**\n      * Create or update a record matching the attributes, and fill it with values.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n      * @return TModel\n      */\n@@ -796,11 +796,8 @@ public function updateOrCreate(array $attributes, Closure|array $values = [])\n     /**\n      * Create a record matching the attributes, or increment the existing record.\n      *\n-     * @param  array  $attributes\n-     * @param  string  $column\n      * @param  int|float  $default\n      * @param  int|float  $step\n-     * @param  array  $extra\n      * @return TModel\n      */\n     public function incrementOrCreate(array $attributes, string $column = 'count', $default = 1, $step = 1, array $extra = [])\n@@ -826,7 +823,7 @@ public function firstOrFail($columns = ['*'])\n             return $model;\n         }\n \n-        throw (new ModelNotFoundException)->setModel(get_class($this->model));\n+        throw (new ModelNotFoundException)->setModel($this->model::class);\n     }\n \n     /**\n@@ -867,7 +864,7 @@ public function sole($columns = ['*'])\n         try {\n             return $this->baseSole($columns);\n         } catch (RecordsNotFoundException) {\n-            throw (new ModelNotFoundException)->setModel(get_class($this->model));\n+            throw (new ModelNotFoundException)->setModel($this->model::class);\n         }\n     }\n \n@@ -975,9 +972,7 @@ public function eagerLoadRelations(array $models)\n     /**\n      * Eagerly load the relationship on a set of models.\n      *\n-     * @param  array  $models\n      * @param  string  $name\n-     * @param  \\Closure  $constraints\n      * @return array\n      */\n     protected function eagerLoadRelation(array $models, $name, Closure $constraints)\n@@ -1068,7 +1063,6 @@ protected function isNestedUnder($relation, $name)\n     /**\n      * Register a closure to be invoked after the query is executed.\n      *\n-     * @param  \\Closure  $callback\n      * @return $this\n      */\n     public function afterQuery(Closure $callback)\n@@ -1273,7 +1267,6 @@ protected function ensureOrderForCursorPagination($shouldReverse = false)\n     /**\n      * Save a new model and return the instance.\n      *\n-     * @param  array  $attributes\n      * @return TModel\n      */\n     public function create(array $attributes = [])\n@@ -1286,7 +1279,6 @@ public function create(array $attributes = [])\n     /**\n      * Save a new model and return the instance without raising model events.\n      *\n-     * @param  array  $attributes\n      * @return TModel\n      */\n     public function createQuietly(array $attributes = [])\n@@ -1297,7 +1289,6 @@ public function createQuietly(array $attributes = [])\n     /**\n      * Save a new model and return the instance. Allow mass-assignment.\n      *\n-     * @param  array  $attributes\n      * @return TModel\n      */\n     public function forceCreate(array $attributes)\n@@ -1310,7 +1301,6 @@ public function forceCreate(array $attributes)\n     /**\n      * Save a new model instance with mass assignment without raising model events.\n      *\n-     * @param  array  $attributes\n      * @return TModel\n      */\n     public function forceCreateQuietly(array $attributes = [])\n@@ -1321,7 +1311,6 @@ public function forceCreateQuietly(array $attributes = [])\n     /**\n      * Update records in the database.\n      *\n-     * @param  array  $values\n      * @return int\n      */\n     public function update(array $values)\n@@ -1332,7 +1321,6 @@ public function update(array $values)\n     /**\n      * Insert new records or update the existing ones.\n      *\n-     * @param  array  $values\n      * @param  array|string  $uniqueBy\n      * @param  array|null  $update\n      * @return int\n@@ -1347,9 +1335,7 @@ public function upsert(array $values, $uniqueBy, $update = null)\n             $values = [$values];\n         }\n \n-        if (is_null($update)) {\n-            $update = array_keys(array_first($values));\n-        }\n+        $update ??= array_keys(array_first($values));\n \n         return $this->toBase()->upsert(\n             $this->addTimestampsToUpsertValues($this->addUniqueIdsToUpsertValues($values)),\n@@ -1392,7 +1378,6 @@ public function touch($column = null)\n      *\n      * @param  string|\\Illuminate\\Contracts\\Database\\Query\\Expression  $column\n      * @param  float|int  $amount\n-     * @param  array  $extra\n      * @return int\n      */\n     public function increment($column, $amount = 1, array $extra = [])\n@@ -1407,7 +1392,6 @@ public function increment($column, $amount = 1, array $extra = [])\n      *\n      * @param  string|\\Illuminate\\Contracts\\Database\\Query\\Expression  $column\n      * @param  float|int  $amount\n-     * @param  array  $extra\n      * @return int\n      */\n     public function decrement($column, $amount = 1, array $extra = [])\n@@ -1448,7 +1432,6 @@ public function decrementEach(array $columns, array $extra = [])\n     /**\n      * Add the \"updated at\" column to an array of values.\n      *\n-     * @param  array  $values\n      * @return array\n      */\n     protected function addUpdatedAtColumn(array $values)\n@@ -1490,7 +1473,6 @@ protected function addUpdatedAtColumn(array $values)\n     /**\n      * Add unique IDs to the inserted values.\n      *\n-     * @param  array  $values\n      * @return array\n      */\n     protected function addUniqueIdsToUpsertValues(array $values)\n@@ -1513,7 +1495,6 @@ protected function addUniqueIdsToUpsertValues(array $values)\n     /**\n      * Add timestamps to the inserted values.\n      *\n-     * @param  array  $values\n      * @return array\n      */\n     protected function addTimestampsToUpsertValues(array $values)\n@@ -1541,7 +1522,6 @@ protected function addTimestampsToUpsertValues(array $values)\n     /**\n      * Add the \"updated at\" column to the updated columns.\n      *\n-     * @param  array  $update\n      * @return array\n      */\n     protected function addUpdatedAtToUpsertColumns(array $update)\n@@ -1590,7 +1570,6 @@ public function forceDelete()\n     /**\n      * Register a replacement for the default delete function.\n      *\n-     * @param  \\Closure  $callback\n      * @return void\n      */\n     public function onDelete(Closure $callback)\n@@ -1679,8 +1658,6 @@ public function applyScopes()\n     /**\n      * Apply the given scope on the current builder instance.\n      *\n-     * @param  callable  $scope\n-     * @param  array  $parameters\n      * @return mixed\n      */\n     protected function callScope(callable $scope, array $parameters = [])\n@@ -1709,7 +1686,6 @@ protected function callScope(callable $scope, array $parameters = [])\n      * Apply the given named scope on the current builder instance.\n      *\n      * @param  string  $scope\n-     * @param  array  $parameters\n      * @return mixed\n      */\n     protected function callNamedScope($scope, array $parameters = [])\n@@ -1849,7 +1825,6 @@ public function newModelInstance($attributes = [])\n     /**\n      * Parse a list of relations into individuals.\n      *\n-     * @param  array  $relations\n      * @return array\n      */\n     protected function parseWithRelations(array $relations)\n@@ -1928,7 +1903,6 @@ protected function prepareNestedWithRelationships($relations, $prefix = '')\n     /**\n      * Combine an array of constraints into a single constraint.\n      *\n-     * @param  array  $constraints\n      * @return \\Closure\n      */\n     protected function combineConstraints(array $constraints)\n@@ -2008,7 +1982,6 @@ protected function addNestedWiths($name, $results)\n      *\n      * The given key / value pairs will also be added as where conditions to the query.\n      *\n-     * @param  \\Illuminate\\Contracts\\Database\\Query\\Expression|array|string  $attributes\n      * @param  mixed  $value\n      * @param  bool  $asConditions\n      * @return $this\n@@ -2116,7 +2089,6 @@ public function getEagerLoads()\n     /**\n      * Set the relationships being eagerly loaded.\n      *\n-     * @param  array  $eagerLoad\n      * @return $this\n      */\n     public function setEagerLoads(array $eagerLoad)\n@@ -2129,7 +2101,6 @@ public function setEagerLoads(array $eagerLoad)\n     /**\n      * Indicate that the given relationships should not be eagerly loaded.\n      *\n-     * @param  array  $relations\n      * @return $this\n      */\n     public function withoutEagerLoad(array $relations)\n@@ -2440,7 +2411,6 @@ public function clone()\n     /**\n      * Register a closure to be invoked on a clone.\n      *\n-     * @param  \\Closure  $callback\n      * @return $this\n      */\n     public function onClone(Closure $callback)"
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Concerns/QueriesRelationships.php",
+      "patch": "@@ -447,6 +447,10 @@ public function orWhereDoesntHaveMorph($relation, $types, ?Closure $callback = n\n      */\n     public function whereRelation($relation, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 3) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->whereHas($relation, function ($query) use ($column, $operator, $value) {\n             if ($column instanceof Closure) {\n                 $column($query);\n@@ -467,6 +471,10 @@ public function whereRelation($relation, $column, $operator = null, $value = nul\n      */\n     public function withWhereRelation($relation, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 3) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->whereRelation($relation, $column, $operator, $value)\n             ->with([\n                 $relation => static fn ($query) => $column instanceof Closure\n@@ -488,6 +496,10 @@ public function withWhereRelation($relation, $column, $operator = null, $value =\n      */\n     public function orWhereRelation($relation, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 3) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->orWhereHas($relation, function ($query) use ($column, $operator, $value) {\n             if ($column instanceof Closure) {\n                 $column($query);\n@@ -510,6 +522,10 @@ public function orWhereRelation($relation, $column, $operator = null, $value = n\n      */\n     public function whereDoesntHaveRelation($relation, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 3) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->whereDoesntHave($relation, function ($query) use ($column, $operator, $value) {\n             if ($column instanceof Closure) {\n                 $column($query);\n@@ -532,6 +548,10 @@ public function whereDoesntHaveRelation($relation, $column, $operator = null, $v\n      */\n     public function orWhereDoesntHaveRelation($relation, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 3) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->orWhereDoesntHave($relation, function ($query) use ($column, $operator, $value) {\n             if ($column instanceof Closure) {\n                 $column($query);\n@@ -555,6 +575,10 @@ public function orWhereDoesntHaveRelation($relation, $column, $operator = null,\n      */\n     public function whereMorphRelation($relation, $types, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 4) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->whereHasMorph($relation, $types, function ($query) use ($column, $operator, $value) {\n             $query->where($column, $operator, $value);\n         });\n@@ -574,6 +598,10 @@ public function whereMorphRelation($relation, $types, $column, $operator = null,\n      */\n     public function orWhereMorphRelation($relation, $types, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 4) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->orWhereHasMorph($relation, $types, function ($query) use ($column, $operator, $value) {\n             $query->where($column, $operator, $value);\n         });\n@@ -593,6 +621,10 @@ public function orWhereMorphRelation($relation, $types, $column, $operator = nul\n      */\n     public function whereMorphDoesntHaveRelation($relation, $types, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 4) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->whereDoesntHaveMorph($relation, $types, function ($query) use ($column, $operator, $value) {\n             $query->where($column, $operator, $value);\n         });\n@@ -612,6 +644,10 @@ public function whereMorphDoesntHaveRelation($relation, $types, $column, $operat\n      */\n     public function orWhereMorphDoesntHaveRelation($relation, $types, $column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 4) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->orWhereDoesntHaveMorph($relation, $types, function ($query) use ($column, $operator, $value) {\n             $query->where($column, $operator, $value);\n         });\n@@ -760,9 +796,7 @@ public function whereBelongsTo($related, $relationshipName = null, $boolean = 'a\n             throw new InvalidArgumentException('Collection given to whereBelongsTo method may not be empty.');\n         }\n \n-        if ($relationshipName === null) {\n-            $relationshipName = Str::camel(class_basename($related));\n-        }\n+        $relationshipName ??= Str::camel(class_basename($related));\n \n         try {\n             $relationship = $this->model->{$relationshipName}();\n@@ -816,9 +850,7 @@ public function whereAttachedTo($related, $relationshipName = null, $boolean = '\n             throw new InvalidArgumentException('Collection given to whereAttachedTo method may not be empty.');\n         }\n \n-        if ($relationshipName === null) {\n-            $relationshipName = Str::plural(Str::camel(class_basename($related)));\n-        }\n+        $relationshipName ??= Str::plural(Str::camel(class_basename($related)));\n \n         try {\n             $relationship = $this->model->{$relationshipName}();\n@@ -1088,11 +1120,6 @@ public function mergeConstraintsFrom(Builder $from)\n \n     /**\n      * Updates the table name for any columns with a new qualified name.\n-     *\n-     * @param  array  $wheres\n-     * @param  string  $from\n-     * @param  string  $to\n-     * @return array\n      */\n     protected function requalifyWhereTables(array $wheres, string $from, string $to): array\n     {"
+    },
+    {
+      "filename": "src/Illuminate/Database/Eloquent/Relations/BelongsToMany.php",
+      "patch": "@@ -423,7 +423,11 @@ public function wherePivot($column, $operator = null, $value = null, $boolean =\n             return $this;\n         }\n \n-        $this->pivotWheres[] = func_get_args();\n+        if (func_num_args() === 2) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n+        $this->pivotWheres[] = [$column, $operator, $value, $boolean];\n \n         return $this->where($this->qualifyPivotColumn($column), $operator, $value, $boolean);\n     }\n@@ -432,7 +436,6 @@ public function wherePivot($column, $operator = null, $value = null, $boolean =\n      * Set a \"where between\" clause for a pivot table column.\n      *\n      * @param  string|\\Illuminate\\Contracts\\Database\\Query\\Expression  $column\n-     * @param  array  $values\n      * @param  string  $boolean\n      * @param  bool  $not\n      * @return $this\n@@ -448,7 +451,6 @@ public function wherePivotBetween($column, array $values, $boolean = 'and', $not\n      * Set a \"or where between\" clause for a pivot table column.\n      *\n      * @param  string|\\Illuminate\\Contracts\\Database\\Query\\Expression  $column\n-     * @param  array  $values\n      * @return $this\n      */\n     public function orWherePivotBetween($column, array $values)\n@@ -460,7 +462,6 @@ public function orWherePivotBetween($column, array $values)\n      * Set a \"where pivot not between\" clause for a pivot table column.\n      *\n      * @param  string|\\Illuminate\\Contracts\\Database\\Query\\Expression  $column\n-     * @param  array  $values\n      * @param  string  $boolean\n      * @return $this\n      */\n@@ -473,7 +474,6 @@ public function wherePivotNotBetween($column, array $values, $boolean = 'and')\n      * Set a \"or where not between\" clause for a pivot table column.\n      *\n      * @param  string|\\Illuminate\\Contracts\\Database\\Query\\Expression  $column\n-     * @param  array  $values\n      * @return $this\n      */\n     public function orWherePivotNotBetween($column, array $values)\n@@ -507,6 +507,10 @@ public function wherePivotIn($column, $values, $boolean = 'and', $not = false)\n      */\n     public function orWherePivot($column, $operator = null, $value = null)\n     {\n+        if (func_num_args() === 2) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->wherePivot($column, $operator, $value, 'or');\n     }\n \n@@ -673,7 +677,6 @@ public function findOrNew($id, $columns = ['*'])\n     /**\n      * Get the first related model record matching the attributes or instantiate it.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -689,9 +692,7 @@ public function firstOrNew(array $attributes = [], Closure|array $values = [])\n     /**\n      * Get the first record matching the attributes. If the record is not found, create it.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -715,9 +716,7 @@ public function firstOrCreate(array $attributes = [], Closure|array $values = []\n     /**\n      * Attempt to create the record. If a unique constraint violation occurs, attempt to find the matching record.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      *\n@@ -743,9 +742,7 @@ public function createOrFirst(array $attributes = [], Closure|array $values = []\n     /**\n      * Get the first record matching the attributes, including trashed records, and restore it. If the record is not found, create it.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -761,9 +758,7 @@ public function restoreOrCreate(array $attributes = [], Closure|array $values =\n     /**\n      * Attempt to create the record. If a unique constraint violation occurs, find the matching record, including trashed records, and restore it.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      *\n@@ -781,9 +776,7 @@ public function createOrRestore(array $attributes = [], Closure|array $values =\n     /**\n      * Create or update a related record matching the attributes, and fill it with values.\n      *\n-     * @param  array  $attributes\n      * @param  (\\Closure(): array)|array  $values\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -801,11 +794,8 @@ public function updateOrCreate(array $attributes, Closure|array $values = [], ar\n     /**\n      * Create a related record matching the attributes, or increment the existing record.\n      *\n-     * @param  array  $attributes\n-     * @param  string  $column\n      * @param  int|float  $default\n      * @param  int|float  $step\n-     * @param  array  $extra\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n     public function incrementOrCreate(array $attributes, string $column = 'count', $default = 1, $step = 1, array $extra = [])\n@@ -905,7 +895,7 @@ public function findOrFail($id, $columns = ['*'])\n             return $result;\n         }\n \n-        throw (new ModelNotFoundException)->setModel(get_class($this->related), $id);\n+        throw (new ModelNotFoundException)->setModel($this->related::class, $id);\n     }\n \n     /**\n@@ -958,6 +948,10 @@ public function findOr($id, $columns = ['*'], ?Closure $callback = null)\n      */\n     public function firstWhere($column, $operator = null, $value = null, $boolean = 'and')\n     {\n+        if (func_num_args() === 2) {\n+            [$value, $operator] = [$operator, '='];\n+        }\n+\n         return $this->where($column, $operator, $value, $boolean)->first();\n     }\n \n@@ -988,7 +982,7 @@ public function firstOrFail($columns = ['*'])\n             return $model;\n         }\n \n-        throw (new ModelNotFoundException)->setModel(get_class($this->related));\n+        throw (new ModelNotFoundException)->setModel($this->related::class);\n     }\n \n     /**\n@@ -1063,7 +1057,6 @@ public function get($columns = ['*'])\n     /**\n      * Get the select columns for the relation query.\n      *\n-     * @param  array  $columns\n      * @return array\n      */\n     protected function shouldSelect(array $columns = ['*'])\n@@ -1152,7 +1145,6 @@ public function cursorPaginate($perPage = null, $columns = ['*'], $cursorName =\n      * Chunk the results of the query.\n      *\n      * @param  int  $count\n-     * @param  callable  $callback\n      * @return bool\n      */\n     public function chunk($count, callable $callback)\n@@ -1168,7 +1160,6 @@ public function chunk($count, callable $callback)\n      * Chunk the results of a query by comparing numeric IDs.\n      *\n      * @param  int  $count\n-     * @param  callable  $callback\n      * @param  string|null  $column\n      * @param  string|null  $alias\n      * @return bool\n@@ -1182,7 +1173,6 @@ public function chunkById($count, callable $callback, $column = null, $alias = n\n      * Chunk the results of a query by comparing IDs in descending order.\n      *\n      * @param  int  $count\n-     * @param  callable  $callback\n      * @param  string|null  $column\n      * @param  string|null  $alias\n      * @return bool\n@@ -1195,7 +1185,6 @@ public function chunkByIdDesc($count, callable $callback, $column = null, $alias\n     /**\n      * Execute a callback over each item while chunking by ID.\n      *\n-     * @param  callable  $callback\n      * @param  int  $count\n      * @param  string|null  $column\n      * @param  string|null  $alias\n@@ -1216,7 +1205,6 @@ public function eachById(callable $callback, $count = 1000, $column = null, $ali\n      * Chunk the results of a query by comparing IDs in a given order.\n      *\n      * @param  int  $count\n-     * @param  callable  $callback\n      * @param  string|null  $column\n      * @param  string|null  $alias\n      * @param  SortDirection|bool  $descending\n@@ -1240,7 +1228,6 @@ public function orderedChunkById($count, callable $callback, $column = null, $al\n     /**\n      * Execute a callback over each item while chunking.\n      *\n-     * @param  callable  $callback\n      * @param  int  $count\n      * @return bool\n      */\n@@ -1481,7 +1468,6 @@ public function allRelatedIds()\n      * Save a new model and attach it to the parent model.\n      *\n      * @param  TRelatedModel  $model\n-     * @param  array  $pivotAttributes\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -1498,7 +1484,6 @@ public function save(Model $model, array $pivotAttributes = [], $touch = true)\n      * Save a new model without raising any events and attach it to the parent model.\n      *\n      * @param  TRelatedModel  $model\n-     * @param  array  $pivotAttributes\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -1515,7 +1500,6 @@ public function saveQuietly(Model $model, array $pivotAttributes = [], $touch =\n      * @template TContainer of \\Illuminate\\Support\\Collection<array-key, TRelatedModel>|array<array-key, TRelatedModel>\n      *\n      * @param  TContainer  $models\n-     * @param  array  $pivotAttributes\n      * @return TContainer\n      */\n     public function saveMany($models, array $pivotAttributes = [])\n@@ -1535,7 +1519,6 @@ public function saveMany($models, array $pivotAttributes = [])\n      * @template TContainer of \\Illuminate\\Support\\Collection<array-key, TRelatedModel>|array<array-key, TRelatedModel>\n      *\n      * @param  TContainer  $models\n-     * @param  array  $pivotAttributes\n      * @return TContainer\n      */\n     public function saveManyQuietly($models, array $pivotAttributes = [])\n@@ -1548,8 +1531,6 @@ public function saveManyQuietly($models, array $pivotAttributes = [])\n     /**\n      * Create a new instance of the related model.\n      *\n-     * @param  array  $attributes\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -1572,8 +1553,6 @@ public function create(array $attributes = [], array $joining = [], $touch = tru\n     /**\n      * Create an array of new instances of the related models.\n      *\n-     * @param  iterable  $records\n-     * @param  array  $joinings\n      * @return array<int, TRelatedModel&object{TAccessor: TPivotModel}>\n      */\n     public function createMany(iterable $records, array $joinings = [])\n@@ -1592,8 +1571,6 @@ public function createMany(iterable $records, array $joinings = [])\n     /**\n      * Create a new instance of the related model without raising any events and attach it to the parent model.\n      *\n-     * @param  array  $attributes\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -1605,8 +1582,6 @@ public function createQuietly(array $attributes = [], array $joining = [], $touc\n     /**\n      * Create an array of new instances of the related models without raising any events and attach them to the parent model.\n      *\n-     * @param  iterable  $records\n-     * @param  array  $joinings\n      * @return array<int, TRelatedModel&object{TAccessor: TPivotModel}>\n      */\n     public function createManyQuietly(iterable $records, array $joinings = [])\n@@ -1617,8 +1592,6 @@ public function createManyQuietly(iterable $records, array $joinings = [])\n     /**\n      * Create a new instance of the related model and attach it to the parent model. Allow mass-assignment.\n      *\n-     * @param  array  $attributes\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */\n@@ -1638,8 +1611,6 @@ public function forceCreate(array $attributes = [], array $joining = [], $touch\n     /**\n      * Create a new instance of the related model with mass assignment without raising any events and attach it to the parent model.\n      *\n-     * @param  array  $attributes\n-     * @param  array  $joining\n      * @param  bool  $touch\n      * @return TRelatedModel&object{TAccessor: TPivotModel}\n      */"
+    }
+  ]
+}

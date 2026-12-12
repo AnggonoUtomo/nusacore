@@ -2,9 +2,12 @@
 
 namespace App\Core\Providers;
 
+use App\Core\Console\Commands\AboutCommand;
 use App\Core\Console\Commands\SetupCommand;
 use App\Core\Features\ModuleAvailability;
 use App\Core\Modules\ModuleCatalog;
+use App\Modules\System\AuditLog\Console\BlockActivitylogCleanupCommand;
+use App\Modules\System\SystemHealth\Console\DoctorCommand;
 use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Routing\Events\RouteMatched;
@@ -31,7 +34,7 @@ class FoundationServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        $this->commands([SetupCommand::class]);
+        $this->commands([SetupCommand::class, AboutCommand::class, DoctorCommand::class, BlockActivitylogCleanupCommand::class]);
         // Rute cache Laravel baru dimuat pada callback boot terakhir. Validasi
         // dilakukan saat koleksi sudah lengkap, sebelum handler/command bekerja.
         $validateRoutes = function (): void {

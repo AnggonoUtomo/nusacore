@@ -2,9 +2,9 @@
 
 namespace App\Modules\System\AuditLog\Infrastructure\Persistence\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Spatie\Activitylog\Models\Activity;
 
-class AuditLog extends Model
+class AuditLog extends Activity
 {
     public $timestamps = false;
 
@@ -12,11 +12,17 @@ class AuditLog extends Model
 
     protected $keyType = 'string';
 
-    protected $guarded = ['*'];
+    public $guarded = ['*'];
+
+    protected $table = 'audit_logs';
 
     protected static function booted(): void
     {
-        static::saving(fn () => throw new \LogicException('Catatan audit tidak dapat disunting.'));
+        static::saving(function (self $activity): void {
+            if ($activity->exists) {
+                throw new \LogicException('Catatan audit tidak dapat disunting.');
+            }
+        });
         static::deleting(fn () => throw new \LogicException('Catatan audit tidak dapat dihapus melalui model.'));
     }
 }

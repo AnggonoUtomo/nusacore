@@ -1,0 +1,13 @@
+{
+  "base_commit": "511b92d",
+  "frontend": {
+    "checked": 9,
+    "mismatches": []
+  },
+  "existing_source_changes": [
+    "app/Core/Providers/FoundationServiceProvider.php",
+    "app/Modules/System/SystemHealth/Console/DoctorCommand.php",
+    "app/Modules/System/SystemHealth/Providers/SystemHealthServiceProvider.php"
+  ],
+  "note": "Sumber frontend tetap; build/tipe/SSR/hidrasi TASK-020 dipertahankan. Perubahan CLI/provider diuji terarah."
+}

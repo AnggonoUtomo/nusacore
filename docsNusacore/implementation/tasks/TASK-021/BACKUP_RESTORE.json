@@ -1,0 +1,117 @@
+{
+    "status": "PASS",
+    "source_database_fingerprint": "152f22876aa7573e1ea79d78d90cc6ee8f0892255aae7fc15fe6078c271e3455",
+    "target_database": "nusacore_task021_restore_01m9n9hk0ddk4x6sc4rpdd48xn",
+    "private_folder": "task021-recovery-01m9n9hk0eyhx9kqr1j2ghpvx7",
+    "backup_sha256": "013a2aa515f78dd01503307765159d262ffcd4965ffb5c7cba5d66f58b2e52ae",
+    "backup_bytes": 63348,
+    "tables": {
+        "audit_logs": {
+            "count": 73,
+            "sha256": "23a96de6593487f35354f604dbb9b7bd48a669e724e5ec4697f69b8b7a9819c6"
+        },
+        "cache": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "cache_locks": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "failed_jobs": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "global_settings": {
+            "count": 15,
+            "sha256": "936f3b4b55b4d6841af6ece2e602ad6de4dd85feddc84d4080b0f4ef1492baf2"
+        },
+        "impersonation_sessions": {
+            "count": 1,
+            "sha256": "0126afa9c7fcc8b8f6df64f96c38c6c56c883e517aa684415e8b1f65a1feda85"
+        },
+        "job_batches": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "jobs": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "login_logs": {
+            "count": 132,
+            "sha256": "10324de614d5d71dcc5c47b6638663a2bcd5e024bdf5f57d7cb2d569b8624d1f"
+        },
+        "media": {
+            "count": 1,
+            "sha256": "16fc173f3588bf96737ba61b7a925283b0c69f529fe564793108d939228a5da1"
+        },
+        "migrations": {
+            "count": 13,
+            "sha256": "584d531072c73ff63daf5c9eb9a1cf495c27ed262a3c10c733edc9e2883d1822"
+        },
+        "model_has_permissions": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "model_has_roles": {
+            "count": 6,
+            "sha256": "814271a97fb306782e383623636b60f480e7f9e4253e5d861f0227d49847ffdf"
+        },
+        "notifications": {
+            "count": 26,
+            "sha256": "fce1a2184da111cb588abb9af75e9f8632e961d767800329ac5d2050cc96149c"
+        },
+        "password_reset_tokens": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "permissions": {
+            "count": 29,
+            "sha256": "30625bb0ee3b234f2c7a502452adbea3dbfb4cfc90d75190ff3cf4f39d16f4b9"
+        },
+        "personal_access_tokens": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "role_has_permissions": {
+            "count": 62,
+            "sha256": "af1a73345ce92b1ce49aa3edb09d6868ae7d79d674ad3489fc90b3870fe333f7"
+        },
+        "roles": {
+            "count": 4,
+            "sha256": "4fae4a2acdf6ad6a331fb12811eeaebacdb8bdff353de13641a3ed77ec2d1d45"
+        },
+        "saved_table_views": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "sessions": {
+            "count": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "user_preferences": {
+            "count": 1,
+            "sha256": "d7b68f4b41ae481e27d370428d9df359fd4425bf056c698c6955fb167ec1567a"
+        },
+        "users": {
+            "count": 15,
+            "sha256": "bad4eb1d7ba03732da18c4ff3617c048c5bd0b0ec30e357ede638cee4de51f9f"
+        }
+    },
+    "media": {
+        "files": 2,
+        "references": 1,
+        "manifest_sha256": "4310f47ef7dbcf59d9ac2efc512bf29276eed56cd86efe2936df02d6a490fd80",
+        "all_copies_match": true
+    },
+    "verified_at": 1797084747,
+    "temporary_database_removed": true,
+    "temporary_database_absent": true,
+    "archive_encryption": {
+        "format": "Laravel Crypt encryptString",
+        "verified_roundtrip": true,
+        "plain_database_dump_removed": true,
+        "encrypted_archive_sha256": "f9675e7f226273dc9a04349be025ef1d04a3f0e0f1a98f193dfce734b1dd5ad3"
+    }
+}

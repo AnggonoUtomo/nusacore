@@ -2,9 +2,9 @@
 
 namespace App\Core\Tables;
 
+use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
 use App\Modules\System\Impersonation\Domain\ImpersonationContext;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class RecordTableAudit
@@ -12,7 +12,7 @@ class RecordTableAudit
     public function execute(User $actor, string $event, string $subjectType, string $subjectId, array $metadata, string $tableId = TableRegistry::NOTIFICATIONS): void
     {
         $context = app(ImpersonationContext::class);
-        DB::table('audit_logs')->insert([
+        app(RecordAudit::class)->execute([
             'id' => (string) Str::ulid(), 'actor_id' => $context->original?->id ?? $actor->id, 'effective_actor_id' => $actor->id,
             'impersonation_session_id' => $context->session?->id, 'source' => 'web', 'module' => 'ApplicationShell',
             'event' => $event, 'subject_type' => $subjectType, 'subject_id' => $subjectId,

@@ -17,7 +17,7 @@ class CheckInstallation
             $results[] = ['name' => $name, 'status' => $ok ? 'healthy' : ($warning ? 'warning' : 'critical'), 'message' => $ok ? $success : $failure];
         };
 
-        $add('PHP', version_compare(PHP_VERSION, '8.3', '>='), 'Versi PHP memenuhi persyaratan.', 'PHP minimal 8.3 diperlukan.');
+        $add('PHP', version_compare(PHP_VERSION, '8.4', '>='), 'Versi PHP memenuhi persyaratan.', 'PHP minimal 8.4 diperlukan.');
         try {
             $node = Process::timeout(3)->run(['node', '--version']);
             $ok = $node->successful() && preg_match('/^v(\d+)\./', trim($node->output()), $version) && (int) $version[1] >= 22;

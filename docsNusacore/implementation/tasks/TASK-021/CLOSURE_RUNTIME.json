@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-12T22:20:35.6183760+07:00",
+  "services": [
+    {
+      "ProcessId": 12988,
+      "ExecutablePath": "C:\\Program Files\\nodejs\\node.exe",
+      "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" C:/laragon/www/nusacore/bootstrap/ssr/app.js"
+    },
+    {
+      "ProcessId": 12560,
+      "ExecutablePath": "C:\\laragon\\bin\\php\\php-8.4.16-Win32-vs17-x64\\php.exe",
+      "CommandLine": "\"C:\\laragon\\bin\\php\\php-8.4.16-Win32-vs17-x64\\php.exe\" C:/laragon/www/nusacore/artisan queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60"
+    }
+  ],
+  "ssr_port": 13715,
+  "queue_heartbeat": {
+    "connection": "database",
+    "queue": "table-exports",
+    "observed_at": 1797088834
+  },
+  "other_project_port_untouched": 13714
+}

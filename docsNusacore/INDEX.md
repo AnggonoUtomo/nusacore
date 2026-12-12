@@ -25,8 +25,12 @@ Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desemb
 | Registri Modul dan diagnostik Kesehatan Sistem | [MODULES_AND_HEALTH.md](implementation/MODULES_AND_HEALTH.md) |
 | Infrastruktur tabel, tampilan dan ekspor | [TABLES.md](implementation/TABLES.md) |
 | Kontrak media yang tersedia | [CORE_MEDIA.md](implementation/CORE_MEDIA.md) |
+| Konsolidasi base Web dan temuan penutupan | [CONSOLIDATION.md](implementation/CONSOLIDATION.md) |
+| Operasional SSR, antrean, cadangan dan pemulihan | [OPERATIONS.md](implementation/OPERATIONS.md) |
+| Keterlacakan 130 BR dan 28 NFR | [IMPLEMENTATION_TRACEABILITY.md](implementation/IMPLEMENTATION_TRACEABILITY.md) |
 | Indeks tugas dan bukti | [TASK_INDEX.md](implementation/TASK_INDEX.md) |
 | Alur kerja dan templat | [WORKFLOW.md](agent/workflow/WORKFLOW.md) |
+| Kelanjutan pekerjaan dan penanganan interupsi Codex | [CODEX_CONTINUITY.md](agent/workflow/CODEX_CONTINUITY.md) |
 | Kompatibilitas | [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md) |
 | Riwayat perubahan | [CHANGELOG.md](CHANGELOG.md) |
 | Kebijakan rilis | [RELEASE_POLICY.md](RELEASE_POLICY.md) |

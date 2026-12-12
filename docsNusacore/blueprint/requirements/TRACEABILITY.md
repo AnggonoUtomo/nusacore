@@ -21,3 +21,7 @@ Daftar atomik lengkap terdapat dalam `REQUIREMENT_REGISTER.md`. Rincian proses d
 | NFR-001–020 | Kontrak lintas modul | VS terkait | G01–G09 |
 
 Matriks ini membantu penelusuran kelompok, **bukan menggantikan pemetaan satu per satu dalam PLAN**. Setiap tugas wajib menunjuk ID kebutuhan atomik, pengujian nyata, dan bukti penerimaan. ID tidak boleh diubah tanpa amendemen yang disetujui.
+
+## Bukti implementasi
+
+Audit TASK-021 memetakan satu per satu 130 BR dan 28 NFR ke pemilik, kelas/artefak uji, laporan dan batas status pada [keterlacakan implementasi](../../implementation/IMPLEMENTATION_TRACEABILITY.md). Dokumen ini tetap indeks kebutuhan; API tertunda A07, temuan kesesuaian audit dan penerimaan produksi tidak disembunyikan oleh bukti fungsi Web.

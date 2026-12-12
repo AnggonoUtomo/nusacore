@@ -4,9 +4,9 @@ Dokumen ini menjelaskan standar pengoperasian, **bukan catatan instalasi yang te
 
 ## Pengembangan lokal
 
-Gunakan PHP/Composer/Node/PostgreSQL secara langsung pada sistem operasi tanpa Docker. Siapkan kunci aplikasi, koneksi basis data, surel, sesi, tembolok, antrean/penjadwal, dan proses SSR. Jalankan migrasi sesuai versi paket serta pengisi data awal demo hanya pada lingkungan lokal yang disetujui. Pastikan Wayfinder/Boost tidak masuk ke manifest atau berkas penguncian dependensi. Uji halaman Inertia SSR, hidrasi React, dan autentikasi API.
+Gunakan PHP/Composer/Node/PostgreSQL secara langsung pada sistem operasi tanpa Docker. Siapkan kunci aplikasi, koneksi basis data, email, sesi, tembolok, antrean/penjadwal, dan proses SSR. Jalankan migrasi sesuai versi paket serta pengisi data awal demo hanya pada lingkungan lokal yang disetujui. Pastikan Wayfinder/Boost tidak masuk ke manifest atau berkas penguncian dependensi. Uji halaman Inertia SSR, hidrasi React, dan autentikasi API.
 
-Setelah dikembangkan pada VS-001, jalankan `nusacore:setup --check` sebelum mode pemasangan awal interaktif. Perintah pemasangan awal meminta konfirmasi sebelum migrasi/admin pertama, aman diulang, serta tidak menyimpan kata sandi atau rahasia. `nusacore:about` dan `nusacore:doctor` hanya melaporkan versi/kompatibilitas.
+Setelah dikembangkan pada VS-001, jalankan `nusacore:setup --check` sebelum mode pemasangan awal interaktif. Perintah pemasangan awal meminta konfirmasi sebelum migrasi/admin pertama, aman diulang, serta tidak menyimpan kata sandi atau rahasia. `nusacore:about` melaporkan versi; `nusacore:doctor` memeriksa kesehatan dan kompatibilitas tanpa perbaikan otomatis.
 
 ## Penerapan pada server pelanggan/VPS
 
@@ -21,3 +21,7 @@ Tentukan penanggung jawab, jadwal, retensi, enkripsi, dan lokasi penyimpanan cad
 ## Diagnostik dan insiden
 
 Pantau Web, SSR, PostgreSQL, antrean, penjadwal, kapasitas cakram, dan penyimpanan. Diagnostik harus hanya-baca, berizin, serta menyamarkan rahasia. Siapkan prosedur mulai ulang SSR, pencabutan token yang bocor, pemulihan basis data, dan perlindungan log forensik. Penanda fitur tidak boleh melewati otorisasi sisi server; peristiwa audit kritis tidak dibersihkan otomatis.
+
+## Catatan implementasi
+
+Prosedur yang sesuai workspace saat ini, batas bukti lokal, pemilik proses Windows, pekerja ekspor, cadangan/pemulihan serta acuan server berada pada [panduan operasional](../../implementation/OPERATIONS.md). Pemeriksaan dan arsip TASK-021 tidak sama dengan penerapan produksi.

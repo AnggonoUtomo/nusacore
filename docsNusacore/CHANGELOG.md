@@ -1,5 +1,28 @@
 # Riwayat Perubahan
 
+## TASK-021 — Penutupan base Web, 12 Desember 2026
+
+Bagian Web konsolidasi selesai: about/doctor dan kompatibilitas, pemulihan lokal DB/media, keterlacakan, Spatie Activitylog 5.1.7 serta Laravel 13.46.0. SSR/worker lokal pulih dan data/log lama terjaga. Tidak ada migrasi, perubahan frontend atau endpoint baru. Pengguna mengizinkan commit/push hasil penutupan. VS keseluruhan tetap PARTIAL karena lima cakupan API/penerimaan terpadu ditunda A07; bukan klaim produksi siap. [Laporan akhir](implementation/tasks/TASK-021/REPORT.md), [bukti](implementation/tasks/TASK-021/EVIDENCE.md).
+
+## Riwayat tahap sebelumnya
+
+## Pemulihan pembaruan Laravel — 12 Desember 2026
+
+Laravel 13.45.0 → 13.46.0 selesai lokal sesuai persetujuan; hanya paket framework berubah versi. Audit Composer tanpa advisori dan 13 kasus terdampak memiliki bukti lulus. Data lama dipertahankan. [Laporan](implementation/tasks/TASK-021/LARAVEL_UPDATE_REPORT.md). Integrasi Spatie Activitylog sudah tersedia; catatan menunggu keputusan pada tahap awal di bawah bersifat historis. Belum dikomit/dikirim.
+
+## 12 Desember 2026 — Konsolidasi base Web (TASK-021, belum dirilis)
+
+- Tambah about teks/JSON dan pemeriksaan kompatibilitas manifest, platform/dependensi PHP, paket terlarang, Node/lock dan migrasi pada doctor. Kegagalan tidak menjalankan pembaruan atau migrasi otomatis.
+- Koreksi metadata skema menjadi baseline 13 migrasi yang sudah diterapkan; versi fondasi 1.0.0/cetak biru 1.0.2 tetap. Tidak ada migrasi baru.
+- Verifikasi pemulihan lokal 23 tabel dan media privat ke target terpisah. Arsip DB privat dipertahankan terenkripsi; sumber tidak ditimpa.
+- Perbarui panduan operasional, kompatibilitas, upgrade/rilis dan pemetaan kebutuhan. Temuan Spatie Activitylog belum ditutup; API tetap ditunda A07.
+
+## 10–12 Desember 2026 — Hasil Web TASK-014–020
+
+Role & permission mengikuti matriks mockup; tambah/lihat/edit pengguna memakai halaman dan istilah Email sesuai koreksi TASK-015. Pengaturan/fitur, Log Masuk, Log Audit, impersonasi dua aktor, registri manifest dan kesehatan sistem telah diimplementasikan. TASK-020 dikirim 511b92d. Profil/avatar memakai Spatie Media Library dengan crop/pratinjau/kompresi; popup pengguna pada catatan historis revisi 2 di bawah sudah digantikan TASK-015. API lima cakupan masih tertunda; hasil Web bukan klaim seluruh fondasi selesai.
+
+Catatan bertanggal sebelumnya di bawah adalah riwayat hasil pada saat itu; status aktif ada pada implementation/STATUS.md.
+
 ## 10 Desember 2026 — API manajemen pengguna (TASK-013 revisi 3)
 
 - Profil sendiri dapat diubah dan pengguna dapat didaftar/dilihat/dibuat/diubah melalui API JSON berizin.

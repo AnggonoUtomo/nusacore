@@ -1,17 +1,17 @@
-# NEXT_TASK — Tugas Berikutnya
+# NEXT_TASK — Setelah penutupan base Web
 
-Diperbarui: 12 Desember 2026 (Asia/Jakarta).
+12 Desember 2026 (Asia/Jakarta). **Bagian Web TASK-021 selesai**; keseluruhan VS-016 tetap PARTIAL karena API/penerimaan terpadu ditunda A07. [Laporan akhir](tasks/TASK-021/REPORT.md) dan [bukti](tasks/TASK-021/EVIDENCE.md) adalah acuan aktif.
 
-**TASK-020 / VS-015 Registri/Kesehatan: bagian Web selesai lokal.** [Laporan](tasks/TASK-020/REPORT.md) PARTIAL hanya karena API ditunda A07. [Bukti](tasks/TASK-020/EVIDENCE.md), [panduan](MODULES_AND_HEALTH.md). TASK-019 sudah dikirim 28477aa.
+Pengguna sudah mengizinkan penutupan lalu commit/push; hasil TASK-021 disertakan pada commit penutupan ke main. Tidak ada izin untuk langsung memulai fase API pada instruksi ini.
 
-Pengguna menyetujui commit/push TASK-020 pada 12 Desember 2026 dan meminta penjelasan sisa pekerjaan. Pengiriman disertakan dalam commit ini. Tunggu instruksi pengguna sebelum memulai TASK-021 / VS-016 Konsolidasi. Jangan otomatis memulai API, menambah kemampuan token atau menanyakan ulang penundaan API.
+## Kandidat berikutnya
 
-Pertahankan bukti 15 kasus fitur unik, 10 regresi, dua Node, tipe/Pint/build klien-SSR/render/cache rute dan browser. SOURCE_FINAL.json mencatat sumber; ulang hanya kegagalan/perubahan sumber atau lingkungan relevan. Bukti mentah mempertahankan koreksi cache izin, urutan middleware/rute, fake HTTP/version fixture, Node Symfony, koneksi antrean, stop/logout, path cache Windows dan CSS header seluler. Tidak menjalankan suite keseluruhan.
+Susun satu rencana fase API sesuai matriks eksposur dan kontrak yang dibekukan, dengan cakupan pertama Role & permission (VS-010). Cakupan lain yang masih tertunda: Pengaturan Global (VS-011), Log Masuk (VS-012), Log Audit (VS-013), serta Registri Modul/Kesehatan Sistem (VS-015). Tetapkan kemampuan token, kontrak/OpenAPI, representasi dan pengujian yang benar-benar diperlukan pada rencana yang disetujui; jangan memperluas endpoint/kemampuan sebelum itu. Setelah cakupan API selesai, lakukan penerimaan terpadu Web+API.
 
-Registri menemukan sembilan manifest System dan dua Core. Kesehatan Web 5/4/0, CLI 6/3/0 dengan Node 24.12.0. Versi Node pada Web memang belum diperiksa; Web tidak memulai proses OS. Worker aktual memberi sinyal, sedangkan penjadwal/cadangan dan pengamanan produksi belum memenuhi pemeriksaan. Jangan membuat bukti palsu atau menjalankan perbaikan otomatis.
+## Bukti dan data yang dipertahankan
 
-Data akhir 13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/132 Log Masuk/26 notifikasi/1 media/1 sesi lama selesai; token/tampilan/jobs/failed 0, testing kosong. Konfigurasi/akun-kredensial/notifikasi/log lama sama. Nilai preferensi light/quartz/tidak terlipat; metadata waktu berubah karena uji tema. Jangan reset/rotasi/seed keseluruhan/hapus log-media-sesi.
+Laravel 13.46.0 dan Activitylog 5.1.7 sudah terintegrasi/terverifikasi; tidak menunggu persetujuan lagi. Bukti lulus di EVIDENCE.md digunakan ulang selama sumber/lingkungan terkait tetap cocok. Pemformatan penutup tidak mengubah perilaku. Tidak menjalankan suite, build/tipe atau latihan pemulihan berulang sebagai pembukaan tugas.
 
-SSR 13715 PID 9012 dan queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60 PID 9076 berjalan tersembunyi. Metadata privat diperbarui; RUNTIME.json menjadi bukti sesi ini, bukan jaminan proses tetap hidup setelah interupsi. Periksa pemilik absolut sebelum menghentikan/memuat ulang. Port 13714 proyek lain tidak disentuh; jangan gunakan queue:listen yang membuka CMD berulang.
+SSR 13715/worker table-exports dipulihkan; periksa pemilik proses absolut sebelum operasi karena PID historis bisa berubah. Doctor penutup12 sehat/2 peringatan/0 kritis; penjadwal OS serta konfigurasi produksi tetap belum dibuktikan. Data/log/media lama terjaga, testing kosong. Jangan reset, rotasi, seed penuh, menerapkan retensi, memulihkan ke DB sumber atau menyentuh port13714.
 
-Browser Chrome DevTools ditinggalkan pada /system/health,1440x1000,light/quartz sebagai Raka Pratama, panduan tertutup. Dua gambar aplikasi nyata telah dimuat di panduan. Cache rute hanya diuji pada artefak tersendiri yang sudah dibersihkan; tidak meninggalkan cache runtime baru.
+Penerapan produksi merupakan pekerjaan terpisah: HTTPS, pengelola layanan/penjadwal OS, cadangan di luar server, pemulihan pada server tujuan, dukungan versi PostgreSQL dan target beban. Jangan menyatakan fondasi produksi siap hanya karena Web selesai.

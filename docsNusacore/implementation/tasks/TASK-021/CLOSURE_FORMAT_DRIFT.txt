@@ -1,0 +1,1 @@
+{"tool":"pint","result":"fixed","files":[{"path":"app\\Core\\Application\\Queries\\ApplicationVersion.php","fixers":["concat_space","unary_operator_spaces","not_operator_with_successor_space"]},{"path":"app\\Core\\Application\\Queries\\CheckInstallation.php","fixers":["function_declaration","concat_space"]}]}

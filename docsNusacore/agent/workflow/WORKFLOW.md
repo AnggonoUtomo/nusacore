@@ -9,6 +9,8 @@
 
 Tidak ada otomasi yang boleh mengarang persetujuan. Jika kontrak yang dibekukan bertentangan dengan kebutuhan baru, hentikan pekerjaan sampai ADR/amendemen ditinjau dan disetujui.
 
+Untuk menjaga bukti dan melanjutkan pekerjaan setelah interupsi, ikuti [panduan kelanjutan Codex](CODEX_CONTINUITY.md). Panduan ini tidak menjamin ketersediaan jawaban layanan dan tidak menggantikan batas izin proyek.
+
 ## Batas pemeriksaan otomatis
 
 `check-plan` dan `check-report` memeriksa struktur isian, bukan membuktikan kebenaran persetujuan atau hasil. Dari akar proyek, panggil keduanya melalui `bash docsNusacore/agent/scripts/check-plan DIREKTORI_TUGAS` atau `bash docsNusacore/agent/scripts/check-report DIREKTORI_TUGAS`; direktori tugas berada di `docsNusacore/implementation/tasks/`. Nama kolom mesin dan status dijelaskan pada [Daftar Istilah](../../blueprint/GLOSSARY.md). Pemeriksa wajib menolak hasil meskipun skrip lulus bila pemetaan CT/ADR/UI/API, otorisasi, strategi uji, bukti aktual, dampak migrasi/SSR/API, atau pembaruan serah terima belum lengkap. Penyimpangan cakupan tanpa persetujuan tetap menghalangi penyelesaian.

@@ -1,0 +1,1 @@
+Inertia SSR server is running.

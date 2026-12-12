@@ -1,0 +1,35 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: C:\laragon\www\nusacore\phpunit.xml
+
+[31;1mE[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.456, Memory: 48.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\SpatieAuditTest::test_activitylog_persists_existing_schema_with_two_actors
+Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Modules\System\AuditLog\Application\Actions\RecordAudit] does not exist.
+
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Container\Container.php:1153
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\laragon\www\nusacore\tests\Feature\SpatieAuditTest.php:21
+
+Caused by
+ReflectionException: Class "App\Modules\System\AuditLog\Application\Actions\RecordAudit" does not exist
+
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Container\Container.php:1151
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Container\Container.php:939
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1086
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Container\Container.php:867
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1066
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\helpers.php:138
+C:\laragon\www\nusacore\tests\Feature\SpatieAuditTest.php:21
+
+[37;41mERRORS![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 1[0m[37;41m.[0m

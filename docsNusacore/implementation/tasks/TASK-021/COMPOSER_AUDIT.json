@@ -1,0 +1,140 @@
+{
+    "advisories": {
+        "laravel/framework": [
+            {
+                "advisoryId": "PKSA-t3j2-z489-s8s7",
+                "packageName": "laravel/framework",
+                "affectedVersions": {},
+                "title": "Operator injection in the two-argument form of whereRelation(), wherePivot() and whereNot()",
+                "cve": null,
+                "link": "https://github.com/laravel/framework/security/advisories/GHSA-4829-mfp9-g3rr",
+                "reportedAt": {
+                    "date": "2026-12-09 09:22:01.000000",
+                    "timezone_type": 3,
+                    "timezone": "UTC"
+                },
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-4829-mfp9-g3rr"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-3hwq-8887-7jyg",
+                "packageName": "laravel/framework",
+                "affectedVersions": {},
+                "title": "TrustProxies accepts non-path X-Forwarded-Prefix values, allowing generated URLs and password reset links to point to another host",
+                "cve": null,
+                "link": "https://github.com/laravel/framework/security/advisories/GHSA-mgcq-m6gm-6rf9",
+                "reportedAt": {
+                    "date": "2026-12-09 00:00:00.000000",
+                    "timezone_type": 3,
+                    "timezone": "UTC"
+                },
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-mgcq-m6gm-6rf9"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "laravel/framework/2026-12-09-3.yaml"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-5dj2-fd25-jhbd",
+                "packageName": "laravel/framework",
+                "affectedVersions": {},
+                "title": "Memory exhaustion in validation message formatting via placeholders in wildcard array keys",
+                "cve": null,
+                "link": "https://github.com/laravel/framework/security/advisories/GHSA-95r9-r7qm-3h5q",
+                "reportedAt": {
+                    "date": "2026-12-09 00:00:00.000000",
+                    "timezone_type": 3,
+                    "timezone": "UTC"
+                },
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-95r9-r7qm-3h5q"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "laravel/framework/2026-12-09-4.yaml"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-wc5q-4dzj-9kcd",
+                "packageName": "laravel/framework",
+                "affectedVersions": {},
+                "title": "Unvalidated X-Forwarded-Prefix from trusted proxies allows URL injection into generated URLs and password-reset mail",
+                "cve": null,
+                "link": "https://github.com/laravel/framework/security/advisories/GHSA-584h-q53v-xhgf",
+                "reportedAt": {
+                    "date": "2026-12-09 00:00:00.000000",
+                    "timezone_type": 3,
+                    "timezone": "UTC"
+                },
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-584h-q53v-xhgf"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "laravel/framework/2026-12-09-2.yaml"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-xdzw-wz88-g4fr",
+                "packageName": "laravel/framework",
+                "affectedVersions": {},
+                "title": "Unescaped Vite asset tag attributes with trusted X-Forwarded-Prefix allow HTML injection in framework",
+                "cve": null,
+                "link": "https://github.com/laravel/framework/security/advisories/GHSA-ghf7-h74p-xxrm",
+                "reportedAt": {
+                    "date": "2026-12-09 00:00:00.000000",
+                    "timezone_type": 3,
+                    "timezone": "UTC"
+                },
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-ghf7-h74p-xxrm"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "laravel/framework/2026-12-09-1.yaml"
+                    }
+                ]
+            },
+            {
+                "advisoryId": "PKSA-h3t8-9js4-fnmt",
+                "packageName": "laravel/framework",
+                "affectedVersions": {},
+                "title": "Open redirect bypass in RedirectResponse::enforceSameOrigin() via backslash URL parser mismatch",
+                "cve": null,
+                "link": "https://github.com/laravel/framework/security/advisories/GHSA-fm9p-5jp3-v552",
+                "reportedAt": {
+                    "date": "2026-12-09 00:00:00.000000",
+                    "timezone_type": 3,
+                    "timezone": "UTC"
+                },
+                "sources": [
+                    {
+                        "name": "GitHubRepository",
+                        "remoteId": "GHSA-fm9p-5jp3-v552"
+                    },
+                    {
+                        "name": "FriendsOfPHP/security-advisories",
+                        "remoteId": "laravel/framework/2026-12-09-5.yaml"
+                    }
+                ]
+            }
+        ]
+    }
+}

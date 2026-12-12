@@ -4,6 +4,7 @@ namespace App\Modules\System\UserManagement\Application\Actions;
 
 use App\Core\Media\Contracts\ManageMediaAttachment;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
+use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
 use App\Modules\System\UserManagement\Domain\UserVersionConflict;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -81,7 +82,7 @@ class MutateUser
                 if (! empty($data['avatar']) || ! empty($data['remove_avatar'])) {
                     $changes[] = 'avatar';
                 }
-                DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => $actor->id, 'effective_actor_id' => $actor->id, 'impersonation_session_id' => null,
+                app(RecordAudit::class)->execute(['id' => (string) Str::ulid(), 'actor_id' => $actor->id, 'effective_actor_id' => $actor->id, 'impersonation_session_id' => null,
                     'source' => $source, 'module' => 'UserManagement', 'event' => 'users.'.['create' => 'created', 'update' => 'updated', 'profile' => 'profile_updated', 'delete' => 'deleted', 'restore' => 'restored'][$operation],
                     'subject_type' => 'user', 'subject_id' => $target->id, 'old_values' => json_encode(array_intersect_key($before, array_flip($changes))),
                     'new_values' => json_encode(array_intersect_key($after, array_flip($changes))), 'context' => json_encode(['critical' => true, 'fields' => $changes]), 'created_at' => now()]);

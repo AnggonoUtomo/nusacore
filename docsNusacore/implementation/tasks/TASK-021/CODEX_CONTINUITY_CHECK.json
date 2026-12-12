@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "scope": "Dokumentasi kelanjutan Codex sesuai instruksi pengguna; tidak mengubah aplikasi atau akun",
+  "documentation_files": 8,
+  "local_links_checked": 43,
+  "broken_links": [],
+  "application_sources_checked": 234,
+  "application_source_mismatches": [],
+  "plan_check": "PASS melalui Git Bash sesudah PLAN/APPROVAL diperbarui",
+  "application_tests": "Bukti lulus sebelumnya dipertahankan; sumber aplikasi cocok, tidak diuji ulang",
+  "guarantee_no_future_blocks": false,
+  "external_feedback_sent": false
+}

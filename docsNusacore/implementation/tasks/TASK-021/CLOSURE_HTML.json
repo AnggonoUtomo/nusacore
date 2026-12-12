@@ -1,0 +1,7 @@
+{
+  "url": "http://nusacore.test/login",
+  "status": 200,
+  "server_rendered_form": true,
+  "server_rendered_email_input": true,
+  "app_container": true
+}

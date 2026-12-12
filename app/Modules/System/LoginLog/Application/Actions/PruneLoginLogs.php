@@ -2,6 +2,7 @@
 
 namespace App\Modules\System\LoginLog\Application\Actions;
 
+use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -24,7 +25,7 @@ class PruneLoginLogs
                     return 0;
                 }
                 $deleted = DB::table('login_logs')->whereIn('id', $ids)->delete();
-                DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => null, 'effective_actor_id' => null,
+                app(RecordAudit::class)->execute(['id' => (string) Str::ulid(), 'actor_id' => null, 'effective_actor_id' => null,
                     'impersonation_session_id' => null, 'source' => 'console', 'module' => 'LoginLog', 'event' => 'login_logs.pruned',
                     'subject_type' => 'login_log_retention', 'subject_id' => 'login-logs-retention', 'old_values' => null,
                     'new_values' => json_encode(['deleted' => $deleted, 'retention_days' => $result['retention_days'], 'cutoff_utc' => $result['cutoff_utc']]),

@@ -32,6 +32,10 @@
 
 Semua dokumentasi, rencana, laporan, templat, dan bukti proyek disimpan di `docsNusacore`. Jalankan `check-report` melalui `bash docsNusacore/agent/scripts/check-report TASK_DIR` dari akar proyek. Rekaman historis yang memuat jalur lama tidak menjadi acuan lokasi baru.
 
+## Kelanjutan pekerjaan dan interupsi Codex
+
+Ikuti [panduan kelanjutan Codex](agent/workflow/CODEX_CONTINUITY.md), disetujui pengguna 12 Desember 2026. Nyatakan sasaran, lingkungan, dan izin tugas secara konkret; baca konteks lanjutan seperlunya sesudah aturan wajib. Simpan hasil aktual serta langkah berikutnya, dan gunakan kembali bukti lulus yang masih cocok. Jika konten diblokir, periksa keadaan pekerjaan sebelum mengulang tindakan dan jelaskan batas kepastian. Jangan menjanjikan pemblokiran tidak terulang, melemahkan pemeriksaan keamanan, atau memperluas izin atas nama pemulihan sesi.
+
 ## Prinsip teknis dan mutu
 
 Pengendali tetap tipis; aksi/kueri lapisan aplikasi dan aturan domain berbagi aturan antara Web/API. Relasi ULID harus konsisten termasuk pivot Spatie. Otorisasi sisi server menjadi sumber kebenaran. Registrasi akun hanya oleh admin. Impersonasi web maksimal 15 menit. Audit kritis tidak dibersihkan otomatis.

@@ -1,0 +1,12 @@
+{
+  "php_forbidden": [],
+  "node_forbidden": [],
+  "forbidden_imports_found": false,
+  "composer_lock_changed": false,
+  "npm_lock_changed": false,
+  "conflicts_retained": {
+    "laravel/boost": "*",
+    "laravel/wayfinder": "*"
+  },
+  "scope": "Manifest/lock/impor; pemeriksaan paket terpasang dan platform pada DOCTOR_FINAL.json. Bukan audit advisori terbaru."
+}

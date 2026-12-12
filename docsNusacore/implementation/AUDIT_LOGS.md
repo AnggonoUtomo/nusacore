@@ -6,7 +6,7 @@ Tiga kartu menampilkan aktivitas, perubahan data dan tindakan sensitif dalam 30 
 
 Tabel menggunakan `system.audit_logs`, pencarian literal, urutan waktu, paginasi dan tampilan tersimpan pribadi. Penyaring modul, periode, aktor, kejadian dan subjek diperiksa server. Periode bawaan 30 hari, maksimum 365 hari; pilihan aktor dibatasi 100 akun yang terkait audit. Nama aktor efektif ikut dicari. Subjek bebas dan JSON mentah tidak menjadi bahan pencarian atau respons. Metadata modul/kejadian/subjek yang belum dikenal ditampilkan dengan label aman.
 
-Sesuai mockup, **Lihat perubahan** membuka dialog baca saja. Parameter `detail` wajib ULID; permintaan Inertia parsial tetap memerlukan izin. Dialog mempertahankan penyaring dan mengembalikan fokus ke pemicu ketika ditutup. Dua aktor, waktu, sumber, subjek aman dan referensi sesi yang sah ditampilkan. Catatan dua aktor demo bukan sesi impersonasi aktif. Catatan tidak memiliki rute edit/hapus; model menolak penyimpanan dan penghapusan biasa.
+Sesuai mockup, **Lihat perubahan** membuka dialog baca saja. Parameter `detail` wajib ULID; permintaan Inertia parsial tetap memerlukan izin. Dialog mempertahankan penyaring dan mengembalikan fokus ke pemicu ketika ditutup. Dua aktor, waktu, sumber, subjek aman dan referensi sesi yang sah ditampilkan. Catatan dua aktor demo bukan sesi impersonasi aktif. Catatan tidak memiliki rute edit/hapus; model menolak penyuntingan catatan tersimpan dan penghapusan biasa.
 
 `system.audit.view` memerlukan akun aktif dan modul/dependensi aktif. `system.audit.export` terpisah, dengan penanda `audit_logs.export`. Penanda tidak memberikan izin. Linimasa akun sendiri tetap dibatasi keterlibatan akun; modul audit yang nonaktif juga menutup linimasa itu. Rincian hanya memuat perubahan yang masuk daftar izin berdasarkan kejadian. Status aktif dan angka ekspor ditampilkan secara bertipe; nilai pribadi, daftar bebas, pengaturan serta rahasia tetap disamarkan. Tidak ada izin untuk membuka JSON mentah.
 
@@ -23,3 +23,7 @@ Migrasi hanya menambah indeks `(created_at,id)` di samping dua indeks kontrak ya
 Panduan mengambang bergambar, palet Ctrl+K, pencarian `/`, ekspor `E` dan panduan `?` mengikuti izin server. Gambar aplikasi nyata tersedia di `public/guides/log-audit.png`.
 
 [Rencana](tasks/TASK-018/PLAN.md), [persetujuan](tasks/TASK-018/APPROVAL.md), [laporan](tasks/TASK-018/REPORT.md), [bukti](tasks/TASK-018/EVIDENCE.md).
+
+## Integrasi Spatie Activitylog — TASK-021
+
+Penulisan audit kini melalui RecordAudit dan SpatieAuditAction dengan spatie/laravel-activitylog5.1.7. Adaptor memetakan payload yang sudah disaring ke audit_logs yang sama, mempertahankan ULID, dua aktor, JSON aman dan log lama; tidak ada activity_log kedua atau migrasi data. Penyimpanan wajib sinkron pada transaksi yang sama meskipun buffering paket diubah; logging gagal/nonaktif membatalkan perubahan domain. activitylog:clean serta aksi pembersihan generik paket ditolak agar tidak melewati retensi kritis. Pembersih terarah yang dijelaskan di atas tetap memerlukan persetujuan penerapan. [Laporan dan bukti](tasks/TASK-021/REPORT.md).

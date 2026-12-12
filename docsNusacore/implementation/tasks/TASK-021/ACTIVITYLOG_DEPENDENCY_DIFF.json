@@ -1,0 +1,13 @@
+{
+  "versions": [
+    {
+      "name": "spatie/laravel-activitylog",
+      "before": null,
+      "after": "5.1.7"
+    }
+  ],
+  "removed": [],
+  "minimum_php": "^8.4",
+  "root_constraint": "^5.1.7",
+  "audit_note": "Enam advisori Laravel13.45.0 tetap terbuka; bukan akibat penambahan Activitylog. Usulan pembaruan13.46.0 menunggu instruksi."
+}

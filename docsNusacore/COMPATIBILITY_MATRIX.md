@@ -1,5 +1,15 @@
 # Matriks Kompatibilitas
 
+## Baseline konsolidasi TASK-021 — 12 Desember 2026
+
+Pembaruan lanjutan yang disetujui memasang Spatie Activitylog 5.1.7 dan memperbarui Laravel ke 13.46.0. [Bukti pembaruan](implementation/tasks/TASK-021/LARAVEL_UPDATE_REPORT.md). about melaporkan fondasi 1.0.0 / cetak biru 1.0.2 / baseline skema 13. Lima pemeriksaan kompatibilitas doctor memeriksa lingkungan terpasang, bukan menjanjikan seluruh lingkungan produksi. [Bukti TASK-021](implementation/tasks/TASK-021/REPORT.md), [panduan](implementation/OPERATIONS.md), [keterlacakan](implementation/IMPLEMENTATION_TRACEABILITY.md).
+
+Web Role & permission, avatar Spatie Media Library, Pengaturan, Log Masuk/Audit, Impersonasi, Registri/Kesehatan sudah tersedia dan memiliki bukti pada TASK-013–020. Pernyataan modul tersebut belum dibuat pada tabel historis di bawah sudah digantikan hasil tugas terkait. Spatie Activitylog sudah terintegrasi melalui adaptor pada audit_logs yang mempertahankan ULID, dua aktor dan retensi; temuan pilihan pustaka tidak lagi menunggu keputusan. API VS-010/011/012/013/015 masih ditunda A07.
+
+PostgreSQL 14.5 adalah lingkungan lokal yang diuji; [dokumentasi resmi versi 14](https://www.postgresql.org/docs/14/app-pgdump.html) kini menandainya tidak didukung. Kesesuaian aplikasi lokal tidak sama dengan dukungan keamanan vendor; peningkatan database/server produksi memerlukan pekerjaan terpisah. Latihan TASK-021 memulihkan 23 tabel dan media privat pada lingkungan lokal, tanpa mengklaim pemulihan produksi.
+
+## Riwayat pemeriksaan sebelumnya
+
 Bukti lokal TASK-003/004/005/006/007 diperiksa pada 9 Desember 2026. Versi di bawah merupakan hasil lock/paket terpasang, bukan jaminan seluruh integrasi modul masa depan atau penerapan produksi. TASK-004 tidak mengubah dependensi/lock. TASK-005 menambah paket UI Node terkunci tanpa dependensi PHP baru. TASK-006 menambah Media Library dan lima transitif PHP; versi paket lama tetap.
 
 | Teknologi | Versi/ketentuan | Bukti aktual |

@@ -42,7 +42,7 @@ class SystemDiagnostics
             } catch (Throwable) {
             }
         }
-        $runtimeOk = version_compare(PHP_VERSION, '8.3', '>=') && collect(['pdo_pgsql', 'mbstring', 'openssl', 'fileinfo', 'dom'])->every(fn ($e) => extension_loaded($e));
+        $runtimeOk = version_compare(PHP_VERSION, '8.4', '>=') && collect(['pdo_pgsql', 'mbstring', 'openssl', 'fileinfo', 'dom'])->every(fn ($e) => extension_loaded($e));
         $add('runtime', 'Lingkungan eksekusi', ! $runtimeOk ? 'critical' : ($node && version_compare($node, '22', '>=') ? 'healthy' : 'warning'), 'PHP '.PHP_VERSION.' · Laravel '.Application::VERSION, 'Versi Node.js diperiksa melalui CLI doctor; Web tidak menjalankan perintah OS.', ['PHP' => PHP_VERSION, 'Laravel' => Application::VERSION, 'Node.js' => $node ?? 'Belum terverifikasi']);
         try {
             $db = DB::connection();

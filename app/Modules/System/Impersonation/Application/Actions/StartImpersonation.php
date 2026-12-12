@@ -2,6 +2,7 @@
 
 namespace App\Modules\System\Impersonation\Application\Actions;
 
+use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\Impersonation\Policies\ImpersonationPolicy;
@@ -43,7 +44,7 @@ class StartImpersonation
             });
         } catch (HttpExceptionInterface $e) {
             if ($e->getStatusCode() === 403) {
-                DB::table('audit_logs')->insert(['id' => (string) Str::ulid(), 'actor_id' => $actor->id, 'effective_actor_id' => $actor->id, 'impersonation_session_id' => null, 'source' => 'web', 'module' => 'Impersonation', 'event' => 'impersonation.denied', 'subject_type' => 'impersonation_session', 'subject_id' => 'denied', 'old_values' => null, 'new_values' => '{}', 'context' => '{"critical":true}', 'created_at' => now()->utc()->toIso8601String()]);
+                app(RecordAudit::class)->execute(['id' => (string) Str::ulid(), 'actor_id' => $actor->id, 'effective_actor_id' => $actor->id, 'impersonation_session_id' => null, 'source' => 'web', 'module' => 'Impersonation', 'event' => 'impersonation.denied', 'subject_type' => 'impersonation_session', 'subject_id' => 'denied', 'old_values' => null, 'new_values' => '{}', 'context' => '{"critical":true}', 'created_at' => now()->utc()->toIso8601String()]);
             }
             throw $e;
         }

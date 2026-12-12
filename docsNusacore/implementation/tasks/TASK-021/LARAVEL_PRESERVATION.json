@@ -1,0 +1,23 @@
+{
+  "counts_equal": true,
+  "preserved": {
+    "env_digest": true,
+    "existing_account_digest": true,
+    "preferences_digest": true,
+    "notifications_digest": true,
+    "audit_logs": true,
+    "login_logs": true
+  },
+  "testing_counts": {
+    "users": 0,
+    "roles": 0,
+    "permissions": 0,
+    "audit_logs": 0,
+    "media": 0,
+    "saved_table_views": 0,
+    "personal_access_tokens": 0,
+    "global_settings": 0,
+    "impersonation_sessions": 0
+  },
+  "local_workers": []
+}

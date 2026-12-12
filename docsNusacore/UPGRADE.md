@@ -1,4 +1,19 @@
-# Panduan Peningkatan Versi Cetak biru
+# Panduan Peningkatan Versi
+
+## Implementasi fondasi dan aplikasi turunan — TASK-021
+
+Versi fondasi, cetak biru dan skema berbeda. Saat konsolidasi: 1.0.0 / 1.0.2 / 13. Metadata skema sebelumnya 1 dikoreksi ke baseline 13 migrasi yang sudah ada; tidak ada migrasi baru pada TASK-021. Angka ini bukan jumlah tabel dan bukan instruksi memigrasikan ulang. Perubahan skema berikutnya harus ditinjau bersama migrasi, baseline kode ApplicationVersion dan manifest, bukan diperbarui otomatis dari database.
+
+1. Catat commit/versi asal dan tujuan serta perubahan khusus aplikasi. Baca changelog, kontrak, matriks kompatibilitas dan risiko versi.
+2. Jalankan about dan doctor hanya baca; selidiki kegagalan. doctor sebelum migrasi tujuan dapat menolak skema tertunda: ini pemblokiran yang diharapkan dan tidak memicu perbaikan otomatis. Jangan sekadar mengubah nomor agar lulus.
+3. Tinjau diff/lockfile, BR/CT/ADR dan migrasi pada lingkungan uji. Gabungkan commit secara manual; pertahankan merek, modul dan kode khusus pelanggan. Jangan menyalin .env, storage runtime atau identitas/demo workspace. Jangan composer update atau npm update sebagai bagian peningkatan otomatis.
+4. Buat cadangan DB/media dan simpan APP_KEY/konfigurasi secara privat. Uji pemulihan ke target terpisah, cocokkan data/media lalu uji aplikasi. Cadangan harus dapat dibaca dengan alat/kunci yang disimpan terpisah.
+5. Setelah persetujuan jendela pemeliharaan, pasang versi terkunci, jalankan hanya migrasi yang telah ditinjau dan bangun aset bila berubah. Catat versi yang diterapkan. Muat ulang hanya layanan milik aplikasi dan periksa SSR/antrean/penjadwal.
+6. Jalankan doctor dan pengujian integrasi/otorisasi yang terdampak. Gunakan bukti lama yang masih sah. Jika gagal, hentikan pengiriman; pulihkan kode/aset dan data menurut rencana yang telah dilatih. Jangan melakukan rollback schema pada data aktif tanpa kajian keamanan data.
+
+Prosedur ini manual dan tidak menyediakan tombol/perintah pembaruan kode pelanggan. Penerapan produksi, penggantian versi PostgreSQL dan reset/retensi data memerlukan persetujuan terpisah. Detail [operasional](implementation/OPERATIONS.md).
+
+## Riwayat peningkatan dokumen cetak biru
 
 ## v1.0.1 → v1.0.2
 

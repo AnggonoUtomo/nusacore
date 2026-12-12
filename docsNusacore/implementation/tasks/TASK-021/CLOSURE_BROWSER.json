@@ -1,0 +1,12 @@
+{
+  "note": "Keluaran inspeksi baca-saja Chrome DevTools. Percobaan penyimpanan melalui filePath MCP ditolak batas direktori; hasil berikut diambil tanpa filePath dan disimpan oleh alat workspace.",
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"url\":\"http://nusacore.test/dashboard\",\"ready\":\"complete\",\"title\":\"Beranda — NusaCore\",\"component\":null,\"app_children\":1,\"react_attached\":true,\"visible_heading\":\"Dasbor\",\"navigation_links\":15,\"viewport_overflow\":false}\n```"
+      }
+    ]
+  },
+  "console_warnings_and_errors": 0
+}

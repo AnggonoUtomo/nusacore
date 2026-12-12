@@ -1,0 +1,81 @@
+# Panduan Pengoperasian NusaCore
+
+Acuan TASK-021 / VS-016, 12 Desember 2026. Pengembangan lokal sudah berjalan langsung pada Windows/Laragon. Petunjuk Linux adalah prosedur penerapan yang harus disesuaikan dan diuji pada server tujuan; bukan bukti penerapan produksi.
+
+## Pemeriksaan dan diagnosis
+
+Jalankan dari akar proyek dengan PHP yang sesuai. Diagnostik tidak memasang paket, memigrasikan data, memperbaiki layanan, atau menghapus log.
+
+```bash
+php artisan nusacore:about
+php artisan nusacore:about --json
+php artisan nusacore:doctor
+php artisan nusacore:doctor --json
+php artisan migrate:status
+php artisan inertia:check-ssr
+```
+
+about menampilkan produk, versi fondasi/cetak biru/skema. doctor menggabungkan sembilan pemeriksaan kesehatan dengan lima pemeriksaan kompatibilitas. Status kritis menghasilkan kode keluar 1; peringatan tetap 0 sehingga kode 0 saja tidak berarti siap produksi. Periksa seluruh status dan anjurannya.
+
+Kompatibilitas membandingkan manifest dengan baseline kode, paket PHP wajib/transitif terpasang dengan composer.lock dan platform PHP/ekstensi, paket terlarang pada deklarasi/lock/instalasi, paket Node langsung dengan package-lock.json serta engine Vite, dan 13 migrasi kode yang harus tercatat pada PostgreSQL. Pemeriksaan Node ini mengharuskan dependensi build/SSR lengkap. Ini bukan audit advisori keamanan terkini, pemecah seluruh graf dependensi npm, atau pembuktian kompatibilitas semua sistem operasi.
+
+Halaman /system/health tetap memakai sembilan pemeriksaan Web. Web tidak menjalankan proses OS untuk mencari versi Node. Pemeriksaan CLI tidak menyediakan API baru atau memberi hak tambahan pada pengguna.
+
+## Proses lokal Windows
+
+SSR khusus NusaCore memakai 127.0.0.1:13715 dan bootstrap/ssr/app.js. Port 13714 milik proyek lain. Catatan PID pada storage/app/private hanya petunjuk; selalu periksa pemilik proses aktual, command line absolut dan pemilik port sebelum menghentikan proses.
+
+```powershell
+Get-NetTCPConnection -LocalPort 13715 -State Listen | Select-Object OwningProcess
+Get-CimInstance Win32_Process -Filter "ProcessId = PID_YANG_DIPERIKSA" | Select-Object ProcessId,ExecutablePath,CommandLine
+```
+
+Ganti PID_YANG_DIPERIKSA dengan angka aktual. Jika argumen tidak menunjuk NusaCore atau kepemilikan belum jelas, hentikan prosedur. Sesudah pemilik cocok dan restart disetujui, hentikan hanya PID tersebut, lalu mulai satu proses baru secara tersembunyi:
+
+```powershell
+Start-Process -FilePath "C:\Program Files\nodejs\node.exe" -ArgumentList @("C:\laragon\www\nusacore\bootstrap\ssr\app.js") -WorkingDirectory "C:\laragon\www\nusacore" -WindowStyle Hidden -PassThru
+Start-Process -FilePath "C:\laragon\bin\php\php-8.4.16-Win32-vs17-x64\php.exe" -ArgumentList @("C:\laragon\www\nusacore\artisan","queue:work","database","--queue=table-exports","--sleep=2","--tries=1","--timeout=60") -WorkingDirectory "C:\laragon\www\nusacore" -WindowStyle Hidden -PassThru
+```
+
+Contoh ini memakai lokasi workspace saat verifikasi; sesuaikan executable yang benar. Jangan jalankan bila proses yang sama masih hidup. Gunakan queue:work; queue:listen dapat membuka jendela CMD berulang pada Windows. Tulis kembali metadata PID privat hanya setelah proses baru diverifikasi.
+
+Perubahan sumber frontend membutuhkan build klien/SSR sebelum restart SSR. Perubahan dokumentasi/CLI saja tidak membutuhkan build ulang. Sesudah restart, periksa inertia:check-ssr, HTML awal dan hidrasi halaman terdampak, serta konsol. Saat SSR terganggu, aplikasi dengan throw_on_error=false dapat memakai perenderan klien; bukti gangguan/pemulihan asli berada pada TASK-003, dan SSR/hidrasi halaman terbaru pada TASK-020. Jangan mengartikan HTTP 200 sebagai bukti SSR.
+
+## Pengelolaan pada Linux/server
+
+Gunakan akun layanan terbatas, direktori public sebagai document root, HTTPS dan pengelola proses systemd/Supervisor. Jalankan SSR dengan argumen absolut node /lokasi/nusacore/bootstrap/ssr/app.js, direktori kerja proyek, Restart=on-failure dan log privat. Jalankan pekerja dengan php /lokasi/nusacore/artisan queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60. Sesuaikan waktu henti pengelola proses agar pekerjaan dapat selesai.
+
+Jadwalkan php /lokasi/nusacore/artisan schedule:run tiap menit pada akun layanan. Satu pemanggilan manual bukan bukti penjadwal OS sudah terpasang. Daftar jadwal dapat diperiksa melalui schedule:list. Kebijakan retensi log dan pembersihan media tetap mengikuti simulasi/persetujuan masing-masing; jangan menjadwalkan opsi apply tanpa izin.
+
+Heartbeat worker berasal dari peristiwa Looping pada koneksi database dan antrean table-exports; antrean kosong tidak membuktikan proses sehat. Heartbeat penjadwal harus baru dan tidak boleh dibuat manual agar kartu terlihat sehat. Setelah pengiriman kode, muat ulang hanya proses milik aplikasi dengan mekanisme layanan yang ditinjau.
+
+## Cadangan dan pemulihan
+
+Tetapkan operator, frekuensi, retensi, enkripsi, lokasi di luar server, pengujian pemulihan dan target kehilangan/waktu pulih per penerapan. Penetapan ini masih keputusan penerapan. Arsip database saja tidak menyertakan berkas media atau kunci aplikasi; cadangkan media privat dan simpan konfigurasi/kunci secara aman dengan akses terpisah.
+
+Gunakan pg_dump dari versi yang sesuai dengan server. Format custom menghasilkan arsip untuk pg_restore. Simpan arsip di luar public; gunakan kredensial melalui berkas .pgpass berizin terbatas atau lingkungan proses privat, bukan argumen perintah atau dokumentasi.
+
+```bash
+pg_dump --format=custom --no-owner --no-acl --file=/lokasi/privat/database.dump NAMA_DB_SUMBER
+createdb NAMA_DB_UJI_KOSONG
+pg_restore --exit-on-error --single-transaction --no-owner --no-acl --dbname=NAMA_DB_UJI_KOSONG /lokasi/privat/database.dump
+```
+
+Contoh adalah prosedur manual, bukan perintah yang boleh diarahkan langsung ke database aktif. Verifikasi nama/host/port/identitas tujuan dan pastikan tujuan terpisah sebelum pemulihan. Pulihkan media ke direktori terpisah. Cocokkan tabel, jumlah dan sidik isi baris, referensi media serta SHA-256 berkas; lanjutkan pemeriksaan aplikasi pada lingkungan uji. Jangan menjalankan migrate:fresh, menimpa DB sumber, atau merotasi APP_KEY sebagai bagian latihan.
+
+Latihan TASK-021 benar-benar membuat dump snapshot PostgreSQL lokal dan memulihkannya ke DB baru berawalan nusacore_task021_restore_. Semua 23 tabel memiliki jumlah dan SHA-256 isi sama; dua berkas media privat dipulihkan dan satu referensi media ditemukan. DB uji milik tugas dibersihkan setelah pemeriksaan. DB sumber/nusacore_testing tidak dipulihkan atau dihapus. Ringkasan aman: [BACKUP_RESTORE.json](tasks/TASK-021/BACKUP_RESTORE.json).
+
+Arsip DB lokal dipertahankan terenkripsi dengan Laravel Crypt di storage/app/private/task021-recovery-*/database.dump.enc; putaran enkripsi/dekripsi diverifikasi dan dump plaintext buatan tugas dihapus. Arsip memerlukan APP_KEY asli yang harus dijaga di luar arsip. Salinan media dan daftar sidik tetap privat; cadangan ini belum merupakan penyimpanan terenkripsi di luar server atau rencana pemulihan bencana produksi. Helper verify_backup_restore.php/attest_backup.php adalah bukti latihan terikat workspace ini; jangan menjalankannya sebagai perintah pemeliharaan umum.
+
+Bukti storage/app/private/backup-verification.json ditulis hanya setelah latihan berhasil, berisi restore_tested=true, backup_sha256, database_fingerprint=SHA-256 nama database sumber dan verified_at Unix. Kartu kesehatan menganggap bukti operator valid selama tujuh hari; keberadaan JSON saja tidak memverifikasi ulang arsip. Periksa artefak dan hasil latihan saat memperbaruinya.
+
+## Syarat sebelum produksi
+
+Penerimaan produksi menunggu API tertunda, penutupan temuan kesesuaian audit, HTTPS/kuki aman/debug nonaktif, penjadwal dan pengelola proses terpasang, uji di server sasaran serta cadangan di luar server. PHP/Node/DB/ekstensi harus sesuai versi yang ditinjau. PostgreSQL 14.5 hanya baseline lokal lama yang terbukti; dokumentasi resmi PostgreSQL 14 kini menyatakannya tidak didukung. Rencanakan peningkatan ke versi yang didukung pada tugas terpisah dengan uji pemulihan dan kompatibilitas; TASK-021 tidak mengubah server database.
+
+## Sumber primer
+
+- [PostgreSQL 14: pg_dump](https://www.postgresql.org/docs/14/app-pgdump.html) dan [pg_restore](https://www.postgresql.org/docs/14/app-pgrestore.html): format arsip dan pemulihan.
+- [Laravel 13: penerapan](https://laravel.com/php/docs/13.x/deployment): konfigurasi server dan layanan.
+- [Inertia 3: SSR](https://laravel.com/inertia/docs/server-side-rendering): proses perenderan dan penanganan gangguan.
+- Detail penerapan mengikuti kode/konfigurasi yang terpasang di workspace; dokumen resmi daring tidak mengubah lockfile proyek.

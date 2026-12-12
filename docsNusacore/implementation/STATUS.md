@@ -1,3 +1,21 @@
+# TASK-021 — Base Web selesai, 12 Desember 2026
+
+**Web Status: COMPLETE. Status keseluruhan VS-016: PARTIAL sesuai A07.** Penutupan mencakup kompatibilitas/about/doctor, latihan pemulihan lokal, keterlacakan, integrasi Spatie Activitylog 5.1.7 serta Laravel 13.46.0. Temuan pustaka audit dan advisori pada versi Laravel lama sudah ditangani. [Laporan akhir](tasks/TASK-021/REPORT.md), [bukti](tasks/TASK-021/EVIDENCE.md), [tinjauan](tasks/TASK-021/REVIEW.md), [persetujuan](tasks/TASK-021/APPROVAL.md).
+
+Pengguna menginstruksikan “ok, lanjut penutupan, lalu commit/push dulu.” Hasil TASK-021 disertakan pada commit penutupan ke main; keberhasilan pengiriman diverifikasi melalui Git setelah commit. TASK-020 sebelumnya dikirim 511b92d. Tidak memulai fase API atau TASK-022 pada penutupan ini.
+
+Bukti pengujian yang masih sesuai dipertahankan, termasuk7 kasus kompatibilitas,5 adaptor Spatie,21 regresi audit,7 kasus perbaikan framework dan6 regresi sesudah Laravel; kelompok dapat bertumpang tindih dan tidak dijumlahkan sebagai total kasus unik. Pint penutup 26 berkas/13 koreksi hanya format. Sembilan berkas frontend/gambar TASK-020 cocok; tanpa build/suite/latihan pemulihan ulang. check-report tetap keluar1 karena VS PARTIAL; validator tidak diubah sesuai A07.
+
+SSR 13715 dan worker database/table-exports dipulihkan tersembunyi; identitas proses, port dan heartbeat diverifikasi. inertia:check-ssr, HTML formulir/login dan React dashboard lulus; nol galat/peringatan konsol. Doctor terakhir 12 sehat/2 peringatan/0 kritis. PID saat penutupan: SSR12988, worker12560; periksa pemilik absolut sebelum operasi berikutnya karena PID dapat berubah. Port13714 tidak disentuh. Layanan OS/penjadwal dan kesiapan produksi belum dinyatakan tersedia.
+
+Data tetap13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/132 Log Masuk/26 notifikasi/1 media/1 sesi lama selesai; token/view/jobs/failed kosong. Enam sidik pelestarian true dan9 tabel pengujian kosong. Tidak reset/rotasi/seed penuh/retensi apply/hapus log atau media. Bukti pemulihan23 tabel/2 berkas/1 referensi media dipertahankan; arsip terenkripsi/media privat tidak dikirim Git.
+
+Berikutnya setelah pengiriman: rencana fase API yang mencakup VS-010/011/012/013/015, dimulai hanya atas instruksi dan persetujuan cakupan tersendiri. Penerimaan terpadu Web+API, target beban serta operasional produksi tetap terbuka. Gunakan [panduan kelanjutan](../agent/workflow/CODEX_CONTINUITY.md); jangan meminta ulang izin integrasi Spatie/pembaruan Laravel atau mengulang bukti lulus tanpa alasan.
+
+---
+
+## Riwayat sebelum penutupan TASK-021
+
 # TASK-020 — Registri/Kesehatan Web selesai, 12 Desember 2026
 
 TASK-019 sudah dikomit/dikirim **28477aa** ke main sebelum TASK-020 / VS-015. Instruksi pengguna mengizinkan satu langkah berikutnya; bagian Web TASK-020 kini selesai lokal. Status VS tetap PARTIAL karena API metadata/status minimum ditunda A07. Pengiriman TASK-020 disetujui pengguna pada 12 Desember 2026 dan disertakan dalam commit ini; TASK-021 tidak dimulai.
