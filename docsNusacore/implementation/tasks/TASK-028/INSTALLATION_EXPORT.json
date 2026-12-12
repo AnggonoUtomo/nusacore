@@ -1,0 +1,9 @@
+{
+  "source_commit": "9d8df0399d0b826ed4b29a45b6361d8cfddcba68",
+  "archive_sha256": "471d7b22390ed2443e43229755504fc61db5f925657faf9215df0b309ce75041",
+  "target": "C:\\laragon\\tmp\\nusacore-task028-20261213",
+  "no_runtime_copied": true,
+  "http_port": 18728,
+  "ssr_port": 13728,
+  "initial_export_issue": "Python 3.10 tidak mendukung filter; direktori kosong diperiksa, lalu anggota arsip diperiksa sebelum extractall."
+}

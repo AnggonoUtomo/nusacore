@@ -1,0 +1,11 @@
+{
+  "base_commit": "9d8df0399d0b826ed4b29a45b6361d8cfddcba68",
+  "patch_sha256": "2bf9e552f346c075d3fb058d19f8ba9e60859002528e27d410894565157712ad",
+  "files": {
+    "app/Modules/System/Identity/Providers/IdentityServiceProvider.php": "db627a3b51e2346126ec3e62bdc104328378806eca70daab17f786baadc9ec6c",
+    "config/auth.php": "71b618adda9a4b390b43492f56b1af5c11b2f129d4581eca319ac71ec57a9287"
+  },
+  "derivative_configuration": {
+    "vite.config.js": "port SSR 13715 menjadi 13728; hanya pada salinan"
+  }
+}

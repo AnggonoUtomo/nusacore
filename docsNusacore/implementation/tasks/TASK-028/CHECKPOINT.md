@@ -1,9 +1,11 @@
-# Titik lanjut TASK-028
+# Titik lanjut TASK-028 — selesai
 
-Instruksi penetapan TASK-028 dan rename referensi selesai lokal. Kedua AGENTS.md lama diganti menjadi AGENTS_NusaCore.md, akar sebagai penunjuk dan docsNusacore sebagai panduan lengkap. AGENTS.md proyek tidak dibuat; pengguna menyiapkannya.
+13 Desember 2026: TEMPLATE_REUSE.md dan instalasi terisolasi diterima, REPORT COMPLETE menggantikan PARTIAL. Rename referensi tetap pada 9d8df03; AGENTS.md proyek tidak dibuat.
 
-PLAN/APPROVAL merekam instruksi nyata. Tahap kesiapan templat selanjutnya: panduan penggunaan ulang dan bukti instalasi baru terisolasi. Tidak mengklaim tahap tersebut telah dijalankan. Baseline Laragon yang sudah diperiksa tetap dipakai.
+Koreksi boot: durasi remember dipindah ke config/auth.php, guard tidak dibuka saat boot. PHPUnit 6 kasus/21 asersi dan Pint tiga berkas lulus. Lock tetap; build salinan, setup/migrasi/admin/pengulangan, 18 pemeriksaan HTTP, browser/hidrasi, worker/penjadwal/SSR dan doctor selesai. Gunakan kembali bukti lulus.
 
-Pemeriksa dokumentasi lulus 13 pemeriksaan dan 990 tautan saat rename. Pemeriksaan spasi/tautan tambahan serta sumber tetap disimpan. Tidak mengulang tes aplikasi/build/browser/doctor atau menyentuh DB/.env/layanan. Pengguna memberikan instruksi commit/push 13 Desember 2026; perubahan arah/rename disertakan dalam commit ini dan hasil push diperiksa melalui Git sesudah commit. REPORT PARTIAL membedakan tujuan keseluruhan dari instruksi rename/perencanaan yang sudah selesai; validator laporan dibiarkan menolak status tersebut.
+Salinan C:/laragon/tmp/nusacore-task028-20261213, DB/role nusacore_task028_20261213 dipertahankan privat; layanan telah dihentikan. .env/kredensial/log/helper privat bukan artefak Git; jangan menyebarkan atau menghapus otomatis.
 
-Rujukan awal berikutnya: AGENTS.md proyek jika ada, AGENTS_NusaCore.md, docsNusacore/INDEX.md, NEXT_TASK.md dan PLAN tugas ini.
+Sumber: 20/23 tabel sama, 73 audit lama utuh, .env tetap. Perubahan pengaturan/preferensi Web bersamaan dipertahankan dan dilaporkan; tidak mengklaim seluruh DB identik. SSR sumber tetap 13715/PID8812. Lihat SOURCE_PRESERVATION dan INSTALLATION_CLEANUP.
+
+Tidak ada sisa implementasi TASK-028. Pengguna mengizinkan commit/push penyelesaian 13 Desember 2026. Hasil disertakan dalam commit ini; keberhasilan pengiriman diperiksa melalui Git. Perapian UI/UX/dokumentasi berikutnya mengikuti rincian pengguna. Rujukan: AGENTS.md proyek bila tersedia, AGENTS_NusaCore.md, INDEX/STATUS/NEXT_TASK dan REPORT tugas ini.

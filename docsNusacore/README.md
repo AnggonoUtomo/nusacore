@@ -12,7 +12,7 @@ API menyediakan 20 operasi: identitas/token, profil/pengguna, peran/izin, pengat
 
 ## Referensi agen pada aplikasi turunan
 
-AGENTS_NusaCore.md di akar menunjuk panduan referensi NusaCore dalam direktori ini. Pengguna menyediakan AGENTS.md tersendiri untuk instruksi khusus proyek turunan. Tugas kesiapan penggunaan ulang templat ditetapkan pada [TASK-028](implementation/tasks/TASK-028/PLAN.md); perubahan nama/rujukan sudah selesai, panduan rinci dan pembuktian instalasi baru menjadi tahap berikutnya.
+AGENTS_NusaCore.md di akar menunjuk panduan referensi NusaCore dalam direktori ini. Pengguna menyediakan AGENTS.md tersendiri untuk instruksi khusus proyek turunan. [TASK-028](implementation/tasks/TASK-028/REPORT.md) selesai lokal: [panduan penggunaan ulang](implementation/TEMPLATE_REUSE.md) dan pemasangan baru pada salinan/DB terisolasi telah dibuktikan. Koreksi boot tanpa APP_KEY memungkinkan CLI pemasangan berjalan sebelum kunci pertama dibuat.
 
 ## Workspace lokal
 
@@ -30,7 +30,7 @@ about hanya membaca metadata. doctor keluar 1 bila kritis; keluaran 0 masih dapa
 
 ## Memasang salinan proyek baru
 
-Gunakan PHP/Composer/Node/PostgreSQL langsung tanpa Docker. Cocokkan [matriks kompatibilitas](COMPATIBILITY_MATRIX.md) dan versi yang masih didukung untuk lingkungan sasaran. Setelah pemasangan dependensi disetujui:
+Ikuti [panduan penggunaan ulang langkah demi langkah](implementation/TEMPLATE_REUSE.md), termasuk konfigurasi port pada vite.config.js dan INERTIA_SSR_URL yang harus sama. Bukti aktual serta batas lingkungan tersedia pada [TASK-028](implementation/tasks/TASK-028/REPORT.md). Gunakan PHP/Composer/Node/PostgreSQL langsung tanpa Docker. Cocokkan [matriks kompatibilitas](COMPATIBILITY_MATRIX.md) dan versi yang masih didukung untuk lingkungan sasaran. Setelah pemasangan dependensi disetujui:
 
 ```bash
 composer install --no-scripts --no-plugins

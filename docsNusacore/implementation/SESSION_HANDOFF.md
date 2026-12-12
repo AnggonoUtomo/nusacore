@@ -35,3 +35,14 @@ Penerimaan TASK-027 sudah dikirim 68f4c67, Git bersih sebelum koreksi dokumentas
 Perencanaan/rename selesai. Pengguna mengizinkan commit/push 13 Desember 2026; perubahan tersebut disertakan dalam commit ini, dengan hasil pengiriman diperiksa melalui Git sesudah commit. Tujuan TASK-028 selanjutnya adalah panduan penggunaan ulang terperinci dan pembuktian instalasi baru pada target lokal terisolasi. Tahap tersebut belum dikerjakan; REPORT PARTIAL tidak membuka kembali penerimaan fondasi VS-016. Lihat [PLAN](tasks/TASK-028/PLAN.md), [kemajuan](tasks/TASK-028/REPORT.md) dan [checkpoint](tasks/TASK-028/CHECKPOINT.md).
 
 Pemeriksa dokumentasi sekarang mengacu ke AGENTS_NusaCore.md. Bukti rename/tautan/perintah disimpan pada TASK-028. Tidak membuat DB/aplikasi baru atau mengubah produk, paket, .env, kredensial maupun proses server.
+
+
+## Penyelesaian TASK-028 — 13 Desember 2026
+
+TASK-028 COMPLETE lokal menggantikan catatan PARTIAL di atas. Panduan TEMPLATE_REUSE.md dan instalasi terisolasi pada C:/laragon/tmp/nusacore-task028-20261213, DB/role nusacore_task028_20261213 selesai. Revisi asal 9d8df03 ditambah koreksi boot IdentityServiceProvider/config auth; jangan mengklaim revisi asal tanpa patch sudah lolos pemasangan bersih.
+
+APP_KEY/kredensial/storage/kuki/port berbeda; role tidak membaca pengguna sumber, lock tetap. PHPUnit 6 kasus/21 asersi dan Pint tiga berkas lulus; build, setup/admin/13 migrasi, pengulangan, 18 pemeriksaan HTTP, browser/hidrasi, worker/penjadwal/SSR dan doctor 12 sehat/2 peringatan/0 kritis dibuktikan. Semua proses tugas dihentikan; target/DB/role dan helper/kredensial tetap privat.
+
+Sumber: .env dan 20 tabel tetap, 73 audit lama utuh. Perubahan Web bersamaan pada pengaturan halaman tabel/preferensi dipertahankan, audit kini 74; laporan tidak mengklaim seluruh DB identik. SSR sumber 13715 tetap PID8812. Lihat REPORT/SOURCE_PRESERVATION/INSTALLATION_CLEANUP tugas ini.
+
+Pengguna mengizinkan commit/push penyelesaian 13 Desember 2026. Hasil disertakan dalam commit ini dan keberhasilan push diperiksa melalui Git. Tidak ada sisa TASK-028; rincian perapian UI/UX/panduan berikutnya mengikuti pengguna. Bukti lulus yang tidak terdampak tidak perlu diulang.

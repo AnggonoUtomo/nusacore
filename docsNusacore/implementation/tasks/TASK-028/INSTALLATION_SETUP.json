@@ -1,0 +1,62 @@
+{
+  "runtime": {
+    "base_path": "C:\\laragon\\tmp\\nusacore-task028-20261213",
+    "storage_path": "C:\\laragon\\tmp\\nusacore-task028-20261213\\storage",
+    "database": "nusacore_task028_20261213",
+    "php": "8.4.16",
+    "laravel": "13.46.0",
+    "postgres": "14.5",
+    "app_url": "http://127.0.0.1:18728",
+    "app_name": "NusaCore Instalasi TASK028",
+    "session_cookie": "nusacore_task028_session",
+    "session_driver": "file",
+    "cache_store": "file",
+    "ssr_url": "http://127.0.0.1:13728",
+    "remember_minutes": 20160
+  },
+  "table_counts": {
+    "audit_logs": 1,
+    "cache": 0,
+    "cache_locks": 0,
+    "failed_jobs": 0,
+    "global_settings": 0,
+    "impersonation_sessions": 0,
+    "job_batches": 0,
+    "jobs": 0,
+    "login_logs": 0,
+    "media": 0,
+    "migrations": 13,
+    "model_has_permissions": 0,
+    "model_has_roles": 1,
+    "notifications": 0,
+    "password_reset_tokens": 0,
+    "permissions": 29,
+    "personal_access_tokens": 0,
+    "role_has_permissions": 29,
+    "roles": 1,
+    "saved_table_views": 0,
+    "sessions": 0,
+    "user_preferences": 0,
+    "users": 1
+  },
+  "setup_interactive_first_admin": true,
+  "setup_repeat_same_admin_password_and_tables": true,
+  "setup_check_no_database_change": true,
+  "locks": {
+    "composer.lock": {
+      "sha256": "295fb6d786447cdfc7923baac663b52748da86055b0d79a23cff736b9be14239",
+      "unchanged": true
+    },
+    "package-lock.json": {
+      "sha256": "942e7bf8fec40de9348b921bb2c93720202938414e128315d42d7fece59acb16",
+      "unchanged": true
+    }
+  },
+  "app_key_new_and_distinct": true,
+  "composer_install_exit": 0,
+  "composer_packages_installed": 144,
+  "composer_note": "Peringatan timeout metadata jaringan; instalasi 144 paket dan autoload selesai exit 0.",
+  "npm_ci_exit": 0,
+  "npm_packages_installed": 124,
+  "build_client_and_ssr_exit": 0
+}

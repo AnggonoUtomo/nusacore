@@ -29,3 +29,7 @@ Setiap aplikasi turunan mempunyai identitas aplikasi, APP_URL/domain, basis data
 Arah pekerjaan berikutnya adalah panduan dan pembuktian penggunaan templat: menyiapkan proyek turunan dengan identitas terpisah, memakai perintah setup/doctor yang sudah ada, serta memastikan fungsi dasar pada instalasi baru yang terisolasi. Nama server/domain produksi tidak menjadi prasyarat untuk merencanakan atau menyiapkan templat.
 
 Penerimaan VS-016 tetap COMPLETE pada 68f4c67. Bukti lulus digunakan kembali selama sesuai. Penegasan ini hanya memperbaiki arah rencana; belum membuat aplikasi turunan, mengganti .env/paket/data, atau mengizinkan commit/push baru.
+
+## Penyelesaian TASK-028
+
+Panduan dan pembuktian pemasangan baru kini selesai lokal. Ikuti [TEMPLATE_REUSE](TEMPLATE_REUSE.md) dan [laporan instalasi terisolasi](tasks/TASK-028/REPORT.md). Catatan penegasan awal di atas bersifat historis; penyelesaian ini tidak menetapkan satu server/OS/domain produksi. Bukti salinan memakai revisi 9d8df03 ditambah koreksi boot yang dicatat pada laporan.

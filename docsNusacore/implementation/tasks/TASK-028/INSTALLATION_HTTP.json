@@ -1,0 +1,104 @@
+{
+  "base_url": "http://127.0.0.1:18728",
+  "checks": [
+    {
+      "check": "Login HTML dirender SSR sebelum JavaScript",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "API tamu ditolak",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "check": "Login CSRF admin pertama dan dasbor SSR",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Halaman terautentikasi /system/users",
+      "status": 200,
+      "component": "Users/Index",
+      "passed": true
+    },
+    {
+      "check": "Halaman terautentikasi /system/access/roles",
+      "status": 200,
+      "component": "Access/Roles",
+      "passed": true
+    },
+    {
+      "check": "Halaman terautentikasi /system/settings",
+      "status": 200,
+      "component": "Settings/Index",
+      "passed": true
+    },
+    {
+      "check": "Halaman terautentikasi /system/modules",
+      "status": 200,
+      "component": "Modules/Index",
+      "passed": true
+    },
+    {
+      "check": "Halaman terautentikasi /system/login-logs",
+      "status": 200,
+      "component": "LoginLogs/Index",
+      "passed": true
+    },
+    {
+      "check": "Halaman terautentikasi /system/audit-logs",
+      "status": 200,
+      "component": "AuditLogs/Index",
+      "passed": true
+    },
+    {
+      "check": "Halaman terautentikasi /system/health",
+      "status": 200,
+      "component": "SystemHealth/Index",
+      "passed": true
+    },
+    {
+      "check": "Halaman terautentikasi /account/tokens",
+      "status": 200,
+      "component": "Account/Tokens",
+      "passed": true
+    },
+    {
+      "check": "Token Web diterbitkan; Bearer membaca admin baru",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "API baca /api/v1/settings",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "API baca /api/v1/modules",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "API baca /api/v1/health",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "Pengguna dibuat API, dibaca ulang API dan halaman Web",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "check": "Token dicabut; pemakaian berikutnya ditolak",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "check": "Logout lalu dasbor kembali ke login",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "secret_values_recorded": false
+}

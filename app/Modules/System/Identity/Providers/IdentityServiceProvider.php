@@ -63,7 +63,6 @@ class IdentityServiceProvider extends ServiceProvider
         Auth::provider('active-eloquent', fn ($app, array $config) => new ActiveUserProvider($app['hash'], $config['model']));
         Gate::policy(PersonalAccessToken::class, TokenPolicy::class);
         Gate::define('identity.viewSelf', fn (User $user) => $user->is_active && ! $user->trashed());
-        Auth::guard('web')->setRememberDuration(60 * 24 * 14);
         Event::listen(Login::class, function (Login $event): void {
             if ($event->guard === 'web') {
                 $event->user->forceFill(['last_login_at' => now()])->save();

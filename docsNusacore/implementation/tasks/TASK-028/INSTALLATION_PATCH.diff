@@ -1,0 +1,24 @@
+diff --git a/app/Modules/System/Identity/Providers/IdentityServiceProvider.php b/app/Modules/System/Identity/Providers/IdentityServiceProvider.php
+index 1787cad..1a8b0ef 100644
+--- a/app/Modules/System/Identity/Providers/IdentityServiceProvider.php
++++ b/app/Modules/System/Identity/Providers/IdentityServiceProvider.php
+@@ -63,7 +63,6 @@ class IdentityServiceProvider extends ServiceProvider
+         Auth::provider('active-eloquent', fn ($app, array $config) => new ActiveUserProvider($app['hash'], $config['model']));
+         Gate::policy(PersonalAccessToken::class, TokenPolicy::class);
+         Gate::define('identity.viewSelf', fn (User $user) => $user->is_active && ! $user->trashed());
+-        Auth::guard('web')->setRememberDuration(60 * 24 * 14);
+         Event::listen(Login::class, function (Login $event): void {
+             if ($event->guard === 'web') {
+                 $event->user->forceFill(['last_login_at' => now()])->save();
+diff --git a/config/auth.php b/config/auth.php
+index 4409543..3c9afe3 100644
+--- a/config/auth.php
++++ b/config/auth.php
+@@ -41,6 +41,7 @@ return [
+         'web' => [
+             'driver' => 'session',
+             'provider' => 'users',
++            'remember' => 60 * 24 * 14,
+         ],
+     ],
+ 

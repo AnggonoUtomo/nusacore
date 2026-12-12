@@ -1,17 +1,39 @@
 {
   "date": "2026-12-13",
-  "changed_document_links_checked": 268,
-  "broken_links": [],
-  "reference_names_and_hashes_match": true,
-  "old_root_agents_absent": true,
-  "old_docs_agents_absent": true,
-  "production_source_changes": [],
-  "documentation_check": "13 pemeriksaan/990 tautan lulus saat rename; tambahan catatan akhir diperiksa terarah di sini.",
-  "overall_task_status": "PARTIAL",
-  "requested_planning_and_rename": "COMPLETE",
-  "new_installation_claimed": false,
-  "committed_or_pushed": false,
+  "overall_task_status": "COMPLETE",
+  "requested_scope_status": "COMPLETE",
+  "plan_check": "PASS",
+  "report_check": "PASS",
+  "documentation_checks": 13,
+  "phpunit": {
+    "tests": 6,
+    "assertions": 21,
+    "passed": true
+  },
+  "pint_three_files": "PASS",
+  "fresh_installation": "PASS",
+  "http_checks": 18,
+  "browser_hydration": "PASS",
+  "doctor": {
+    "healthy": 12,
+    "warning": 2,
+    "critical": 0
+  },
+  "source_database_status": "PRESERVED_WITH_CONCURRENT_WEB_CHANGES",
+  "source_tables_unchanged": 20,
+  "source_tables_checked": 23,
+  "preexisting_audit_rows_unchanged": 73,
+  "source_env_unchanged": true,
+  "task_services_stopped": true,
+  "target_database_directory_role_retained_privately": true,
+  "product_source_changes": [
+    "app/Modules/System/Identity/Providers/IdentityServiceProvider.php",
+    "config/auth.php"
+  ],
+  "new_test": "tests/Feature/FreshInstallationBootstrapTest.php",
+  "committed_or_pushed_new_completion": false,
+  "prior_planning_rename_commit": "9d8df0399d0b826ed4b29a45b6361d8cfddcba68",
   "passed": true,
-  "git_evidence_phase": "sebelum commit; keberhasilan commit/push diverifikasi melalui Git setelah pengiriman",
-  "shipping_authorized_by_user": "2026-12-13: ok bro commit/push dulu"
+  "shipping_authorized": "2026-12-13: commit/push dulu bro.",
+  "git_evidence_phase": "sebelum commit; hasil commit/push diverifikasi melalui Git setelah pengiriman"
 }

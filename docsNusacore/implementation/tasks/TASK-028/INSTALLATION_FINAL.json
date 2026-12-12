@@ -1,0 +1,29 @@
+{
+  "table_counts": {
+    "audit_logs": 4,
+    "cache": 0,
+    "cache_locks": 0,
+    "failed_jobs": 0,
+    "global_settings": 0,
+    "impersonation_sessions": 0,
+    "job_batches": 0,
+    "jobs": 0,
+    "login_logs": 3,
+    "media": 0,
+    "migrations": 13,
+    "model_has_permissions": 0,
+    "model_has_roles": 1,
+    "notifications": 0,
+    "password_reset_tokens": 0,
+    "permissions": 29,
+    "personal_access_tokens": 0,
+    "role_has_permissions": 29,
+    "roles": 1,
+    "saved_table_views": 0,
+    "sessions": 0,
+    "user_preferences": 0,
+    "users": 2
+  },
+  "admin_id_same_as_setup": true,
+  "no_active_tokens": true
+}

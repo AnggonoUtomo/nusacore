@@ -1,0 +1,10 @@
+{
+    "database": "nusacore_task028_20261213",
+    "role": "nusacore_task028_20261213",
+    "empty_public_tables": 0,
+    "role_not_superuser": true,
+    "role_cannot_read_source_users": true,
+    "source_tables_recorded": 23,
+    "new_env_from_example": true,
+    "new_db_credentials": true
+}

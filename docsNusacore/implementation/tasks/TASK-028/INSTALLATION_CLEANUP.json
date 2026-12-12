@@ -1,0 +1,20 @@
+{
+  "source_ports_unchanged": true,
+  "retained_directory": "C:/laragon/tmp/nusacore-task028-20261213",
+  "stopped_only_verified_target_processes": [
+    12128,
+    5140,
+    6380,
+    10640
+  ],
+  "retained_database": "nusacore_task028_20261213",
+  "credentials": "Hanya pada .env/berkas privat; tidak disertakan dalam bukti",
+  "retained_role": "nusacore_task028_20261213",
+  "source_listeners": [
+    {
+      "LocalPort": 13715,
+      "OwningProcess": 8812
+    }
+  ],
+  "task_ports_closed": true
+}

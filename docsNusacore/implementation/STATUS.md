@@ -1,3 +1,17 @@
+# TASK-028 — Penggunaan ulang templat selesai
+
+13 Desember 2026. **TASK-028 COMPLETE lokal**: [panduan penggunaan ulang](TEMPLATE_REUSE.md) dan pemasangan baru terisolasi selesai. [Laporan](tasks/TASK-028/REPORT.md), [persetujuan](tasks/TASK-028/APPROVAL.md), [bukti setup](tasks/TASK-028/INSTALLATION_SETUP.json), [HTTP](tasks/TASK-028/INSTALLATION_HTTP.json).
+
+Pemasangan dari kode bersih/lock baru menemukan dan memperbaiki boot tanpa APP_KEY: durasi remember dipindahkan ke config/auth.php tanpa membuka guard saat boot. Regresi 6 kasus/21 asersi dan Pint tiga berkas lulus; build klien+SSR, 13 migrasi/admin, pengulangan setup, 18 pemeriksaan HTTP, browser terisolasi, worker/penjadwal dan SSR berhasil. Doctor salinan 12 sehat/2 peringatan/0 kritis; HTTP lokal dan belum ada uji pemulihan salinan tetap dicatat.
+
+Semua layanan tugas telah dihentikan, direktori/DB/role uji dipertahankan privat. .env sumber tetap, 20/23 tabel identik dan seluruh 73 audit lama utuh. Perubahan pengaturan/preferensi Web sumber yang berlangsung bersamaan dipertahankan; audit menjadi 74. [Batas pelestarian](tasks/TASK-028/SOURCE_PRESERVATION.json). Tidak mengklaim seluruh DB identik atau semua lingkungan/produksi teruji.
+
+Fondasi VS-001–016 dan penggunaan ulang yang diminta sudah selesai. Arah/rename sebelumnya dikirim 9d8df03; pengiriman penyelesaian baru disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; keberhasilan push diperiksa melalui Git. Perapian UI/UX/dokumentasi berikutnya mengikuti rincian pengguna.
+
+---
+
+## Riwayat tahap penetapan TASK-028
+
 # TASK-028 — Arah kesiapan templat dan pemisahan referensi
 
 13 Desember 2026. Instruksi penetapan TASK-028 dan rename referensi selesai lokal. [PLAN](tasks/TASK-028/PLAN.md), [APPROVAL](tasks/TASK-028/APPROVAL.md), [kemajuan](tasks/TASK-028/REPORT.md). Tujuan keseluruhan TASK-028 masih PARTIAL: panduan terperinci dan bukti pemasangan aplikasi turunan belum dikerjakan.

@@ -1,5 +1,9 @@
 # Riwayat Perubahan
 
+## TASK-028 — Panduan dan pemasangan baru selesai, 13 Desember 2026
+
+Panduan penggunaan ulang dan pembuktian salinan/DB terisolasi selesai. Koreksi boot memungkinkan CLI berjalan sebelum APP_KEY pertama dibuat, dengan durasi remember tetap 14 hari. Paket terkunci, build/setup/admin/pengulangan, Web/API/SSR serta pelestarian sumber dengan perubahan Web bersamaan dicatat pada [laporan](implementation/tasks/TASK-028/REPORT.md). Pengiriman penyelesaian disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diperiksa melalui Git. Arah/rename sebelumnya sudah dikirim 9d8df03.
+
 ## TASK-028 — Arah penggunaan ulang templat dan referensi agen, 13 Desember 2026
 
 TASK-028 ditetapkan untuk kesiapan templat lintas aplikasi sesuai baseline Laragon. AGENTS.md pada akar dan docsNusacore diganti menjadi AGENTS_NusaCore.md sebagai dukungan referensi; nama AGENTS.md disediakan untuk instruksi proyek pengguna. Rujukan/pemeriksa dokumentasi diperbarui, isi panduan dipertahankan. Rename/perencanaan selesai lokal; panduan rinci dan bukti instalasi baru masih tersisa. Tidak ada perubahan produk, paket atau data runtime. Pengiriman disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diperiksa melalui Git. [Kemajuan](implementation/tasks/TASK-028/REPORT.md).
