@@ -1,5 +1,24 @@
 # STATUS — Status Pengembangan
 
+
+## Instruksi pengiriman dan diskusi — 12 Desember 2026
+
+Pengguna: “commit push dulu bro. setelah itu kita diskusi. jangan coding dulu”. Pengiriman hasil TASK-017 saat ini disetujui, termasuk catatan perbaikan pekerja ekspor. Status tetap PARTIAL: penerimaan visual/hidrasi dan gambar panduan belum selesai; API tetap ditunda A07. Setelah commit/push, berhenti mengubah kode dan tunggu diskusi pengguna. Instruksi ini menggantikan pernyataan historis bahwa TASK-017 belum diizinkan untuk dikirim; tidak mengizinkan melanjutkan implementasi atau VS berikutnya.
+
+
+## Keadaan terkini — TASK-017, 12 Desember 2026
+
+Implementasi Log Masuk Web terpasang lokal: tabel/statistik/penyaring/tampilan pribadi, detail halaman biasa, izin data sensitif/ekspor, CSV privat/antrean dan retensi aman dengan simulasi bawaan. [Laporan](tasks/TASK-017/REPORT.md) PARTIAL, [bukti](tasks/TASK-017/EVIDENCE.md), [panduan](LOGIN_LOGS.md). **Penerimaan visual/hidrasi serta dua gambar panduan masih tertunda**; jangan menyatakan Web diterima penuh atau memulai VS lain. API tetap ditunda A07.
+
+Sepuluh tes Log Masuk unik dibuktikan secara terarah, tiga kasus gagal diperbaiki dan diulang sendiri; enam regresi/62 asersi, satu Node panduan, TypeScript/Pint/build klien-SSR dan render server dua halaman lulus. Pertahankan bukti hijau pada SOURCE_FINAL.json; jangan mengulang suite/build sebagai ritual. Browser DevTools yang sebelumnya membaca mockup tidak tersedia pada sesi lanjutan. Penghubung browser baru belum terhubung, meskipun pengguna mengonfirmasi ekstensi aktif; registry browser alat kosong. Tidak ada bukti visual baru atau screenshot palsu. G05 dan hidrasi G06 OPEN, G09 ditunda.
+
+Data akhir snapshot: 11 migrasi/15 pengguna/4 peran/25 izin/14 pengaturan/1 preferensi/26 notifikasi/1 media/audit54/login129; token/view/jobs/failed0, testing kosong. Semua digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Seeder menambah 12 contoh; satu log tambahan selama sesi bersama dipertahankan. Runtime retensi hanya --dry-run, dihapus0; jangan apply, reset, rotasi, seed keseluruhan atau hapus log/media.
+
+SSR pada13715 sebelumnya berhenti/porta bebas, kini proses Node6784 (induk10052) terverifikasi menunjuk bundle absolut NusaCore; listener ekspor10308 juga terverifikasi memakai artisan absolut/database/table-exports.13714 tidak disentuh. Metadata privat diperbarui; PID harus diperiksa ulang saat melanjutkan. TASK-016 telah dikirim4a260af/973c9de; hasil TASK-017 belum dikomit/dikirim.
+
+Bagian di bawah adalah rekaman historis. Pernyataan lama tentang TASK-016 belum dikirim atau menunggu keputusan API sudah digantikan A07 dan pengiriman tersebut.
+
+
 ## Keputusan terbaru — Web dahulu, 10 Desember 2026
 
 Pengguna menyetujui [A07](../blueprint/amendments/AMENDMENT-A07.md): seluruh pengembangan API ditunda sampai base Web selesai. TASK-016 Web selesai dan diizinkan commit/push, lalu lanjut TASK-017 / VS-012 Log Masuk khusus Web. API yang sudah ada tetap berjalan; kemampuan/endpoint baru tidak diterapkan atau ditanyakan ulang. Status VS tetap PARTIAL untuk pekerjaan API, sementara Web bergerak satu VS pada satu waktu. Bagian berikut merekam keadaan sebelum keputusan A07.

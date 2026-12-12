@@ -1,0 +1,14 @@
+
+   INFO  Running migrations.
+
+  2026_12_10_000010_index_login_logs_for_workspace ..................................................... 210.82ms DONE
+
+
+   INFO  Rolling back migrations.
+
+  2026_12_10_000010_index_login_logs_for_workspace ...................................................... 12.25ms DONE
+
+
+   INFO  Running migrations.
+
+  2026_12_10_000010_index_login_logs_for_workspace ..................................................... 102.29ms DONE

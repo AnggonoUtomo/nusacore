@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "code": null,
+  "killed": false,
+  "stdout": "✔ panduan Log Masuk menyaring halaman dan ekspor sesuai izin (40.6729ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 7954.0738\n",
+  "stderr": ""
+}

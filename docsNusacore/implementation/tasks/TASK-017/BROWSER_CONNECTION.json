@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "available_browsers": [],
+  "legacy_chrome_devtools_tools_available": false,
+  "chrome_running": true,
+  "native_host_valid": true,
+  "expected_extension_detected_by_new_connector": false,
+  "user_confirmed_extension_enabled": true,
+  "visual_acceptance": "PENDING",
+  "screenshots_created": false
+}

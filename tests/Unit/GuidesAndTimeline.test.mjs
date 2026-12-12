@@ -58,3 +58,12 @@ test('panduan pengaturan memisahkan izin baca, ubah dan penanda fitur', () => {
     assert.equal(workspaceGuide('Settings/Index', ['system.settings.view']).steps.length, 1);
     assert.equal(workspaceGuide('Settings/Index', ['system.settings.view', 'system.features.update']).steps.length, 2);
 });
+
+test('panduan Log Masuk menyaring halaman dan ekspor sesuai izin', () => {
+    assert.equal(workspaceGuide('LoginLogs/Index', []), null);
+    assert.equal(workspaceGuide('LoginLogs/Show', []), null);
+    const read = workspaceGuide('LoginLogs/Index', ['system.login_logs.view']);
+    const exporter = workspaceGuide('LoginLogs/Index', ['system.login_logs.view', 'system.login_logs.export']);
+    assert.equal(exporter.steps.length, read.steps.length + 1);
+    assert.ok(workspaceGuide('LoginLogs/Show', ['system.login_logs.view']).steps.length);
+});

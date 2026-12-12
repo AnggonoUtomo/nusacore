@@ -1,0 +1,12 @@
+{
+  "verified_at": "2026-12-12T08:19:18.958Z",
+  "workspace": "C:/laragon/www/nusacore",
+  "port": 13715,
+  "pid": 6784,
+  "parent_pid": 10052,
+  "command": "\"C:/Program Files/nodejs/node.exe\" C:/laragon/www/nusacore/bootstrap/ssr/app.js",
+  "export_worker_pid": 10308,
+  "ssr_health": true,
+  "ssr_render_index": true,
+  "ssr_render_detail": true
+}

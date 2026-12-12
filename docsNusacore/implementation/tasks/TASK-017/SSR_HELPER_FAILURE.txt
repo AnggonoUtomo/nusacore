@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "code": null,
+  "killed": false,
+  "stdout": "\r\n   TypeError \r\n\r\n  App\\Modules\\System\\LoginLog\\Application\\Queries\\LoginLogsTable::definition(): Argument #1 ($actor) must be of type App\\Modules\\System\\UserManagement\\Infrastructure\\Persistence\\Models\\User, null given, called in C:\\laragon\\www\\nusacore\\app\\Modules\\System\\LoginLog\\Application\\Queries\\LoginLogsTable.php on line 109\r\n\r\n  at app\\Modules\\System\\LoginLog\\Application\\Queries\\LoginLogsTable.php:22\r\n     18▕ use Illuminate\\Support\\Facades\\Gate;\r\n     19▕ \r\n     20▕ class LoginLogsTable\r\n     21▕ {\r\n  ➜  22▕     public function definition(User $actor): TableDefinition\r\n     23▕     {\r\n     24▕         Gate::forUser($actor)->authorize('viewAny', LoginLog::class);\r\n     25▕         // Opsi hanya identitas yang pernah berhasil; nama percobaan gagal tidak dibocorkan.\r\n     26▕         $users = DB::table('login_logs')->join('users', 'users.id', '=', 'login_logs.user_id')\r\n\r\n  1   app\\Modules\\System\\LoginLog\\Application\\Queries\\LoginLogsTable.php:109\r\n      App\\Modules\\System\\LoginLog\\Application\\Queries\\LoginLogsTable::definition()\r\n\r\n  2   app\\Modules\\System\\LoginLog\\Http\\Web\\LoginLogController.php:16\r\n      App\\Modules\\System\\LoginLog\\Application\\Queries\\LoginLogsTable::for(Object(Illuminate\\Http\\Request))\r\n\r\n",
+  "stderr": ""
+}

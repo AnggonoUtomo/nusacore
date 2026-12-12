@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "code": null,
+  "killed": false,
+  "stdout": "\n   INFO  Seeding database.  \n\r\n  Database\\Seeders\\LoginLogDemoSeeder ........................................................................ RUNNING  \r\n  Database\\Seeders\\LoginLogPermissionSeeder .................................................................. RUNNING  \r\n  Database\\Seeders\\LoginLogPermissionSeeder .............................................................. 348 ms DONE  \r\n\r\n  Database\\Seeders\\LoginLogDemoSeeder .................................................................... 729 ms DONE  \r\n\r\n",
+  "stderr": ""
+}

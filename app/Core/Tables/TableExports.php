@@ -5,6 +5,8 @@ namespace App\Core\Tables;
 use App\Core\ApplicationShell\Application\Queries\NotificationData;
 use App\Core\ApplicationShell\Application\Queries\NotificationTable;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
+use App\Modules\System\LoginLog\Application\Queries\LoginLogData;
+use App\Modules\System\LoginLog\Application\Queries\LoginLogsTable;
 use App\Modules\System\UserManagement\Application\Queries\UsersTable;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Carbon;
@@ -30,7 +32,7 @@ class TableExports
 
     public function start(User $actor, string $tableId, array $input): string
     {
-        abort_unless(in_array($tableId, [TableRegistry::USERS, TableRegistry::NOTIFICATIONS], true), 404);
+        abort_unless(in_array($tableId, [TableRegistry::USERS, TableRegistry::NOTIFICATIONS, TableRegistry::LOGIN_LOGS], true), 404);
         $definition = app(TableRegistry::class)->definition($tableId, $actor);
         $this->authorize($actor, $tableId);
         validator($input, ['format' => 'required|in:csv'], TableValidation::MESSAGES, TableValidation::ATTRIBUTES)->validate();
@@ -74,6 +76,9 @@ class TableExports
                 throw new \RuntimeException('Batas ekspor terlampaui.');
             }
             $labels = array_column($definition->columnsFor($actor), 'label', 'key');
+            if ($tableId === TableRegistry::LOGIN_LOGS) {
+                $labels['occurred_at'] = 'Waktu (UTC)';
+            }
             $stream = fopen('php://temp/maxmemory:2097152', 'w+');
             fwrite($stream, "\xEF\xBB\xBF");
             fputcsv($stream, array_map(fn ($column) => $labels[$column], $state['columns']), ',', '"', '');
@@ -91,6 +96,9 @@ class TableExports
                     $data = $notification->only('name', 'email', 'created_at');
                     $data['created_at'] = $notification->created_at?->utc()->toIso8601String();
                     $data['is_active'] = $notification->trashed() ? 'Terhapus' : ($notification->is_active ? 'Aktif' : 'Nonaktif');
+                } elseif ($tableId === TableRegistry::LOGIN_LOGS) {
+                    $data = app(LoginLogData::class)->for($notification, $actor);
+                    $data['outcome'] = $data['outcome_label'];
                 } else {
                     $data = NotificationData::from($notification);
                     $data['category'] = ['info' => 'Informasi', 'success' => 'Berhasil', 'warning' => 'Perhatian'][$data['category']];
@@ -159,6 +167,7 @@ class TableExports
     private function query(User $actor, string $tableId, array $state)
     {
         $query = match ($tableId) {
+            TableRegistry::LOGIN_LOGS => app(LoginLogsTable::class),
             TableRegistry::NOTIFICATIONS => app(NotificationTable::class),
             TableRegistry::USERS => app(UsersTable::class),
             default => abort(404),

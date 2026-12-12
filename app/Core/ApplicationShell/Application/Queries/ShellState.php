@@ -6,6 +6,7 @@ use App\Core\ApplicationShell\Domain\UiPreferences;
 use App\Core\ApplicationShell\Infrastructure\UserPreference;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
+use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -34,6 +35,9 @@ class ShellState
             }
             if (Gate::forUser($user)->allows('viewAny', GlobalSetting::class)) {
                 $navigation[] = ['route' => 'settings.index', 'label' => 'Pengaturan Global', 'icon' => 'settings', 'group' => 'Sistem', 'permission' => 'system.settings.view'];
+            }
+            if (Gate::forUser($user)->allows('viewAny', LoginLog::class)) {
+                $navigation[] = ['route' => 'login-logs.index', 'label' => 'Log Masuk', 'icon' => 'login', 'group' => 'Sistem', 'permission' => 'system.login_logs.view'];
             }
             $navigation[] = ['route' => 'access.self', 'label' => 'Akses saya', 'icon' => 'shield', 'group' => 'Akun'];
         }

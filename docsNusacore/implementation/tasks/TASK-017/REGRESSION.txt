@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "code": null,
+  "killed": false,
+  "stdout": "PHPUnit 12.5.48 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.4.16\nConfiguration: C:\\laragon\\www\\nusacore\\phpunit.xml\n\r\n......                                                              6 / 6 (100%)\r\n\r\nTime: 00:19.592, Memory: 70.00 MB\r\n\r\nOK (6 tests, 62 assertions)\r\n",
+  "stderr": ""
+}

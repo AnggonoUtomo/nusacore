@@ -1,11 +1,19 @@
 # NEXT_TASK — Tugas Berikutnya
 
-Diperbarui: 10 Desember 2026 (Asia/Jakarta).
+Diperbarui: 12 Desember 2026 (Asia/Jakarta).
 
-Pengguna menginstruksikan **seluruh API ditunda sampai base Web selesai** ([A07](../blueprint/amendments/AMENDMENT-A07.md)). TASK-016 Pengaturan Global Web selesai dan diizinkan commit/push, lalu lanjut **TASK-017 / VS-012 Log Masuk khusus Web**. Jangan menambah kemampuan/endpoint API atau menanyakan ulang usulan yang sudah ditunda. API yang sudah berjalan dipertahankan.
+Selesaikan penerimaan Web **TASK-017 / VS-012 Log Masuk**. Implementasi server/UI, pemasangan lokal, tes terarah, tipe/Pint/build dan render server sudah selesai; [REPORT](tasks/TASK-017/REPORT.md) tetap PARTIAL karena visual/hidrasi/panduan bergambar belum dibuktikan serta API ditunda A07. Jangan memulai VS berikutnya atau menambah endpoint/kemampuan token.
 
-Baca kontrak CT-014/retensi, kebutuhan Log Masuk, mockup menu Login Log dan kode pencatatan yang sudah ada; tulis PLAN/APPROVAL/check-plan sebelum kode. Kerjakan tabel/penyaring/detail berizin, data contoh aditif, retensi dengan simulasi dan pengujian terisolasi, panduan/SSR. Jangan menghapus log runtime atau menjalankan seed keseluruhan/reset. Satu VS Web aktif; VS keseluruhan tetap PARTIAL bila API ditunda sesuai A07.
+Saat Chrome DevTools atau browser resmi kembali terhubung, periksa Log Masuk terhadap mockup yang sudah dibaca pada PLAN. Buktikan lihat/saring/detail/kembali/CSV/palet/panduan/keyboard pada320/768/1440 dan mode gelap, periksa hidrasi/konsol, simpan gambar aplikasi nyata public/guides/log-masuk.png dan log-masuk-detail.png. Pengguna sudah mengonfirmasi ekstensi aktif; sesi ini tidak mengekspos alat DevTools lama dan registry browser baru kosong. Jangan meminta login ulang atau menyatakan autentikasi mockup gagal tanpa bukti.
 
-Pertahankan bukti lulus TASK-016 (SOURCE_FINAL45berkas); tidak mengulang tes/build/browser sebagai ritual. DB pengujian wajib DB_DATABASE=nusacore_testing dan DB_URL kosong, bukan --env=testing saja. Data akhir TASK-01610migrasi/15pengguna/4peran/22izin/13pengaturan/26notifikasi/1media/audit53/login116, testing kosong; nilai uji kembali bawaan. SSR hanya13715 setelah pemilik absolut diverifikasi,13714 tidak disentuh; pekerja ekspor hanya dihentikan bila benar milik NusaCore dan relevan.
+Gunakan SOURCE_FINAL.json dan bukti yang sudah lulus. Ulang hanya bagian yang sumbernya berubah atau risikonya terdampak, bukan suite keseluruhan. Setelah visual selesai, perbarui laporan/panduan/status; VS keseluruhan tetap PARTIAL untuk API sesuai A07. TASK-017 belum diizinkan otomatis commit/push.
 
-Rekaman pengiriman terbaru: TASK-016 dikomit/dikirim **4a260af** ke origin/main sesuai instruksi pengguna. Keputusan A07 sudah menetapkan seluruh API ditunda sampai base Web selesai, mengesampingkan pernyataan “menunggu jawaban API” pada rekaman sebelumnya. Langkah aktif berikutnya adalah Web TASK-017 / VS-012 Log Masuk.
+Data lokal terakhir11migrasi/15pengguna/4peran/25izin/14pengaturan/26notifikasi/1media/audit54/login129, testing kosong; digest data lama terjaga. Jangan reset, seed keseluruhan, rotasi atau hapus log runtime/media. Retensi runtime hanya simulasi. SSR hanya13715 dan listener10308, periksa pemilik absolut aktual sebelum tindakan;13714 tidak disentuh. TASK-016 sudah dikirim4a260af dan973c9de.
+
+
+Tindak lanjut 12 Desember 2026 — jendela CMD berulang: pengguna melaporkan jendela terbuka/tutup otomatis. Listener ekspor PID10308 milik agen diverifikasi dengan jalur artisan absolut NusaCore; antrean table-exports kosong. queue:listen membuat proses queue:work baru berulang, selaras dengan gejala Windows. Hanya pohon proses listener tersebut dihentikan. Diganti queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60 yang dijalankan tersembunyi, PID10160. Pemeriksaan setelah 4,5 detik menunjukkan satu proses pekerja tanpa proses anak, listener lama sudah tidak ada. Tidak mengklaim observasi langsung monitor pengguna. Worker ini memuat kode saat mulai; setelah perubahan kode yang memengaruhi ekspor, hentikan/mulai ulang hanya setelah memeriksa pemilik dan antrean. Ini menggantikan acuan listener10308 pada rekaman sebelumnya. Tidak ada perubahan kode produk/data atau pengulangan tes/build.
+
+
+## Instruksi pengiriman dan diskusi — 12 Desember 2026
+
+Pengguna: “commit push dulu bro. setelah itu kita diskusi. jangan coding dulu”. Pengiriman hasil TASK-017 saat ini disetujui, termasuk catatan perbaikan pekerja ekspor. Status tetap PARTIAL: penerimaan visual/hidrasi dan gambar panduan belum selesai; API tetap ditunda A07. Setelah commit/push, berhenti mengubah kode dan tunggu diskusi pengguna. Instruksi ini menggantikan pernyataan historis bahwa TASK-017 belum diizinkan untuk dikirim; tidak mengizinkan melanjutkan implementasi atau VS berikutnya.

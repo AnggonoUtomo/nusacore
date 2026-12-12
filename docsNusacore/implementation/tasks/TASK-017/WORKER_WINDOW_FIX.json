@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "old_owned_listener": 10308,
+  "queued_exports_before_stop": 0,
+  "new_owned_worker": 10160,
+  "mode": "queue:work",
+  "windowsHide": true,
+  "verified_alive": true,
+  "observed_children_after_4500ms": 0,
+  "old_listener_absent": true,
+  "user_monitor_directly_observed": false,
+  "data_changed": false,
+  "tests_repeated": false
+}

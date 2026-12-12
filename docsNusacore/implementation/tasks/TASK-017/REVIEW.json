@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-12",
+  "axes": [
+    "ketepatan",
+    "keterbacaan",
+    "arsitektur",
+    "keamanan",
+    "kinerja"
+  ],
+  "reviewed_files": 65,
+  "source_php_files": 26,
+  "secret_value_matches": [],
+  "remaining": [
+    "Penerimaan visual/keyboard/responsif/hidrasi/konsol browser",
+    "Dua gambar panduan aplikasi nyata",
+    "API ditunda A07"
+  ],
+  "no_additional_runtime_deletion": true,
+  "authorization_and_privacy": "Dibuktikan melalui tes fitur terarah.",
+  "query_and_queue": "Periode dan paginasi dibatasi; ekspor membaca 200 baris bertahap, maksimal 10.000 baris; retensi maksimal 1.000 baris per proses.",
+  "verification_reuse": "Source tidak berubah secara semantik sesudah tes; Pint hanya gaya."
+}

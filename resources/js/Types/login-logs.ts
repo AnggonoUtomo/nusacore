@@ -1,0 +1,3 @@
+export type LoginLogEntry = { id: string; user_id: string | null; identity: string; occurred_at: string; outcome: 'success' | 'failure' | 'blocked' | 'logout' | 'unknown'; outcome_label: string; source: string; critical: boolean; ip_address?: string | null; user_agent?: string };
+export const loginTime = (value: string) => new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date(value));
+export const loginTone = (outcome: LoginLogEntry['outcome']) => outcome === 'success' ? 'success' as const : outcome === 'failure' ? 'danger' as const : outcome === 'blocked' ? 'warning' as const : 'neutral' as const;

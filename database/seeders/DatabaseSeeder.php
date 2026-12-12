@@ -17,5 +17,6 @@ class DatabaseSeeder extends Seeder
         $this->call(UserManagementPermissionSeeder::class);
         $this->call(AccessControlPermissionSeeder::class);
         $this->call(GlobalSettingsPermissionSeeder::class);
+        $this->call(LoginLogPermissionSeeder::class);
     }
 }

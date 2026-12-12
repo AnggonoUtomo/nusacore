@@ -391,3 +391,14 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 .settings-footer > div { display:flex; gap:.75rem; flex-wrap:wrap; }
 @media(max-width:800px) { .settings-workspace { grid-template-columns:minmax(0,1fr); } .settings-groups { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .settings-groups { grid-template-columns:minmax(0,1fr); } .settings-editor { padding:1rem; } .settings-footer > div { width:100%; } .settings-footer button { width:100%; } }
+
+/* Log Masuk: waktu menjadi tautan detail, tanpa formulir mutasi. */
+.workspace-icon[data-kind=login] { --workspace-ink:var(--workspace-bell-ink); --workspace-soft:var(--workspace-bell-soft); }
+.login-log-time { color:var(--app-accent); display:inline-block; padding-block:.5rem; font-size:.8rem; text-underline-offset:3px; }
+.login-log-time:hover { text-decoration:underline; }
+.login-log-time:focus-visible { outline:2px solid var(--app-accent); outline-offset:3px; border-radius:3px; }
+.login-log-identity { font-weight:550; overflow-wrap:anywhere; }
+.login-log-detail { padding:1.5rem; max-width:60rem; }
+.login-log-detail > .field-description { color:var(--app-muted); font-size:.8rem; line-height:1.8; }
+.login-log-detail > .field-description svg { display:inline; vertical-align:middle; }
+@media(max-width:600px) { .login-log-detail { padding:1rem; } }

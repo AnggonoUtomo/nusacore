@@ -4,6 +4,7 @@ namespace App\Core\ApplicationShell\Application\Queries;
 
 use App\Core\Tables\TableRegistry;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
+use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Gate;
@@ -28,6 +29,10 @@ class UiAuthorization
         if ($settings['enabled']) {
             $permissions = [...$permissions, ...$settings['permissions']];
         }
+        $login = require app_path('Modules/System/LoginLog/module.php');
+        if ($login['enabled']) {
+            $permissions = [...$permissions, ...$login['permissions']];
+        }
         $users = require app_path('Modules/System/UserManagement/module.php');
         if ($users['enabled']) {
             $permissions = [...$permissions, ...$users['permissions']];
@@ -43,6 +48,9 @@ class UiAuthorization
 
         return collect($permissions)->unique()->filter(fn (string $permission) => Gate::forUser($actor)->allows($permission)
                 && match ($permission) {
+                    'system.login_logs.view' => Gate::forUser($actor)->allows('viewAny', LoginLog::class),
+                    'system.login_logs.view_sensitive' => Gate::forUser($actor)->allows('viewSensitive', LoginLog::class),
+                    'system.login_logs.export' => Gate::forUser($actor)->allows('export', LoginLog::class),
                     'system.users.export' => Gate::forUser($actor)->allows('export', User::class),
                     'system.notifications.export' => Gate::forUser($actor)->allows('export', DatabaseNotification::class),
                     'system.settings.view' => Gate::forUser($actor)->allows('viewAny', GlobalSetting::class),

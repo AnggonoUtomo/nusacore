@@ -4,12 +4,16 @@ namespace App\Core\Tables;
 
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
+use App\Modules\System\LoginLog\Application\Queries\LoginLogsTable;
+use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Support\Facades\Gate;
 
 class TableRegistry
 {
+    public const LOGIN_LOGS = 'system.login_logs';
+
     public const USERS = 'system.users';
 
     public const ROLES = 'system.roles';
@@ -22,6 +26,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if ($tableId === self::LOGIN_LOGS) {
+            return app(LoginLogsTable::class)->definition($actor);
+        }
         if ($tableId === self::ROLES) {
             Gate::forUser($actor)->authorize('viewAny', Role::class);
 
@@ -70,14 +77,14 @@ class TableRegistry
     public function indexRoute(string $tableId): string
     {
         return match ($tableId) {
-            self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
+            self::LOGIN_LOGS => 'login-logs.index', self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
         };
     }
 
     public function subject(string $tableId): string
     {
         return match ($tableId) {
-            self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
+            self::LOGIN_LOGS => LoginLog::class, self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
         };
     }
 }
