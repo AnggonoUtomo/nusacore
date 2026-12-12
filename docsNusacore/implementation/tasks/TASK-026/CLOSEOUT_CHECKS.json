@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-13",
+  "checked_relative_links": 662,
+  "broken_links": [],
+  "dependency_manifests_and_locks_unchanged": true,
+  "forbidden_packages_absent": true,
+  "known_private_secret_matches": [],
+  "preserved_six_fingerprints": true,
+  "testing_tables_empty": true,
+  "runtime_tokens": 0,
+  "traceability_rows": {
+    "BR": 130,
+    "NFR": 28
+  },
+  "reports": [
+    {
+      "task": "TASK-022",
+      "complete": true,
+      "required_results": true,
+      "required_gates": true
+    },
+    {
+      "task": "TASK-023",
+      "complete": true,
+      "required_results": true,
+      "required_gates": true
+    },
+    {
+      "task": "TASK-024",
+      "complete": true,
+      "required_results": true,
+      "required_gates": true
+    },
+    {
+      "task": "TASK-025",
+      "complete": true,
+      "required_results": true,
+      "required_gates": true
+    },
+    {
+      "task": "TASK-026",
+      "complete": true,
+      "required_results": true,
+      "required_gates": true
+    }
+  ],
+  "scope": "Tautan Markdown berubah/baru; deteksi hanya rahasia privat yang diketahui, bukan audit seluruh repositori.",
+  "passed": true
+}

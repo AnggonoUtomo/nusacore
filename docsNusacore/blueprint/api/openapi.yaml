@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: API Sumber Daya Inti NusaCore
-  version: 1.1.0
-  description: Sembilan operasi Identity dan UserManagement tersedia melalui TASK-004/013, API-AUTH-001/API-USERS-001 dan A04. Operasi modul lain tetap kerangka.
+  version: 1.2.0
+  description: Dua puluh operasi tersedia melalui TASK-004/013/022–026 dan A08. Web tetap Inertia; seluruh API memerlukan Bearer dan Policy.
 servers:
   - url: /api/v1
 security:
@@ -22,9 +22,9 @@ components:
         abilities:
           type: array
           minItems: 1
-          maxItems: 8
+          maxItems: 15
           uniqueItems: true
-          items: {type: string, enum: ['profile:read', 'tokens:read', 'tokens:create', 'tokens:revoke', 'profile:write', 'users:read', 'users:create', 'users:update']}
+          items: {type: string, enum: ['profile:read', 'tokens:read', 'tokens:create', 'tokens:revoke', 'profile:write', 'users:read', 'users:create', 'users:update', 'roles:read', 'permissions:read', 'settings:read', 'login-logs:read', 'audit-logs:read', 'modules:read', 'health:read']}
         expires_at: {type: string, format: date-time, description: Masa depan maksimal 30 hari dan tidak melampaui token asal, example: '2026-12-10T01:00:00Z'}
     TokenMetadata:
       type: object
@@ -153,6 +153,29 @@ components:
           properties:
             prev: {type: [string, 'null'], format: uri}
             next: {type: [string, 'null'], format: uri}
+    SystemPermission: {"type": "object", "additionalProperties": false, "required": ["id", "name", "label", "group", "module", "registered"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "label": {"type": "string"}, "group": {"type": "string"}, "module": {"type": ["string", "null"]}, "registered": {"type": "boolean"}}}
+    SystemRole: {"type": "object", "additionalProperties": false, "required": ["id", "name", "guard_name", "created_at", "permissions_count"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "guard_name": {"type": "string", "const": "web"}, "created_at": {"type": ["string", "null"], "format": "date-time"}, "permissions_count": {"type": "integer", "minimum": 0}}}
+    SystemRoleDetail: {"type": "object", "additionalProperties": false, "required": ["id", "name", "guard_name", "created_at", "permissions_count", "permissions"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "guard_name": {"type": "string", "const": "web"}, "created_at": {"type": ["string", "null"], "format": "date-time"}, "permissions_count": {"type": "integer", "minimum": 0}, "permissions": {"type": "array", "items": {"$ref": "#/components/schemas/SystemPermission"}}}}
+    SystemLoginLog: {"type": "object", "additionalProperties": false, "required": ["id", "user_id", "identity", "occurred_at", "outcome", "outcome_label", "source", "critical"], "properties": {"id": {"type": "string"}, "user_id": {"type": ["string", "null"]}, "identity": {"type": "string"}, "occurred_at": {"type": "string", "format": "date-time"}, "outcome": {"type": "string", "enum": ["success", "failure", "blocked", "logout", "unknown"]}, "outcome_label": {"type": "string"}, "source": {"type": "string"}, "critical": {"type": "boolean"}, "ip_address": {"type": ["string", "null"]}, "user_agent": {"type": "string"}}}
+    SystemAuditLog: {"type": "object", "additionalProperties": false, "required": ["id", "created_at", "original_actor", "effective_actor", "actors_differ", "event", "module", "subject", "source", "critical", "impersonation"], "properties": {"id": {"type": "string"}, "created_at": {"type": "string", "format": "date-time"}, "original_actor": {"type": "string"}, "effective_actor": {"type": "string"}, "actors_differ": {"type": "boolean"}, "event": {"type": "string"}, "module": {"type": "string"}, "subject": {"type": "string"}, "source": {"type": "string"}, "critical": {"type": "boolean"}, "impersonation": {"type": "boolean"}}}
+    SystemAuditDetail: {"type": "object", "additionalProperties": false, "required": ["id", "created_at", "original_actor", "effective_actor", "actors_differ", "event", "module", "subject", "source", "critical", "impersonation", "subject_id", "session_id", "changes"], "properties": {"id": {"type": "string"}, "created_at": {"type": "string", "format": "date-time"}, "original_actor": {"type": "string"}, "effective_actor": {"type": "string"}, "actors_differ": {"type": "boolean"}, "event": {"type": "string"}, "module": {"type": "string"}, "subject": {"type": "string"}, "source": {"type": "string"}, "critical": {"type": "boolean"}, "impersonation": {"type": "boolean"}, "subject_id": {"type": ["string", "null"]}, "session_id": {"type": ["string", "null"]}, "changes": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["label", "before", "after"], "properties": {"label": {"type": "string"}, "before": {"type": "string"}, "after": {"type": "string"}}}}}}
+    SystemModule: {"type": "object", "additionalProperties": false, "required": ["key", "name", "version"], "properties": {"key": {"type": "string"}, "name": {"type": "string"}, "version": {"type": "string"}}}
+    SystemPreview: {"type": "object", "additionalProperties": false, "required": ["user", "active", "permissions", "roles"], "properties": {"user": {"type": "object", "additionalProperties": false, "required": ["id", "name"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}}}, "active": {"type": "boolean"}, "permissions": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "name", "label", "group", "module", "registered", "reasons"], "properties": {"id": {"type": "string"}, "name": {"type": "string"}, "label": {"type": "string"}, "group": {"type": "string"}, "module": {"type": ["string", "null"]}, "registered": {"type": "boolean"}, "reasons": {"type": "array", "items": {"type": "string"}}}}}, "roles": {"type": "array", "items": {"type": "string"}}}}
+    SystemSettings: {"type": "object", "additionalProperties": false, "required": ["ui.theme", "ui.accent", "ui.table.search_min_chars", "ui.table.search_debounce_ms", "ui.table.page_size_default", "ui.table.page_size_options", "ui.table.show_total_records"], "properties": {"ui.theme": {"type": "string", "enum": ["light", "dark"]}, "ui.accent": {"type": "string"}, "ui.table.search_min_chars": {"type": "integer", "minimum": 1, "maximum": 10}, "ui.table.search_debounce_ms": {"type": "integer", "minimum": 100, "maximum": 2000}, "ui.table.page_size_default": {"type": "integer", "minimum": 1, "maximum": 100}, "ui.table.page_size_options": {"type": "array", "items": {"type": "integer", "minimum": 1, "maximum": 100}, "minItems": 1, "maxItems": 10, "uniqueItems": true}, "ui.table.show_total_records": {"type": "boolean"}}}
+    SystemHealth: {"type": "object", "additionalProperties": false, "required": ["status", "checked_at", "summary", "checks"], "properties": {"status": {"type": "string", "enum": ["healthy", "warning", "critical"]}, "checked_at": {"type": "string", "format": "date-time"}, "summary": {"type": "object", "additionalProperties": false, "required": ["healthy", "warning", "critical"], "properties": {"healthy": {"type": "integer", "minimum": 0}, "warning": {"type": "integer", "minimum": 0}, "critical": {"type": "integer", "minimum": 0}}}, "checks": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["key", "status"], "properties": {"key": {"type": "string"}, "status": {"type": "string", "enum": ["healthy", "warning", "critical"]}}}}}}
+    SystemPageMeta: {"type": "object", "additionalProperties": false, "required": ["current_page", "per_page", "total", "last_page"], "properties": {"current_page": {"type": "integer", "minimum": 1, "maximum": 100000}, "per_page": {"type": "integer", "enum": [10, 25, 50, 100]}, "total": {"type": "integer", "minimum": 0}, "last_page": {"type": "integer", "minimum": 1}}}
+    SystemPageLinks: {"type": "object", "additionalProperties": false, "required": ["first", "last", "prev", "next"], "properties": {"first": {"type": ["string", "null"]}, "last": {"type": ["string", "null"]}, "prev": {"type": ["string", "null"]}, "next": {"type": ["string", "null"]}}}
+    SystemRolePage: {"type": "object", "additionalProperties": false, "required": ["data", "meta", "links"], "properties": {"data": {"type": "array", "items": {"$ref": "#/components/schemas/SystemRole"}}, "meta": {"$ref": "#/components/schemas/SystemPageMeta"}, "links": {"$ref": "#/components/schemas/SystemPageLinks"}}}
+    SystemPermissionPage: {"type": "object", "additionalProperties": false, "required": ["data", "meta", "links"], "properties": {"data": {"type": "array", "items": {"$ref": "#/components/schemas/SystemPermission"}}, "meta": {"$ref": "#/components/schemas/SystemPageMeta"}, "links": {"$ref": "#/components/schemas/SystemPageLinks"}}}
+    SystemLoginLogPage: {"type": "object", "additionalProperties": false, "required": ["data", "meta", "links"], "properties": {"data": {"type": "array", "items": {"$ref": "#/components/schemas/SystemLoginLog"}}, "meta": {"$ref": "#/components/schemas/SystemPageMeta"}, "links": {"$ref": "#/components/schemas/SystemPageLinks"}}}
+    SystemAuditLogPage: {"type": "object", "additionalProperties": false, "required": ["data", "meta", "links"], "properties": {"data": {"type": "array", "items": {"$ref": "#/components/schemas/SystemAuditLog"}}, "meta": {"$ref": "#/components/schemas/SystemPageMeta"}, "links": {"$ref": "#/components/schemas/SystemPageLinks"}}}
+    SystemModulePage: {"type": "object", "additionalProperties": false, "required": ["data", "meta", "links"], "properties": {"data": {"type": "array", "items": {"$ref": "#/components/schemas/SystemModule"}}, "meta": {"$ref": "#/components/schemas/SystemPageMeta"}, "links": {"$ref": "#/components/schemas/SystemPageLinks"}}}
+    SystemRoleDetailResponse: {"type": "object", "additionalProperties": false, "required": ["data"], "properties": {"data": {"$ref": "#/components/schemas/SystemRoleDetail"}}}
+    SystemLoginLogResponse: {"type": "object", "additionalProperties": false, "required": ["data"], "properties": {"data": {"$ref": "#/components/schemas/SystemLoginLog"}}}
+    SystemAuditDetailResponse: {"type": "object", "additionalProperties": false, "required": ["data"], "properties": {"data": {"$ref": "#/components/schemas/SystemAuditDetail"}}}
+    SystemPreviewResponse: {"type": "object", "additionalProperties": false, "required": ["data"], "properties": {"data": {"$ref": "#/components/schemas/SystemPreview"}}}
+    SystemSettingsResponse: {"type": "object", "additionalProperties": false, "required": ["data"], "properties": {"data": {"$ref": "#/components/schemas/SystemSettings"}}}
+    SystemHealthResponse: {"type": "object", "additionalProperties": false, "required": ["data"], "properties": {"data": {"$ref": "#/components/schemas/SystemHealth"}}}
   responses:
     Conflict:
       description: Versi data tertinggal, code conflict dan errors.version; tidak ada perubahan disimpan
@@ -251,7 +274,7 @@ paths:
       x-permission: system.tokens.revoke
       parameters: [{name: token, in: path, required: true, schema: {type: string}}]
       responses:
-        '204': {description: Token milik sendiri dicabut, tanpa isi respons}
+        '204': {description: 'Token milik sendiri dicabut, tanpa isi respons'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
@@ -310,7 +333,7 @@ paths:
       parameters:
         - {name: page, in: query, schema: {type: integer, minimum: 1, maximum: 100000, default: 1}}
         - {name: per_page, in: query, schema: {type: integer, enum: [10, 25, 50, 100], default: 10}}
-        - {name: search, in: query, schema: {type: string, maxLength: 160}, description: Kosong atau 3–160 karakter setelah pemangkasan; nama atau surel literal}
+        - {name: search, in: query, schema: {type: string, maxLength: 160}, description: Kosong atau 3â€“160 karakter setelah pemangkasan; nama atau surel literal}
         - {name: sort, in: query, schema: {type: string, enum: [name, email, is_active, created_at], default: created_at}}
         - {name: direction, in: query, schema: {type: string, enum: [asc, desc], default: desc}}
         - {name: 'filters[status]', in: query, schema: {type: string, enum: [all, active, inactive, deleted], default: all}}
@@ -400,55 +423,272 @@ paths:
   /roles:
     get:
       operationId: listRoles
-      summary: Melihat daftar peran yang diizinkan
-      responses: {'200': {description: Daftar peran}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-022
+      x-token-ability: roles:read
+      x-permission: system.roles.view
+      x-policy: RolePolicy.viewAny
+      parameters:
+        - {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100000, "default": 1}}
+        - {"name": "per_page", "in": "query", "schema": {"type": "integer", "enum": [10, 25, 50, 100], "default": 10}}
+        - {"name": "search", "in": "query", "schema": {"type": "string", "maxLength": 160}, "description": "Kosong atau sedikitnya tiga karakter setelah trim; pencarian literal"}
+        - {"name": "sort", "in": "query", "schema": {"type": "string", "enum": ["name", "created_at"], "default": "name"}}
+        - {"name": "direction", "in": "query", "schema": {"type": "string", "enum": ["asc", "desc"], "default": "asc"}}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemRolePage'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /roles/{role}:
     get:
       operationId: getRole
-      parameters: [{name: role, in: path, required: true, schema: {type: string}}]
-      responses: {'200': {description: Data peran}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-022
+      x-token-ability: roles:read
+      x-permission: system.roles.view
+      x-policy: RolePolicy.view
+      parameters:
+        - {"name": "role", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"}}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemRoleDetailResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /permissions:
     get:
       operationId: listPermissions
-      summary: Melihat metadata izin
-      responses: {'200': {description: Daftar izin}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-022
+      x-token-ability: permissions:read
+      x-permission: system.permissions.view
+      x-policy: Gate
+      parameters:
+        - {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100000, "default": 1}}
+        - {"name": "per_page", "in": "query", "schema": {"type": "integer", "enum": [10, 25, 50, 100], "default": 10}}
+        - {"name": "search", "in": "query", "schema": {"type": "string", "maxLength": 160}, "description": "Kosong atau sedikitnya tiga karakter setelah trim; pencarian literal"}
+        - {"name": "sort", "in": "query", "schema": {"type": "string", "enum": ["name", "created_at"], "default": "name"}}
+        - {"name": "direction", "in": "query", "schema": {"type": "string", "enum": ["asc", "desc"], "default": "asc"}}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemPermissionPage'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /permissions/effective:
     get:
       operationId: previewEffectivePermissions
-      summary: CT-009 pratinjau izin efektif
-      responses: {'200': {description: Pratinjau izin}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-022
+      x-token-ability: permissions:read
+      x-permission: system.permissions.view
+      x-policy: access.preview et UserPolicy.view
+      parameters:
+        - {"name": "user", "in": "query", "schema": {"type": "string"}, "description": "ULID target; bawaan diri sendiri, target lain memerlukan izin melihat pengguna"}
+        - {"name": "module", "in": "query", "schema": {"type": "string"}, "description": "Kunci modul aktif sesuai registri izin"}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemPreviewResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /settings:
     get:
       operationId: getPublicSettings
-      summary: Membaca pengaturan yang diizinkan
-      responses: {'200': {description: Pengaturan yang diizinkan}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-023
+      x-token-ability: settings:read
+      x-permission: system.settings.view
+      x-policy: SettingsPolicy.viewAny
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemSettingsResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /audit-logs:
     get:
       operationId: listAuditLogs
-      summary: CT-013 melihat log audit
-      responses: {'200': {description: Daftar audit dengan paginasi}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-025
+      x-token-ability: audit-logs:read
+      x-permission: system.audit.view
+      x-policy: AuditLogPolicy.viewAny
+      parameters:
+        - {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100000, "default": 1}}
+        - {"name": "per_page", "in": "query", "schema": {"type": "integer", "enum": [10, 25, 50, 100], "default": 10}}
+        - {"name": "search", "in": "query", "schema": {"type": "string", "maxLength": 160}, "description": "Kosong atau sedikitnya tiga karakter setelah trim; pencarian literal"}
+        - {"name": "sort", "in": "query", "schema": {"type": "string", "enum": ["created_at"], "default": "created_at"}}
+        - {"name": "direction", "in": "query", "schema": {"type": "string", "enum": ["asc", "desc"], "default": "desc"}}
+        - {"name": "filters", "in": "query", "style": "deepObject", "explode": true, "schema": {"type": "object", "additionalProperties": false, "properties": {"period": {"type": "string", "enum": ["all", "today", "7", "90", "180", "365"]}, "module": {"type": "string", "description": "all atau pengenal terdaftar API-SYSTEM-001"}, "event": {"type": "string", "description": "all atau pengenal terdaftar API-SYSTEM-001"}, "subject": {"type": "string", "description": "all atau pengenal terdaftar API-SYSTEM-001"}, "actor": {"type": "string", "description": "all atau pengenal terdaftar API-SYSTEM-001"}}}}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemAuditLogPage'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /audit-logs/{log}:
     get:
       operationId: getAuditLog
-      parameters: [{name: log, in: path, required: true, schema: {type: string}}]
-      responses: {'200': {description: Log audit yang telah disaring}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-025
+      x-token-ability: audit-logs:read
+      x-permission: system.audit.view
+      x-policy: AuditLogPolicy.viewAny
+      parameters:
+        - {"name": "log", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"}}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemAuditDetailResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /login-logs:
     get:
       operationId: listLoginLogs
-      summary: CT-014 melihat log masuk
-      responses: {'200': {description: Daftar log masuk dengan paginasi}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-024
+      x-token-ability: login-logs:read
+      x-permission: system.login_logs.view
+      x-policy: LoginLogPolicy.viewAny
+      parameters:
+        - {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100000, "default": 1}}
+        - {"name": "per_page", "in": "query", "schema": {"type": "integer", "enum": [10, 25, 50, 100], "default": 10}}
+        - {"name": "search", "in": "query", "schema": {"type": "string", "maxLength": 160}, "description": "Kosong atau sedikitnya tiga karakter setelah trim; pencarian literal"}
+        - {"name": "sort", "in": "query", "schema": {"type": "string", "enum": ["occurred_at", "outcome", "source"], "default": "occurred_at"}}
+        - {"name": "direction", "in": "query", "schema": {"type": "string", "enum": ["asc", "desc"], "default": "desc"}}
+        - {"name": "filters", "in": "query", "style": "deepObject", "explode": true, "schema": {"type": "object", "additionalProperties": false, "properties": {"period": {"type": "string", "enum": ["all", "today", "7", "90", "180", "365"]}, "outcome": {"type": "string", "enum": ["all", "success", "failure", "blocked", "logout"]}, "source": {"type": "string", "enum": ["all", "web"]}, "user": {"type": "string", "pattern": "^(?:all|[0-7][0-9A-HJKMNP-TV-Z]{25})$"}}}}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemLoginLogPage'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /login-logs/{log}:
     get:
       operationId: getLoginLog
-      parameters: [{name: log, in: path, required: true, schema: {type: string}}]
-      responses: {'200': {description: Data log masuk}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-024
+      x-token-ability: login-logs:read
+      x-permission: system.login_logs.view
+      x-policy: LoginLogPolicy.viewAny
+      parameters:
+        - {"name": "log", "in": "path", "required": true, "schema": {"type": "string", "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"}}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemLoginLogResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /modules:
     get:
       operationId: getModules
-      summary: Metadata modul yang dibatasi
-      responses: {'200': {description: Daftar modul}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-026
+      x-token-ability: modules:read
+      x-permission: system.modules.view
+      x-policy: ModulePolicy.viewAny
+      parameters:
+        - {"name": "page", "in": "query", "schema": {"type": "integer", "minimum": 1, "maximum": 100000, "default": 1}}
+        - {"name": "per_page", "in": "query", "schema": {"type": "integer", "enum": [10, 25, 50, 100], "default": 10}}
+        - {"name": "search", "in": "query", "schema": {"type": "string", "maxLength": 160}, "description": "Kosong atau sedikitnya tiga karakter setelah trim; pencarian literal"}
+        - {"name": "sort", "in": "query", "schema": {"type": "string", "enum": ["name", "key"], "default": "name"}}
+        - {"name": "direction", "in": "query", "schema": {"type": "string", "enum": ["asc", "desc"], "default": "asc"}}
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemModulePage'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}
   /health:
     get:
       operationId: getHealth
-      summary: Status kesehatan sistem minimum dan terlindungi
-      responses: {'200': {description: Status kesehatan sistem}}
+      summary: Membaca data sistem yang diizinkan
+      description: API-SYSTEM-001; Bearer, izin terkini dan modul aktif wajib. Parameter asing ditolak. Respons privat/no-store.
+      x-implemented-by: TASK-026
+      x-token-ability: health:read
+      x-permission: system.health.view
+      x-policy: HealthPolicy.viewAny
+      responses:
+        '200':
+          description: Data aman sesuai API-SYSTEM-001
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/SystemHealthResponse'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '422': {$ref: '#/components/responses/ValidationFailed'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '500': {$ref: '#/components/responses/ServerError'}

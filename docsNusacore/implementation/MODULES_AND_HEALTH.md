@@ -1,6 +1,6 @@
 # Registri Modul dan Kesehatan Sistem
 
-TASK-020 / VS-015, 12 Desember 2026. Bagian Web selesai; API metadata/kesehatan tetap ditunda A07. Tidak ada endpoint/kemampuan token baru.
+Web dan API selesai untuk cakupan ini. API TASK-026 ditutup 13 Desember 2026 sesuai A08; [laporan](tasks/TASK-026/REPORT.md), [kontrak](../blueprint/contracts/API-SYSTEM-001.md). GET /modules dengan modules:read/system.modules.view dan GET /health dengan health:read/system.health.view. Modul hanya key/name/version yang diizinkan; kesehatan hanya status minimum. Seluruh API memerlukan Bearer nyata, kemampuan DAN izin terkini serta modul aktif. Token lama tidak diperluas. Tidak ada API mutasi/ekspor baru.
 
 ## Registri dari kode
 

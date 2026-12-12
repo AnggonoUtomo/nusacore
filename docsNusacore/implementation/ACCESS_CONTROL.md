@@ -1,6 +1,6 @@
 # Pengendalian akses — Web
 
-TASK-014/VS-010: bagian Web selesai lokal. API baca peran/izin ditunda sesuai pilihan pengguna; A06 tidak diterapkan. Rujuk [laporan](tasks/TASK-014/REPORT.md), [bukti](tasks/TASK-014/EVIDENCE.md) dan CT-006/007/008/009.
+Web dan API selesai untuk cakupan ini. API TASK-022 ditutup 13 Desember 2026 sesuai A08; [laporan](tasks/TASK-022/REPORT.md), [kontrak](../blueprint/contracts/API-SYSTEM-001.md). GET /roles, /roles/{role}, /permissions, /permissions/effective; roles:read atau permissions:read sesuai operasi. Target pratinjau lain juga memerlukan izin melihat pengguna. Seluruh API memerlukan Bearer nyata, kemampuan DAN izin terkini serta modul aktif. Token lama tidak diperluas. Tidak ada API mutasi/ekspor baru.
 
 ## Penggunaan
 

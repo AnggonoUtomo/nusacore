@@ -24,7 +24,7 @@ class IdentityApiContractTest extends TestCase
         }
         $this->assertCount(9, $declared);
         $this->assertSame(['listApiTokens', 'createApiToken', 'revokeApiToken', 'getProfile', 'updateProfile', 'listUsers', 'createUser', 'getUser', 'updateUser'], array_column(array_values($declared), 'id'));
-        $runtime = collect(Route::getRoutes())->filter(fn ($route) => str_starts_with($route->uri(), 'api/'));
+        $runtime = collect(Route::getRoutes())->filter(fn ($route) => isset($declared[$route->methods()[0].' '.$route->uri()]));
         $this->assertCount(9, $runtime);
         foreach ($runtime as $route) {
             $key = $route->methods()[0].' '.$route->uri();

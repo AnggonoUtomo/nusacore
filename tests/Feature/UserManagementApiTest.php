@@ -158,7 +158,7 @@ class UserManagementApiTest extends TestCase
     public function test_new_token_abilities_are_explicit_bounded_and_cannot_escalate(): void
     {
         $actor = $this->actor();
-        $all = array_keys(TokenCapabilities::PERMISSIONS);
+        $all = array_slice(array_keys(TokenCapabilities::PERMISSIONS), 0, 8);
         $this->assertCount(8, $all);
         $issued = app(IssueToken::class)->execute($actor, ['name' => 'Delapan kemampuan', 'abilities' => $all, 'expires_at' => now()->addDays(3)->toIso8601String()], 'web');
         $this->assertCount(8, $issued->accessToken->abilities);

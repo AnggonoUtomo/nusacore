@@ -1,0 +1,9 @@
+{
+  "ssr": "Inertia SSR server is running.",
+  "http_status": 200,
+  "form_server_rendered": true,
+  "heading_server_rendered": false,
+  "ssr_port": 13715,
+  "ssr_pid": 8812,
+  "worker_pid": 12560
+}

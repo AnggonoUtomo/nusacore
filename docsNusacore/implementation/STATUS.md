@@ -1,3 +1,17 @@
+# TASK-022–026 — Lima cakupan API selesai, 13 Desember 2026
+
+**Status lima cakupan: COMPLETE lokal.** Role & permission, Pengaturan Global, Log Masuk, Log Audit, Registri Modul/Kesehatan Sistem menyediakan11 GET baru, total 20 operasi. G09 tertunda pada VS-010/011/012/013/015 ditutup. [A08](../blueprint/amendments/AMENDMENT-A08.md), [kontrak](../blueprint/contracts/API-SYSTEM-001.md), [bukti bersama](tasks/TASK-026/EVIDENCE.md).
+
+Pengguna mengizinkan kelima cakupan lalu meminta melanjutkan pekerjaan yang terinterupsi; tidak perlu meminta ulang persetujuan implementasi.22 kasus baru dan 5 regresi terarah memiliki bukti lulus kumulatif; OpenAPI, cache rute terisolasi, tipe/build klien-SSR, SSR/browser token dan format lulus. Bukti lulus lama dipertahankan selama sumbernya cocok. Tujuh kemampuan baru opsional; token lama tidak diubah.
+
+Data lama cocok 6 sidik; testing kosong.13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/26 notifikasi/1 media; token/view/jobs/failed 0. Log Masuk 133→134 karena login browser sah. Tidak reset/rotasi/seed penuh/retensi apply/hapus log-media. SSR 13715 PID 8812, worker 12560; periksa pemilik absolut sebelum operasi lain, port 13714 tidak disentuh.
+
+Pengiriman perubahan API disetujui pengguna13 Desember 2026 dan disertakan pada commit ini; baseline sebelumnya5ee42a1. Keberhasilan push diperiksa melalui Git sesudah commit. VS-016 tetap PARTIAL untuk penerimaan terpadu akhir yang belum dilaksanakan; target beban dan operasional produksi belum dibuktikan. [Tugas berikutnya](NEXT_TASK.md), [serah terima](SESSION_HANDOFF.md).
+
+---
+
+## Riwayat sebelum fase API
+
 # TASK-021 — Base Web selesai, 12 Desember 2026
 
 **Web Status: COMPLETE. Status keseluruhan VS-016: PARTIAL sesuai A07.** Penutupan mencakup kompatibilitas/about/doctor, latihan pemulihan lokal, keterlacakan, integrasi Spatie Activitylog 5.1.7 serta Laravel 13.46.0. Temuan pustaka audit dan advisori pada versi Laravel lama sudah ditangani. [Laporan akhir](tasks/TASK-021/REPORT.md), [bukti](tasks/TASK-021/EVIDENCE.md), [tinjauan](tasks/TASK-021/REVIEW.md), [persetujuan](tasks/TASK-021/APPROVAL.md).
@@ -6,7 +20,7 @@ Pengguna menginstruksikan “ok, lanjut penutupan, lalu commit/push dulu.” Has
 
 Bukti pengujian yang masih sesuai dipertahankan, termasuk7 kasus kompatibilitas,5 adaptor Spatie,21 regresi audit,7 kasus perbaikan framework dan6 regresi sesudah Laravel; kelompok dapat bertumpang tindih dan tidak dijumlahkan sebagai total kasus unik. Pint penutup 26 berkas/13 koreksi hanya format. Sembilan berkas frontend/gambar TASK-020 cocok; tanpa build/suite/latihan pemulihan ulang. check-report tetap keluar1 karena VS PARTIAL; validator tidak diubah sesuai A07.
 
-SSR 13715 dan worker database/table-exports dipulihkan tersembunyi; identitas proses, port dan heartbeat diverifikasi. inertia:check-ssr, HTML formulir/login dan React dashboard lulus; nol galat/peringatan konsol. Doctor terakhir 12 sehat/2 peringatan/0 kritis. PID saat penutupan: SSR12988, worker12560; periksa pemilik absolut sebelum operasi berikutnya karena PID dapat berubah. Port13714 tidak disentuh. Layanan OS/penjadwal dan kesiapan produksi belum dinyatakan tersedia.
+SSR 13715 dan worker database/table-exports dipulihkan tersembunyi; identitas proses, port dan heartbeat diverifikasi. inertia:check-ssr, HTML formulir/login dan React dashboard lulus; nol galat/peringatan konsol. Doctor terakhir 12 sehat/2 peringatan/0 kritis. PID saat penutupan: SSR12988, worker 12560; periksa pemilik absolut sebelum operasi berikutnya karena PID dapat berubah. Port 13714 tidak disentuh. Layanan OS/penjadwal dan kesiapan produksi belum dinyatakan tersedia.
 
 Data tetap13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/132 Log Masuk/26 notifikasi/1 media/1 sesi lama selesai; token/view/jobs/failed kosong. Enam sidik pelestarian true dan9 tabel pengujian kosong. Tidak reset/rotasi/seed penuh/retensi apply/hapus log atau media. Bukti pemulihan23 tabel/2 berkas/1 referensi media dipertahankan; arsip terenkripsi/media privat tidak dikirim Git.
 
@@ -74,7 +88,7 @@ Penerimaan Log Masuk melalui Chrome DevTools sudah selesai. Mockup dapat dibuka;
 
 Koreksi penutupan terbatas pada enam berkas TSX: penggabungan penyaring memakai keadaan pilihan terbaru, nama kontrol tabel/palet, menu aktif pada detail, serta pintasan E membuka menu ekspor melalui keadaan React. Dua tes SSR komponen terdampak, TypeScript, build klien/SSR akhir dan render server lulus. Bukti backend yang sumbernya tetap sama dipertahankan, tanpa suite/migrasi/seed ulang. Bukti rinci CLOSURE_BROWSER.json dan EVIDENCE.md. Konsol akhir halaman/palet/panduan bersih; unduhan CSV 8 baris/559 byte mendapat200 dengan satu peringatan Chrome khusus HTTP lokal. HTTPS produksi belum diuji.
 
-Data akhir11 migrasi/15 pengguna/4 peran/25 izin/14 pengaturan/1 preferensi/26 notifikasi/1 media/audit 55/login 130; token/view/jobs/failed0, basis data pengujian kosong. Digest konfigurasi/demo/notifikasi/prefix log lama tetap. Nilai preferensi kembali light/quartz/tidak terlipat; digest preferensi berubah karena waktu penyimpanan uji tema, bukan kehilangan pilihan. Retensi apply tidak dijalankan. SSR 2348 pada 13715 dan queue:work5156 diverifikasi milik NusaCore, berjalan tersembunyi; 13714 tidak disentuh. Periksa PID aktual saat melanjutkan.
+Data akhir11 migrasi/15 pengguna/4 peran/25 izin/14 pengaturan/1 preferensi/26 notifikasi/1 media/audit 55/login 130; token/view/jobs/failed 0, basis data pengujian kosong. Digest konfigurasi/demo/notifikasi/prefix log lama tetap. Nilai preferensi kembali light/quartz/tidak terlipat; digest preferensi berubah karena waktu penyimpanan uji tema, bukan kehilangan pilihan. Retensi apply tidak dijalankan. SSR 2348 pada 13715 dan queue:work5156 diverifikasi milik NusaCore, berjalan tersembunyi; 13714 tidak disentuh. Periksa PID aktual saat melanjutkan.
 
 Implementasi awal sudah dikirim b35d3ec. Koreksi frontend/gambar/dokumentasi penutupan belum dikomit/dikirim dan tidak otomatis diizinkan untuk pengiriman baru. Browser ditinggalkan pada /system/login-logs,1440,light/quartz dengan panduan tertutup dan tabel bawaan. SOURCE_FINAL.json mengikat sumber/bukti terkini; ulang hanya pemeriksaan yang benar-benar terdampak.
 
@@ -101,7 +115,7 @@ Implementasi Log Masuk Web terpasang lokal: tabel/statistik/penyaring/tampilan p
 
 Sepuluh tes Log Masuk unik dibuktikan secara terarah, tiga kasus gagal diperbaiki dan diulang sendiri; enam regresi/62 asersi, satu Node panduan, TypeScript/Pint/build klien-SSR dan render server dua halaman lulus. Pertahankan bukti hijau pada SOURCE_FINAL.json; jangan mengulang suite/build sebagai ritual. Browser DevTools yang sebelumnya membaca mockup tidak tersedia pada sesi lanjutan. Penghubung browser baru belum terhubung, meskipun pengguna mengonfirmasi ekstensi aktif; registry browser alat kosong. Tidak ada bukti visual baru atau screenshot palsu. G05 dan hidrasi G06 OPEN, G09 ditunda.
 
-Data akhir snapshot: 11 migrasi/15 pengguna/4 peran/25 izin/14 pengaturan/1 preferensi/26 notifikasi/1 media/audit 54/login 129; token/view/jobs/failed0, testing kosong. Semua digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Seeder menambah 12 contoh; satu log tambahan selama sesi bersama dipertahankan. Runtime retensi hanya --dry-run, dihapus0; jangan apply, reset, rotasi, seed keseluruhan atau hapus log/media.
+Data akhir snapshot: 11 migrasi/15 pengguna/4 peran/25 izin/14 pengaturan/1 preferensi/26 notifikasi/1 media/audit 54/login 129; token/view/jobs/failed 0, testing kosong. Semua digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Seeder menambah 12 contoh; satu log tambahan selama sesi bersama dipertahankan. Runtime retensi hanya --dry-run, dihapus0; jangan apply, reset, rotasi, seed keseluruhan atau hapus log/media.
 
 SSR pada 13715 sebelumnya berhenti/porta bebas, kini proses Node6784 (induk10052) terverifikasi menunjuk bundle absolut NusaCore; listener ekspor10308 juga terverifikasi memakai artisan absolut/database/table-exports.13714 tidak disentuh. Metadata privat diperbarui; PID harus diperiksa ulang saat melanjutkan. TASK-016 telah dikirim4a260af/973c9de; hasil TASK-017 belum dikomit/dikirim.
 
@@ -120,7 +134,7 @@ TASK-015 telah dikomit/dikirim **e3ec4fe**, catatan **b214922** ke origin/main s
 
 API pengaturan membutuhkan settings:read dan batas token9; pertanyaan khusus sudah dikirim, belum ada jawaban saat penutupan Web. **Jangan menganggap diam sebagai persetujuan.** API tetap9operasi/8kemampuan; check-report menolak status PARTIAL sebagaimana adanya. API Role & permission tetap ditunda pengguna; tidak menanyakan ulang A06 lama atau menerapkannya. Tidak memulai VS-012/VS lain. Hasil TASK-016 belum dikomit/dikirim.
 
-Data akhir10 migrasi/15 pengguna/4 peran/22 izin/13 pengaturan/1 preferensi/26 notifikasi/1 media/audit 53/login 116; token/view/jobs/failed0 dan testing kosong. Semua nilai pengaturan akhir kembali ke bawaan; digest .env/demo/preferensi/notifikasi/log lama terjaga. Jangan reset/seed keseluruhan/rotasi/hapus log-media. Catatan --env=testing awal: tabel baru masih kosong saat migrasi lokal; uji DB yang benar memakai DB_DATABASE=nusacore_testing, DB_URL kosong, APP_ENV=testing. Writer audit baru memakai UTC ISO8601; penulis dan catatan log historis tidak diubah.
+Data akhir10 migrasi/15 pengguna/4 peran/22 izin/13 pengaturan/1 preferensi/26 notifikasi/1 media/audit 53/login 116; token/view/jobs/failed 0 dan testing kosong. Semua nilai pengaturan akhir kembali ke bawaan; digest .env/demo/preferensi/notifikasi/log lama terjaga. Jangan reset/seed keseluruhan/rotasi/hapus log-media. Catatan --env=testing awal: tabel baru masih kosong saat migrasi lokal; uji DB yang benar memakai DB_DATABASE=nusacore_testing, DB_URL kosong, APP_ENV=testing. Writer audit baru memakai UTC ISO8601; penulis dan catatan log historis tidak diubah.
 
 SSR 13715 diverifikasi dan dimuat ulang setelah bundle berubah; metadata privat/RUNTIME_FINAL sesuai proses aktual.13714 tidak disentuh. Listener ekspor baru10832 memakai jalur artisan absolut NusaCore dan proses segar per pekerjaan; metadata lama tidak lagi menunjuk listener aktif dan tidak ada proses aplikasi lain dihentikan. Browser berada pada /system/settings1440, terhidrasi, tanpa perubahan belum disimpan/galat konsol. Tidak mengklaim retensi otomatis, impersonasi tersedia, p95 atau produksi.
 
@@ -148,7 +162,7 @@ Backend: enam izin baru, Policy/Gate/delegasi subset, guard Web/ULID/versi, pera
 
 Sebelas tes fitur baru unik lulus melalui pemanggilan terarah, delapan regresi/97 asersi lulus; tiga tes/80 asersi untuk revisi pratinjau/props termasuk dua kasus terdampak yang diulang. Delapan Node akhir, empat perintah/otorisasi, tipe/build klien-SSR/Pint lulus. Kegagalan awal tercatat; jangan mengulang bukti yang masih berlaku sebagai ritual.
 
-Data akhir: 9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media/audit 44/login 116; token/view/jobs/failed0, testing kosong. Enam izin dan dua peran contoh ditambah secara aditif; demo tidak menjadi super-admin. Peran uji browser dihapus setelah penugasannya dicabut; contoh Alya tetap nonaktif tanpa peran. Digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Status akun lain yang berubah selama sesi bersama dipertahankan, tidak dipaksa kembali ke snapshot lama.
+Data akhir: 9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media/audit 44/login 116; token/view/jobs/failed 0, testing kosong. Enam izin dan dua peran contoh ditambah secara aditif; demo tidak menjadi super-admin. Peran uji browser dihapus setelah penugasannya dicabut; contoh Alya tetap nonaktif tanpa peran. Digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Status akun lain yang berubah selama sesi bersama dipertahankan, tidak dipaksa kembali ke snapshot lama.
 
 SSR NusaCore13715 sudah dimuat ulang setelah build dan diverifikasi; metadata privat/RUNTIME_FINAL sesuai PID aktual. Jangan sentuh13714; pekerja ekspor tidak berubah. API tetap sembilan operasi/delapan kemampuan; A06, roles:read/permissions:read dan API peran/izin tidak diterapkan. Tidak meminta ulang keputusan API yang sudah ditunda atau melanjutkan VS lain tanpa instruksi. P95/seluruh konkurensi/TLS/cadangan/produksi belum dibuktikan.
 

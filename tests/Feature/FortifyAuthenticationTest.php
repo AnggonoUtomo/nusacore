@@ -23,7 +23,7 @@ class FortifyAuthenticationTest extends TestCase
         foreach (['register', 'forgot-password', 'reset-password', 'two-factor-challenge', 'user/two-factor-authentication', 'user/passkeys', 'user/confirm-password'] as $uri) {
             $this->assertNotContains($uri, $uris->all());
         }
-        $this->assertSame(4, $uris->filter(fn ($uri) => str_starts_with($uri, 'api/'))->count());
+        $this->assertSame(20, $uris->filter(fn ($uri) => str_starts_with($uri, 'api/'))->count());
     }
 
     public function test_fortify_preserves_bounded_validation_and_rejects_invalid_remember(): void

@@ -1,0 +1,137 @@
+{
+  "new_cases": [
+    {
+      "case": "AccessReadApiTest::test_roles_and_permissions_require_bearer_ability_and_current_permission",
+      "result": "passed",
+      "evidence": "TASK-022/INITIAL.txt + FIXTURE_REVIEW.txt + GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "AccessReadApiTest::test_role_details_and_lists_are_scoped_paginated_and_do_not_expose_web_actions",
+      "result": "passed",
+      "evidence": "TASK-022/INITIAL.txt + FIXTURE_REVIEW.txt + GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "AccessReadApiTest::test_effective_permissions_use_shared_preview_and_reject_unapproved_target_access",
+      "result": "passed",
+      "evidence": "TASK-022/INITIAL.txt + FIXTURE_REVIEW.txt + GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "AccessReadApiTest::test_access_api_is_closed_when_module_is_disabled",
+      "result": "passed",
+      "evidence": "TASK-022/INITIAL.txt + FIXTURE_REVIEW.txt + GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "SettingsReadApiTest::test_settings_return_only_code_allowlisted_values_and_preserve_types",
+      "result": "passed",
+      "evidence": "TASK-023/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "SettingsReadApiTest::test_settings_require_bearer_scope_and_live_permission",
+      "result": "passed",
+      "evidence": "TASK-023/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "SettingsReadApiTest::test_settings_module_disabled_is_denied",
+      "result": "passed",
+      "evidence": "TASK-023/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "LoginLogsReadApiTest::test_lists_and_details_share_privacy_permissions_and_time_bounds",
+      "result": "passed",
+      "evidence": "TASK-024/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "LoginLogsReadApiTest::test_validation_details_and_unsupported_methods_are_bounded",
+      "result": "passed",
+      "evidence": "TASK-024/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "LoginLogsReadApiTest::test_bearer_permissions_and_module_state_are_enforced",
+      "result": "passed",
+      "evidence": "TASK-024/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "AuditLogsReadApiTest::test_audit_lists_and_details_use_filtered_shared_representation",
+      "result": "passed",
+      "evidence": "TASK-025/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "AuditLogsReadApiTest::test_audit_input_and_routes_are_read_only_and_bounded",
+      "result": "passed",
+      "evidence": "TASK-025/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "AuditLogsReadApiTest::test_audit_api_requires_bearer_permission_and_active_module",
+      "result": "passed",
+      "evidence": "TASK-025/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "ModuleHealthReadApiTest::test_module_metadata_is_filtered_before_count_and_pagination",
+      "result": "passed",
+      "evidence": "TASK-026/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "ModuleHealthReadApiTest::test_health_exposes_only_statuses_without_details_or_refresh_controls",
+      "result": "passed",
+      "evidence": "TASK-026/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "ModuleHealthReadApiTest::test_metadata_and_health_require_separate_scopes_and_live_permissions",
+      "result": "passed",
+      "evidence": "TASK-026/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "ModuleHealthReadApiTest::test_module_registry_inactive_blocks_its_api",
+      "result": "passed",
+      "evidence": "TASK-026/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "ModuleHealthReadApiTest::test_health_inactive_blocks_its_api",
+      "result": "passed",
+      "evidence": "TASK-026/GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "SystemApiContractTest::test_all_twenty_runtime_operations_match_documented_capabilities_and_ids",
+      "result": "passed",
+      "evidence": "TASK-026/CONTRACT_RED.txt + CONTRACT_GREEN.txt + TOKEN_FORM_GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "SystemApiContractTest::test_fifteen_abilities_are_explicit_permission_checked_and_parent_bounded",
+      "result": "passed",
+      "evidence": "TASK-026/CONTRACT_RED.txt + CONTRACT_GREEN.txt + TOKEN_FORM_GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "SystemApiContractTest::test_read_api_rejects_expired_revoked_and_inactive_credentials",
+      "result": "passed",
+      "evidence": "TASK-026/CONTRACT_RED.txt + CONTRACT_GREEN.txt + TOKEN_FORM_GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    },
+    {
+      "case": "SystemApiContractTest::test_web_token_form_offers_all_fifteen_abilities_without_issuing_a_token",
+      "result": "passed",
+      "evidence": "TASK-026/CONTRACT_RED.txt + CONTRACT_GREEN.txt + TOKEN_FORM_GREEN.txt",
+      "basis": "kumulatif; lihat EVIDENCE.md untuk pengulangan terarah"
+    }
+  ],
+  "legacy_regressions": 5
+}

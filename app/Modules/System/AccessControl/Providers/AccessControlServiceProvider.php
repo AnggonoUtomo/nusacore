@@ -27,6 +27,7 @@ class AccessControlServiceProvider extends ServiceProvider
         $gate->define('access.assignRoles', fn (User $actor, User $target) => ! $target->trashed() && AccessRules::allowed($actor, 'system.roles.assign'));
         $gate->define('access.preview', fn (User $actor, User $target) => $actor->is_active && ! $actor->trashed() && ($actor->id === $target->id || AccessRules::allowed($actor, 'system.permissions.view')));
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
         $this->commands([SyncPermissionsCommand::class]);
     }
 }

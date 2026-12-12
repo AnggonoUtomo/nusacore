@@ -19,5 +19,6 @@ class GlobalSettingsServiceProvider extends ServiceProvider
     {
         Gate::policy(GlobalSetting::class, SettingsPolicy::class);
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
     }
 }

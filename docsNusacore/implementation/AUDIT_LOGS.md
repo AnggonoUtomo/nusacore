@@ -1,6 +1,6 @@
 # Log Audit Web
 
-TASK-018 / VS-013 menyediakan ruang kerja `/system/audit-logs`. Bagian Web selesai; API tetap ditunda sesuai A07 dan status keseluruhan VS PARTIAL.
+Web dan API selesai untuk cakupan ini. API TASK-025 ditutup 13 Desember 2026 sesuai A08; [laporan](tasks/TASK-025/REPORT.md), [kontrak](../blueprint/contracts/API-SYSTEM-001.md). GET /audit-logs dan /audit-logs/{log}, kemampuan audit-logs:read serta izin system.audit.view. Detail berisi perubahan yang disaring, tanpa JSON mentah. Seluruh API memerlukan Bearer nyata, kemampuan DAN izin terkini serta modul aktif. Token lama tidak diperluas. Tidak ada API mutasi/ekspor baru.
 
 Tiga kartu menampilkan aktivitas, perubahan data dan tindakan sensitif dalam 30 hari terakhir. Statistik tidak mengikuti penyaring tabel. Tindakan sensitif mencakup catatan yang dilindungi dari retensi otomatis, termasuk klasifikasi yang belum dikenal.
 

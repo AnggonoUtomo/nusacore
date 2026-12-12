@@ -1,0 +1,5 @@
+validating docsNusacore\blueprint\api\openapi.yaml...
+docsNusacore\blueprint\api\openapi.yaml: validated in 53ms
+
+Woohoo! Your API description is valid. 🎉
+

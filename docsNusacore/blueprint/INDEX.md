@@ -14,6 +14,7 @@
 | Amendemen A02 | `amendments/AMENDMENT-A02.md`, `operations/SETUP_AND_DIAGNOSTICS.md`, `domains/MEDIA_AND_FEATURE_FLAGS.md`, `deployment/UPGRADE_COMPATIBILITY.md` |
 | Kemampuan token dan API pengguna A04 | [AMENDMENT-A04](amendments/AMENDMENT-A04.md), [API-USERS-001](contracts/API-USERS-001.md); disetujui pengguna 10 Desember 2026 |
 | Popup dan pengolahan gambar A05 | [AMENDMENT-A05](amendments/AMENDMENT-A05.md), disetujui untuk revisi 2 TASK-013; A04 kemampuan token telah disetujui untuk kelanjutan API |
+| Lima cakupan API baca A08 | [AMENDMENT-A08](amendments/AMENDMENT-A08.md), [API-SYSTEM-001](contracts/API-SYSTEM-001.md), TASK-022–026 |
 | Standar bahasa A03 | `amendments/AMENDMENT-A03.md` |
 
 **Urutan kewenangan:** amendemen dan ADR yang disetujui lebih tinggi daripada aturan CT, kemudian kontrak domain, lalu preferensi tampilan UI. Apabila terdapat pertentangan nyata, agen wajib melaporkannya dan meminta keputusan; jangan menyelesaikan konflik secara diam-diam.
@@ -28,4 +29,4 @@ Pelaksanaan VS-007 tersedia melalui TASK-011: [otorisasi UI dan registri perinta
 
 Pelaksanaan VS-008 tersedia melalui TASK-012: [panduan bergambar dan linimasa aktivitas akun](../implementation/GUIDES_AND_ACTIVITY.md). Pembacaan audit dibatasi izin system.audit.view dan keterlibatan akun; API/ruang kerja audit penuh serta impersonasi aktif belum diperluas.
 
-Urutan implementasi terbaru mengikuti [A07](amendments/AMENDMENT-A07.md), disetujui pengguna: selesaikan base Web dahulu, seluruh pengembangan API ditunda; kontrak dan API yang sudah berjalan dipertahankan.
+Urutan Web dahulu mengikuti [A07](amendments/AMENDMENT-A07.md). Sesudah Web ditutup, pengguna mengizinkan lima cakupan API melalui [A08](amendments/AMENDMENT-A08.md); TASK-022–026 melengkapi20 operasi. Penerimaan terpadu akhir VS-016 dan produksi tetap terpisah.

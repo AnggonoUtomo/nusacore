@@ -1,6 +1,6 @@
 # Pengaturan Global
 
-TASK-016 / VS-011 menyediakan ruang kerja Web **/system/settings**. Bagian Web selesai lokal; VS keseluruhan PARTIAL karena API baca pengaturan menunggu keputusan perluasan kontrak token. API Role & permission tetap ditunda pengguna. [Rencana](tasks/TASK-016/PLAN.md), [laporan](tasks/TASK-016/REPORT.md), [bukti](tasks/TASK-016/EVIDENCE.md).
+Web dan API selesai untuk cakupan ini. API TASK-023 ditutup 13 Desember 2026 sesuai A08; [laporan](tasks/TASK-023/REPORT.md), [kontrak](../blueprint/contracts/API-SYSTEM-001.md). GET /settings dengan settings:read dan izin system.settings.view; hanya 7 kunci public dari registri kode. Metadata DB tidak dapat memperluas daftar. Seluruh API memerlukan Bearer nyata, kemampuan DAN izin terkini serta modul aktif. Token lama tidak diperluas. Tidak ada API mutasi/ekspor baru.
 
 ## Penggunaan
 
@@ -30,6 +30,6 @@ Migrasi baru hanya `2026_12_10_000009_create_global_settings.php`. DatabaseSeede
 
 Untuk migrasi pengujian, tetapkan **DB_DATABASE=nusacore_testing, DB_URL kosong dan APP_ENV=testing** secara tegas pada proses perintah. --env=testing saja bukan jaminan pemilihan database. Jangan menjalankan down/fresh pada database lokal berisi data. Pemulihan runtime memerlukan ekspor nilai baru dan persetujuan sesuai dampak; jangan menghapus log, kredensial, preferensi atau media lama.
 
-API masih sembilan operasi/delapan kemampuan sesuai A04. GET /api/v1/settings belum diterapkan. Usulan khusus hanya settings:read dengan izin baca server dan batas sembilan; menunggu jawaban nyata pengguna sebelum amendemen/implementasi. Tidak ada API mutasi pengaturan atau perluasan peran/izin.
+API baca pengaturan sudah tersedia melalui TASK-023/A08. Maksimum 15 kemampuan token; penerbitan tetap dibatasi izin dan token asal. Tidak ada API mutasi pengaturan.
 
-Rekaman pengiriman terbaru: TASK-016 dikomit/dikirim **4a260af** ke origin/main sesuai instruksi pengguna. Keputusan A07 sudah menetapkan seluruh API ditunda sampai base Web selesai, mengesampingkan pernyataan “menunggu jawaban API” pada rekaman sebelumnya. Langkah aktif berikutnya adalah Web TASK-017 / VS-012 Log Masuk.
+Rekaman pengiriman terbaru: TASK-016 dikomit/dikirim **4a260af** ke origin/main sesuai instruksi pengguna. Keputusan A07 sudah menetapkan seluruh API ditunda sampai base Web selesai, mengesampingkan pernyataan “menunggu jawaban API” pada rekaman sebelumnya. Pernyataan langkah berikutnya pada rekaman Web tersebut sudah digantikan penutupan API TASK-023.

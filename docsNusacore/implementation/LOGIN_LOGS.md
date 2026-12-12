@@ -1,6 +1,6 @@
 # Log Masuk
 
-TASK-017 / VS-012, 12 Desember 2026. Bagian Web selesai lokal; penerimaan visual, hidrasi dan panduan bergambar sudah dibuktikan melalui Chrome DevTools. API ditunda sesuai A07.
+Web dan API selesai untuk cakupan ini. API TASK-024 ditutup 13 Desember 2026 sesuai A08; [laporan](tasks/TASK-024/REPORT.md), [kontrak](../blueprint/contracts/API-SYSTEM-001.md). GET /login-logs dan /login-logs/{log}, kemampuan login-logs:read serta izin system.login_logs.view. IP/peramban hanya dengan izin tambahan dan tetap tersamar. Seluruh API memerlukan Bearer nyata, kemampuan DAN izin terkini serta modul aktif. Token lama tidak diperluas. Tidak ada API mutasi/ekspor baru.
 
 Buka menu Sistem → Log Masuk (/system/login-logs). Tiga statistik menghitung 30 hari terakhir, termasuk percobaan diblokir sebagai kegagalan. Statistik tidak mengikuti penyaring tabel. Cari nama pengguna yang berhasil masuk/keluar, atau identitas tersamar; IP tersamar dapat dicari bila berizin. Pilih hasil, periode, pengguna dan sumber, atur kolom/paginasi, atau simpan tampilan pribadi. Periode bawaan 30 hari, pilihan sampai 365 hari. Klik waktu untuk membuka detail halaman biasa; Kembali mempertahankan konteks daftar.
 

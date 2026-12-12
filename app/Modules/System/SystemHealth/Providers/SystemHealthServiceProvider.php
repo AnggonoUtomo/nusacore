@@ -15,6 +15,7 @@ class SystemHealthServiceProvider extends ServiceProvider
     {
         Gate::policy(SystemDiagnostics::class, HealthPolicy::class);
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
         Event::listen(Looping::class, function (Looping $event): void {
             // Bukti berasal dari pekerja yang benar-benar berputar, bukan dari probe.
             @file_put_contents(storage_path('app/private/queue-heartbeat.json'), json_encode([

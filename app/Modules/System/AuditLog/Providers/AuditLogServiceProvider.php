@@ -17,6 +17,7 @@ class AuditLogServiceProvider extends ServiceProvider
         Gate::define('audit.viewOwnTimeline', [ActivityTimelinePolicy::class, 'view']);
         Gate::policy(AuditLog::class, AuditLogPolicy::class);
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
         $this->commands([PruneAuditLogsCommand::class]);
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('nusacore:audit-logs-prune --dry-run')->dailyAt('02:30')->withoutOverlapping();

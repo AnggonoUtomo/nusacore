@@ -1,17 +1,11 @@
-# NEXT_TASK — Setelah penutupan base Web
+# NEXT_TASK — Setelah lima cakupan API
 
-12 Desember 2026 (Asia/Jakarta). **Bagian Web TASK-021 selesai**; keseluruhan VS-016 tetap PARTIAL karena API/penerimaan terpadu ditunda A07. [Laporan akhir](tasks/TASK-021/REPORT.md) dan [bukti](tasks/TASK-021/EVIDENCE.md) adalah acuan aktif.
+13 Desember 2026 (Asia/Jakarta). TASK-022–026 selesai lokal;11 GET baru melengkapi20 operasi dan 15 kemampuan token opsional. [Bukti akhir](tasks/TASK-026/EVIDENCE.md), [status](STATUS.md), [serah terima](SESSION_HANDOFF.md).
 
-Pengguna sudah mengizinkan penutupan lalu commit/push; hasil TASK-021 disertakan pada commit penutupan ke main. Tidak ada izin untuk langsung memulai fase API pada instruksi ini.
+Tidak ada implementasi API dari lima cakupan tersebut yang tertinggal. Pengguna telah mengizinkan commit/push perubahan API, lalu penyelesaian penerimaan terpadu VS-016. Jalankan urutan tersebut tanpa meminta ulang persetujuan dan tanpa mengulang pengujian yang masih cocok.
 
-## Kandidat berikutnya
+Cakupan berikutnya adalah penerimaan terpadu akhir Web+API pada VS-016: gunakan bukti Web yang tersimpan dan hasil API terbaru, identifikasi hanya celah integrasi nyata, tulis rencana/persetujuan yang sesuai dan lakukan pemeriksaan terarah. Jangan mengartikan langkah ini sebagai alasan mengulang seluruh suite, build, browser semua modul atau latihan pemulihan yang sudah lulus.
 
-Susun satu rencana fase API sesuai matriks eksposur dan kontrak yang dibekukan, dengan cakupan pertama Role & permission (VS-010). Cakupan lain yang masih tertunda: Pengaturan Global (VS-011), Log Masuk (VS-012), Log Audit (VS-013), serta Registri Modul/Kesehatan Sistem (VS-015). Tetapkan kemampuan token, kontrak/OpenAPI, representasi dan pengujian yang benar-benar diperlukan pada rencana yang disetujui; jangan memperluas endpoint/kemampuan sebelum itu. Setelah cakupan API selesai, lakukan penerimaan terpadu Web+API.
+Operasional produksi terpisah: HTTPS, pengelola layanan/penjadwal OS, cadangan di luar server, pemulihan pada server tujuan, dukungan versi PostgreSQL dan target beban. Tidak mengklaim siap produksi dari hasil lokal ini.
 
-## Bukti dan data yang dipertahankan
-
-Laravel 13.46.0 dan Activitylog 5.1.7 sudah terintegrasi/terverifikasi; tidak menunggu persetujuan lagi. Bukti lulus di EVIDENCE.md digunakan ulang selama sumber/lingkungan terkait tetap cocok. Pemformatan penutup tidak mengubah perilaku. Tidak menjalankan suite, build/tipe atau latihan pemulihan berulang sebagai pembukaan tugas.
-
-SSR 13715/worker table-exports dipulihkan; periksa pemilik proses absolut sebelum operasi karena PID historis bisa berubah. Doctor penutup12 sehat/2 peringatan/0 kritis; penjadwal OS serta konfigurasi produksi tetap belum dibuktikan. Data/log/media lama terjaga, testing kosong. Jangan reset, rotasi, seed penuh, menerapkan retensi, memulihkan ke DB sumber atau menyentuh port13714.
-
-Penerapan produksi merupakan pekerjaan terpisah: HTTPS, pengelola layanan/penjadwal OS, cadangan di luar server, pemulihan pada server tujuan, dukungan versi PostgreSQL dan target beban. Jangan menyatakan fondasi produksi siap hanya karena Web selesai.
+SSR 13715/worker table-exports tetap tersedia; periksa pemilik absolut sebelum menghentikan proses. Jangan menyentuh 13714 atau mereset/merotasi/seed penuh/menerapkan retensi pada data runtime.

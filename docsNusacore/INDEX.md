@@ -24,6 +24,7 @@ Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desemb
 | Impersonasi Web, pembatasan tindakan dan audit dua aktor | [IMPERSONATION.md](implementation/IMPERSONATION.md) |
 | Registri Modul dan diagnostik Kesehatan Sistem | [MODULES_AND_HEALTH.md](implementation/MODULES_AND_HEALTH.md) |
 | Infrastruktur tabel, tampilan dan ekspor | [TABLES.md](implementation/TABLES.md) |
+| Lima cakupan API baca dan kemampuan token A08 | [API-SYSTEM-001](blueprint/contracts/API-SYSTEM-001.md), [OpenAPI](blueprint/api/openapi.yaml) |
 | Kontrak media yang tersedia | [CORE_MEDIA.md](implementation/CORE_MEDIA.md) |
 | Konsolidasi base Web dan temuan penutupan | [CONSOLIDATION.md](implementation/CONSOLIDATION.md) |
 | Operasional SSR, antrean, cadangan dan pemulihan | [OPERATIONS.md](implementation/OPERATIONS.md) |

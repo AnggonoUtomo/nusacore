@@ -54,4 +54,4 @@ Instruksi evaluasi terbaru pada TASK-015: menu bernama **Role & permission**, is
 
 ## Urutan Web dahulu — A07
 
-Pengguna menginstruksikan seluruh pengembangan API ditahan sampai base Web selesai. Ikuti [A07](blueprint/amendments/AMENDMENT-A07.md): satu VS Web aktif; API menjadi pekerjaan tertunda, bukan penghalang melanjutkan Web VS berikutnya yang diminta. Status keseluruhan VS tetap PARTIAL bila G09 ditunda. Jangan menambah kemampuan token/endpoint atau menanyakan ulang perluasan API pada fase ini. API yang sudah tersedia tetap berjalan.
+A07 menahan pengembangan API sampai base Web selesai. Base Web telah ditutup/dikirim 5ee42a1. Instruksi pengguna “ok bro, kerjakan lima cakupan API yang ditunda” mengizinkan TASK-022–026 secara berurutan, dirinci pada [A08](blueprint/amendments/AMENDMENT-A08.md) dan [API-SYSTEM-001](blueprint/contracts/API-SYSTEM-001.md). Lima cakupan tersebut selesai lokal; jangan meminta ulang izin implementasinya. Token lama tidak diperluas. Pengiriman perubahan, penerimaan terpadu akhir VS-016 dan produksi mengikuti izin cakupannya masing-masing.

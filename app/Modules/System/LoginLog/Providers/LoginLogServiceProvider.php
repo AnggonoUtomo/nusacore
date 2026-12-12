@@ -15,6 +15,7 @@ class LoginLogServiceProvider extends ServiceProvider
     {
         Gate::policy(LoginLog::class, LoginLogPolicy::class);
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
         $this->commands([PruneLoginLogsCommand::class]);
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             // Penghapusan nyata runtime memerlukan keputusan operasional tersendiri.

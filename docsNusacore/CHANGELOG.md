@@ -1,5 +1,9 @@
 # Riwayat Perubahan
 
+## TASK-022–026 — Lima cakupan API baca, 13 Desember 2026
+
+Sesuai instruksi pengguna/A08,11 GET baru melengkapi20 operasi: peran/izin, pengaturan dari daftar izin kode, Log Masuk/Log Audit aman, metadata modul dan kesehatan minimum. Tujuh kemampuan opsional menambah maksimum token menjadi 15; token lama tetap. Kontrak/OpenAPI 1.2.0, pengujian terarah dan pilihan token Web diperbarui. Tidak ada dependensi/migrasi atau API tulis/ekspor baru. Pengiriman API disetujui13 Desember 2026 dan disertakan dalam commit ini; penerimaan terpadu VS-016 dikerjakan sesudah push, produksi tetap terpisah. [Bukti](implementation/tasks/TASK-026/EVIDENCE.md).
+
 ## TASK-021 — Penutupan base Web, 12 Desember 2026
 
 Bagian Web konsolidasi selesai: about/doctor dan kompatibilitas, pemulihan lokal DB/media, keterlacakan, Spatie Activitylog 5.1.7 serta Laravel 13.46.0. SSR/worker lokal pulih dan data/log lama terjaga. Tidak ada migrasi, perubahan frontend atau endpoint baru. Pengguna mengizinkan commit/push hasil penutupan. VS keseluruhan tetap PARTIAL karena lima cakupan API/penerimaan terpadu ditunda A07; bukan klaim produksi siap. [Laporan akhir](implementation/tasks/TASK-021/REPORT.md), [bukti](implementation/tasks/TASK-021/EVIDENCE.md).

@@ -13,5 +13,6 @@ class ModuleRegistryServiceProvider extends ServiceProvider
     {
         Gate::policy(ModuleCatalog::class, ModulePolicy::class);
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
+        $this->loadRoutesFrom(__DIR__.'/../Routes/api.php');
     }
 }

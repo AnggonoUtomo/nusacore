@@ -24,7 +24,7 @@ class IssueToken
         }
         $data = Validator::make($input, [
             'name' => ['required', 'string', 'max:80'],
-            'abilities' => ['required', 'array', 'list', 'min:1', 'max:8'],
+            'abilities' => ['required', 'array', 'list', 'min:1', 'max:'.TokenCapabilities::MAX_ABILITIES],
             'abilities.*' => ['required', 'string', 'distinct', Rule::in(TokenCapabilities::allowedFor($actor))],
             'expires_at' => ['required', 'date', 'regex:/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/D', 'after:now', 'before_or_equal:'.now()->addDays(30)->toIso8601String()],
         ], [
