@@ -10,6 +10,6 @@ class HealthController
 {
     public function index(SystemDiagnostics $diagnostics): Response
     {
-        return Inertia::render('SystemHealth/Index', ['diagnostics' => fn () => $diagnostics->snapshot()]);
+        return Inertia::render('System/SystemHealth/Index', ['diagnostics' => fn () => $diagnostics->snapshot()]);
     }
 }

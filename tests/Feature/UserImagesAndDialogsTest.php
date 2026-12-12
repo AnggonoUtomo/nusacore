@@ -82,7 +82,7 @@ class UserImagesAndDialogsTest extends TestCase
         $actor->givePermissionTo(Permission::findOrCreate('system.users.view', 'web'));
         $target = User::factory()->create();
         $this->actingAs($actor)->get('/system/users/'.$target->id)->assertInertia(fn (Assert $page) => $page
-            ->component('Users/Show')->where('user.id', $target->id)->missing('table')->missing('user.password'));
+            ->component('System/Users/Show')->where('user.id', $target->id)->missing('table')->missing('user.password'));
         $actor->revokePermissionTo('system.users.view');
         $this->get('/system/users/'.$target->id)->assertForbidden();
     }

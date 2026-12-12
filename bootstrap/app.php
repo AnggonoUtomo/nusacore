@@ -67,7 +67,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
                     $headers = $exception instanceof HttpExceptionInterface ? $exception->getHeaders() : [];
 
-                    return Inertia::render('Errors/Http', ['status' => $status, 'homeUrl' => route('home')])->toResponse($request)->setStatusCode($status)->withHeaders([...$headers, 'Cache-Control' => 'private, no-store']);
+                    return Inertia::render('System/Errors/Http', ['status' => $status, 'homeUrl' => route('home')])->toResponse($request)->setStatusCode($status)->withHeaders([...$headers, 'Cache-Control' => 'private, no-store']);
                 }
 
                 return null;

@@ -34,7 +34,7 @@ class UiAuthorizationTest extends TestCase
         $user->revokePermissionTo('system.tokens.view');
         $version = app(HandleInertiaRequests::class)->version(request());
         $this->withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => $version,
-            'X-Inertia-Partial-Component' => 'Dashboard', 'X-Inertia-Partial-Data' => 'ui'])
+            'X-Inertia-Partial-Component' => 'System/Dashboard', 'X-Inertia-Partial-Data' => 'ui'])
             ->get('/dashboard')->assertOk()->assertJsonPath('props.auth.permissions', [])
             ->assertJsonPath('props.auth.canManageTokens', false);
         $this->flushHeaders();

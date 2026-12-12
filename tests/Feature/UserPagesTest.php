@@ -23,10 +23,10 @@ class UserPagesTest extends TestCase
             $actor->givePermissionTo(Permission::findOrCreate('system.users.'.$ability, 'web'));
         }
         $this->get('/system/users/create?search=contoh&page=2')->assertOk()->assertInertia(fn (Assert $page) => $page
-            ->component('Users/Form')->where('user', null)->where('links.index', route('users.index', ['search' => 'contoh', 'page' => '2']))->missing('table'));
-        $this->get('/system/users/'.$target->id)->assertInertia(fn (Assert $page) => $page->component('Users/Show')->where('user.id', $target->id)->missing('table')->missing('user.password'));
+            ->component('System/Users/Form')->where('user', null)->where('links.index', route('users.index', ['search' => 'contoh', 'page' => '2']))->missing('table'));
+        $this->get('/system/users/'.$target->id)->assertInertia(fn (Assert $page) => $page->component('System/Users/Show')->where('user.id', $target->id)->missing('table')->missing('user.password'));
         $this->get('/system/users/'.$target->id.'/edit?return_to=https://example.test')->assertInertia(fn (Assert $page) => $page
-            ->component('Users/Form')->where('user.id', $target->id)->where('links.index', route('users.index'))->missing('user.password'));
+            ->component('System/Users/Form')->where('user.id', $target->id)->where('links.index', route('users.index'))->missing('user.password'));
         $target->delete();
         $this->get('/system/users/'.$target->id.'/edit')->assertForbidden();
         $this->get('/system/users/'.$target->id)->assertOk();

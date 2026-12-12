@@ -13,9 +13,9 @@ use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use App\Modules\System\LoginLog\Application\Actions\PruneLoginLogs;
 use App\Modules\System\LoginLog\Application\Actions\RecordLoginOutcome;
+use App\Modules\System\LoginLog\Database\Seeders\LoginLogDemoSeeder;
+use App\Modules\System\LoginLog\Database\Seeders\LoginLogPermissionSeeder;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\LoginLogDemoSeeder;
-use Database\Seeders\LoginLogPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -72,14 +72,14 @@ class LoginLogTest extends TestCase
         $actor = $this->actor();
         $id = $this->row();
         $this->actingAs($actor)->get('/system/login-logs')->assertOk()->assertInertia(fn (Assert $p) => $p
-            ->component('LoginLogs/Index')->has('table.data', 1)->missing('table.data.0.ip_address')->missing('table.data.0.user_agent')
+            ->component('System/LoginLogs/Index')->has('table.data', 1)->missing('table.data.0.ip_address')->missing('table.data.0.user_agent')
             ->missing('table.data.0.context')->where('table.can.export', false));
         $this->getJson('/system/login-logs?columns[]=occurred_at&columns[]=identity&columns[]=ip_address')->assertUnprocessable();
         $actor->givePermissionTo('system.login_logs.view_sensitive');
-        $this->get('/system/login-logs/'.$id)->assertInertia(fn (Assert $p) => $p->component('LoginLogs/Show')
+        $this->get('/system/login-logs/'.$id)->assertInertia(fn (Assert $p) => $p->component('System/LoginLogs/Show')
             ->where('log.ip_address', '192.0.2.0')->where('log.user_agent', 'Chrome')->missing('log.context'));
         $actor->revokePermissionTo('system.login_logs.view');
-        $this->get('/system/login-logs', ['X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'LoginLogs/Index', 'X-Inertia-Partial-Data' => 'tableExport', 'X-Inertia-Version' => (new HandleInertiaRequests)->version(Request::create('/'))])->assertForbidden();
+        $this->get('/system/login-logs', ['X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'System/LoginLogs/Index', 'X-Inertia-Partial-Data' => 'tableExport', 'X-Inertia-Version' => (new HandleInertiaRequests)->version(Request::create('/'))])->assertForbidden();
         $actor->givePermissionTo('system.login_logs.view');
         $manifests = app(ModuleAvailability::class)->manifests();
         $manifests['system.login-log']['enabled'] = false;

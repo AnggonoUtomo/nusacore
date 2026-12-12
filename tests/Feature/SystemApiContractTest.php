@@ -78,7 +78,7 @@ class SystemApiContractTest extends SystemApiTestCase
     {
         $actor = $this->actor(array_keys(app(PermissionRegistry::class)->definitions()));
         $this->actingAs($actor)->get('/account/tokens')->assertOk()->assertInertia(fn ($page) => $page
-            ->component('Account/Tokens')->has('availableAbilities', 15)
+            ->component('System/Account/Tokens')->has('availableAbilities', 15)
             ->where('availableAbilities', array_keys(TokenCapabilities::PERMISSIONS)));
         $this->assertSame(0, $actor->tokens()->count());
     }

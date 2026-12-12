@@ -10,7 +10,7 @@ const file=resolve(temporary,'history.mjs');
 after(async()=>{try{await unlink(file);}catch{} await rmdir(temporary);});
 await writeFile(file,(await transformWithOxc(await readFile('resources/js/Support/PrivateHistoryVault.ts','utf8'),'PrivateHistoryVault.ts')).code);
 const { PrivateHistoryVault }=await import(pathToFileURL(file));
-const state=(id='akun-a')=>({page:{component:'Account/Profile',props:{auth:{user:{id}},privateRecord:'Informasi privat',rememberedState:{name:'Draf'}},url:'/account/profile'}});
+const state=(id='akun-a')=>({page:{component:'System/Account/Profile',props:{auth:{user:{id}},privateRecord:'Informasi privat',rememberedState:{name:'Draf'}},url:'/account/profile'}});
 
 test('riwayat persisten hanya berisi penanda acak; halaman/draf tetap di memori',()=>{
  const vault=new PrivateHistoryVault(3); const original=state(); const marker=vault.store(original);

@@ -135,3 +135,7 @@ Simpan revisi sumber, hash lockfile, versi alat, hasil setup/doctor, fungsi yang
 ## Bukti TASK-028
 
 Pembuktian khusus tugas disimpan terpisah dari panduan ini pada [laporan TASK-028](tasks/TASK-028/REPORT.md). Target baru memakai direktori, DB/role, APP_KEY, storage, kuki dan port berbeda; data sumber diperiksa sebelum/sesudah. Catatan hasil nyata dan peringatan menjelaskan batas kompatibilitas yang terbukti. Salinan uji tidak menjadi aplikasi produksi atau templat berisi data pelanggan.
+
+## Struktur modular setelah TASK-029
+
+Gunakan revisi yang memuat penyelesaian TASK-029 untuk lokasi halaman/migrasi/seeder terbaru. Halaman memakai Pages/System dan migrasi/seeder berada pada database modul/Core. Pemetaan autoload serta discovery sudah tersedia; alur setup/db:seed standar tetap sama. Lihat [panduan struktur](MODULE_STRUCTURE.md) untuk penelusuran, namespace seeder dan penambahan modul. Jangan mereset instalasi lama karena perpindahan berkas.

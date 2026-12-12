@@ -1,0 +1,27 @@
+✖ panduan setiap halaman memiliki gambar/keterangan/contoh dan hanya langkah yang diizinkan (1.3302ms)
+✔ linimasa SSR menyatakan kedua aktor, waktu, sumber, perubahan dan konteks tanpa HTML tersisip (34.6447ms)
+✔ keadaan tanpa akses, kosong, memuat dan gagal tetap dapat dipahami saat SSR (33.697ms)
+✔ panduan pengaturan memisahkan izin baca, ubah dan penanda fitur (0.4155ms)
+✔ panduan Log Masuk menyaring halaman dan ekspor sesuai izin (29.9652ms)
+✔ panduan Log Audit membatasi akses dan langkah ekspor (0.2088ms)
+✔ panduan impersonasi hanya tersedia untuk operator berizin (0.1822ms)
+✔ panduan registri dan kesehatan mengikuti izin dan menjelaskan bukti belum tersedia (0.224ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1535.2856
+
+✖ failing tests:
+
+test at tests\Unit\GuidesAndTimeline.test.mjs:26:1
+✖ panduan setiap halaman memiliki gambar/keterangan/contoh dan hanya langkah yang diizinkan (1.3302ms)
+  TypeError: Cannot read properties of null (reading 'image')
+      at TestContext.<anonymous> (file:///C:/laragon/www/nusacore/tests/Unit/GuidesAndTimeline.test.mjs:28:86)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)

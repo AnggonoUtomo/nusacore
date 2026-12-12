@@ -1,0 +1,131 @@
+{
+  "checked_at": "2026-12-12T19:59:21+00:00",
+  "cache_seconds": 15,
+  "checks": [
+    {
+      "key": "runtime",
+      "name": "Lingkungan eksekusi",
+      "status": "healthy",
+      "message": "PHP 8.4.16 · Laravel 13.46.0",
+      "advice": "Versi Node.js diperiksa melalui CLI doctor; Web tidak menjalankan perintah OS.",
+      "values": {
+        "PHP": "8.4.16",
+        "Laravel": "13.46.0",
+        "Node.js": "24.12.0"
+      }
+    },
+    {
+      "key": "database",
+      "name": "PostgreSQL",
+      "status": "healthy",
+      "message": "Koneksi baca tersedia · versi 14.5",
+      "advice": "Periksa layanan dan konfigurasi koneksi secara privat.",
+      "values": []
+    },
+    {
+      "key": "ssr",
+      "name": "Perenderan SSR",
+      "status": "healthy",
+      "message": "Layanan merespons pemeriksaan kesehatan.",
+      "advice": "Periksa bundel dan layanan SSR sesuai panduan; probe tidak memulai ulang layanan.",
+      "values": []
+    },
+    {
+      "key": "queue",
+      "name": "Pekerja antrean",
+      "status": "healthy",
+      "message": "Sinyal pekerja table-exports masih baru.",
+      "advice": "Periksa pekerja antrean; antrean kosong tidak membuktikan pekerja aktif.",
+      "values": []
+    },
+    {
+      "key": "scheduler",
+      "name": "Penjadwal",
+      "status": "warning",
+      "message": "Sinyal penjadwal belum tersedia atau kedaluwarsa.",
+      "advice": "Pasang penjadwal OS sesuai panduan dan periksa pelaksanaannya.",
+      "values": []
+    },
+    {
+      "key": "storage",
+      "name": "Penyimpanan",
+      "status": "healthy",
+      "message": "Izin direktori mendukung penulisan; probe tidak menulis berkas.",
+      "advice": "Periksa izin dan kapasitas; uji tulis/pemulihan memerlukan prosedur terpisah.",
+      "values": {
+        "Ruang bebas": "59.2 GiB"
+      }
+    },
+    {
+      "key": "cache",
+      "name": "Cache aplikasi",
+      "status": "healthy",
+      "message": "Pembacaan cache berhasil.",
+      "advice": "Pemeriksaan ini tidak membuktikan penulisan cache.",
+      "values": []
+    },
+    {
+      "key": "backup",
+      "name": "Cadangan terverifikasi",
+      "status": "healthy",
+      "message": "Bukti operator atas uji pemulihan tersedia.",
+      "advice": "Lakukan uji pemulihan terpisah dan catat bukti privat; jadwal cadangan bukan bukti pemulihan.",
+      "values": {
+        "Terakhir diverifikasi": "2026-12-12T14:12:27+00:00"
+      }
+    },
+    {
+      "key": "security",
+      "name": "Keamanan dasar",
+      "status": "warning",
+      "message": "Konfigurasi perlu ditinjau sebelum produksi.",
+      "advice": "Periksa HTTPS, mode debug, kunci aplikasi dan kuki sesi. Ini bukan audit keamanan menyeluruh.",
+      "values": []
+    },
+    {
+      "key": "compatibility.manifest",
+      "name": "Kompatibilitas manifest",
+      "status": "healthy",
+      "message": "Sesuai dengan baseline kode dan dependensi.",
+      "advice": "Cocokkan nusacore.json dengan versi kode yang ditinjau; jangan mengubah angka untuk menutupi ketidakcocokan.",
+      "values": []
+    },
+    {
+      "key": "compatibility.php_dependencies",
+      "name": "Kompatibilitas PHP/dependensi",
+      "status": "healthy",
+      "message": "Sesuai dengan baseline kode dan dependensi.",
+      "advice": "Periksa versi PHP, ekstensi, composer.json, lock dan paket terpasang secara manual; jangan menjalankan composer update otomatis.",
+      "values": []
+    },
+    {
+      "key": "compatibility.forbidden_packages",
+      "name": "Paket terlarang",
+      "status": "healthy",
+      "message": "Sesuai dengan baseline kode dan dependensi.",
+      "advice": "Hapus dependensi terlarang melalui perubahan yang ditinjau; entri conflict Composer merupakan pelindung dan tetap dipertahankan.",
+      "values": []
+    },
+    {
+      "key": "compatibility.node_dependencies",
+      "name": "Kompatibilitas Node/dependensi",
+      "status": "healthy",
+      "message": "Sesuai dengan baseline kode dan dependensi.",
+      "advice": "Cocokkan Node dengan engine Vite, package-lock.json dan paket terpasang. Lingkungan build/SSR lengkap diperlukan untuk pemeriksaan ini.",
+      "values": []
+    },
+    {
+      "key": "compatibility.schema",
+      "name": "Kompatibilitas skema",
+      "status": "healthy",
+      "message": "Sesuai dengan baseline kode dan dependensi.",
+      "advice": "Periksa status migrasi dan cadangan terlebih dahulu; perintah ini tidak menjalankan migrasi atau rollback.",
+      "values": []
+    }
+  ],
+  "summary": {
+    "healthy": 12,
+    "warning": 2,
+    "critical": 0
+  }
+}

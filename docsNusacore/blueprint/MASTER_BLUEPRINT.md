@@ -54,7 +54,7 @@ app/
     └── Laboratory/
 ```
 
-Setiap modul memakai bagian yang dibutuhkan dari `Application/{Actions,Queries,DTOs}`, `Domain/{Rules,Contracts}`, `Infrastructure`, `Http/{Web,Api/V1,Requests,Resources}`, `Policies`, `Providers`, `Database`, `Routes`, dan `Tests`. Jangan membuat direktori kosong semata-mata untuk memenuhi pola.
+Setiap modul memakai bagian yang dibutuhkan dari `Application/{Actions,Queries,DTOs}`, `Domain/{Rules,Contracts}`, `Infrastructure`, `Http/{Web,Api/V1,Requests,Resources}`, `Policies`, `Providers`, `database/{migrations,seeders}`, `Routes`, dan `Tests` sesuai [A09](amendments/AMENDMENT-A09.md). Halaman fondasi berada di resources/js/Pages/System; lihat [panduan struktur](../implementation/MODULE_STRUCTURE.md). Jangan membuat direktori kosong semata-mata untuk memenuhi pola.
 
 Pengendali menerima permintaan dan menyerahkan operasi ke aksi/kueri lapisan aplikasi. Aturan domain tidak bergantung pada HTTP atau React. Modul tidak boleh mengubah tabel modul lain secara langsung tanpa kontrak publik. Registri menggunakan manifest kode berisi kunci unik, namespace, dependensi, penyedia layanan, rute, izin, dan navigasi; menyembunyikan menu **bukan** pengganti otorisasi sisi server.
 

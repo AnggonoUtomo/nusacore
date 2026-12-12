@@ -15,11 +15,11 @@ use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permissio
 use App\Modules\System\GlobalSettings\Application\Actions\RecordSettingsAudit;
 use App\Modules\System\GlobalSettings\Application\Actions\UpdateSettings;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
+use App\Modules\System\GlobalSettings\Database\Seeders\GlobalSettingsDemoSeeder;
+use App\Modules\System\GlobalSettings\Database\Seeders\GlobalSettingsPermissionSeeder;
 use App\Modules\System\GlobalSettings\Domain\SettingsRegistry;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\GlobalSettingsDemoSeeder;
-use Database\Seeders\GlobalSettingsPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -66,7 +66,7 @@ class GlobalSettingsTest extends TestCase
         $this->actingAs($actor, 'web')->get('/system/settings')->assertForbidden();
         $this->put('/system/settings', [])->assertForbidden();
         $actor->givePermissionTo('system.settings.view');
-        $this->get('/system/settings')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Settings/Index')
+        $this->get('/system/settings')->assertOk()->assertInertia(fn (Assert $page) => $page->component('System/Settings/Index')
             ->where('settings.canUpdate', false)->where('settings.canUpdateFeatures', false)->where('settings.summary.groups', 5)
             ->where('settings.values', fn ($values) => $values['ui.table.search_min_chars'] === 3)->missing('auth.user.password'));
         $this->put('/system/settings', $this->payload('appearance', ['ui.accent' => 'forest']))->assertForbidden();

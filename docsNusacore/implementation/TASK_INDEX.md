@@ -30,5 +30,6 @@
 | TASK-026 — API Registri Modul/Kesehatan Sistem | VS-015 | COMPLETE; dikirim 5d94c8a | [Persetujuan](tasks/TASK-026/APPROVAL.md) | [Laporan](tasks/TASK-026/REPORT.md), [bukti](tasks/TASK-026/EVIDENCE.md) |
 | TASK-027 — Penerimaan terpadu akhir | VS-016 | COMPLETE;7 kasus/229 asersi; pengiriman disetujui/disertakan pada commit penutupan | [Persetujuan](tasks/TASK-027/APPROVAL.md) | [Laporan](tasks/TASK-027/REPORT.md), [gerbang](tasks/TASK-027/GATES.md), [bukti](tasks/TASK-027/EVIDENCE.md) |
 | TASK-028 — Kesiapan penggunaan ulang templat | Lanjutan dokumentasi/distribusi VS-016 | COMPLETE; panduan/instalasi terisolasi selesai, pengiriman disetujui dan disertakan dalam commit ini | [Persetujuan](tasks/TASK-028/APPROVAL.md) | [Rencana](tasks/TASK-028/PLAN.md), [kemajuan](tasks/TASK-028/REPORT.md) |
+| TASK-029 — Halaman System dan database modul | Lanjutan struktur VS-016 | COMPLETE lokal; lokasi, discovery/autoload dan instalasi terisolasi diterima; pengiriman disetujui dalam commit ini | [Persetujuan](tasks/TASK-029/APPROVAL.md) | [Laporan](tasks/TASK-029/REPORT.md), [peta](tasks/TASK-029/RELOCATION_MAP.json) |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

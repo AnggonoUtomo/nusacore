@@ -18,7 +18,7 @@ class TokenController
 {
     public function index(Request $request, ListOwnTokens $query): Response
     {
-        return Inertia::render('Account/Tokens', ['tokens' => TokenResource::page($query->execute($request->user(), $request->only('page', 'per_page')), $request),
+        return Inertia::render('System/Account/Tokens', ['tokens' => TokenResource::page($query->execute($request->user(), $request->only('page', 'per_page')), $request),
             'availableAbilities' => TokenCapabilities::allowedFor($request->user()),
             'canCreate' => $request->user()->can('system.tokens.create'), 'canRevoke' => $request->user()->can('system.tokens.revoke')]);
     }

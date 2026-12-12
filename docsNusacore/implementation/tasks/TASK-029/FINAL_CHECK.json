@@ -1,0 +1,33 @@
+{
+  "task": "TASK-029",
+  "status": "COMPLETE",
+  "pages_moved": 29,
+  "migrations_moved_unchanged": 13,
+  "seeders_moved": 22,
+  "global_migration_and_seeder_files": 0,
+  "laravel_default_seed_works": true,
+  "source_migrations_ran": 13,
+  "source_tables_unchanged": 23,
+  "source_env_unchanged": true,
+  "php_distinct_cases_passed": 22,
+  "node_guide_cases_passed": 3,
+  "node_private_history_cases_passed": 4,
+  "typecheck_passed": true,
+  "source_final_build_passed": true,
+  "isolated_final_build_passed": true,
+  "http_checks_passed": 18,
+  "browser_hydration_passed": true,
+  "source_doctor": {
+    "healthy": 12,
+    "warning": 2,
+    "critical": 0
+  },
+  "task_services_stopped": true,
+  "source_ssr_port": 13715,
+  "source_ssr_pid": 2176,
+  "commit_push": false,
+  "documentation_checks_passed": 13,
+  "review": "REVIEW.md",
+  "shipping_authorized": true,
+  "git_evidence_phase": "Verifikasi HEAD/remote dilakukan setelah commit dan push."
+}

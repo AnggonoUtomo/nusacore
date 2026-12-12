@@ -1,0 +1,13 @@
+{
+  "url": "http://127.0.0.1:18729/login",
+  "isolated_context": "nusacore-task029",
+  "server_component": "System/Auth/Login",
+  "react_hydrated": true,
+  "login_form": true,
+  "horizontal_overflow": false,
+  "console_errors": 0,
+  "console_warnings": 0,
+  "document_assets_200": 6,
+  "reference_dashboard_inspected": true,
+  "passed": true
+}

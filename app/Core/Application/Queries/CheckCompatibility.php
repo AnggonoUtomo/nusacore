@@ -2,6 +2,7 @@
 
 namespace App\Core\Application\Queries;
 
+use App\Core\Support\MigrationPaths;
 use Composer\InstalledVersions;
 use Composer\Semver\Semver;
 use Illuminate\Support\Facades\DB;
@@ -95,7 +96,7 @@ class CheckCompatibility
         }
         $add('node_dependencies', 'Kompatibilitas Node/dependensi', $ok, 'Cocokkan Node dengan engine Vite, package-lock.json dan paket terpasang. Lingkungan build/SSR lengkap diperlukan untuk pemeriksaan ini.');
         try {
-            $files = app('migrator')->getMigrationFiles($root.'/database/migrations');
+            $files = app(MigrationPaths::class)->files($root);
             $ran = app('migration.repository')->getRan();
             $ok = DB::connection()->getDriverName() === 'pgsql' && count($files) === ApplicationVersion::SCHEMA && array_diff(array_keys($files), $ran) === [];
         } catch (Throwable) {

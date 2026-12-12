@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Modules\System\Identity\Database\Seeders\IdentityPermissionSeeder;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\IdentityPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +17,7 @@ class IdentityTest extends TestCase
 
     public function test_login_page_is_available_without_public_registration(): void
     {
-        $this->get('/login')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Auth/Login'));
+        $this->get('/login')->assertOk()->assertInertia(fn (Assert $page) => $page->component('System/Auth/Login'));
         $this->get('/register')->assertNotFound();
         $this->get('/sanctum/csrf-cookie')->assertNotFound();
     }
@@ -113,7 +113,7 @@ class IdentityTest extends TestCase
         $response->assertRedirect('/account/tokens');
         $this->assertSame(1, $user->tokens()->count());
         $this->assertDatabaseHas('audit_logs', ['event' => 'token.created', 'actor_id' => $user->id, 'effective_actor_id' => $user->id]);
-        $this->get('/account/tokens')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Account/Tokens')->has('tokens.data', 1)->missing('tokens.data.0.token'));
+        $this->get('/account/tokens')->assertOk()->assertInertia(fn (Assert $page) => $page->component('System/Account/Tokens')->has('tokens.data', 1)->missing('tokens.data.0.token'));
     }
 
     public function test_remember_cookie_is_bounded_and_session_provider_rejects_disabled_or_deleted_accounts(): void

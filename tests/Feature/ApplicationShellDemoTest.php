@@ -2,10 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Core\ApplicationShell\Database\Seeders\ShellDemoSeeder;
 use App\Core\ApplicationShell\Infrastructure\UserPreference;
+use App\Modules\System\Identity\Database\Seeders\IdentityDemoSeeder;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\IdentityDemoSeeder;
-use Database\Seeders\ShellDemoSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use LogicException;
 use Tests\TestCase;

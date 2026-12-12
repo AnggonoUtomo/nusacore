@@ -67,7 +67,7 @@ class ApplicationShellTest extends TestCase
         $other->notify(new WorkspaceNotice('Milik orang lain', 'Pesan privat.'));
         $own = $owner->notifications()->firstOrFail();
         $foreign = $other->notifications()->firstOrFail();
-        $this->actingAs($owner)->get('/account/notifications')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Account/Notifications')->has('table.data', 1)->where('ui.notifications.unread_count', 1));
+        $this->actingAs($owner)->get('/account/notifications')->assertOk()->assertInertia(fn (Assert $page) => $page->component('System/Account/Notifications')->has('table.data', 1)->where('ui.notifications.unread_count', 1));
         $this->patch('/account/notifications/'.$foreign->id.'/read')->assertNotFound();
         $this->patch('/account/notifications/'.$own->id.'/read')->assertRedirect();
         $readAt = $own->fresh()->read_at;
@@ -97,11 +97,11 @@ class ApplicationShellTest extends TestCase
         $this->assertDatabaseMissing('user_preferences', ['user_id' => $user->id]);
     }
 
-    public function test_profile_is_read_only_and_navigation_only_exposes_available_authorized_pages(): void
+    public function test_profile_and_navigation_only_expose_authorized_account_data(): void
     {
         $user = User::factory()->create();
-        $this->actingAs($user)->get('/account/profile')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Account/Profile')->where('auth.user.id', $user->id)->missing('auth.user.password')->missing('auth.user.avatar_path')->where('ui.navigation.0.route', 'dashboard'));
-        $this->patch('/account/profile', ['name' => 'Tidak diizinkan'])->assertStatus(405);
+        $this->actingAs($user)->get('/account/profile')->assertOk()->assertInertia(fn (Assert $page) => $page->component('System/Account/Profile')->where('auth.user.id', $user->id)->missing('auth.user.password')->missing('auth.user.avatar_path')->where('ui.navigation.0.route', 'dashboard'));
+        $this->patch('/account/profile', ['name' => 'Tidak diizinkan'])->assertRedirect()->assertSessionHasErrors('version');
         $this->assertNotSame('Tidak diizinkan', $user->fresh()->name);
     }
 
@@ -109,7 +109,7 @@ class ApplicationShellTest extends TestCase
     {
         $user = User::factory()->create();
         $this->actingAs($user)->withHeaders([
-            'X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'Account/Profile', 'X-Inertia-Partial-Data' => 'ui',
+            'X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'System/Account/Profile', 'X-Inertia-Partial-Data' => 'ui',
             'X-Inertia-Version' => app(HandleInertiaRequests::class)->version(request()),
         ])->get('/account/profile')->assertOk()
             ->assertJsonStructure(['props' => ['ui' => ['preferences', 'accents', 'navigation', 'notifications']]])

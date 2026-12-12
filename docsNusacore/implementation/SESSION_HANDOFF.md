@@ -46,3 +46,14 @@ APP_KEY/kredensial/storage/kuki/port berbeda; role tidak membaca pengguna sumber
 Sumber: .env dan 20 tabel tetap, 73 audit lama utuh. Perubahan Web bersamaan pada pengaturan halaman tabel/preferensi dipertahankan, audit kini 74; laporan tidak mengklaim seluruh DB identik. SSR sumber 13715 tetap PID8812. Lihat REPORT/SOURCE_PRESERVATION/INSTALLATION_CLEANUP tugas ini.
 
 Pengguna mengizinkan commit/push penyelesaian 13 Desember 2026. Hasil disertakan dalam commit ini dan keberhasilan push diperiksa melalui Git. Tidak ada sisa TASK-028; rincian perapian UI/UX/panduan berikutnya mengikuti pengguna. Bukti lulus yang tidak terdampak tidak perlu diulang.
+
+
+## TASK-029 — Penataan struktur selesai, 13 Desember 2026
+
+Instruksi pengguna meminta Pages/System dan database migrasi/seeder per modul. Hasil COMPLETE lokal:29 halaman dipindah dengan rujukan controller/impor/panduan/partial;13 migrasi dipindah utuh;22 seeder ber-namespace pemilik, PSR-4 eksplisit; DatabaseSeeder standar di Core dan discovery/doctor disesuaikan. Factory tetap global. A09/MODULE_STRUCTURE/peta perpindahan menjadi acuan baru; rekaman lama tetap historis.
+
+22 kasus PHP terkait, Node panduan/riwayat, TypeScript/build klien+SSR lulus lintas pemeriksaan terarah. Kegagalan awal dan pengulangan hanya bagian gagal disimpan; dua asersi lama profil/ketergantungan audit diperbaiki tanpa perubahan bisnis. Sumber 13 migrasi berstatus Ran, database kosong terisolasi menerima setup/default db:seed/13 migrasi/admin serta18 pemeriksaan HTTP dan browser/hidrasi.23 tabel/.env sumber identik, doctor12 sehat/2 peringatan/0 kritis.
+
+SSR sumber 13715 dimuat ulang dari PID 8812 ke 2176 setelah memeriksa path; metadata privat diperbarui dari listener nyata. Worker sumber/13714 tetap. Layanan/tab uji 18729/13729 ditutup, salinan/DB/role nusacore_task029_20261213 dipertahankan privat. Helper/kredensial/log tidak masuk Git.
+
+TASK-028 sudah dikirim eaba644. Pengiriman TASK-029 disetujui pengguna dan disertakan dalam commit ini; hasil push diperiksa melalui Git; tidak memulai desain UI atau fitur lain. Baca REPORT/CHECKPOINT/SOURCE_FINAL dan panduan struktur; jangan ulang bukti yang tetap sesuai atau menjalankan migrasi/seed ulang sumber.

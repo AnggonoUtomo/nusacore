@@ -4,10 +4,10 @@ namespace Tests\Feature;
 
 use App\Core\ApplicationShell\Notifications\WorkspaceNotice;
 use App\Core\Tables\BuildTableExport;
+use App\Core\Tables\Database\Seeders\TablePermissionSeeder;
 use App\Core\Tables\TableExports;
 use App\Core\Tables\TableRegistry;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\TablePermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;

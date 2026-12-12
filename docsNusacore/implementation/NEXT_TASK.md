@@ -1,9 +1,9 @@
-# NEXT_TASK — Fondasi dan penggunaan ulang templat selesai
+# NEXT_TASK — Struktur modular selesai
 
-13 Desember 2026 (Asia/Jakarta). VS-001–016 tetap COMPLETE melalui TASK-027; TASK-028 kini COMPLETE lokal setelah panduan dan pemasangan baru terisolasi dibuktikan. [Panduan](TEMPLATE_REUSE.md), [laporan](tasks/TASK-028/REPORT.md), [checkpoint](tasks/TASK-028/CHECKPOINT.md).
+13 Desember 2026 (Asia/Jakarta). TASK-029 COMPLETE lokal: halaman System dan migrasi/seeder modul/Core selesai. [Panduan](MODULE_STRUCTURE.md), [laporan](tasks/TASK-029/REPORT.md), [checkpoint](tasks/TASK-029/CHECKPOINT.md). Fondasi VS-001–016 dan kesiapan templat TASK-028 tetap selesai; pengiriman sebelumnya eaba644.
 
-Arah/rename dikirim 9d8df03. Penyelesaian terbaru mencakup koreksi boot CLI tanpa APP_KEY, dua berkas produk/konfigurasi, satu regresi baru serta bukti instalasi. Pengguna mengizinkan pengiriman hasil penyelesaian melalui instruksi “commit/push dulu bro.” pada 13 Desember 2026. Hasil disertakan dalam commit ini; keberhasilan push diperiksa melalui Git sesudah commit.
+Pengiriman TASK-029 disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diperiksa melalui Git. Tidak ada sisa instruksi penataan struktur. Perapian desain UI/UX, dokumentasi atau fitur selanjutnya mengikuti rincian pengguna, tidak dimulai otomatis.
 
-Tidak ada sisa implementasi fondasi/TASK-028 dari instruksi yang diterima. Pengguna dapat menentukan perapian UI/UX/dokumentasi pegangan berikutnya. Jangan memulai modul bisnis, perubahan UI atau fitur tambahan tanpa rincian/cakupan. Server/OS/domain mengikuti masing-masing turunan dengan batas kompatibilitasnya.
+Gunakan kembali bukti lulus. Nama/hash13 migrasi dan23 tabel/.env sumber tetap; jangan migrate:fresh/rollback/seed sumber karena perpindahan berkas. SSR sumber 13715 PID 2176 setelah bundle diperbarui; periksa pemilik aktual sebelum operasi karena PID dapat berubah. Worker sumber/13714 tidak disentuh. Layanan uji 18729/13729 dihentikan; direktori C:/laragon/tmp/nusacore-task029-20261213, DB/role nusacore_task029_20261213 tetap privat untuk peninjauan.
 
-Gunakan kembali bukti lulus. Salinan C:/laragon/tmp/nusacore-task028-20261213 dan DB/role nusacore_task028_20261213 dipertahankan privat; layanan tugas sudah dihentikan. Jangan menyalin rahasia, mereset sumber atau menghentikan proyek lain. Perubahan Web sumber bersamaan telah dipertahankan dan dicatat; jangan mengembalikannya untuk mencocokkan sidik lama.
+Ikuti AGENTS.md proyek jika tersedia, referensi AGENTS_NusaCore dan A09. Namespace seeder domain sekarang kelas lengkap modul; DatabaseSeeder standar hanya koordinator Core. Clone proyek turunan memerlukan revisi yang sudah dikomit/dikirim dengan hasil TASK-029.

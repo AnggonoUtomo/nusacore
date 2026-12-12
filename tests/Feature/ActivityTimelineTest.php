@@ -6,8 +6,8 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\AuditLog\Application\Queries\OwnActivityTimeline;
+use App\Modules\System\AuditLog\Database\Seeders\ActivityDemoSeeder;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\ActivityDemoSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -44,7 +44,7 @@ class ActivityTimelineTest extends TestCase
         $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('activity.state', 'ready')->has('activity.data', 1)->where('auth.permissions', ['system.audit.view']));
         $user->revokePermissionTo('system.audit.view');
         $this->withHeaders(['X-Inertia' => 'true', 'X-Inertia-Version' => (new HandleInertiaRequests)->version(Request::create('/')),
-            'X-Inertia-Partial-Component' => 'Dashboard', 'X-Inertia-Partial-Data' => 'activity'])->get('/dashboard')
+            'X-Inertia-Partial-Component' => 'System/Dashboard', 'X-Inertia-Partial-Data' => 'activity'])->get('/dashboard')
             ->assertJsonPath('props.activity.data', [])->assertJsonPath('props.activity.state', 'forbidden')->assertJsonPath('props.auth.permissions', []);
     }
 

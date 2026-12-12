@@ -11,6 +11,6 @@ class ModuleController
 {
     public function index(Request $request, ModulesTable $modules): Response
     {
-        return Inertia::render('Modules/Index', $modules->for($request));
+        return Inertia::render('System/Modules/Index', $modules->for($request));
     }
 }

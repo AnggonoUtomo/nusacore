@@ -52,7 +52,7 @@ class IdentityServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Fortify::loginView(fn () => Inertia::render('Auth/Login'));
+        Fortify::loginView(fn () => Inertia::render('System/Auth/Login'));
         Fortify::authenticateThrough(fn () => array_filter([
             EnsureSessionLoginIsNotThrottled::class,
             config('fortify.lowercase_usernames') ? CanonicalizeUsername::class : null,

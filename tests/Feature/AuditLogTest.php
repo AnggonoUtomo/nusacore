@@ -10,12 +10,12 @@ use App\Core\Tables\TableRegistry;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\AuditLog\Application\Actions\PruneAuditLogs;
+use App\Modules\System\AuditLog\Database\Seeders\AuditLogDemoSeeder;
+use App\Modules\System\AuditLog\Database\Seeders\AuditLogPermissionSeeder;
 use App\Modules\System\AuditLog\Infrastructure\Persistence\Models\AuditLog;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\AuditLogDemoSeeder;
-use Database\Seeders\AuditLogPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -73,16 +73,17 @@ class AuditLogTest extends TestCase
         $this->get('/system/audit-logs')->assertRedirect('/login');
         $actor = $this->actor();
         $id = $this->row($actor);
-        $this->actingAs($actor)->get('/system/audit-logs')->assertOk()->assertInertia(fn (Assert $p) => $p->component('AuditLogs/Index')->has('table.data', 1)->where('detail', null)->where('table.can.export', false));
+        $this->actingAs($actor)->get('/system/audit-logs')->assertOk()->assertInertia(fn (Assert $p) => $p->component('System/AuditLogs/Index')->has('table.data', 1)->where('detail', null)->where('table.can.export', false));
         $actor->revokePermissionTo('system.audit.view');
-        $this->get('/system/audit-logs?detail='.$id, ['X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'AuditLogs/Index', 'X-Inertia-Partial-Data' => 'detail', 'X-Inertia-Version' => (new HandleInertiaRequests)->version(Request::create('/'))])->assertForbidden();
+        $this->get('/system/audit-logs?detail='.$id, ['X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'System/AuditLogs/Index', 'X-Inertia-Partial-Data' => 'detail', 'X-Inertia-Version' => (new HandleInertiaRequests)->version(Request::create('/'))])->assertForbidden();
         $actor->givePermissionTo('system.audit.view');
         $manifests = app(ModuleAvailability::class)->manifests();
         $manifests['system.audit-log']['enabled'] = false;
         $this->partialMock(ModuleAvailability::class)->shouldReceive('manifests')->andReturn($manifests);
         $this->get('/system/audit-logs?detail='.$id)->assertForbidden();
         $this->get('/system/audit-logs')->assertForbidden();
-        $this->get('/dashboard')->assertInertia(fn (Assert $p) => $p->where('activity.state', 'forbidden')->has('activity.data', 0));
+        // Identity bergantung pada AuditLog; menonaktifkannya menutup shell juga.
+        $this->get('/dashboard')->assertForbidden();
     }
 
     public function test_detail_keeps_two_actors_and_redacts_raw_unknown_values_and_metadata(): void

@@ -31,7 +31,7 @@ class AccessController
             Gate::authorize('view', $selected);
         }
 
-        return Inertia::render('Access/Roles', ['table' => $table,
+        return Inertia::render('System/Access/Roles', ['table' => $table,
             'accessPreview' => fn () => app(WorkspacePreview::class)->for($request, $selected),
             'selectedRole' => $selected ? app(AccessData::class)->role($selected, $request->user()) : null,
             'permissionOptions' => fn () => app(AccessData::class)->permissionOptions($request->user()),
@@ -73,7 +73,7 @@ class AccessController
     {
         Gate::authorize('system.permissions.view');
 
-        return Inertia::render('Access/Permissions', ['table' => fn () => app(AccessTable::class)->for($request, TableRegistry::ACCESS_PERMISSIONS)]);
+        return Inertia::render('System/Access/Permissions', ['table' => fn () => app(AccessTable::class)->for($request, TableRegistry::ACCESS_PERMISSIONS)]);
     }
 
     public function preview(Request $request, ?string $user = null): Response
@@ -81,7 +81,7 @@ class AccessController
         $request->validate(['module' => 'sometimes|nullable|string'], ['*' => 'Modul pratinjau tidak sah.']);
         $target = $user ? User::findOrFail($user) : $request->user();
 
-        return Inertia::render('Access/Effective', ['preview' => app(EffectivePermissions::class)->for($request->user(), $target, $request->query('module')),
+        return Inertia::render('System/Access/Effective', ['preview' => app(EffectivePermissions::class)->for($request->user(), $target, $request->query('module')),
             'modules' => array_values(array_unique(array_values(app(PermissionRegistry::class)->definitions())))]);
     }
 }

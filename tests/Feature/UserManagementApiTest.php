@@ -4,11 +4,11 @@ namespace Tests\Feature;
 
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\Identity\Application\Actions\IssueToken;
+use App\Modules\System\Identity\Database\Seeders\IdentityPermissionSeeder;
 use App\Modules\System\Identity\Domain\TokenCapabilities;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
+use App\Modules\System\UserManagement\Database\Seeders\UserManagementPermissionSeeder;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\IdentityPermissionSeeder;
-use Database\Seeders\UserManagementPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -178,7 +178,7 @@ class UserManagementApiTest extends TestCase
     public function test_new_ability_options_are_available_on_web_token_form(): void
     {
         $actor = $this->actor();
-        $this->actingAs($actor)->get('/account/tokens')->assertOk()->assertInertia(fn ($page) => $page->component('Account/Tokens')->has('availableAbilities', 8));
+        $this->actingAs($actor)->get('/account/tokens')->assertOk()->assertInertia(fn ($page) => $page->component('System/Account/Tokens')->has('availableAbilities', 8));
 
     }
 }

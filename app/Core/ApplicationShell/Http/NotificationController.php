@@ -21,7 +21,7 @@ class NotificationController
     {
         Gate::authorize('viewAny', DatabaseNotification::class);
 
-        return Inertia::render('Account/Notifications', [
+        return Inertia::render('System/Account/Notifications', [
             'table' => fn () => app(NotificationTable::class)->for($request),
             'tableResult' => fn () => $request->session()->get('tableResult'),
             'tableExport' => fn () => app(TableExports::class)->status($request->user(), $request->query('export'), TableRegistry::NOTIFICATIONS),

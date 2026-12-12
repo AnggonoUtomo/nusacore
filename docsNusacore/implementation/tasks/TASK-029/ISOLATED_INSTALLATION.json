@@ -1,0 +1,12 @@
+{
+  "database": "nusacore_task029_20261213",
+  "empty_database_before_setup": true,
+  "setup_exit": 0,
+  "admin_created": true,
+  "laravel_default_db_seed_exit": 0,
+  "dependencies_reused_from_task028": true,
+  "dependency_locks_identical": true,
+  "target_autoload_regenerated": true,
+  "target_client_ssr_build_exit": 0,
+  "source_database_migrated_or_seeded": false
+}

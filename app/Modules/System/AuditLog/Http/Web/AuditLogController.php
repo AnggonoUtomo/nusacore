@@ -15,7 +15,7 @@ class AuditLogController
     {
         $request->validate(['detail' => 'sometimes|nullable|ulid']);
 
-        return Inertia::render('AuditLogs/Index', ['table' => fn () => $logs->for($request), 'summary' => fn () => $logs->summary($request->user()),
+        return Inertia::render('System/AuditLogs/Index', ['table' => fn () => $logs->for($request), 'summary' => fn () => $logs->summary($request->user()),
             'detail' => fn () => $request->filled('detail') ? $logs->find($request->user(), $request->input('detail')) : null,
             'tableExport' => fn () => app(TableExports::class)->status($request->user(), $request->input('export'), TableRegistry::AUDIT_LOGS)]);
     }

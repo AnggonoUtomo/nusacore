@@ -8,8 +8,8 @@ use App\Http\Middleware\HandleInertiaRequests;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
+use App\Modules\System\UserManagement\Database\Seeders\UserManagementDemoSeeder;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\UserManagementDemoSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -89,7 +89,7 @@ class UserManagementTest extends TestCase
         $actor = $this->actor();
         $target = User::factory()->create(['name' => 'Target 50%_ literal']);
         $this->actingAs($actor)->get('/system/users?search=50%25_')->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Users/Index')->where('table.tableId', 'system.users')->where('table.meta.total', 1)->where('table.data.0.id', $target->id)
+            ->component('System/Users/Index')->where('table.tableId', 'system.users')->where('table.meta.total', 1)->where('table.data.0.id', $target->id)
             ->missing('table.data.0.password')->missing('table.data.0.roles'));
         foreach (['search=ab', 'sort=password', 'columns[]=password', 'filters[status]=unknown', 'filters[admin]=true'] as $query) {
             $this->getJson('/system/users?'.$query)->assertUnprocessable();
@@ -206,7 +206,7 @@ class UserManagementTest extends TestCase
         $this->actingAs($actor)->get('/system/users', [
             'X-Inertia' => 'true',
             'X-Inertia-Version' => app(HandleInertiaRequests::class)->version(request()),
-            'X-Inertia-Partial-Component' => 'Users/Index',
+            'X-Inertia-Partial-Component' => 'System/Users/Index',
             'X-Inertia-Partial-Data' => 'tableResult',
         ])->assertForbidden();
     }

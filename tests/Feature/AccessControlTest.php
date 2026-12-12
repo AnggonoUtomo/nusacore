@@ -5,11 +5,11 @@ namespace Tests\Feature;
 use App\Modules\System\AccessControl\Application\Actions\RecordAccessAudit;
 use App\Modules\System\AccessControl\Application\Actions\SyncPermissionRegistry;
 use App\Modules\System\AccessControl\Application\Queries\AccessData;
+use App\Modules\System\AccessControl\Database\Seeders\AccessControlDemoSeeder;
+use App\Modules\System\AccessControl\Database\Seeders\AccessControlPermissionSeeder;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\AccessControlDemoSeeder;
-use Database\Seeders\AccessControlPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -62,7 +62,7 @@ class AccessControlTest extends TestCase
         $this->actingAs($actor, 'web')->get('/system/access/roles')->assertForbidden();
         $this->get('/system/access/permissions')->assertForbidden();
         $this->post('/system/access/roles', [])->assertForbidden();
-        $this->get('/account/access')->assertOk()->assertInertia(fn (Assert $page) => $page->component('Access/Effective')->has('preview.permissions', 0)->missing('preview.roles'));
+        $this->get('/account/access')->assertOk()->assertInertia(fn (Assert $page) => $page->component('System/Access/Effective')->has('preview.permissions', 0)->missing('preview.roles'));
     }
 
     public function test_role_crud_uses_registered_permissions_versions_audit_and_ulid_pivots(): void
@@ -72,7 +72,7 @@ class AccessControlTest extends TestCase
         $role = Role::where('name', 'Analis uji')->firstOrFail();
         $this->assertMatchesRegularExpression('/^[0-9A-HJKMNP-TV-Z]{26}$/i', $role->id);
         $this->assertDatabaseHas('role_has_permissions', ['role_id' => $role->id, 'permission_id' => $this->permission('system.users.view')]);
-        $this->get('/system/access/roles/'.$role->id)->assertOk()->assertInertia(fn (Assert $page) => $page->component('Access/Roles')->where('selectedRole.name', 'Analis uji')->where('selectedRole.can.update', true));
+        $this->get('/system/access/roles/'.$role->id)->assertOk()->assertInertia(fn (Assert $page) => $page->component('System/Access/Roles')->where('selectedRole.name', 'Analis uji')->where('selectedRole.can.update', true));
         $old = $this->version($role);
         $this->patch('/system/access/roles/'.$role->id, ['name' => 'Analis baru', 'permission_ids' => [], 'version' => $old])->assertSessionHasNoErrors();
         $this->patch('/system/access/roles/'.$role->id, ['name' => 'Usang', 'permission_ids' => [], 'version' => $old])->assertSessionHasErrors('version');
@@ -202,7 +202,7 @@ class AccessControlTest extends TestCase
             $this->getJson('/system/access/roles?'.$query)->assertUnprocessable();
         }
         $this->post('/account/tables/system.roles/views', ['name' => 'Peran saya', 'is_default' => true, 'definition' => ['sort' => 'name']])->assertSessionHasNoErrors();
-        $this->get('/system/access/permissions')->assertInertia(fn (Assert $page) => $page->component('Access/Permissions')->has('table.data', 10));
+        $this->get('/system/access/permissions')->assertInertia(fn (Assert $page) => $page->component('System/Access/Permissions')->has('table.data', 10));
         $this->post('/account/tables/system.roles/exports', ['format' => 'csv'])->assertNotFound();
         $this->app['auth']->forgetGuards();
         $this->getJson('/api/v1/roles')->assertUnauthorized();

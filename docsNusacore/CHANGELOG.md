@@ -1,5 +1,9 @@
 # Riwayat Perubahan
 
+## TASK-029 — Struktur halaman dan database modular, 13 Desember 2026
+
+Halaman fondasi dikelompokkan di Pages/System;13 migrasi utuh dan22 seeder dipindah ke database modul/Core. Controller/partial/panduan/impor, autoload/discovery/diagnostik serta pengujian disesuaikan; URL/UI/skema/lock tetap. Sumber 23 tabel/.env tidak berubah,13 migrasi tetap Ran; instalasi kosong terisolasi/Web/API/SSR/hidrasi lulus. [Panduan](implementation/MODULE_STRUCTURE.md), [laporan](implementation/tasks/TASK-029/REPORT.md). Pengiriman disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diperiksa melalui Git.
+
 ## TASK-028 — Panduan dan pemasangan baru selesai, 13 Desember 2026
 
 Panduan penggunaan ulang dan pembuktian salinan/DB terisolasi selesai. Koreksi boot memungkinkan CLI berjalan sebelum APP_KEY pertama dibuat, dengan durasi remember tetap 14 hari. Paket terkunci, build/setup/admin/pengulangan, Web/API/SSR serta pelestarian sumber dengan perubahan Web bersamaan dicatat pada [laporan](implementation/tasks/TASK-028/REPORT.md). Pengiriman penyelesaian disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diperiksa melalui Git. Arah/rename sebelumnya sudah dikirim 9d8df03.

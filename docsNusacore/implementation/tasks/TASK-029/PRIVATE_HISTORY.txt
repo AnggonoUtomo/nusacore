@@ -1,0 +1,12 @@
+✔ riwayat persisten hanya berisi penanda acak; halaman/draf tetap di memori (28.4529ms)
+✔ logout membatalkan seluruh penanda; akun lain tidak memperoleh data lama (0.5373ms)
+✔ batas memori membuang entri lama dan penanda tidak sah ditolak (0.4838ms)
+✔ penggantian draf pada entri yang sama tidak menghabiskan peta atau membuang halaman sebelumnya (1.2573ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 313.4969

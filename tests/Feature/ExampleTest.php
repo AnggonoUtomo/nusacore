@@ -15,7 +15,7 @@ class ExampleTest extends TestCase
         $this->get(route('home', absolute: false))
             ->assertOk()
             ->assertSee('lang="id"', escape: false)
-            ->assertInertia(fn (Assert $page) => $page->component('Welcome')->where('appName', 'NusaCore')->has('ziggy.routes.home'));
+            ->assertInertia(fn (Assert $page) => $page->component('System/Welcome')->where('appName', 'NusaCore')->has('ziggy.routes.home'));
     }
 
     public function test_only_approved_identity_api_routes_are_exposed(): void

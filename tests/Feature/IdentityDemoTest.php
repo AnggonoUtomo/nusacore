@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Modules\System\Identity\Database\Seeders\IdentityDemoSeeder;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\IdentityDemoSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use LogicException;
 use Tests\TestCase;

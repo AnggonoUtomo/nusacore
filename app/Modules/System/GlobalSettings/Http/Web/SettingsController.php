@@ -13,7 +13,7 @@ class SettingsController
 {
     public function index(): Response
     {
-        return Inertia::render('Settings/Index', ['settings' => app(SettingsWorkspace::class)->for()]);
+        return Inertia::render('System/Settings/Index', ['settings' => app(SettingsWorkspace::class)->for()]);
     }
 
     public function update(Request $request, UpdateSettings $action): RedirectResponse

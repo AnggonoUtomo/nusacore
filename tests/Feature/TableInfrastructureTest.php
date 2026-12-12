@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Core\ApplicationShell\Infrastructure\UserPreference;
 use App\Core\ApplicationShell\Notifications\WorkspaceNotice;
+use App\Core\Tables\Database\Seeders\TableDemoSeeder;
+use App\Core\Tables\Database\Seeders\TablePermissionSeeder;
 use App\Core\Tables\SavedTableView;
 use App\Core\Tables\TableDefinition;
 use App\Core\Tables\TableSettings;
@@ -11,8 +13,6 @@ use App\Core\Tables\TableState;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\TableDemoSeeder;
-use Database\Seeders\TablePermissionSeeder;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\DevCommands;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -33,7 +33,7 @@ class TableInfrastructureTest extends TestCase
         $owner = User::factory()->create();
         Gate::before(fn ($user, $ability) => $ability === 'viewAny' ? false : null);
         $this->actingAs($owner)->get('/account/notifications', [
-            'X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'Account/Notifications',
+            'X-Inertia' => 'true', 'X-Inertia-Partial-Component' => 'System/Account/Notifications',
             'X-Inertia-Partial-Data' => 'tableResult',
             'X-Inertia-Version' => (new HandleInertiaRequests)->version(Request::create('/')),
         ])->assertForbidden();
@@ -61,7 +61,7 @@ class TableInfrastructureTest extends TestCase
         $other->notify(new WorkspaceNotice('Pemeriksaan privat', 'Hanya akun lain.', 'warning'));
         $this->actingAs($owner)->getJson('/account/notifications?search=pe')->assertUnprocessable()->assertJsonValidationErrors('search');
         $this->get('/account/notifications?search=pemeriksaan')->assertInertia(fn (Assert $page) => $page
-            ->component('Account/Notifications')->where('table.tableId', 'account.notifications')
+            ->component('System/Account/Notifications')->where('table.tableId', 'account.notifications')
             ->has('table.data', 1)->where('table.data.0.title', 'Pemeriksaan ruangan')->where('table.meta.total', 1));
     }
 

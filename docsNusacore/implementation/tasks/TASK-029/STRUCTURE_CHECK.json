@@ -1,0 +1,118 @@
+{
+  "migrations_unchanged": 13,
+  "seeders": [
+    {
+      "class": "App\\Modules\\System\\AccessControl\\Database\\Seeders\\AccessControlDemoSeeder",
+      "file": "app/Modules/System/AccessControl/database/seeders/AccessControlDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\AccessControl\\Database\\Seeders\\AccessControlPermissionSeeder",
+      "file": "app/Modules/System/AccessControl/database/seeders/AccessControlPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\AuditLog\\Database\\Seeders\\ActivityDemoSeeder",
+      "file": "app/Modules/System/AuditLog/database/seeders/ActivityDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\AuditLog\\Database\\Seeders\\ActivityPermissionSeeder",
+      "file": "app/Modules/System/AuditLog/database/seeders/ActivityPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\AuditLog\\Database\\Seeders\\AuditLogDemoSeeder",
+      "file": "app/Modules/System/AuditLog/database/seeders/AuditLogDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\AuditLog\\Database\\Seeders\\AuditLogPermissionSeeder",
+      "file": "app/Modules/System/AuditLog/database/seeders/AuditLogPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "Database\\Seeders\\DatabaseSeeder",
+      "file": "app/Core/database/seeders/DatabaseSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\GlobalSettings\\Database\\Seeders\\GlobalSettingsDemoSeeder",
+      "file": "app/Modules/System/GlobalSettings/database/seeders/GlobalSettingsDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\GlobalSettings\\Database\\Seeders\\GlobalSettingsPermissionSeeder",
+      "file": "app/Modules/System/GlobalSettings/database/seeders/GlobalSettingsPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\Identity\\Database\\Seeders\\IdentityDemoSeeder",
+      "file": "app/Modules/System/Identity/database/seeders/IdentityDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\Identity\\Database\\Seeders\\IdentityPermissionSeeder",
+      "file": "app/Modules/System/Identity/database/seeders/IdentityPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\Impersonation\\Database\\Seeders\\ImpersonationDemoSeeder",
+      "file": "app/Modules/System/Impersonation/database/seeders/ImpersonationDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\Impersonation\\Database\\Seeders\\ImpersonationPermissionSeeder",
+      "file": "app/Modules/System/Impersonation/database/seeders/ImpersonationPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\LoginLog\\Database\\Seeders\\LoginLogDemoSeeder",
+      "file": "app/Modules/System/LoginLog/database/seeders/LoginLogDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\LoginLog\\Database\\Seeders\\LoginLogPermissionSeeder",
+      "file": "app/Modules/System/LoginLog/database/seeders/LoginLogPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\ModuleRegistry\\Database\\Seeders\\ModuleHealthDemoSeeder",
+      "file": "app/Modules/System/ModuleRegistry/database/seeders/ModuleHealthDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\ModuleRegistry\\Database\\Seeders\\ModuleHealthPermissionSeeder",
+      "file": "app/Modules/System/ModuleRegistry/database/seeders/ModuleHealthPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Core\\ApplicationShell\\Database\\Seeders\\ShellDemoSeeder",
+      "file": "app/Core/ApplicationShell/database/seeders/ShellDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Core\\Tables\\Database\\Seeders\\TableDemoSeeder",
+      "file": "app/Core/Tables/database/seeders/TableDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Core\\Tables\\Database\\Seeders\\TablePermissionSeeder",
+      "file": "app/Core/Tables/database/seeders/TablePermissionSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\UserManagement\\Database\\Seeders\\UserManagementDemoSeeder",
+      "file": "app/Modules/System/UserManagement/database/seeders/UserManagementDemoSeeder.php",
+      "namespace_path_case_matches": true
+    },
+    {
+      "class": "App\\Modules\\System\\UserManagement\\Database\\Seeders\\UserManagementPermissionSeeder",
+      "file": "app/Modules/System/UserManagement/database/seeders/UserManagementPermissionSeeder.php",
+      "namespace_path_case_matches": true
+    }
+  ],
+  "pages_under_system": 29,
+  "global_migration_seeder_files": 0,
+  "locks_unchanged": true
+}

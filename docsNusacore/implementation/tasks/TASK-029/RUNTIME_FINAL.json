@@ -1,0 +1,16 @@
+{
+  "source_ssr_current_pid": 2176,
+  "retained_database": "nusacore_task029_20261213",
+  "source_ssr_previous_pid": 8812,
+  "stopped_target_processes": [
+    6920,
+    8564,
+    7596
+  ],
+  "source_ssr_bundle_reloaded": true,
+  "task_services_stopped": true,
+  "port13714_untouched": true,
+  "source_worker_untouched": true,
+  "retained_directory": "C:/laragon/tmp/nusacore-task029-20261213",
+  "retained_role": "nusacore_task029_20261213"
+}

@@ -1,3 +1,15 @@
+# TASK-029 — Struktur halaman System dan database modular selesai
+
+13 Desember 2026. **TASK-029 COMPLETE lokal**: 29 berkas halaman pada resources/js/Pages/System, 13 migrasi utuh serta22 seeder pada database modul/Core pemilik. Tidak ada file migrasi/seeder tersisa di database global; factory tetap. [Panduan struktur](MODULE_STRUCTURE.md), [laporan](tasks/TASK-029/REPORT.md), [peta perpindahan](tasks/TASK-029/RELOCATION_MAP.json), [A09](../blueprint/amendments/AMENDMENT-A09.md).
+
+Namespace komponen Inertia, impor, panduan/partial, PSR-4, koordinator seed, pendaftaran migrasi dan diagnostik mengikuti struktur baru. Nama/isi/ledger13 migrasi tetap; sumber 13 migrasi berstatus Ran tanpa migrasi ulang. Pengujian PHP terarah22 kasus, Node panduan/riwayat, TypeScript/build klien+SSR serta pemasangan PostgreSQL kosong terisolasi/18 pemeriksaan HTTP/browser membuktikan hasil. Dua asersi lama profil/audit diselaraskan ke kontrak yang sudah ada; tidak mengubah produk untuk tes.
+
+23 tabel dan .env sumber identik. SSR sumber 13715 kiniPID 2176 setelah build dan verifikasi pemilik; worker/13714 tidak disentuh. Layanan/tab uji ditutup, DB/role/direktori nusacore_task029_20261213 dipertahankan privat. Doctor sumber12 sehat/2 peringatan/0 kritis. Pengiriman TASK-029 disetujui pengguna dan disertakan dalam commit ini; hasil push diperiksa melalui Git; TASK-028 sebelumnya dikirim eaba644. Tidak memulai desain/fitur lain.
+
+---
+
+## Riwayat penyelesaian templat
+
 # TASK-028 — Penggunaan ulang templat selesai
 
 13 Desember 2026. **TASK-028 COMPLETE lokal**: [panduan penggunaan ulang](TEMPLATE_REUSE.md) dan pemasangan baru terisolasi selesai. [Laporan](tasks/TASK-028/REPORT.md), [persetujuan](tasks/TASK-028/APPROVAL.md), [bukti setup](tasks/TASK-028/INSTALLATION_SETUP.json), [HTTP](tasks/TASK-028/INSTALLATION_HTTP.json).

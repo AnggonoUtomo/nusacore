@@ -19,7 +19,7 @@ class ShellController
         Gate::authorize('identity.viewSelf');
         $canViewTokens = Gate::allows('viewAny', PersonalAccessToken::class);
 
-        return Inertia::render('Dashboard', ['activity' => fn () => app(OwnActivityTimeline::class)->for($request->user()),
+        return Inertia::render('System/Dashboard', ['activity' => fn () => app(OwnActivityTimeline::class)->for($request->user()),
             'summary' => ['active_tokens' => $canViewTokens ? $request->user()->tokens()->where(fn ($query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))->count() : null]]);
     }
 
@@ -27,7 +27,7 @@ class ShellController
     {
         Gate::authorize('identity.viewSelf');
 
-        return Inertia::render('Account/Profile', ['profile' => [...app(UserData::class)->for($request->user(), $request->user(), true), 'roles' => $request->user()->getRoleNames()->values(),
+        return Inertia::render('System/Account/Profile', ['profile' => [...app(UserData::class)->for($request->user(), $request->user(), true), 'roles' => $request->user()->getRoleNames()->values(),
             'last_login_at' => $request->user()->last_login_at?->utc()->toIso8601String(), 'created_at' => $request->user()->created_at?->utc()->toIso8601String()]]);
     }
 

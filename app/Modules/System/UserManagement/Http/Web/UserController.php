@@ -32,7 +32,7 @@ class UserController
     {
         Gate::authorize('viewAny', User::class);
 
-        return Inertia::render('Users/Index', [
+        return Inertia::render('System/Users/Index', [
             'table' => fn () => app(UsersTable::class)->for($request),
             'tableResult' => fn () => $request->session()->get('tableResult'),
             'tableExport' => fn () => app(TableExports::class)->status($request->user(), $request->query('export'), TableRegistry::USERS),
@@ -45,7 +45,7 @@ class UserController
         $target = User::withTrashed()->findOrFail($user);
         Gate::authorize('view', $target);
 
-        return Inertia::render('Users/Show', ['user' => app(UserData::class)->for($target, $request->user(), true),
+        return Inertia::render('System/Users/Show', ['user' => app(UserData::class)->for($target, $request->user(), true),
             'roleAssignment' => Gate::allows('access.assignRoles', $target) ? app(AccessData::class)->assignment($request->user(), $target) : null,
             'links' => $this->links($request, $target)]);
     }
@@ -55,7 +55,7 @@ class UserController
         Gate::authorize('viewAny', User::class);
         Gate::authorize('create', User::class);
 
-        return Inertia::render('Users/Form', ['user' => null, 'links' => $this->links($request)]);
+        return Inertia::render('System/Users/Form', ['user' => null, 'links' => $this->links($request)]);
     }
 
     public function edit(Request $request, string $user): Response
@@ -64,7 +64,7 @@ class UserController
         Gate::authorize('view', $target);
         Gate::authorize('update', $target);
 
-        return Inertia::render('Users/Form', ['user' => app(UserData::class)->for($target, $request->user(), true), 'links' => $this->links($request, $target)]);
+        return Inertia::render('System/Users/Form', ['user' => app(UserData::class)->for($target, $request->user(), true), 'links' => $this->links($request, $target)]);
     }
 
     private function context(Request $request): array

@@ -9,6 +9,6 @@ class WelcomeController
 {
     public function __invoke(): Response
     {
-        return Inertia::render('Welcome');
+        return Inertia::render('System/Welcome');
     }
 }

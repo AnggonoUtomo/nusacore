@@ -30,3 +30,5 @@ Pelaksanaan VS-007 tersedia melalui TASK-011: [otorisasi UI dan registri perinta
 Pelaksanaan VS-008 tersedia melalui TASK-012: [panduan bergambar dan linimasa aktivitas akun](../implementation/GUIDES_AND_ACTIVITY.md). Pembacaan audit dibatasi izin system.audit.view dan keterlibatan akun; API/ruang kerja audit penuh serta impersonasi aktif belum diperluas.
 
 Urutan Web dahulu mengikuti [A07](amendments/AMENDMENT-A07.md). Sesudah Web ditutup, pengguna mengizinkan lima cakupan API melalui [A08](amendments/AMENDMENT-A08.md); TASK-022–026 melengkapi 20 operasi. Penerimaan terpadu akhir VS-016 selesai lokal melalui [TASK-027](../implementation/tasks/TASK-027/REPORT.md); penerapan produksi tetap terpisah.
+
+Penegasan lokasi terbaru: [A09 — halaman System dan database modul](amendments/AMENDMENT-A09.md), sesuai instruksi pengguna 13 Desember 2026. [Panduan implementasi](../implementation/MODULE_STRUCTURE.md).

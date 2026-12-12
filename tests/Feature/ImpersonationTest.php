@@ -8,11 +8,11 @@ use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use App\Modules\System\Impersonation\Application\Actions\EndImpersonation;
 use App\Modules\System\Impersonation\Application\Actions\StartImpersonation;
+use App\Modules\System\Impersonation\Database\Seeders\ImpersonationDemoSeeder;
+use App\Modules\System\Impersonation\Database\Seeders\ImpersonationPermissionSeeder;
 use App\Modules\System\Impersonation\Domain\ImpersonationContext;
 use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\ImpersonationDemoSeeder;
-use Database\Seeders\ImpersonationPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -317,8 +317,8 @@ class ImpersonationTest extends TestCase
         $t = User::factory()->create();
         $o->givePermissionTo('system.tokens.view');
         $t->givePermissionTo('system.tokens.view');
-        $this->start($o,$t);
-        $this->get('/dashboard')->assertInertia(fn (Assert $p) => $p->where('auth.canManageTokens',false)->where('summary.active_tokens',null)->where('auth.permissions',[]));
+        $this->start($o, $t);
+        $this->get('/dashboard')->assertInertia(fn (Assert $p) => $p->where('auth.canManageTokens', false)->where('summary.active_tokens', null)->where('auth.permissions', []));
         $this->get('/account/tokens')->assertForbidden();
     }
 }

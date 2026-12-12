@@ -13,7 +13,7 @@ class ImpersonationController
 {
     public function index(Request $request, ImpersonationTable $sessions): Response
     {
-        return Inertia::render('Impersonation/Index', ['table' => fn () => $sessions->for($request), 'targets' => fn () => $sessions->targets($request->user()), 'summary' => fn () => $sessions->summary($request->user())]);
+        return Inertia::render('System/Impersonation/Index', ['table' => fn () => $sessions->for($request), 'targets' => fn () => $sessions->targets($request->user()), 'summary' => fn () => $sessions->summary($request->user())]);
     }
 
     public function store(Request $request, StartImpersonation $start): RedirectResponse

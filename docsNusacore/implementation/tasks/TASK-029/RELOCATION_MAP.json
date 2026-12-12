@@ -1,0 +1,299 @@
+{
+  "migrations": [
+    {
+      "from": "database/migrations/0001_01_01_000000_create_users_table.php",
+      "to": "app/Modules/System/UserManagement/database/migrations/0001_01_01_000000_create_users_table.php",
+      "sha256_unchanged": "8cbddbec7754771180b21f905305b43389a14b46a5716a03a2dbeb437843d571"
+    },
+    {
+      "from": "database/migrations/0001_01_01_000001_create_cache_table.php",
+      "to": "app/Core/database/migrations/0001_01_01_000001_create_cache_table.php",
+      "sha256_unchanged": "fbb4665e5a977e71df4e74ec75b3c06ca4f17ad0de7138fe9786639189978e77"
+    },
+    {
+      "from": "database/migrations/0001_01_01_000002_create_jobs_table.php",
+      "to": "app/Core/database/migrations/0001_01_01_000002_create_jobs_table.php",
+      "sha256_unchanged": "df4910687180313a14a3f96a8bddd808ae145ed1b107cd772caf865c0dc2b746"
+    },
+    {
+      "from": "database/migrations/0001_01_01_000003_create_permission_tables.php",
+      "to": "app/Modules/System/AccessControl/database/migrations/0001_01_01_000003_create_permission_tables.php",
+      "sha256_unchanged": "573c32402b8edd7e438e4e93558584dd953dac075339ef4467ba02ed78698457"
+    },
+    {
+      "from": "database/migrations/0001_01_01_000004_create_personal_access_tokens_table.php",
+      "to": "app/Modules/System/Identity/database/migrations/0001_01_01_000004_create_personal_access_tokens_table.php",
+      "sha256_unchanged": "6ad3de466fea53423c987781a061bb41843ecb8616fd165c87b403270b15e6c2"
+    },
+    {
+      "from": "database/migrations/2026_12_09_000005_create_identity_logs.php",
+      "to": "app/Modules/System/AuditLog/database/migrations/2026_12_09_000005_create_identity_logs.php",
+      "sha256_unchanged": "576a223605c6cf918a803488cc0036a67e226d49373e3e42cf9372a4d41a76bc"
+    },
+    {
+      "from": "database/migrations/2026_12_09_000006_create_shell_preferences_and_notifications.php",
+      "to": "app/Core/ApplicationShell/database/migrations/2026_12_09_000006_create_shell_preferences_and_notifications.php",
+      "sha256_unchanged": "44d3059437fb037d198f7c1905ac06cac7f32768d1b445c326a2d18e3eb3ce63"
+    },
+    {
+      "from": "database/migrations/2026_12_09_000007_create_media_table.php",
+      "to": "app/Core/Media/database/migrations/2026_12_09_000007_create_media_table.php",
+      "sha256_unchanged": "362c1f93a95f763e2ba1841ea19a0b7ee434801eff1741c43b905c85277b3153"
+    },
+    {
+      "from": "database/migrations/2026_12_09_000008_create_saved_table_views.php",
+      "to": "app/Core/Tables/database/migrations/2026_12_09_000008_create_saved_table_views.php",
+      "sha256_unchanged": "6b4f1d11e0f8a3a4a63ffa4147a3bc668392d26478c832447b7daba3ae75ed99"
+    },
+    {
+      "from": "database/migrations/2026_12_10_000009_create_global_settings.php",
+      "to": "app/Modules/System/GlobalSettings/database/migrations/2026_12_10_000009_create_global_settings.php",
+      "sha256_unchanged": "b82b9a0e12653beb773664b487a98d085fc826188afa9fde3f3af519cb778f3a"
+    },
+    {
+      "from": "database/migrations/2026_12_10_000010_index_login_logs_for_workspace.php",
+      "to": "app/Modules/System/LoginLog/database/migrations/2026_12_10_000010_index_login_logs_for_workspace.php",
+      "sha256_unchanged": "cc5f4582c7ed78d541781d609fa673d95396a5ee3160ef7c44fb583fb03ba303"
+    },
+    {
+      "from": "database/migrations/2026_12_12_000011_index_audit_logs_for_workspace.php",
+      "to": "app/Modules/System/AuditLog/database/migrations/2026_12_12_000011_index_audit_logs_for_workspace.php",
+      "sha256_unchanged": "2ee091d831a6afe71ab8d9851f6b9ee05961aeed984d8fec647d28f70e3485ad"
+    },
+    {
+      "from": "database/migrations/2026_12_12_000012_create_impersonation_sessions.php",
+      "to": "app/Modules/System/Impersonation/database/migrations/2026_12_12_000012_create_impersonation_sessions.php",
+      "sha256_unchanged": "87e0cac187672581dcc70322b6cf572303f3e286468daf44276f360d74e0f948"
+    }
+  ],
+  "seeders": [
+    {
+      "from": "database/seeders/AccessControlDemoSeeder.php",
+      "to": "app/Modules/System/AccessControl/database/seeders/AccessControlDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\AccessControl\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/AccessControlPermissionSeeder.php",
+      "to": "app/Modules/System/AccessControl/database/seeders/AccessControlPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\AccessControl\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/ActivityDemoSeeder.php",
+      "to": "app/Modules/System/AuditLog/database/seeders/ActivityDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\AuditLog\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/ActivityPermissionSeeder.php",
+      "to": "app/Modules/System/AuditLog/database/seeders/ActivityPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\AuditLog\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/AuditLogDemoSeeder.php",
+      "to": "app/Modules/System/AuditLog/database/seeders/AuditLogDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\AuditLog\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/AuditLogPermissionSeeder.php",
+      "to": "app/Modules/System/AuditLog/database/seeders/AuditLogPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\AuditLog\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/DatabaseSeeder.php",
+      "to": "app/Core/database/seeders/DatabaseSeeder.php",
+      "namespace": "Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/GlobalSettingsDemoSeeder.php",
+      "to": "app/Modules/System/GlobalSettings/database/seeders/GlobalSettingsDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\GlobalSettings\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/GlobalSettingsPermissionSeeder.php",
+      "to": "app/Modules/System/GlobalSettings/database/seeders/GlobalSettingsPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\GlobalSettings\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/IdentityDemoSeeder.php",
+      "to": "app/Modules/System/Identity/database/seeders/IdentityDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\Identity\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/IdentityPermissionSeeder.php",
+      "to": "app/Modules/System/Identity/database/seeders/IdentityPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\Identity\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/ImpersonationDemoSeeder.php",
+      "to": "app/Modules/System/Impersonation/database/seeders/ImpersonationDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\Impersonation\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/ImpersonationPermissionSeeder.php",
+      "to": "app/Modules/System/Impersonation/database/seeders/ImpersonationPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\Impersonation\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/LoginLogDemoSeeder.php",
+      "to": "app/Modules/System/LoginLog/database/seeders/LoginLogDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\LoginLog\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/LoginLogPermissionSeeder.php",
+      "to": "app/Modules/System/LoginLog/database/seeders/LoginLogPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\LoginLog\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/ModuleHealthDemoSeeder.php",
+      "to": "app/Modules/System/ModuleRegistry/database/seeders/ModuleHealthDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\ModuleRegistry\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/ModuleHealthPermissionSeeder.php",
+      "to": "app/Modules/System/ModuleRegistry/database/seeders/ModuleHealthPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\ModuleRegistry\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/ShellDemoSeeder.php",
+      "to": "app/Core/ApplicationShell/database/seeders/ShellDemoSeeder.php",
+      "namespace": "App\\Core\\ApplicationShell\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/TableDemoSeeder.php",
+      "to": "app/Core/Tables/database/seeders/TableDemoSeeder.php",
+      "namespace": "App\\Core\\Tables\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/TablePermissionSeeder.php",
+      "to": "app/Core/Tables/database/seeders/TablePermissionSeeder.php",
+      "namespace": "App\\Core\\Tables\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/UserManagementDemoSeeder.php",
+      "to": "app/Modules/System/UserManagement/database/seeders/UserManagementDemoSeeder.php",
+      "namespace": "App\\Modules\\System\\UserManagement\\Database\\Seeders"
+    },
+    {
+      "from": "database/seeders/UserManagementPermissionSeeder.php",
+      "to": "app/Modules/System/UserManagement/database/seeders/UserManagementPermissionSeeder.php",
+      "namespace": "App\\Modules\\System\\UserManagement\\Database\\Seeders"
+    }
+  ],
+  "pages": [
+    {
+      "from": "resources/js/Pages/Dashboard.tsx",
+      "to": "resources/js/Pages/System/Dashboard.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Welcome.tsx",
+      "to": "resources/js/Pages/System/Welcome.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/AccessPreview.tsx",
+      "to": "resources/js/Pages/System/Access/AccessPreview.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/Effective.tsx",
+      "to": "resources/js/Pages/System/Access/Effective.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/PermissionGrid.tsx",
+      "to": "resources/js/Pages/System/Access/PermissionGrid.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/PermissionMatrix.tsx",
+      "to": "resources/js/Pages/System/Access/PermissionMatrix.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/Permissions.tsx",
+      "to": "resources/js/Pages/System/Access/Permissions.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/RoleEditor.tsx",
+      "to": "resources/js/Pages/System/Access/RoleEditor.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/RoleMatrix.tsx",
+      "to": "resources/js/Pages/System/Access/RoleMatrix.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/Roles.tsx",
+      "to": "resources/js/Pages/System/Access/Roles.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Access/UserRolesEditor.tsx",
+      "to": "resources/js/Pages/System/Access/UserRolesEditor.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Account/Notifications.tsx",
+      "to": "resources/js/Pages/System/Account/Notifications.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Account/Profile.tsx",
+      "to": "resources/js/Pages/System/Account/Profile.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Account/Tokens.tsx",
+      "to": "resources/js/Pages/System/Account/Tokens.tsx"
+    },
+    {
+      "from": "resources/js/Pages/AuditLogs/Index.tsx",
+      "to": "resources/js/Pages/System/AuditLogs/Index.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Auth/Login.tsx",
+      "to": "resources/js/Pages/System/Auth/Login.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Errors/Http.tsx",
+      "to": "resources/js/Pages/System/Errors/Http.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Impersonation/Index.tsx",
+      "to": "resources/js/Pages/System/Impersonation/Index.tsx"
+    },
+    {
+      "from": "resources/js/Pages/LoginLogs/Index.tsx",
+      "to": "resources/js/Pages/System/LoginLogs/Index.tsx"
+    },
+    {
+      "from": "resources/js/Pages/LoginLogs/Show.tsx",
+      "to": "resources/js/Pages/System/LoginLogs/Show.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Modules/Index.tsx",
+      "to": "resources/js/Pages/System/Modules/Index.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Settings/Index.tsx",
+      "to": "resources/js/Pages/System/Settings/Index.tsx"
+    },
+    {
+      "from": "resources/js/Pages/SystemHealth/Index.tsx",
+      "to": "resources/js/Pages/System/SystemHealth/Index.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Users/Form.tsx",
+      "to": "resources/js/Pages/System/Users/Form.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Users/Index.tsx",
+      "to": "resources/js/Pages/System/Users/Index.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Users/Show.tsx",
+      "to": "resources/js/Pages/System/Users/Show.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Users/UserActions.tsx",
+      "to": "resources/js/Pages/System/Users/UserActions.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Users/UserEditor.tsx",
+      "to": "resources/js/Pages/System/Users/UserEditor.tsx"
+    },
+    {
+      "from": "resources/js/Pages/Users/UserFormContainer.tsx",
+      "to": "resources/js/Pages/System/Users/UserFormContainer.tsx"
+    }
+  ]
+}

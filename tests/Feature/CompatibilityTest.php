@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Core\Application\Queries\ApplicationVersion;
 use App\Core\Application\Queries\CheckCompatibility;
+use App\Core\Support\MigrationPaths;
 use App\Modules\System\SystemHealth\Application\Queries\SystemDiagnostics;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
@@ -26,12 +27,14 @@ class CompatibilityTest extends TestCase
     private function fixture(): string
     {
         $root = storage_path('framework/testing/task021-'.Str::ulid());
-        File::ensureDirectoryExists($root.'/database/migrations');
+        File::ensureDirectoryExists($root);
         foreach (['composer.json', 'composer.lock', 'package.json', 'package-lock.json', 'nusacore.json'] as $file) {
             File::copy(base_path($file), $root.'/'.$file);
         }
-        foreach (File::files(database_path('migrations')) as $file) {
-            File::copy($file->getPathname(), $root.'/database/migrations/'.$file->getFilename());
+        foreach (app(MigrationPaths::class)->files() as $file) {
+            $relative = ltrim(substr($file, strlen(base_path())), '/\\');
+            File::ensureDirectoryExists(dirname($root.'/'.$relative));
+            File::copy($file, $root.'/'.$relative);
         }
         $npm = json_decode(File::get(base_path('package.json')), true);
         foreach (array_keys(array_merge($npm['dependencies'], $npm['devDependencies'])) as $name) {
@@ -109,7 +112,8 @@ class CompatibilityTest extends TestCase
     public function test_pending_migration_fails_without_applying_it(): void
     {
         $root = $this->fixture();
-        File::move($root.'/database/migrations/2026_12_12_000012_create_impersonation_sessions.php', $root.'/database/migrations/2099_01_01_000012_pending.php');
+        $directory = $root.'/app/Modules/System/Impersonation/database/migrations';
+        File::move($directory.'/2026_12_12_000012_create_impersonation_sessions.php', $directory.'/2099_01_01_000012_pending.php');
         $this->assertSame('critical', $this->checks($root)['compatibility.schema']['status']);
         $this->assertFalse(DB::table('migrations')->where('migration', '2099_01_01_000012_pending')->exists());
     }

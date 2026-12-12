@@ -1,0 +1,16 @@
+
+ Migration name .. Batch / Status 
+ 0001_01_01_000000_create_users_table .. [1] Ran 
+ 0001_01_01_000001_create_cache_table .. [1] Ran 
+ 0001_01_01_000002_create_jobs_table .. [1] Ran 
+ 0001_01_01_000003_create_permission_tables .. [1] Ran 
+ 0001_01_01_000004_create_personal_access_tokens_table .. [1] Ran 
+ 2026_12_09_000005_create_identity_logs .. [2] Ran 
+ 2026_12_09_000006_create_shell_preferences_and_notifications .. [3] Ran 
+ 2026_12_09_000007_create_media_table .. [4] Ran 
+ 2026_12_09_000008_create_saved_table_views .. [5] Ran 
+ 2026_12_10_000009_create_global_settings .. [6] Ran 
+ 2026_12_10_000010_index_login_logs_for_workspace .. [7] Ran 
+ 2026_12_12_000011_index_audit_logs_for_workspace .. [8] Ran 
+ 2026_12_12_000012_create_impersonation_sessions .. [9] Ran 
+

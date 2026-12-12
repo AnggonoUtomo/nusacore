@@ -38,7 +38,7 @@ Aktor asli adalah pengguna pemulai tindakan; aktor efektif adalah identitas yang
 Manifest AuditLog mendaftarkan system.audit.view dan penyedia Gate. ActivityPermissionSeeder mengisi izin idempoten pada peran super-admin, juga dipanggil DatabaseSeeder. Akun biasa tidak mendapat izin otomatis. ActivityDemoSeeder terpisah memeriksa lingkungan local/testing serta akun demo aktif dengan peran pengguna-demo, kemudian memberikan izin untuk demonstrasi. Pengisi ini menolak produksi dan tidak membuat kejadian audit palsu, akun atau kata sandi baru.
 
 ```powershell
-php artisan db:seed --class=ActivityDemoSeeder
+php artisan db:seed --class='App\Modules\System\AuditLog\Database\Seeders\ActivityDemoSeeder'
 ```
 
 Operasi lokal TASK-012 sudah dijalankan dan diverifikasi dua kali; tidak perlu mengulangnya untuk memeriksa hasil yang sama. Jangan merotasi kredensial atau mereset preferensi/notifikasi agar ilustrasi menyerupai contoh. [Bukti pengisi](tasks/TASK-012/SEED_VERIFICATION.json) memastikan data pengguna/preferensi/notifikasi/audit/log masuk/token dan .env tetap selama pengisian izin.

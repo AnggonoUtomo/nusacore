@@ -60,3 +60,7 @@ php vendor/bin/pint --dirty
 ```
 
 Audit dependensi keamanan dilakukan saat lock berubah atau pemeriksaan advisori memang diperlukan; hasil audit lama bukan jaminan advisori terbaru. Panduan penurunan produk dan peningkatan manual ada di [UPGRADE](UPGRADE.md) serta [kebijakan rilis](RELEASE_POLICY.md).
+
+## Struktur sumber per modul
+
+Halaman fondasi memakai namespace System pada resources/js/Pages/System. Migrasi/seeder berada pada database modul/Core pemiliknya; DatabaseSeeder standar tetap dapat dipanggil dari koordinator Core. Ikuti [panduan struktur](implementation/MODULE_STRUCTURE.md) dan [TASK-029](implementation/tasks/TASK-029/REPORT.md). Pemindahan tidak memerlukan reset/migrasi/seed ulang database sumber.

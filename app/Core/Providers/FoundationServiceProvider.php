@@ -6,6 +6,7 @@ use App\Core\Console\Commands\AboutCommand;
 use App\Core\Console\Commands\SetupCommand;
 use App\Core\Features\ModuleAvailability;
 use App\Core\Modules\ModuleCatalog;
+use App\Core\Support\MigrationPaths;
 use App\Modules\System\AuditLog\Console\BlockActivitylogCleanupCommand;
 use App\Modules\System\SystemHealth\Console\DoctorCommand;
 use Illuminate\Console\Events\CommandStarting;
@@ -34,6 +35,7 @@ class FoundationServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->loadMigrationsFrom(app(MigrationPaths::class)->directories());
         $this->commands([SetupCommand::class, AboutCommand::class, DoctorCommand::class, BlockActivitylogCleanupCommand::class]);
         // Rute cache Laravel baru dimuat pada callback boot terakhir. Validasi
         // dilakukan saat koleksi sudah lengkap, sebelum handler/command bekerja.

@@ -33,7 +33,17 @@
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "app/Core/database/seeders/",
+            "App\\Modules\\System\\AccessControl\\Database\\Seeders\\": "app/Modules/System/AccessControl/database/seeders/",
+            "App\\Modules\\System\\AuditLog\\Database\\Seeders\\": "app/Modules/System/AuditLog/database/seeders/",
+            "App\\Modules\\System\\GlobalSettings\\Database\\Seeders\\": "app/Modules/System/GlobalSettings/database/seeders/",
+            "App\\Modules\\System\\Identity\\Database\\Seeders\\": "app/Modules/System/Identity/database/seeders/",
+            "App\\Modules\\System\\Impersonation\\Database\\Seeders\\": "app/Modules/System/Impersonation/database/seeders/",
+            "App\\Modules\\System\\LoginLog\\Database\\Seeders\\": "app/Modules/System/LoginLog/database/seeders/",
+            "App\\Modules\\System\\ModuleRegistry\\Database\\Seeders\\": "app/Modules/System/ModuleRegistry/database/seeders/",
+            "App\\Core\\ApplicationShell\\Database\\Seeders\\": "app/Core/ApplicationShell/database/seeders/",
+            "App\\Core\\Tables\\Database\\Seeders\\": "app/Core/Tables/database/seeders/",
+            "App\\Modules\\System\\UserManagement\\Database\\Seeders\\": "app/Modules/System/UserManagement/database/seeders/"
         }
     },
     "autoload-dev": {

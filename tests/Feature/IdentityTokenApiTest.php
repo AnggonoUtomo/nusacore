@@ -4,9 +4,9 @@ namespace Tests\Feature;
 
 use App\Modules\System\AuditLog\Application\Actions\RecordSecurityAudit;
 use App\Modules\System\Identity\Application\Actions\IssueToken;
+use App\Modules\System\Identity\Database\Seeders\IdentityPermissionSeeder;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
-use Database\Seeders\IdentityPermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
