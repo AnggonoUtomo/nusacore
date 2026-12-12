@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "migrate exit=0\n\n   INFO  Running migrations.  \n\r\n  2026_12_12_000011_index_audit_logs_for_workspace ..................................................... 611.82ms DONE\r\n\r\nmigrate:rollback exit=0\n\n   INFO  Rolling back migrations.  \n\r\n  2026_12_12_000011_index_audit_logs_for_workspace ..................................................... 252.69ms DONE\r\n\r\nmigrate exit=0\n\n   INFO  Running migrations.  \n\r\n  2026_12_12_000011_index_audit_logs_for_workspace ...................................................... 41.71ms DONE\r\n\r\n[{\"indexname\":\"audit_logs_created_at_actor_id_index\"},{\"indexname\":\"audit_logs_created_at_id_index\"},{\"indexname\":\"audit_logs_module_event_created_at_index\"},{\"indexname\":\"audit_logs_pkey\"}]",
+  "stderr": ""
+}

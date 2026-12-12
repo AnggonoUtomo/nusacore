@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "\r\r\n\r\r\nCommandLine=\"C:/Program Files/nodejs/node.exe\" C:/laragon/www/nusacore/bootstrap/ssr/app.js\r\r\nProcessId=11336\r\r\n\r\r\n\r\r\nCommandLine=C:/laragon/bin/php/php-8.4.16-Win32-vs17-x64/php.exe C:/laragon/www/nusacore/artisan queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60\r\r\nProcessId=7504\r\r\n\r\r\n\r\r\n\r\r\n",
+  "stderr": ""
+}

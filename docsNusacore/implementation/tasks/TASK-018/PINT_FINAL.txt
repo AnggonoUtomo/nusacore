@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "\r\n  ..✓✓\n\n  ──────────────────────────────────────────────────────────────────────────────────────────────────────────── Laravel  \n    FIXED   ............................................................................ 4 files, 2 style issues fixed  \r\n  ✓ docsNusacore\\implementation\\tasks\\TASK-018\\verify_ssr.php fully_qualified_strict_types, unary_operator_spaces, no…  \r\n  ✓ tests\\Feature\\AuditLogTest.php                                                               method_argument_space  \r\n\r\n",
+  "stderr": ""
+}

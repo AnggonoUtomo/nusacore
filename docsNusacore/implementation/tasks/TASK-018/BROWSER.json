@@ -1,0 +1,107 @@
+{
+  "filters": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"filters\":[[\"filters[module]\",\"UserManagement\"],[\"filters[period]\",\"7\"],[\"filters[actor]\",\"all\"],[\"filters[event]\",\"all\"],[\"filters[subject]\",\"all\"]],\"rows\":10,\"firstRow\":\"11 Des 2026, 16.09\\tRaka Pratama\\tUji Popup Gambar Diperbarui\\t\\nPengguna diperbarui\\n\\tPengguna\\tPengguna\\tWeb\\tLihat perubahan\",\"summary\":[\"Aktivitas\\n68\\n\\n30 hari terakhir\\n\\nPerubahan data\\n42\\n\\nBuat, ubah dan hapus · 30 hari terakhir\\n\\nTindakan sensitif\\n65\\n\\nDilindungi dari retensi otomatis\"],\"unnamed\":0,\"active\":\"Log Audit\",\"url\":\"http://nusacore.test/system/audit-logs?columns%5B0%5D=created_at&columns%5B1%5D=original_actor&columns%5B2%5D=event&columns%5B3%5D=effective_actor&columns%5B4%5D=module&columns%5B5%5D=subject&columns%5B6%5D=source&direction=desc&filters%5Bmodule%5D=UserManagement&filters%5Bperiod%5D=7&filters%5Bactor%5D=all&filters%5Bevent%5D=all&filters%5Bsubject%5D=all&page=1&per_page=10&search=&sort=created_at&view=\"}\n```"
+      }
+    ]
+  },
+  "dialog": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"dialog\":\"DETAIL DATA\\nPengguna diperbarui\\n\\nRincian audit aman; catatan tidak dapat disunting.\\n\\nWaktu (WIB)\\n11 Des 2026, 16.09 WIB\\nModul\\nPengguna\\nAktor asli\\nRaka Pratama\\nAktor efektif\\nUji Popup Gambar Diperbarui\\nSubjek\\nPengguna\\n01m9bd21bjfrcjy971ck1pbmna\\nSumber\\nWeb\\n\\nDua aktor berbeda tercatat. Aktor asli memulai tindakan; aktor efektif adalah akun yang digunakan.\\n\\nPerubahan tercatat\\nStatus aktif\\nNonaktif → Aktif\\n\\nCatatan ini dilindungi dari pembersihan otomatis. Rahasia dan isi pribadi disamarkan.\\n\\nID catatan: 01M9MR7NKT2RPZSFYYGVFNAGK0\\n\\nInformasi data\\n\\nTutup\",\"url\":\"http://nusacore.test/system/audit-logs?columns%5B0%5D=created_at&columns%5B1%5D=original_actor&columns%5B2%5D=event&columns%5B3%5D=effective_actor&columns%5B4%5D=module&columns%5B5%5D=subject&columns%5B6%5D=source&detail=01M9MR7NKT2RPZSFYYGVFNAGK0&direction=desc&filters%5Bmodule%5D=UserManagement&filters%5Bperiod%5D=7&filters%5Bactor%5D=all&filters%5Bevent%5D=all&filters%5Bsubject%5D=all&page=1&per_page=10&search=&sort=created_at\",\"focus\":\"dialog\"}\n```"
+      }
+    ]
+  },
+  "dialog320": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"viewport\":320,\"documentWidth\":320,\"dialogWidth\":304,\"dialogScroll\":782,\"dialogClient\":631,\"overflow\":[]}\n```"
+      }
+    ]
+  },
+  "close": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"closed\":true,\"focus\":\"Lihat perubahan: Pengguna diperbarui, 11 Des 2026, 16.09 WIB\",\"filters\":[[\"filters[module]\",\"UserManagement\"],[\"filters[period]\",\"7\"],[\"filters[actor]\",\"all\"],[\"filters[event]\",\"all\"],[\"filters[subject]\",\"all\"]],\"documentWidth\":305,\"table\":[{\"client\":269,\"scroll\":726,\"tabIndex\":0}]}\n```"
+      }
+    ]
+  },
+  "searchdark": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"search\":\"Uji Popup\",\"rows\":[\"11 Des 2026, 16.09\\tRaka Pratama\\tUji Popup Gambar Diperbarui\\t\\nPengguna diperbarui\\n\\tPengguna\\tPengguna\\tWeb\\tLihat perubahan\",\"7 Des 2026, 16.09\\tRaka Pratama\\tUji Popup Gambar Diperbarui\\t\\nPengguna diperbarui\\n\\tPengguna\\tPengguna\\tWeb\\tLihat perubahan\"],\"theme\":\"dark\",\"documentWidth\":753,\"viewport\":768}\n```"
+      }
+    ]
+  },
+  "export": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":768,\"height\":1024}\n## Latest page snapshot\nuid=41_110 status atomic live=\"polite\" relevant=\"additions text\"\n  uid=41_111 \"Ekspor siap · \"\n  uid=41_112 \"2\"\n  uid=41_113 \" baris · tautan berlaku maksimal 60 menit\"\n  uid=41_114 link \"Unduh CSV\" url=\"http://nusacore.test/account/table-exports/01M9MRAHDZ1BTJBP4PAFN75ADX?expires=1797070271&signature=[disamarkan]\"\n",
+  "palette": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"commands\":[\"Log Audit\\nSistem\",\"Cari Log Audit\\nHalaman ini\\n/\",\"Ekspor Log Audit\\nHalaman ini\\nE\"],\"unnamed\":0}\n```"
+      }
+    ]
+  },
+  "palette_action": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"paletteClosed\":true,\"focus\":\"search\"}\n```"
+      }
+    ]
+  },
+  "guide": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"guideImage\":[{\"src\":\"/guides/log-audit.png\",\"loaded\":true,\"width\":1425}],\"guideSteps\":true}\n```"
+      }
+    ]
+  },
+  "network": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":768,\"height\":1024}\n## Network requests\nShowing 1-13 of 13 (Page 1 of 1).\nreqid=174 GET http://nusacore.test/system/audit-logs [200]\nreqid=198 GET http://nusacore.test/system/audit-logs?search=&sort=created_at&direction=desc&page=1&per_page=10&columns[]=created_at&columns[]=original_actor&columns[]=event&columns[]=effective_actor&columns[]=module&columns[]=subject&columns[]=source&filters[module]=Us... <truncated> [net::ERR_ABORTED]\nreqid=199 GET http://nusacore.test/system/audit-logs?search=&sort=created_at&direction=desc&page=1&per_page=10&columns[]=created_at&columns[]=original_actor&columns[]=event&columns[]=effective_actor&columns[]=module&columns[]=subject&columns[]=source&filters[module]=Us... <truncated> [200]\nreqid=201 GET http://nusacore.test/system/audit-logs?search=&sort=created_at&direction=desc&page=1&per_page=10&columns[]=created_at&columns[]=original_actor&columns[]=event&columns[]=effective_actor&columns[]=module&columns[]=subject&columns[]=source&filters[module]=Us... <truncated> [200]\nreqid=203 GET http://nusacore.test/system/audit-logs?search=&sort=created_at&direction=desc&page=1&per_page=10&columns[]=created_at&columns[]=original_actor&columns[]=event&columns[]=effective_actor&columns[]=module&columns[]=subject&columns[]=source&filters[module]=Us... <truncated> [200]\nreqid=205 GET http://nusacore.test/system/audit-logs?search=&sort=created_at&direction=desc&page=1&per_page=10&columns[]=created_at&columns[]=original_actor&columns[]=event&columns[]=effective_actor&columns[]=module&columns[]=subject&columns[]=source&filters[module]=Us... <truncated> [200]\nreqid=207 GET http://nusacore.test/system/audit-logs?search=Uji%20Popup&sort=created_at&direction=desc&page=1&per_page=10&columns[]=created_at&columns[]=original_actor&columns[]=event&columns[]=effective_actor&columns[]=module&columns[]=subject&columns[]=source&filters... <truncated> [200]\nreqid=208 PATCH http://nusacore.test/account/preferences [303]\nreqid=210 GET http://nusacore.test/system/audit-logs?columns%5B0%5D=created_at&columns%5B1%5D=original_actor&columns%5B2%5D=event&columns%5B3%5D=effective_actor&columns%5B4%5D=module&columns%5B5%5D=subject&columns%5B6%5D=source&direction=desc&filters%5Bmodule%5D=UserMa... <truncated> [200]\nreqid=211 POST http://nusacore.test/account/tables/system.audit_logs/exports [303]\nreqid=212 GET http://nusacore.test/system/audit-logs?search=Uji%20Popup&sort=created_at&direction=desc&per_page=10&page=1&columns%5B0%5D=created_at&columns%5B1%5D=original_actor&columns%5B2%5D=event&columns%5B3%5D=effective_actor&columns%5B4%5D=module&columns%5B5%5D=su... <truncated> [200]\nreqid=214 GET http://nusacore.test/system/audit-logs?search=Uji%20Popup%3F&sort=created_at&direction=desc&page=1&per_page=10&columns[]=created_at&columns[]=original_actor&columns[]=event&columns[]=effective_actor&columns[]=module&columns[]=subject&columns[]=source&filt... <truncated> [200]\nreqid=216 GET http://nusacore.test/account/table-exports/01M9MRAHDZ1BTJBP4PAFN75ADX?expires=1797070271&signature=[disamarkan] [200]"
+      }
+    ]
+  },
+  "empty": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"search\":\"Uji Popup?\",\"empty\":true,\"rows\":0,\"focus\":\"BUTTON\"}\n```"
+      }
+    ]
+  },
+  "final": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"focus\":\"search\",\"search\":\"\",\"theme\":\"light\",\"viewport\":1440,\"documentWidth\":1425,\"active\":\"Log Audit\"}\n```"
+      }
+    ]
+  },
+  "guide_button": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Script ran on page and returned:\n```json\n{\"guideClosed\":true,\"focus\":\"Buka panduan Log Audit\",\"theme\":\"light\",\"filters\":[\"all\",\"all\",\"all\",\"all\",\"all\"]}\n```"
+      }
+    ]
+  },
+  "console": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Emulating viewport: {\"deviceScaleFactor\":1,\"isMobile\":false,\"hasTouch\":false,\"isLandscape\":false,\"width\":1440,\"height\":1000}\n## Console messages\n<no console messages found>"
+      }
+    ]
+  }
+}

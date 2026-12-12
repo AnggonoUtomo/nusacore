@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "scope": "Satu VS Web: TASK-018 / VS-013 Log Audit. TASK-017 dikirim b243595. TASK-018 belum dikirim.",
+  "axes": {
+    "ketepatan": "Kueri berjangka, penyaring literal, metadata aman, dua aktor, tampilan pribadi, CSV dan dialog dipenuhi. Pencarian ULID diperkuat untuk huruf kecil dari model akun.",
+    "keterbacaan": "Policy, kueri, representasi dan retensi dipisahkan pada modul AuditLog; memakai kontrak tabel/panduan yang sudah tersedia.",
+    "arsitektur": "Inertia dan Ziggy langsung, pengendali tipis. Integrasi bersama melalui TableRegistry/TableExports; tanpa dependensi atau API baru.",
+    "keamanan": "Akun/modul/dependensi/izin/fitur diperiksa server dan ulang pada pekerjaan/unduh. JSON/kunci bebas/rahasia tidak diserialisasi. Model dan rute tidak menyediakan edit/hapus. Linimasa akun ditutup bila modul nonaktif.",
+    "kinerja": "Rentang maksimum 365 hari, paginasi, opsi aktor maksimum 100, indeks aditif created_at/id; ekspor lazy 200, antrean di atas 500, batas 10.000 baris dan 15 MiB."
+  },
+  "review_fixes": [
+    "Pencarian subject_id tidak peka kapital agar cocok dengan ULID huruf kecil",
+    "Policy linimasa mengikuti ketersediaan modul audit",
+    "Variabel CSS memakai token app-muted/app-border yang tersedia"
+  ],
+  "verification": "10 kasus audit unik lulus; hanya kasus gagal/berubah diulang. 8 regresi relevan, 1 panduan, tipe, Pint, build klien/SSR, render dan browser lulus. Rincian artefak ada pada EVIDENCE.md.",
+  "data": "12 contoh + 1 sinkronisasi izin + 1 audit ekspor; seluruh log lama, konfigurasi dan kredensial terjaga. Nilai preferensi sama, metadata waktu berubah saat uji tema.",
+  "remaining": [
+    "API ditunda A07; check-report menolak PARTIAL sesuai kontrak validator",
+    "Peringatan Chrome pada unduhan HTTP lokal; unduhan 200. HTTPS produksi belum diuji."
+  ],
+  "no_runtime_deletion": true,
+  "no_other_task_started": true
+}

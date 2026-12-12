@@ -1,3 +1,3 @@
 <?php
 
-return ['only' => ['home', 'login', 'login.store', 'logout', 'dashboard', 'tokens.*', 'profile.*', 'users.*', 'roles.*', 'permissions.*', 'access.*', 'settings.*', 'login-logs.*', 'preferences.update', 'notifications.*']];
+return ['only' => ['home', 'login', 'login.store', 'logout', 'dashboard', 'tokens.*', 'profile.*', 'users.*', 'roles.*', 'permissions.*', 'access.*', 'settings.*', 'login-logs.*', 'audit-logs.*', 'preferences.update', 'notifications.*']];

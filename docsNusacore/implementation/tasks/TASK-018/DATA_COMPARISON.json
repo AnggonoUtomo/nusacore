@@ -1,0 +1,14 @@
+{
+  "preserved": {
+    "env_digest": true,
+    "existing_account_digest": true,
+    "preferences_digest": false,
+    "notifications_digest": true,
+    "audit_logs": true,
+    "login_logs": true
+  },
+  "preference_values_equal": true,
+  "preference_metadata_reason": "updated_at berubah saat uji gelap/terang; pilihan dikembalikan tanpa memundurkan timestamp.",
+  "audit_delta": 14,
+  "login_delta": 0
+}

@@ -394,6 +394,14 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 
 /* Log Masuk: waktu menjadi tautan detail, tanpa formulir mutasi. */
 .workspace-icon[data-kind=login] { --workspace-ink:var(--workspace-bell-ink); --workspace-soft:var(--workspace-bell-soft); }
+.workspace-icon[data-kind=audit] { --workspace-ink:var(--workspace-key-ink); --workspace-soft:var(--workspace-key-soft); }
+.audit-id { display:block; overflow-wrap:anywhere; font-size:.75rem; color:var(--app-muted); }
+.audit-event-label { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+.audit-changes { margin-block:1.25rem; }
+.audit-changes h3 { font-size:.95rem; margin-bottom:.75rem; }
+.audit-changes dl > div { padding:.65rem 0; border-bottom:1px solid var(--app-border); }
+.audit-changes dt { font-size:.8rem; color:var(--app-muted); }
+.audit-changes dd { margin:.3rem 0 0; overflow-wrap:anywhere; }
 .login-log-time { color:var(--app-accent); display:inline-block; padding-block:.5rem; font-size:.8rem; text-underline-offset:3px; }
 .login-log-time:hover { text-decoration:underline; }
 .login-log-time:focus-visible { outline:2px solid var(--app-accent); outline-offset:3px; border-radius:3px; }

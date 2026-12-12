@@ -3,6 +3,11 @@ import { allowsPermissions, type PermissionRule } from './Permissions';
 type Step = PermissionRule & { title: string; body: string };
 type Guide = { title: string; intro: string; image: string; alt: string; caption: string; steps: Step[]; example: string; note?: string };
 const guides: Record<string, Guide> = {
+    'AuditLogs/Index': { title: 'Log Audit', intro: 'Tinjau jejak perubahan dan tindakan kritis sesuai wewenang akun.', image: 'log-audit.png', alt: 'Tiga ringkasan dan tabel Log Audit dengan aktor asli dan efektif.', caption: 'Log hanya dapat dibaca. Rahasia dan rincian pribadi disamarkan.', steps: [
+        { title: 'Cari dan saring aktivitas', body: 'Tekan / untuk mencari kejadian, nama aktor, modul atau subjek. Pilih periode, modul, aktor dan kejadian untuk mempersempit hasil. Statistik tetap merangkum 30 hari terakhir.' },
+        { title: 'Periksa dua aktor', body: 'Pilih Lihat perubahan untuk membuka dialog. Aktor asli memulai tindakan; aktor efektif adalah akun yang dipakai. Tutup atau Escape mengembalikan Anda ke tabel dan pilihan sebelumnya.' },
+        { title: 'Unduh catatan aman', body: 'Tekan E atau pilih Ekspor lalu CSV. Kolom dan penyaring mengikuti tabel. CSV memakai UTC, halaman memakai WIB. Ekspor besar disiapkan di latar belakang.', permission: 'system.audit.export' },
+    ], example: 'Pilih modul Pengguna, buka Lihat perubahan pada contoh perubahan status, lalu bandingkan aktor dan status sebelum/sesudah.', note: 'Tidak tersedia edit atau hapus catatan. Catatan kritis, impersonasi dan klasifikasi tidak dikenal dilindungi. Retensi terjadwal bawaan hanya simulasi.' },
     'LoginLogs/Index': { title: 'Log Masuk', intro: 'Tinjau riwayat autentikasi dan percobaan akses sesuai wewenang Anda.', image: 'log-masuk.png', alt: 'Statistik dan tabel Log Masuk dengan penyaring hasil dan periode.', caption: 'Identitas gagal disamarkan. Kolom IP/peramban dan ekspor mengikuti izin akun.', steps: [
         { title: 'Cari dan saring', body: 'Tekan / untuk mencari nama atau identitas tersamar. Pilih hasil, periode dan pengguna yang tersedia. Statistik merangkum 30 hari terakhir dan tidak mengikuti penyaring tabel.' },
         { title: 'Buka rincian', body: 'Klik waktu kejadian untuk membuka halaman detail. Tombol Kembali mempertahankan konteks daftar. Catatan tidak dapat diubah.' },
@@ -70,6 +75,6 @@ const guides: Record<string, Guide> = {
 
 export function workspaceGuide(component: string, permissions: readonly string[]): Guide | null {
     const guide = guides[component];
-    if (!guide || component.startsWith('LoginLogs/') && !permissions.includes('system.login_logs.view') || component === 'Settings/Index' && !permissions.includes('system.settings.view') || component === 'Access/Roles' && !permissions.includes('system.roles.view') || component === 'Access/Permissions' && !permissions.includes('system.permissions.view') || component.startsWith('Users/') && !permissions.includes('system.users.view') || component === 'Account/Tokens' && !permissions.includes('system.tokens.view')) return null;
+    if (!guide || component === 'AuditLogs/Index' && !permissions.includes('system.audit.view') || component.startsWith('LoginLogs/') && !permissions.includes('system.login_logs.view') || component === 'Settings/Index' && !permissions.includes('system.settings.view') || component === 'Access/Roles' && !permissions.includes('system.roles.view') || component === 'Access/Permissions' && !permissions.includes('system.permissions.view') || component.startsWith('Users/') && !permissions.includes('system.users.view') || component === 'Account/Tokens' && !permissions.includes('system.tokens.view')) return null;
     return { ...guide, steps: guide.steps.filter(step => allowsPermissions(permissions, step)) };
 }

@@ -1,0 +1,32 @@
+{
+  "files": [
+    "app/Modules/System/AuditLog/Application/Actions/PruneAuditLogs.php",
+    "app/Modules/System/AuditLog/Application/Queries/AuditLogData.php",
+    "app/Modules/System/AuditLog/Application/Queries/AuditLogsTable.php",
+    "app/Modules/System/AuditLog/Console/PruneAuditLogsCommand.php",
+    "app/Modules/System/AuditLog/Http/Web/AuditLogController.php",
+    "app/Modules/System/AuditLog/Infrastructure/Persistence/Models/AuditLog.php",
+    "app/Modules/System/AuditLog/Policies/AuditLogPolicy.php",
+    "app/Modules/System/AuditLog/Routes/web.php",
+    "database/migrations/2026_12_12_000011_index_audit_logs_for_workspace.php",
+    "database/seeders/AuditLogDemoSeeder.php",
+    "database/seeders/AuditLogPermissionSeeder.php",
+    "docsNusacore/implementation/tasks/TASK-018/runtime_snapshot.php",
+    "docsNusacore/implementation/tasks/TASK-018/verify_migration.php",
+    "tests/Feature/AuditLogTest.php",
+    "app/Core/ApplicationShell/Application/Queries/ShellState.php",
+    "app/Core/ApplicationShell/Application/Queries/UiAuthorization.php",
+    "app/Core/Tables/Http/TableExportController.php",
+    "app/Core/Tables/TableExports.php",
+    "app/Core/Tables/TableRegistry.php",
+    "app/Modules/System/AuditLog/Providers/AuditLogServiceProvider.php",
+    "app/Modules/System/AuditLog/module.php",
+    "bootstrap/app.php",
+    "config/ziggy.php",
+    "database/seeders/DatabaseSeeder.php"
+  ],
+  "ok": true,
+  "killed": false,
+  "stdout": "\r\n  ✓✓✓✓.....✓.✓✓✓✓✓.✓.✓....\n\n  ──────────────────────────────────────────────────────────────────────────────────────────────────────────── Laravel  \n    FIXED   .......................................................................... 24 files, 12 style issues fixed  \r\n  ✓ app\\Core\\ApplicationShell\\Application\\Queries\\ShellState.php                                       ordered_imports  \r\n  ✓ app\\Core\\ApplicationShell\\Application\\Queries\\UiAuthorization.php unary_operator_spaces, not_operator_with_succes…  \r\n  ✓ app\\Core\\Tables\\TableExports.php         unary_operator_spaces, not_operator_with_successor_space, ordered_imports  \r\n  ✓ app\\Modules\\System\\AuditLog\\Application\\Actions\\PruneAuditLogs.php braces_position, statement_indentation, blank_…  \r\n  ✓ app\\Modules\\System\\AuditLog\\Application\\Queries\\AuditLogData.php fully_qualified_strict_types, unary_operator_spa…  \r\n  ✓ app\\Modules\\System\\AuditLog\\Application\\Queries\\AuditLogsTable.php unary_operator_spaces, braces_position, statem…  \r\n  ✓ app\\Modules\\System\\AuditLog\\Console\\PruneAuditLogsCommand.php                          blank_line_before_statement  \r\n  ✓ app\\Modules\\System\\AuditLog\\Providers\\AuditLogServiceProvider.php                                  ordered_imports  \r\n  ✓ database\\seeders\\AuditLogDemoSeeder.php unary_operator_spaces, braces_position, statement_indentation, not_operat…  \r\n  ✓ docsNusacore\\implementation\\tasks\\TASK-018\\runtime_snapshot.php fully_qualified_strict_types, braces_position, st…  \r\n  ✓ docsNusacore\\implementation\\tasks\\TASK-018\\verify_migration.php single_space_around_construct, method_argument_sp…  \r\n  ✓ tests\\Feature\\AuditLogTest.php single_space_around_construct, function_declaration, method_argument_space, contro…  \r\n\r\n",
+  "stderr": ""
+}

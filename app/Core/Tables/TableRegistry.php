@@ -4,6 +4,8 @@ namespace App\Core\Tables;
 
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
+use App\Modules\System\AuditLog\Application\Queries\AuditLogsTable;
+use App\Modules\System\AuditLog\Infrastructure\Persistence\Models\AuditLog;
 use App\Modules\System\LoginLog\Application\Queries\LoginLogsTable;
 use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -12,6 +14,8 @@ use Illuminate\Support\Facades\Gate;
 
 class TableRegistry
 {
+    public const AUDIT_LOGS = 'system.audit_logs';
+
     public const LOGIN_LOGS = 'system.login_logs';
 
     public const USERS = 'system.users';
@@ -26,6 +30,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if ($tableId === self::AUDIT_LOGS) {
+            return app(AuditLogsTable::class)->definition($actor);
+        }
         if ($tableId === self::LOGIN_LOGS) {
             return app(LoginLogsTable::class)->definition($actor);
         }
@@ -77,14 +84,14 @@ class TableRegistry
     public function indexRoute(string $tableId): string
     {
         return match ($tableId) {
-            self::LOGIN_LOGS => 'login-logs.index', self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
+            self::AUDIT_LOGS => 'audit-logs.index', self::LOGIN_LOGS => 'login-logs.index', self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
         };
     }
 
     public function subject(string $tableId): string
     {
         return match ($tableId) {
-            self::LOGIN_LOGS => LoginLog::class, self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
+            self::AUDIT_LOGS => AuditLog::class, self::LOGIN_LOGS => LoginLog::class, self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
         };
     }
 }

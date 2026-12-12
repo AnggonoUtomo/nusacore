@@ -67,3 +67,12 @@ test('panduan Log Masuk menyaring halaman dan ekspor sesuai izin', () => {
     assert.equal(exporter.steps.length, read.steps.length + 1);
     assert.ok(workspaceGuide('LoginLogs/Show', ['system.login_logs.view']).steps.length);
 });
+
+test('panduan Log Audit membatasi akses dan langkah ekspor', () => {
+    assert.equal(workspaceGuide('AuditLogs/Index', []), null);
+    const read = workspaceGuide('AuditLogs/Index', ['system.audit.view']);
+    const exporter = workspaceGuide('AuditLogs/Index', ['system.audit.view', 'system.audit.export']);
+    assert.equal(read.steps.length, 2);
+    assert.equal(exporter.steps.length, 3);
+    assert.equal(read.image, 'log-audit.png');
+});

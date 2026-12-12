@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "Pemeriksaan struktur PLAN lulus; kebenaran persetujuan dan cakupan wajib ditinjau manusia.\n",
+  "stderr": "Periksa paket terlarang: penyebutan hanya boleh untuk pengecualian tegas. Tinjau manual.\n"
+}

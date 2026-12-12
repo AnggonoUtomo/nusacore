@@ -31,7 +31,7 @@ class TableExportController
         abort_unless(Storage::disk('local')->exists($path), 404);
 
         return response()->download($exports->safePath($request->user()->id, $export), (match ($metadata['table_id'] ?? '') {
-            TableRegistry::USERS => 'pengguna-', TableRegistry::LOGIN_LOGS => 'log-masuk-', default => 'notifikasi-'
+            TableRegistry::AUDIT_LOGS => 'log-audit-', TableRegistry::USERS => 'pengguna-', TableRegistry::LOGIN_LOGS => 'log-masuk-', default => 'notifikasi-'
         }).now()->format('Ymd').'.csv',
             ['Content-Type' => 'text/csv; charset=UTF-8', 'Cache-Control' => 'private, no-store']);
     }

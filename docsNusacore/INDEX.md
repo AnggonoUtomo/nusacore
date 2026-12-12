@@ -20,6 +20,7 @@ Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desemb
 | Manajemen pengguna, profil dan avatar | [USER_MANAGEMENT.md](implementation/USER_MANAGEMENT.md) |
 | Pengaturan Global dan penanda fitur | [GLOBAL_SETTINGS.md](implementation/GLOBAL_SETTINGS.md) |
 | Log Masuk, privasi dan retensi | [LOGIN_LOGS.md](implementation/LOGIN_LOGS.md) |
+| Log Audit, dua aktor dan retensi kritis | [AUDIT_LOGS.md](implementation/AUDIT_LOGS.md) |
 | Infrastruktur tabel, tampilan dan ekspor | [TABLES.md](implementation/TABLES.md) |
 | Kontrak media yang tersedia | [CORE_MEDIA.md](implementation/CORE_MEDIA.md) |
 | Indeks tugas dan bukti | [TASK_INDEX.md](implementation/TASK_INDEX.md) |

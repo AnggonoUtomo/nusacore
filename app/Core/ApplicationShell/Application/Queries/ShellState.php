@@ -4,6 +4,7 @@ namespace App\Core\ApplicationShell\Application\Queries;
 
 use App\Core\ApplicationShell\Domain\UiPreferences;
 use App\Core\ApplicationShell\Infrastructure\UserPreference;
+use App\Modules\System\AuditLog\Infrastructure\Persistence\Models\AuditLog;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
@@ -38,6 +39,9 @@ class ShellState
             }
             if (Gate::forUser($user)->allows('viewAny', LoginLog::class)) {
                 $navigation[] = ['route' => 'login-logs.index', 'label' => 'Log Masuk', 'icon' => 'login', 'group' => 'Sistem', 'permission' => 'system.login_logs.view'];
+            }
+            if (Gate::forUser($user)->allows('viewAny', AuditLog::class)) {
+                $navigation[] = ['route' => 'audit-logs.index', 'label' => 'Log Audit', 'icon' => 'audit', 'group' => 'Sistem', 'permission' => 'system.audit.view'];
             }
             $navigation[] = ['route' => 'access.self', 'label' => 'Akses saya', 'icon' => 'shield', 'group' => 'Akun'];
         }

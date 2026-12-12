@@ -1,3 +1,19 @@
+# TASK-018 — Log Audit Web selesai, 12 Desember 2026
+
+Penutupan TASK-017 sudah dikirim ke main melalui b243595. Instruksi pengguna mengizinkan satu langkah Web berikutnya, TASK-018 / VS-013, yang kini selesai lokal. API tetap ditunda A07; status keseluruhan VS-013 PARTIAL. Tidak memulai TASK-019 dan hasil TASK-018 belum dikomit/dikirim.
+
+Ruang kerja /system/audit-logs mengikuti mockup: tiga statistik, tabel baca saja, penyaring, ekspor dan dialog Lihat perubahan. Dua aktor dan perubahan aman, tanpa JSON/rahasia mentah; izin baca/ekspor serta modul/fitur diperiksa server. Retensi bawaan dan jadwal hanya simulasi, catatan kritis/asing/impersonasi dilindungi. Runtime tidak menghapus catatan.
+
+Sepuluh skenario audit unik, delapan regresi terdampak dan satu tes panduan lulus. Hanya kasus gagal/berubah yang diulang. Tipe, Pint terdampak, build klien/SSR dan render lulus; browser membuktikan hidrasi, dialog/fokus, penyaring/pencarian, palet/pintasan, CSV dua baris, panduan bergambar, 320/768/1440 dan gelap. Peringatan unduhan HTTP lokal dicatat, respons unduhan 200; konsol akhir bersih.
+
+Data akhir: 12 migrasi, 15 pengguna, 4 peran, 26 izin, 15 pengaturan, 69 audit, 130 Log Masuk, 26 notifikasi dan 1 media. Log lama/konfigurasi/kredensial terjaga; nilai preferensi kembali semula, metadata waktu simpan berubah karena uji tema. Basis data pengujian kosong. SSR 13715 PID 11336 dan pekerja ekspor tersembunyi PID 7504, pemilik absolut diverifikasi; 13714 tidak disentuh.
+
+[Laporan](tasks/TASK-018/REPORT.md), [bukti](tasks/TASK-018/EVIDENCE.md), [panduan](AUDIT_LOGS.md). Acuan berikut hanya TASK-019 / VS-014 Impersonasi Web setelah arahan pengguna, dengan rencana/persetujuan cakupan sendiri. Jangan memulai API atau mengulang bukti lulus sebagai ritual.
+
+---
+
+Bagian berikut adalah riwayat serah terima sebelumnya.
+
 # SESSION_HANDOFF — Serah Terima Sesi
 
 ## TASK-017 — Bagian Web selesai, 12 Desember 2026

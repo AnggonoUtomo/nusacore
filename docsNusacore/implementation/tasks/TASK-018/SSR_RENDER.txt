@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "{\n    \"scope\": \"SSR server; bukan visual\\/hidrasi\",\n    \"results\": {\n        \"index\": {\n            \"component\": \"AuditLogs\\/Index\",\n            \"rendered\": true,\n            \"body_bytes\": 48653\n        },\n        \"detail\": {\n            \"component\": \"AuditLogs\\/Index\",\n            \"rendered\": true,\n            \"body_bytes\": 49172\n        }\n    }\n}\n",
+  "stderr": ""
+}

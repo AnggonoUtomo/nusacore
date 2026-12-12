@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "\n   INFO  Running migrations.  \n\r\n  2026_12_12_000011_index_audit_logs_for_workspace ..................................................... 140.60ms DONE\r\n\r\n",
+  "stderr": ""
+}

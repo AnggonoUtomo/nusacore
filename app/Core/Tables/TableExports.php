@@ -4,6 +4,8 @@ namespace App\Core\Tables;
 
 use App\Core\ApplicationShell\Application\Queries\NotificationData;
 use App\Core\ApplicationShell\Application\Queries\NotificationTable;
+use App\Modules\System\AuditLog\Application\Queries\AuditLogData;
+use App\Modules\System\AuditLog\Application\Queries\AuditLogsTable;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\LoginLog\Application\Queries\LoginLogData;
 use App\Modules\System\LoginLog\Application\Queries\LoginLogsTable;
@@ -32,7 +34,7 @@ class TableExports
 
     public function start(User $actor, string $tableId, array $input): string
     {
-        abort_unless(in_array($tableId, [TableRegistry::USERS, TableRegistry::NOTIFICATIONS, TableRegistry::LOGIN_LOGS], true), 404);
+        abort_unless(in_array($tableId, [TableRegistry::USERS, TableRegistry::NOTIFICATIONS, TableRegistry::LOGIN_LOGS, TableRegistry::AUDIT_LOGS], true), 404);
         $definition = app(TableRegistry::class)->definition($tableId, $actor);
         $this->authorize($actor, $tableId);
         validator($input, ['format' => 'required|in:csv'], TableValidation::MESSAGES, TableValidation::ATTRIBUTES)->validate();
@@ -79,6 +81,9 @@ class TableExports
             if ($tableId === TableRegistry::LOGIN_LOGS) {
                 $labels['occurred_at'] = 'Waktu (UTC)';
             }
+            if ($tableId === TableRegistry::AUDIT_LOGS) {
+                $labels['created_at'] = 'Waktu (UTC)';
+            }
             $stream = fopen('php://temp/maxmemory:2097152', 'w+');
             fwrite($stream, "\xEF\xBB\xBF");
             fputcsv($stream, array_map(fn ($column) => $labels[$column], $state['columns']), ',', '"', '');
@@ -96,6 +101,8 @@ class TableExports
                     $data = $notification->only('name', 'email', 'created_at');
                     $data['created_at'] = $notification->created_at?->utc()->toIso8601String();
                     $data['is_active'] = $notification->trashed() ? 'Terhapus' : ($notification->is_active ? 'Aktif' : 'Nonaktif');
+                } elseif ($tableId === TableRegistry::AUDIT_LOGS) {
+                    $data = app(AuditLogData::class)->for($notification);
                 } elseif ($tableId === TableRegistry::LOGIN_LOGS) {
                     $data = app(LoginLogData::class)->for($notification, $actor);
                     $data['outcome'] = $data['outcome_label'];
@@ -167,6 +174,7 @@ class TableExports
     private function query(User $actor, string $tableId, array $state)
     {
         $query = match ($tableId) {
+            TableRegistry::AUDIT_LOGS => app(AuditLogsTable::class),
             TableRegistry::LOGIN_LOGS => app(LoginLogsTable::class),
             TableRegistry::NOTIFICATIONS => app(NotificationTable::class),
             TableRegistry::USERS => app(UsersTable::class),

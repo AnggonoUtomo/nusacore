@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "",
+  "stderr": "",
+  "command": "node node_modules/typescript/bin/tsc --noEmit"
+}

@@ -1,0 +1,8 @@
+{
+  "header": "\"Waktu (UTC)\",\"Aktor asli\",Kejadian,\"Aktor efektif\",Modul,Subjek,Sumber",
+  "rows": 2,
+  "bytes": 305,
+  "sha256": "ff8e8b9f5c684dbd955672b5d8e458d39b79e9a519290a5bcbb1eab9beec9d9c",
+  "contains_expected_two_actors": true,
+  "private_test_markers_absent": true
+}
