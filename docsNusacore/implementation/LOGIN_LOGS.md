@@ -1,6 +1,6 @@
 # Log Masuk
 
-TASK-017 / VS-012, 12 Desember 2026. Implementasi Web terpasang lokal; penerimaan visual dan gambar panduan menunggu koneksi browser. API ditunda sesuai A07.
+TASK-017 / VS-012, 12 Desember 2026. Bagian Web selesai lokal; penerimaan visual, hidrasi dan panduan bergambar sudah dibuktikan melalui Chrome DevTools. API ditunda sesuai A07.
 
 Buka menu Sistem → Log Masuk (/system/login-logs). Tiga statistik menghitung 30 hari terakhir, termasuk percobaan diblokir sebagai kegagalan. Statistik tidak mengikuti penyaring tabel. Cari nama pengguna yang berhasil masuk/keluar, atau identitas tersamar; IP tersamar dapat dicari bila berizin. Pilih hasil, periode, pengguna dan sumber, atur kolom/paginasi, atau simpan tampilan pribadi. Periode bawaan 30 hari, pilihan sampai 365 hari. Klik waktu untuk membuka detail halaman biasa; Kembali mempertahankan konteks daftar.
 

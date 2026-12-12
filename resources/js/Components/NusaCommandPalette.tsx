@@ -30,7 +30,7 @@ export default function NusaCommandPalette({ open, onOpenChange, commands: regis
             setQuery(''); setSelected(0);
         }}>
             <Dialog.Title className="sr-only">Palet perintah</Dialog.Title><Dialog.Description className="sr-only">Cari halaman yang tersedia untuk akun Anda atau buka panduan.</Dialog.Description>
-            <div className="command-search"><Search size={20} aria-hidden="true" /><input aria-label="Cari perintah" placeholder="Ke mana Anda ingin pergi?" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls={listId} aria-activedescendant={commands[activeIndex] ? `${listId}-${commands[activeIndex].id}` : undefined} value={query} onChange={event => { setQuery(event.target.value); setSelected(0); }} onKeyDown={event => {
+            <div className="command-search"><Search size={20} aria-hidden="true" /><input name="command_search" aria-label="Cari perintah" placeholder="Ke mana Anda ingin pergi?" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls={listId} aria-activedescendant={commands[activeIndex] ? `${listId}-${commands[activeIndex].id}` : undefined} value={query} onChange={event => { setQuery(event.target.value); setSelected(0); }} onKeyDown={event => {
                 if (event.nativeEvent.isComposing) return;
                 if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setSelected(commands.length ? (activeIndex + (event.key === 'ArrowDown' ? 1 : -1) + commands.length) % commands.length : 0); }
                 if (event.key === 'Enter') { event.preventDefault(); execute(activeIndex); }

@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "killed": false,
+  "code": 1,
+  "stdout": "",
+  "stderr": "Laporan belum berstatus COMPLETE\n"
+}

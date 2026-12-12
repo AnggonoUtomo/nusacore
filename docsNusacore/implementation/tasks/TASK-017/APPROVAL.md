@@ -17,3 +17,10 @@ Izin berasal dari instruksi pengguna, bukan keputusan agen. Implementasi satu VS
 ## Instruksi pengiriman dan diskusi — 12 Desember 2026
 
 Pengguna: “commit push dulu bro. setelah itu kita diskusi. jangan coding dulu”. Pengiriman hasil TASK-017 saat ini disetujui, termasuk catatan perbaikan pekerja ekspor. Status tetap PARTIAL: penerimaan visual/hidrasi dan gambar panduan belum selesai; API tetap ditunda A07. Setelah commit/push, berhenti mengubah kode dan tunggu diskusi pengguna. Instruksi ini menggantikan pernyataan historis bahwa TASK-017 belum diizinkan untuk dikirim; tidak mengizinkan melanjutkan implementasi atau VS berikutnya.
+
+## Kelanjutan penutupan — 12 Desember 2026
+
+Instruksi pengguna: “ok, jalankan. selesaiakn task 17 dulu”. Instruksi ini mengizinkan melanjutkan penutupan TASK-017 sesuai PLAN versi 1 dan menggantikan penghentian coding sebelumnya khusus untuk tugas ini. Hasil sebelumnya sudah dikirim melalui b35d3ec. Prioritas: penerimaan browser, hidrasi dan dua gambar panduan aplikasi nyata, beserta koreksi yang diperlukan bila ditemukan masalah. Bukti server, tipe dan build yang masih cocok dengan sidik sumber dipertahankan. API tetap ditunda A07; tidak menjalankan retensi apply, migrasi/seed ulang, atau memulai VS lain. Hasil kelanjutan tidak otomatis dikirim.
+
+
+Penegasan kelanjutan pengguna: “anjutkan penutupan TASK-017 NusaCore. Baca docsNusacore/implementation/NEXT_TASK.md dan tasks/TASK-017/MCP_DIAGNOSIS.md. Cek Chrome DevTools dahulu, pertahankan bukti lulus sebelumnya, dan jangan mulai task lain.” Instruksi ini digunakan untuk menyelesaikan bukti browser dan koreksi yang ditemukan dalam TASK-017, tanpa memperluas API atau memulai VS lain.

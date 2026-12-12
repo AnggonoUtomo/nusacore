@@ -1,0 +1,1 @@
+12 Desember 2026. Git Bash check-plan docsNusacore/implementation/tasks/TASK-017: exit 0. Pemeriksaan struktur PLAN lulus; kebenaran persetujuan dan cakupan wajib ditinjau manusia. PLAN versi 1 tetap; persetujuan kelanjutan berasal dari instruksi pengguna terbaru.

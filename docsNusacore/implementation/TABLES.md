@@ -57,3 +57,6 @@ Sumber resmi: [kunjungan dan pembatalan Inertia](https://laravel.com/inertia/doc
 ## Pengaturan global TASK-016
 
 TableSettings kini mengambil lima nilai ui.table.* dari registri Pengaturan Global dan menggabungkan preferensi tabel pribadi yang valid. Semua konsumen menggunakan jalur yang sama. Penanda ekspor diperiksa Policy pada tabel dan TableExports (termasuk pekerja/unduhan); nilai fitur dibaca ulang saat pemeriksaan pekerja yang panjang. [Panduan pengaturan](GLOBAL_SETTINGS.md) dan [bukti](tasks/TASK-016/EVIDENCE.md).
+
+
+Penutupan TASK-017: penyaring cepat pada NusaDataTable digabungkan dari keadaan pilihan terbaru yang masih tertunda agar perubahan kedua tidak menghapus penyaring pertama. Kontrol tabel memakai name yang sesuai (view/search/filters[...]/per_page). Untuk halaman dengan pintasan ekspor, prop opsional exportMenu menyediakan pasangan open/onOpenChange agar menu Radix dibuka melalui keadaan React; konsumen tanpa prop tetap memakai menu tidak terkendali. Log Masuk memakai prop ini untuk E dan perintah ekspor pada palet.

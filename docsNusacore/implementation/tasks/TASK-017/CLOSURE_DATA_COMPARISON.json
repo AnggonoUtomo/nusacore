@@ -1,0 +1,44 @@
+{
+  "preserved": {
+    "env_digest": true,
+    "existing_account_digest": true,
+    "preferences_digest": false,
+    "notifications_digest": true,
+    "audit_logs": true,
+    "login_logs": true
+  },
+  "preferences_values_preserved": true,
+  "counts_before": {
+    "migrations": 11,
+    "users": 15,
+    "roles": 4,
+    "permissions": 25,
+    "user_preferences": 1,
+    "notifications": 26,
+    "saved_table_views": 0,
+    "personal_access_tokens": 0,
+    "media": 1,
+    "audit_logs": 54,
+    "login_logs": 130,
+    "jobs": 0,
+    "failed_jobs": 0,
+    "global_settings": 14
+  },
+  "counts_after": {
+    "migrations": 11,
+    "users": 15,
+    "roles": 4,
+    "permissions": 25,
+    "user_preferences": 1,
+    "notifications": 26,
+    "saved_table_views": 0,
+    "personal_access_tokens": 0,
+    "media": 1,
+    "audit_logs": 55,
+    "login_logs": 130,
+    "jobs": 0,
+    "failed_jobs": 0,
+    "global_settings": 14
+  },
+  "reason_preferences_digest": "Tema dipakai gelap lalu dipulihkan terang melalui UI; nilai kembali, metadata waktu penyimpanan dapat berubah."
+}

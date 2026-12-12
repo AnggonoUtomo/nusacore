@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "✔ SSR paginasi menyediakan navigasi lengkap, total, ukuran dan keadaan batas tanpa API browser (1076.9495ms)\n✔ SSR toolbar menautkan petunjuk pencarian dan label penyaring dengan nilai awal server (3.07ms)\nℹ tests 2\nℹ suites 0\nℹ pass 2\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 8874.4062\n",
+  "stderr": ""
+}

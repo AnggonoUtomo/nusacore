@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-12",
+  "scope": "Penutupan Web TASK-017; enam berkas TSX, dua gambar panduan dan dokumentasi/bukti. Tanpa perubahan PHP, API, dependensi atau migrasi.",
+  "axes": {
+    "ketepatan": "Penyaring cepat digabung dari pilihan tertunda terbaru. Menu ekspor terkendali mendukung E dan palet; detail mempertahankan menu aktif.",
+    "keterbacaan": "Properti exportMenu opsional; konsumen lain tetap memakai keadaan bawaan Radix. Kontrol pencarian dan pilihan diberi name.",
+    "arsitektur": "Perbaikan tabel dan palet berada pada komponen bersama; Web tetap memakai Inertia/Ziggy dan otorisasi server.",
+    "keamanan": "Tidak mengubah pemeriksaan izin atau penyamaran. Unduhan CSV tetap privat dan diperiksa server. Tidak membaca profil/kuki browser.",
+    "kinerja": "Tidak menambah permintaan jaringan atau dependensi; pekerja ekspor queue:work tersembunyi."
+  },
+  "verification": "Bukti PHP sebelumnya dipertahankan. Dua tes SSR komponen terdampak, pemeriksaan tipe, build klien/SSR akhir, render SSR dan penerimaan browser lulus. Bukti terperinci ada di EVIDENCE.md.",
+  "resolved": [
+    "Penyaring cepat kehilangan pilihan pertama",
+    "Pintasan E tidak membuka pemicu Radix",
+    "Menu detail tidak ditandai aktif",
+    "Kontrol formulir belum memiliki name",
+    "Dua gambar panduan belum tersedia",
+    "Penerimaan visual dan hidrasi belum dilakukan"
+  ],
+  "remaining": [
+    "API ditunda A07; status VS tetap PARTIAL",
+    "HTTP lokal memicu peringatan keamanan unduhan Chrome; respons unduhan 200 dan CSV sesuai"
+  ],
+  "historical_review": "REVIEW.json dipertahankan sebagai bukti tinjauan implementasi awal; daftar terbuka saat itu diselesaikan oleh tinjauan penutupan ini.",
+  "no_other_task_started": true
+}

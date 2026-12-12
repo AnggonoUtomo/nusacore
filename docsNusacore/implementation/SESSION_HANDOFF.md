@@ -1,5 +1,34 @@
 # SESSION_HANDOFF — Serah Terima Sesi
 
+## TASK-017 — Bagian Web selesai, 12 Desember 2026
+
+Penerimaan Log Masuk melalui Chrome DevTools sudah selesai. Mockup dapat dibuka; daftar/detail/penyaring cepat/pencarian/kembali/CSV/palet/pintasan/panduan,320/768/1440 dan mode gelap dibuktikan. Gambar aplikasi nyata log-masuk.png dan log-masuk-detail.png tersedia di public/guides serta dimuat pada panduan. [Laporan](tasks/TASK-017/REPORT.md) tetap PARTIAL **hanya karena API ditunda A07**; G05 dan hidrasi G06 sudah ditutup. Instruksi terbaru hanya menyelesaikan TASK-017, belum memulai TASK-018.
+
+Koreksi penutupan terbatas pada enam berkas TSX: penggabungan penyaring memakai keadaan pilihan terbaru, nama kontrol tabel/palet, menu aktif pada detail, serta pintasan E membuka menu ekspor melalui keadaan React. Dua tes SSR komponen terdampak, TypeScript, build klien/SSR akhir dan render server lulus. Bukti backend yang sumbernya tetap sama dipertahankan, tanpa suite/migrasi/seed ulang. Bukti rinci CLOSURE_BROWSER.json dan EVIDENCE.md. Konsol akhir halaman/palet/panduan bersih; unduhan CSV 8 baris/559 byte mendapat200 dengan satu peringatan Chrome khusus HTTP lokal. HTTPS produksi belum diuji.
+
+Data akhir11 migrasi/15 pengguna/4 peran/25 izin/14 pengaturan/1 preferensi/26 notifikasi/1 media/audit 55/login 130; token/view/jobs/failed0, basis data pengujian kosong. Digest konfigurasi/demo/notifikasi/prefix log lama tetap. Nilai preferensi kembali light/quartz/tidak terlipat; digest preferensi berubah karena waktu penyimpanan uji tema, bukan kehilangan pilihan. Retensi apply tidak dijalankan. SSR 2348 pada 13715 dan queue:work5156 diverifikasi milik NusaCore, berjalan tersembunyi; 13714 tidak disentuh. Periksa PID aktual saat melanjutkan.
+
+Implementasi awal sudah dikirim b35d3ec. Koreksi frontend/gambar/dokumentasi penutupan belum dikomit/dikirim dan tidak otomatis diizinkan untuk pengiriman baru. Browser ditinggalkan pada /system/login-logs,1440,light/quartz dengan panduan tertutup dan tabel bawaan. SOURCE_FINAL.json mengikat sumber/bukti terkini; ulang hanya pemeriksaan yang benar-benar terdampak.
+
+Bagian di bawah merupakan riwayat sebelum penutupan. Pernyataan koneksi browser tidak tersedia, Web belum selesai atau menunggu ID ekstensi sudah digantikan hasil di atas.
+
+
+
+## Diagnosis koneksi MCP — 12 Desember 2026
+
+Konfigurasi chrome-devtools sudah enabled:true dengan perintah cmd /c npx -y chrome-devtools-mcp@latest, startup60 detik. Pemanggilan resources/list melalui klien sesi ini gagal: “MCP startup failed: timed out handshaking with MCP server after 59.9999993s”. Proses server terdeteksi berjalan. Uji initialize JSON-RPC terpisah langsung pada server lokal1.16.0 berhasil dalam1.021 detik; tidak memanggil alat browser, tidak membaca profil/kredensial, dan proses uji milik agen dihentikan sesudah jawaban. Perintah peluncuran melalui PowerShell/cmd juga berhasil mengembalikan versi 1.16.0.
+
+Indikasi terkuat adalah koneksi/pemuatan alat MCP pada sesi klien yang tertahan; server dapat melakukan handshake di luar klien tersebut. Jangan menyimpulkan akar internal klien sudah terbukti atau meminta instal ulang Chrome. Pemeriksaan ID ekstensi ChatGPT sebelumnya adalah jalur penghubung berbeda dan bukan syarat chrome-devtools; pertanyaan ID tidak perlu diulang. Langkah pengguna berikutnya setelah Start/Restart server sudah dicoba: buka percakapan baru pada klien Codex lokal/IDE yang menyediakan server chrome-devtools dan workspace NusaCore. Periksa daftar MCP pada klien tersebut. Jika alat kembali tersedia, lanjutkan hanya penutupan TASK-017 dari NEXT_TASK/REPORT dan bukti yang sudah lulus. Pengaturan global MCP tidak diubah oleh agen.
+
+
+
+## Kelanjutan TASK-017 — 12 Desember 2026
+
+Pengguna meminta “ok, jalankan. selesaiakn task 17 dulu”, sehingga penutupan TASK-017 dilanjutkan setelah pengiriman b35d3ec. Batas berhenti coding sebelumnya digantikan khusus TASK-017. Sidik67berkas sesuai bukti yang tersimpan, tanpa perubahan sumber aplikasi; tes/build tidak diulang. PLAN tetap sama dan pemeriksaan strukturnya lulus kembali setelah persetujuan kelanjutan dicatat.
+
+Penerimaan browser dan dua gambar panduan masih menunggu koneksi: Chrome berjalan/native host valid, tetapi penghubung resmi melaporkan Browser is not available: chrome dan daftar browser kosong. Pengguna telah mengonfirmasi ekstensi aktif; diagnostik tambahan menanyakan kecocokan ID hehggadaopoacecdllhhajmbjkdcmajg untuk penghubung baru. Tidak menganggap hasil diagnostik sebagai bukti ekstensi pengguna rusak, tidak membuat screenshot rekaan, dan tidak mengklaim G05/hidrasi selesai. Langkah tersisa dirinci dalam BROWSER_CHECKLIST.md pada direktori TASK-017. API tetap ditunda A07.
+
+
 
 ## Instruksi pengiriman dan diskusi — 12 Desember 2026
 
@@ -12,9 +41,9 @@ Implementasi Log Masuk Web terpasang lokal: tabel/statistik/penyaring/tampilan p
 
 Sepuluh tes Log Masuk unik dibuktikan secara terarah, tiga kasus gagal diperbaiki dan diulang sendiri; enam regresi/62 asersi, satu Node panduan, TypeScript/Pint/build klien-SSR dan render server dua halaman lulus. Pertahankan bukti hijau pada SOURCE_FINAL.json; jangan mengulang suite/build sebagai ritual. Browser DevTools yang sebelumnya membaca mockup tidak tersedia pada sesi lanjutan. Penghubung browser baru belum terhubung, meskipun pengguna mengonfirmasi ekstensi aktif; registry browser alat kosong. Tidak ada bukti visual baru atau screenshot palsu. G05 dan hidrasi G06 OPEN, G09 ditunda.
 
-Data akhir snapshot: 11 migrasi/15 pengguna/4 peran/25 izin/14 pengaturan/1 preferensi/26 notifikasi/1 media/audit54/login129; token/view/jobs/failed0, testing kosong. Semua digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Seeder menambah 12 contoh; satu log tambahan selama sesi bersama dipertahankan. Runtime retensi hanya --dry-run, dihapus0; jangan apply, reset, rotasi, seed keseluruhan atau hapus log/media.
+Data akhir snapshot: 11 migrasi/15 pengguna/4 peran/25 izin/14 pengaturan/1 preferensi/26 notifikasi/1 media/audit 54/login 129; token/view/jobs/failed0, testing kosong. Semua digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Seeder menambah 12 contoh; satu log tambahan selama sesi bersama dipertahankan. Runtime retensi hanya --dry-run, dihapus0; jangan apply, reset, rotasi, seed keseluruhan atau hapus log/media.
 
-SSR pada13715 sebelumnya berhenti/porta bebas, kini proses Node6784 (induk10052) terverifikasi menunjuk bundle absolut NusaCore; listener ekspor10308 juga terverifikasi memakai artisan absolut/database/table-exports.13714 tidak disentuh. Metadata privat diperbarui; PID harus diperiksa ulang saat melanjutkan. TASK-016 telah dikirim4a260af/973c9de; hasil TASK-017 belum dikomit/dikirim.
+SSR pada 13715 sebelumnya berhenti/porta bebas, kini proses Node6784 (induk10052) terverifikasi menunjuk bundle absolut NusaCore; listener ekspor10308 juga terverifikasi memakai artisan absolut/database/table-exports.13714 tidak disentuh. Metadata privat diperbarui; PID harus diperiksa ulang saat melanjutkan. TASK-016 telah dikirim4a260af/973c9de; hasil TASK-017 belum dikomit/dikirim.
 
 Bagian di bawah adalah rekaman historis. Pernyataan lama tentang TASK-016 belum dikirim atau menunggu keputusan API sudah digantikan A07 dan pengiriman tersebut.
 
@@ -31,9 +60,9 @@ TASK-015 telah dikomit/dikirim **e3ec4fe**, catatan **b214922** ke origin/main s
 
 API pengaturan membutuhkan settings:read dan batas token9; pertanyaan khusus sudah dikirim, belum ada jawaban saat penutupan Web. **Jangan menganggap diam sebagai persetujuan.** API tetap9operasi/8kemampuan; check-report menolak status PARTIAL sebagaimana adanya. API Role & permission tetap ditunda pengguna; tidak menanyakan ulang A06 lama atau menerapkannya. Tidak memulai VS-012/VS lain. Hasil TASK-016 belum dikomit/dikirim.
 
-Data akhir10migrasi/15pengguna/4peran/22izin/13pengaturan/1preferensi/26notifikasi/1media/audit53/login116; token/view/jobs/failed0 dan testing kosong. Semua nilai pengaturan akhir kembali ke bawaan; digest .env/demo/preferensi/notifikasi/log lama terjaga. Jangan reset/seed keseluruhan/rotasi/hapus log-media. Catatan --env=testing awal: tabel baru masih kosong saat migrasi lokal; uji DB yang benar memakai DB_DATABASE=nusacore_testing, DB_URL kosong, APP_ENV=testing. Writer audit baru memakai UTC ISO8601; penulis dan catatan log historis tidak diubah.
+Data akhir10 migrasi/15 pengguna/4 peran/22 izin/13 pengaturan/1 preferensi/26 notifikasi/1 media/audit 53/login 116; token/view/jobs/failed0 dan testing kosong. Semua nilai pengaturan akhir kembali ke bawaan; digest .env/demo/preferensi/notifikasi/log lama terjaga. Jangan reset/seed keseluruhan/rotasi/hapus log-media. Catatan --env=testing awal: tabel baru masih kosong saat migrasi lokal; uji DB yang benar memakai DB_DATABASE=nusacore_testing, DB_URL kosong, APP_ENV=testing. Writer audit baru memakai UTC ISO8601; penulis dan catatan log historis tidak diubah.
 
-SSR13715 diverifikasi dan dimuat ulang setelah bundle berubah; metadata privat/RUNTIME_FINAL sesuai proses aktual.13714 tidak disentuh. Listener ekspor baru10832 memakai jalur artisan absolut NusaCore dan proses segar per pekerjaan; metadata lama tidak lagi menunjuk listener aktif dan tidak ada proses aplikasi lain dihentikan. Browser berada pada /system/settings1440, terhidrasi, tanpa perubahan belum disimpan/galat konsol. Tidak mengklaim retensi otomatis, impersonasi tersedia, p95 atau produksi.
+SSR 13715 diverifikasi dan dimuat ulang setelah bundle berubah; metadata privat/RUNTIME_FINAL sesuai proses aktual.13714 tidak disentuh. Listener ekspor baru10832 memakai jalur artisan absolut NusaCore dan proses segar per pekerjaan; metadata lama tidak lagi menunjuk listener aktif dan tidak ada proses aplikasi lain dihentikan. Browser berada pada /system/settings1440, terhidrasi, tanpa perubahan belum disimpan/galat konsol. Tidak mengklaim retensi otomatis, impersonasi tersedia, p95 atau produksi.
 
 Bagian di bawah adalah riwayat sebelum TASK-016; status mutakhir di atas menjadi acuan.
 
@@ -43,7 +72,7 @@ Instruksi evaluasi pengguna telah diterapkan: menu **Role & permission**, istila
 
 [Laporan](tasks/TASK-015/REPORT.md) COMPLETE hanya untuk revisi VS-009 dan label editorial terkait; [bukti](tasks/TASK-015/EVIDENCE.md), [pengguna](USER_MANAGEMENT.md). Tujuh tes fitur/100 asersi, satu regresi multipart/14 asersi, lima Node, tipe/Pint dan satu build klien/SSR lulus. Browser alur halaman/validasi/guard/penyimpanan/pemulihan contoh, empat ukuran layar, gambar panduan dan konsol bersih. Bukti yang tidak terdampak tidak diulang.
 
-Data tetap9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media; audit44→46, login116 tetap. Contoh Alya kembali ke identitas/kredensial semula, tetap nonaktif tanpa peran; updated_at/version dan dua audit mutasi dipertahankan. Konfigurasi/demo/preferensi/notifikasi/log lama sama dan testing kosong. Tidak ada reset/seed/rotasi/migrasi/dependensi baru. SSR13715 sudah diverifikasi/dimuat ulang;13714 dan pekerja ekspor tidak disentuh.
+Data tetap9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media; audit 44→46, login 116 tetap. Contoh Alya kembali ke identitas/kredensial semula, tetap nonaktif tanpa peran; updated_at/version dan dua audit mutasi dipertahankan. Konfigurasi/demo/preferensi/notifikasi/log lama sama dan testing kosong. Tidak ada reset/seed/rotasi/migrasi/dependensi baru. SSR 13715 sudah diverifikasi/dimuat ulang; 13714 dan pekerja ekspor tidak disentuh.
 
 TASK-015 telah dikomit dan dikirim **e3ec4fe** ke origin/main sesuai instruksi pengguna “commit/push dulu bro, kemudian ke langkah berikutnya.” Pemeriksaan berikutnya diarahkan ke VS-011 Pengaturan Global; rencana dan batas kontraknya diperiksa sebelum implementasi. VS-010 tetap PARTIAL karena API ditunda pengguna; tidak menanyakan ulang atau mengimplementasikan A06/kemampuan baru.
 
@@ -59,7 +88,7 @@ Backend: enam izin baru, Policy/Gate/delegasi subset, guard Web/ULID/versi, pera
 
 Sebelas tes fitur baru unik lulus melalui pemanggilan terarah, delapan regresi/97 asersi lulus; tiga tes/80 asersi untuk revisi pratinjau/props termasuk dua kasus terdampak yang diulang. Delapan Node akhir, empat perintah/otorisasi, tipe/build klien-SSR/Pint lulus. Kegagalan awal tercatat; jangan mengulang bukti yang masih berlaku sebagai ritual.
 
-Data akhir: 9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media/audit44/login116; token/view/jobs/failed0, testing kosong. Enam izin dan dua peran contoh ditambah secara aditif; demo tidak menjadi super-admin. Peran uji browser dihapus setelah penugasannya dicabut; contoh Alya tetap nonaktif tanpa peran. Digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Status akun lain yang berubah selama sesi bersama dipertahankan, tidak dipaksa kembali ke snapshot lama.
+Data akhir: 9 migrasi/15 pengguna/4 peran/19 izin/26 notifikasi/1 media/audit 44/login 116; token/view/jobs/failed0, testing kosong. Enam izin dan dua peran contoh ditambah secara aditif; demo tidak menjadi super-admin. Peran uji browser dihapus setelah penugasannya dicabut; contoh Alya tetap nonaktif tanpa peran. Digest konfigurasi/demo/preferensi/notifikasi/prefix log lama sama. Status akun lain yang berubah selama sesi bersama dipertahankan, tidak dipaksa kembali ke snapshot lama.
 
 SSR NusaCore13715 sudah dimuat ulang setelah build dan diverifikasi; metadata privat/RUNTIME_FINAL sesuai PID aktual. Jangan sentuh13714; pekerja ekspor tidak berubah. API tetap sembilan operasi/delapan kemampuan; A06, roles:read/permissions:read dan API peran/izin tidak diterapkan. Tidak meminta ulang keputusan API yang sudah ditunda atau melanjutkan VS lain tanpa instruksi. P95/seluruh konkurensi/TLS/cadangan/produksi belum dibuktikan.
 
@@ -212,4 +241,4 @@ Tambahan TASK-009: perlindungan akhir sesi menutup seluruh body dan memberi iner
 Rekaman pengiriman terbaru: TASK-016 dikomit/dikirim **4a260af** ke origin/main sesuai instruksi pengguna. Keputusan A07 sudah menetapkan seluruh API ditunda sampai base Web selesai, mengesampingkan pernyataan “menunggu jawaban API” pada rekaman sebelumnya. Langkah aktif berikutnya adalah Web TASK-017 / VS-012 Log Masuk.
 
 
-Tindak lanjut 12 Desember 2026 — jendela CMD berulang: pengguna melaporkan jendela terbuka/tutup otomatis. Listener ekspor PID10308 milik agen diverifikasi dengan jalur artisan absolut NusaCore; antrean table-exports kosong. queue:listen membuat proses queue:work baru berulang, selaras dengan gejala Windows. Hanya pohon proses listener tersebut dihentikan. Diganti queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60 yang dijalankan tersembunyi, PID10160. Pemeriksaan setelah 4,5 detik menunjukkan satu proses pekerja tanpa proses anak, listener lama sudah tidak ada. Tidak mengklaim observasi langsung monitor pengguna. Worker ini memuat kode saat mulai; setelah perubahan kode yang memengaruhi ekspor, hentikan/mulai ulang hanya setelah memeriksa pemilik dan antrean. Ini menggantikan acuan listener10308 pada rekaman sebelumnya. Tidak ada perubahan kode produk/data atau pengulangan tes/build.
+Tindak lanjut 12 Desember 2026 — jendela CMD berulang: pengguna melaporkan jendela terbuka/tutup otomatis. Listener ekspor PID 10308 milik agen diverifikasi dengan jalur artisan absolut NusaCore; antrean table-exports kosong. queue:listen membuat proses queue:work baru berulang, selaras dengan gejala Windows. Hanya pohon proses listener tersebut dihentikan. Diganti queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60 yang dijalankan tersembunyi, PID 10160. Pemeriksaan setelah 4,5 detik menunjukkan satu proses pekerja tanpa proses anak, listener lama sudah tidak ada. Tidak mengklaim observasi langsung monitor pengguna. Worker ini memuat kode saat mulai; setelah perubahan kode yang memengaruhi ekspor, hentikan/mulai ulang hanya setelah memeriksa pemilik dan antrean. Ini menggantikan acuan listener10308 pada rekaman sebelumnya. Tidak ada perubahan kode produk/data atau pengulangan tes/build.

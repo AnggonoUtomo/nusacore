@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-12",
+  "workspace": "C:/laragon/www/nusacore/",
+  "ssr": {
+    "pid": 2348,
+    "port": 13715,
+    "command": "C:/Program Files/nodejs/node.exe C:/laragon/www/nusacore/bootstrap/ssr/app.js",
+    "owner_verified": true,
+    "render_index": true,
+    "render_detail": true
+  },
+  "worker": {
+    "pid": 5156,
+    "mode": "queue:work",
+    "queue": "table-exports",
+    "connection": "database",
+    "owner_verified": true,
+    "windowsHide": true
+  },
+  "other_project_port_13714_touched": false
+}
