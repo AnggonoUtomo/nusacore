@@ -1,0 +1,8 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "ok": true,
+    "stdout": "✔ panduan registri dan kesehatan mengikuti izin dan menjelaskan bukti belum tersedia (13.2068ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 623.2442\n",
+    "stderr": ""
+  }
+}

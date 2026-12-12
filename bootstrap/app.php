@@ -1,5 +1,6 @@
 <?php
 
+use App\Core\Modules\EnsureModuleActive;
 use App\Http\Middleware\EnsureActiveWebAccount;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTokenAbility;
@@ -34,7 +35,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
-        $middleware->web(append: [ResolveImpersonation::class, EnsureActiveWebAccount::class, HandleInertiaRequests::class]);
+        $middleware->web(append: [EnsureModuleActive::class, ResolveImpersonation::class, EnsureActiveWebAccount::class, HandleInertiaRequests::class]);
+        $middleware->api(append: [EnsureModuleActive::class]);
         $middleware->alias(['token.ability' => RequireTokenAbility::class]);
         $middleware->prependToPriorityList(AuthenticatesRequests::class, EnsureActiveWebAccount::class);
         $middleware->prependToPriorityList(EnsureActiveWebAccount::class, ResolveImpersonation::class);
@@ -44,7 +46,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'token', 'authorization']);
         $exceptions->report(function (Throwable $exception) {
-            if (request()->is('api/*') || request()->routeIs('login*', 'logout', 'tokens.*', 'dashboard', 'users.*', 'profile.*', 'roles.*', 'permissions.*', 'access.*', 'settings.*', 'login-logs.*', 'audit-logs.*', 'impersonation.*')) {
+            if (request()->is('api/*') || request()->routeIs('login*', 'logout', 'tokens.*', 'dashboard', 'users.*', 'profile.*', 'roles.*', 'permissions.*', 'access.*', 'settings.*', 'login-logs.*', 'audit-logs.*', 'impersonation.*', 'modules.*', 'health.*')) {
                 Log::error('Permintaan identitas gagal diproses.', ['exception_type' => get_class($exception)]);
 
                 return false;

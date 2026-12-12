@@ -1,0 +1,20 @@
+# PLAN — Registri Modul dan Kesehatan Sistem Web
+
+Task ID: TASK-020
+Vertical Slice: VS-015
+
+Instruksi pengguna 12 Desember 2026: “commit/push dulu bro, lalu lanjut ke step berikutnya”. TASK-019 dikirim 28477aa. Satu VS berikutnya disetujui dalam cakupan ini; tidak memulai VS-016 atau API. VS keseluruhan PARTIAL sesuai A07, bagian Web dituntaskan.
+
+Pemetaan BR-006/007/009/096–104/111–115, NFR-001/003/005–009/011/013/018–020/023/024, CT-008/015/016/024, ADR-001–004/013/014/019/023/025; A02/A03/A07.
+
+Penemuan manifest kode deterministik pada app/Modules/*/*/module.php dan manifest Core. Validasi bentuk/kunci unik/penyedia layanan/dependensi-siklus/izin unik/rute/navigasi; urutan topologis sebelum pendaftaran provider. Snapshot hanya per siklus aplikasi/permintaan, tanpa cache persisten yang kedaluwarsa. Modul nonaktif/dependensi nonaktif tidak didaftarkan dan tidak masuk navigasi/izin efektif. Integrasikan ModuleAvailability, PermissionRegistry, UiAuthorization dan navigasi ShellState. Manifest adalah kode tepercaya, bukan pemasang plugin/unggahan; jangan mengeksekusi jalur dari input pengguna. Daftar metadata aman melalui Web berizin system.modules.view, tanpa path/provider/konteks rahasia; tabel bersama, pencarian/penyaring/paginasi/tampilan pribadi. Ekspor pada mockup ditunda karena izin/kontrak ekspor registri belum ditetapkan, bukan memberi ekspor tersirat.
+
+Kesehatan Sistem dan CLI nusacore:doctor berbagi kueri diagnostik hanya baca: PHP/Laravel/Node, PostgreSQL, SSR, antrean, penjadwal, storage/cakram, cache, cadangan terverifikasi dan keamanan. Izin system.health.view; rincian operator aman, tidak membocorkan error/DSN/env/path. Waktu pemeriksaan dan cache hasil mahal maksimal 15 detik, tanpa bypass refresh dari klien. Node memakai proses argumen tetap/batas waktu tanpa shell terlihat; bila tidak terbukti beri peringatan. Antrean memperoleh heartbeat dari event loop worker; scheduler memakai sinyal yang sudah ada. Tidak memulai ulang/memperbaiki/membuat cadangan melalui diagnostik. Bukti cadangan hanya dari catatan privat uji pemulihan operator terikat database dan hash artefak; tanpa bukti tampil peringatan. Status healthy/warning/critical diterjemahkan. SSR/HTTP diagnostik batas waktu tetap, tidak menerima URL/path/batas dari klien.
+
+Mockup kedua menu dibaca langsung melalui Chrome DevTools: registri tiga ringkasan+tabel, kesehatan tiga ringkasan+kartu layanan dan tombol refresh, tanpa popup. Ikuti itu dengan narasi Indonesia, data aktual, panduan bergambar, perintah kontekstual serta 320/768/1440 dan gelap. Perbaikan sistem tidak menjadi tindakan UI. Halaman diagnostik tidak tersedia selama impersonasi; registry metadata aman tetap mengikuti izin target.
+
+Tidak ada migrasi/dependensi baru. Seeder aditif izin dan akses demo lokal untuk dua menu, tanpa akun/sesi/health palsu atau rotasi. Ambil snapshot digest sebelum/sesudah. Uji merah izin sebelum implementasi, lalu tes unik discovery/duplikasi/siklus/hilang/nonaktif/rute-izin/provider/navigasi, keamanan/otorisasi Web/parsial/impersonasi, status gagal/tidak diketahui/cadangan/heartbeat/cache/waktu/CLI/hanya baca/seed. Regresi hanya registry/fitur/UI/impersonasi yang terdampak. Satu tipe/Pint/build klien-SSR/render dan penerimaan browser di akhir, ulang hanya gagal/berubah. Tidak reset/seed keseluruhan/hapus runtime/rotasi/retensi apply.
+
+SSR13715 dan worker tersembunyi dimuat ulang hanya setelah pemilik absolut diverifikasi; 13714 tidak disentuh. REPORT/status/serah terima/bukti/sidik sumber diperbarui. TASK-020 tidak otomatis dikomit/dikirim.
+
+Rincian pelaksanaan: pemeriksaan versi Node.js melalui proses hanya dilakukan pada CLI doctor. Web tidak memulai proses OS dan menyatakan versi Node belum terverifikasi; PHP/Laravel tetap aktual dan status SSR berasal dari HTTP terikat konfigurasi. Middleware modul dipasang langsung pada grup Web/API yang sudah ada untuk menutup URL modul nonaktif, tanpa menambah eksposur API. Bukti pekerja mengikuti koneksi database/table-exports yang benar-benar dipakai ekspor, terlepas dari koneksi antrean bawaan.

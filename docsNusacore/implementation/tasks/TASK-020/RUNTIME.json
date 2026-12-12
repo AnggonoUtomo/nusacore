@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-12T13:47:44.821Z",
+  "services": [
+    {
+      "kind": "ssr",
+      "pid": 9012,
+      "entry": "C:/laragon/www/nusacore/bootstrap/ssr/app.js"
+    },
+    {
+      "kind": "worker",
+      "pid": 9076,
+      "entry": "C:/laragon/www/nusacore/artisan"
+    }
+  ],
+  "ssr_port": 13715,
+  "other_project_port_untouched": 13714
+}

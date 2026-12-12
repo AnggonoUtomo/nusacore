@@ -2,23 +2,13 @@
 
 namespace App\Core\Features;
 
+use App\Core\Modules\ModuleCatalog;
+
 class ModuleAvailability
 {
-    public const MODULES = ['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings', 'Impersonation'];
-
     public function manifests(): array
     {
-        $items = [];
-        foreach (self::MODULES as $name) {
-            $path = app_path('Modules/System/'.$name.'/module.php');
-            if (is_file($path)) {
-                $manifest = require $path;
-                $items[$manifest['key']] = $manifest;
-            }
-        }
-        $items['core.application-shell'] = require app_path('Core/ApplicationShell/module.php');
-
-        return $items;
+        return app(ModuleCatalog::class)->all();
     }
 
     public function active(string $key, array $visited = []): bool

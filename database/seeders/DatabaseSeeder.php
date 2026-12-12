@@ -20,5 +20,6 @@ class DatabaseSeeder extends Seeder
         $this->call(LoginLogPermissionSeeder::class);
         $this->call(AuditLogPermissionSeeder::class);
         $this->call(ImpersonationPermissionSeeder::class);
+        $this->call(ModuleHealthPermissionSeeder::class);
     }
 }

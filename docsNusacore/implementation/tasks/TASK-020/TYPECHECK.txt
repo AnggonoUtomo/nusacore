@@ -1,0 +1,8 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "ok": true,
+    "stdout": "",
+    "stderr": ""
+  }
+}

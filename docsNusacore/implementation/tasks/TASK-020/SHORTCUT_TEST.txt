@@ -1,0 +1,8 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "ok": true,
+    "stdout": "✔ Alt R diagnostik tersedia sesuai konteks tanpa mengambil Ctrl R atau editor (1.6875ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 439.4219\n",
+    "stderr": ""
+  }
+}

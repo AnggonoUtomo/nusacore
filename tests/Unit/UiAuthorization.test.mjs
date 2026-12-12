@@ -71,3 +71,11 @@ test('Ctrl S hanya berlaku bila perintah simpan tersedia dan tidak saat komposis
     assert.equal(sequence.resolve({ key: 's', ctrlKey: true, isComposing: true }, save, false, 1), null);
     assert.equal(sequence.resolve({ key: 's', ctrlKey: true }, save, true, 1), null);
 });
+
+test('Alt R diagnostik tersedia sesuai konteks tanpa mengambil Ctrl R atau editor', () => {
+    const sequence = new WorkspaceShortcutSequence(); const commands = [command('health.refresh', 'alt+r')];
+    assert.equal(sequence.resolve({key:'r',altKey:true},commands,false,0),'health.refresh');
+    for (const event of [{key:'r',ctrlKey:true},{key:'r',altKey:true,shiftKey:true},{key:'k',altKey:true},{key:'r',altKey:true,repeat:true}]) assert.equal(sequence.resolve(event,commands,false,0),null);
+    assert.equal(sequence.resolve({key:'r',altKey:true},commands,true,0),null);
+    assert.equal(sequence.resolve({key:'r',altKey:true},[],false,0),null);
+});

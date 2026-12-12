@@ -1,0 +1,7 @@
+
+  .✓
+
+  ──────────────────────────────────────────────────────────────────────────────────────────────────────────── Laravel  
+    FIXED   ............................................................................. 2 files, 1 style issue fixed  
+  ✓ tests\Feature\ModuleHealthTest.php class_definition, unary_operator_spaces, braces_position, statement_indentatio…  
+

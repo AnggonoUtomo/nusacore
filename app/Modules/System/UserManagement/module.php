@@ -13,7 +13,7 @@ return [
     'dependencies' => [],
     'routes' => [],
     'permissions' => UserPolicy::PERMISSIONS,
-    'navigation' => [],
+    'navigation' => [['route' => 'users.index', 'label' => 'Pengguna', 'icon' => 'users', 'group' => 'Sistem', 'permission' => 'system.users.view', 'ability' => 'viewAny', 'subject' => 'App\\Modules\\System\\UserManagement\\Infrastructure\\Persistence\\Models\\User', 'order' => 10]],
     'capabilities' => [],
     'features' => ['users.export' => ['label' => 'Ekspor pengguna', 'default' => true, 'editable' => true, 'dependencies' => ['system.access-control'], 'description' => 'Mengizinkan ekspor pengguna bagi akun yang memiliki izin melihat dan mengekspor.']],
     'health' => [],

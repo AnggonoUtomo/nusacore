@@ -1,3 +1,21 @@
+# TASK-020 — Registri/Kesehatan Web selesai, 12 Desember 2026
+
+TASK-019 sudah dikomit/dikirim **28477aa** ke main sebelum TASK-020 / VS-015. Instruksi pengguna mengizinkan satu langkah berikutnya; bagian Web TASK-020 kini selesai lokal. Status VS tetap PARTIAL karena API metadata/status minimum ditunda A07. Pengiriman TASK-020 disetujui pengguna pada 12 Desember 2026 dan disertakan dalam commit ini; TASK-021 tidak dimulai.
+
+Penemuan 11 manifest (9 System/2 Core), graf/provider/izin/navigasi tervalidasi menggantikan daftar tersebar. URL modul nonaktif ditolak server; stop/logout tetap tersedia untuk pemulihan. Registri berupa tabel bersama dan Kesehatan berupa sembilan kartu diagnostik hanya baca. Tidak ada dependensi/migrasi/API baru, pemasang plugin atau perbaikan server otomatis.
+
+Lima belas kasus fitur unik, 10 regresi terdampak, dua Node, tipe/Pint, build klien-SSR, render dan cache rute terisolasi lulus. Browser membuktikan menu, penyaring Core, Alt+R 200, panduan bergambar, 320/768/1440 dan gelap. Header bersama diperbaiki agar judul panjang tidak memotong akun pada 320. [Laporan](tasks/TASK-020/REPORT.md), [bukti](tasks/TASK-020/EVIDENCE.md), [panduan](MODULES_AND_HEALTH.md). SOURCE_FINAL.json mengikat sumber akhir; ulang hanya yang benar-benar terdampak.
+
+Data akhir: 13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/132 Log Masuk/26 notifikasi/1 media/1 sesi lama selesai. Token/tampilan/jobs/failed kosong; testing kosong. Konfigurasi/akun-kredensial/notifikasi/log lama terjaga. Nilai preferensi light/quartz/tidak terlipat, metadata waktu berubah karena uji tema. Tidak reset/rotasi/seed keseluruhan/hapus log-media.
+
+SSR 13715 PID 9012 dan worker tersembunyi 9076, metadata privat/RUNTIME diperbarui; periksa pemilik absolut sebelum penghentian. Port 13714 tidak disentuh. Web 5 sehat/4 peringatan/0 kritis; CLI 6/3/0 dengan Node 24.12.0. Peringatan berasal dari versi Node pada Web yang belum diperiksa, sinyal penjadwal/cadangan belum terbukti, dan konfigurasi produksi belum diterapkan. Tidak memalsukan bukti agar hijau. Browser ditinggalkan /system/health,1440,light/quartz,panduan tertutup.
+
+Pengiriman TASK-020 sudah disetujui; menunggu instruksi untuk TASK-021 / VS-016 Konsolidasi. API tetap ditunda, tidak menambah kemampuan token atau meminta ulang keputusan API.
+
+---
+
+Bagian di bawah adalah riwayat sebelum TASK-020.
+
 # TASK-019 — Impersonasi Web selesai, 12 Desember 2026
 
 TASK-018 telah dikomit/dikirim **2300c3e** ke main sesuai instruksi pengguna, kemudian satu langkah TASK-019 / VS-014 dikerjakan. [Laporan](tasks/TASK-019/REPORT.md) COMPLETE untuk kontrak Impersonasi Web yang memang tidak mempunyai API. API VS-010/011/012/013 tetap PARTIAL/ditunda A07. Hasil TASK-019 selesai lokal, belum dikomit/dikirim; TASK-020 tidak dimulai.

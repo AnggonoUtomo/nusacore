@@ -1,0 +1,21 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: C:\laragon\www\nusacore\phpunit.xml
+
+[41;37mF[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.915, Memory: 64.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\ModuleHealthTest::test_stop_remains_available_when_impersonation_module_is_disabled
+Expected response status code [201, 301, 302, 303, 307, 308] but received 403.
+Failed asserting that false is true.
+
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:208
+C:\laragon\www\nusacore\tests\Feature\ModuleHealthTest.php:251
+
+[37;41mFAILURES![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 3[0m[37;41m, Failures: 1[0m[37;41m.[0m

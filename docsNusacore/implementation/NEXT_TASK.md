@@ -1,15 +1,17 @@
 # NEXT_TASK — Tugas Berikutnya
 
-Diperbarui:12 Desember 2026 (Asia/Jakarta).
+Diperbarui: 12 Desember 2026 (Asia/Jakarta).
 
-**TASK-019 / VS-014 Impersonasi Web selesai lokal.** [Laporan](tasks/TASK-019/REPORT.md) COMPLETE karena kontraknya tanpa API; [bukti](tasks/TASK-019/EVIDENCE.md), [panduan](IMPERSONATION.md). TASK-018 sudah dikirim 2300c3e. Pengembangan API tetap ditahan A07; VS-010/011/012/013 tidak diubah menjadi COMPLETE.
+**TASK-020 / VS-015 Registri/Kesehatan: bagian Web selesai lokal.** [Laporan](tasks/TASK-020/REPORT.md) PARTIAL hanya karena API ditunda A07. [Bukti](tasks/TASK-020/EVIDENCE.md), [panduan](MODULES_AND_HEALTH.md). TASK-019 sudah dikirim 28477aa.
 
-Instruksi pengguna hanya mengizinkan satu langkah setelah pengiriman TASK-018; TASK-019 sudah dipenuhi. Tunggu arahan pengguna sebelum mengirim TASK-019 atau memulai TASK-020 / VS-015. Jangan menambah API/kemampuan token atau menanyakan ulang perluasan API.
+Pengguna menyetujui commit/push TASK-020 pada 12 Desember 2026 dan meminta penjelasan sisa pekerjaan. Pengiriman disertakan dalam commit ini. Tunggu instruksi pengguna sebelum memulai TASK-021 / VS-016 Konsolidasi. Jangan otomatis memulai API, menambah kemampuan token atau menanyakan ulang penundaan API.
 
-Lima belas kasus fitur unik,11 regresi relevan,1 tes panduan, tipe/Pint, build klien-SSR/render dan browser lulus. Ulang hanya cakupan gagal/berubah atau lingkungan relevan yang membatalkannya; pertahankan bukti lulus pada SOURCE_FINAL.json. Rincian koreksi cookie fixture, offset tanggal, endpoint tes, narasi, kueri izin dan formulir POST terdapat di EVIDENCE.md.
+Pertahankan bukti 15 kasus fitur unik, 10 regresi, dua Node, tipe/Pint/build klien-SSR/render/cache rute dan browser. SOURCE_FINAL.json mencatat sumber; ulang hanya kegagalan/perubahan sumber atau lingkungan relevan. Bukti mentah mempertahankan koreksi cache izin, urutan middleware/rute, fake HTTP/version fixture, Node Symfony, koneksi antrean, stop/logout, path cache Windows dan CSS header seluler. Tidak menjalankan suite keseluruhan.
 
-Browser Chrome DevTools ditinggalkan pada /system/impersonation,1440 x 1000,light/quartz, operator Raka Pratama, form kosong/panduan tertutup. Satu sesi nyata sudah selesai; tidak ada impersonasi aktif. public/guides/impersonasi.png adalah gambar aplikasi nyata dan sudah dimuat di panduan. Tulis terkontrol diuji pada testing, notifikasi runtime tetap.
+Registri menemukan sembilan manifest System dan dua Core. Kesehatan Web 5/4/0, CLI 6/3/0 dengan Node 24.12.0. Versi Node pada Web memang belum diperiksa; Web tidak memulai proses OS. Worker aktual memberi sinyal, sedangkan penjadwal/cadangan dan pengamanan produksi belum memenuhi pemeriksaan. Jangan membuat bukti palsu atau menjalankan perbaikan otomatis.
 
-Data akhir 13 migrasi/15 pengguna/4 peran/27 izin/15 pengaturan/72 audit/131 Log Masuk/26 notifikasi/1 media;1 sesi impersonasi selesai, token/tampilan/jobs/failed 0, testing kosong. Semua enam digest preservasi sama. Jangan reset/rotasi/seed keseluruhan atau menghapus log/media/sesi sebagai pembersihan. Penjadwal penutupan tersedia, layanan OS produksi belum dipasang.
+Data akhir 13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/132 Log Masuk/26 notifikasi/1 media/1 sesi lama selesai; token/tampilan/jobs/failed 0, testing kosong. Konfigurasi/akun-kredensial/notifikasi/log lama sama. Nilai preferensi light/quartz/tidak terlipat; metadata waktu berubah karena uji tema. Jangan reset/rotasi/seed keseluruhan/hapus log-media-sesi.
 
-SSR port 13715 dan queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60 berjalan tersembunyi. RUNTIME.json menyimpan PID sesi ini; periksa pemilik absolut proses aktual sebelum menghentikan/memuat ulang. Port 13714 milik proyek lain. Jangan mengganti queue:work menjadi queue:listen yang memunculkan CMD berulang. Pekerja perlu dimuat ulang bila kode ekspor berubah.
+SSR 13715 PID 9012 dan queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60 PID 9076 berjalan tersembunyi. Metadata privat diperbarui; RUNTIME.json menjadi bukti sesi ini, bukan jaminan proses tetap hidup setelah interupsi. Periksa pemilik absolut sebelum menghentikan/memuat ulang. Port 13714 proyek lain tidak disentuh; jangan gunakan queue:listen yang membuka CMD berulang.
+
+Browser Chrome DevTools ditinggalkan pada /system/health,1440x1000,light/quartz sebagai Raka Pratama, panduan tertutup. Dua gambar aplikasi nyata telah dimuat di panduan. Cache rute hanya diuji pada artefak tersendiri yang sudah dibersihkan; tidak meninggalkan cache runtime baru.

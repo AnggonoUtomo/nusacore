@@ -431,3 +431,18 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 .login-log-detail > .field-description { color:var(--app-muted); font-size:.8rem; line-height:1.8; }
 .login-log-detail > .field-description svg { display:inline; vertical-align:middle; }
 @media(max-width:600px) { .login-log-detail { padding:1rem; } }
+
+/* Registri dan diagnostik memakai token warna/ukuran bersama. */
+.module-key { display:block; color:var(--app-muted); overflow-wrap:anywhere; margin-top:4px; }
+.health-check-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:20px 0; }
+.health-check { padding:24px; min-width:0; }
+.health-check-heading { display:flex; align-items:center; flex-wrap:wrap; gap:10px; color:var(--app-accent); }
+.health-check-heading h2 { color:var(--app-text); flex:1; font-size:15px; }
+.health-check p { overflow-wrap:anywhere; line-height:1.65; }
+.health-check dl { font-size:12px; }
+.health-check dl div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin:8px 0; }
+.health-check dd { margin:0; overflow-wrap:anywhere; }
+.workspace-icon[data-kind=modules] { --workspace-ink:var(--workspace-bell-ink); --workspace-soft:var(--workspace-bell-soft); }
+.workspace-icon[data-kind=health] { --workspace-ink:var(--workspace-key-ink); --workspace-soft:var(--workspace-key-soft); }
+@media (max-width:1100px) { .health-check-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:650px) { .health-check-grid { grid-template-columns:minmax(0,1fr); } .health-check { padding:18px; } }

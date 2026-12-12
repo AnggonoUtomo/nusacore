@@ -1,0 +1,22 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: C:\laragon\www\nusacore\phpunit.xml
+
+[41;37mF[0m..                                                                 3 / 3 (100%)
+
+Time: 00:04.726, Memory: 74.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\ModuleHealthTest::test_disabled_dependency_removes_navigation_permissions_and_denies_direct_url
+Expected response status code [403] but received 200.
+Failed asserting that 200 is identical to 403.
+
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:141
+C:\laragon\www\nusacore\tests\Feature\ModuleHealthTest.php:107
+
+[37;41mFAILURES![0m
+[37;41mTests: 3[0m[37;41m, Assertions: 26[0m[37;41m, Failures: 1[0m[37;41m.[0m

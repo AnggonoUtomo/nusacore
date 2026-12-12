@@ -2,42 +2,44 @@
 
 namespace App\Core\Providers;
 
-use App\Core\ApplicationShell\Providers\ApplicationShellServiceProvider;
 use App\Core\Console\Commands\SetupCommand;
-use App\Core\Media\Providers\MediaServiceProvider;
+use App\Core\Features\ModuleAvailability;
+use App\Core\Modules\ModuleCatalog;
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Routing\Events\RouteMatched;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Inertia\Ssr\SsrRenderFailed;
-use LogicException;
 
 class FoundationServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Daftar eksplisit untuk fondasi; penemuan registri lengkap adalah VS-015.
-        $loaded = [];
-        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings', 'Impersonation'] as $name) {
-            $manifest = require app_path('Modules/System/'.$name.'/module.php');
-            if (! $manifest['enabled']) {
+        $this->app->scoped(ModuleCatalog::class);
+        foreach (app(ModuleCatalog::class)->all() as $key => $manifest) {
+            if (! app(ModuleAvailability::class)->active($key)) {
                 continue;
             }
-            if (isset($loaded[$manifest['key']]) || array_diff($manifest['dependencies'], array_keys($loaded))) {
-                throw new LogicException('Manifest fondasi memiliki kunci/dependensi yang tidak valid.');
-            }
-            $loaded[$manifest['key']] = true;
             foreach ($manifest['providers'] as $provider) {
                 $this->app->register($provider);
             }
         }
-        $this->app->register(ApplicationShellServiceProvider::class);
-        $this->app->register(MediaServiceProvider::class);
     }
 
     public function boot(): void
     {
         $this->commands([SetupCommand::class]);
+        // Rute cache Laravel baru dimuat pada callback boot terakhir. Validasi
+        // dilakukan saat koleksi sudah lengkap, sebelum handler/command bekerja.
+        $validateRoutes = function (): void {
+            Route::getRoutes()->refreshNameLookups();
+            app(ModuleCatalog::class)->validateNavigation(fn ($name) => Route::has($name));
+        };
+        Event::listen(RouteMatched::class, $validateRoutes);
+        Event::listen(CommandStarting::class, $validateRoutes);
         Event::listen(SsrRenderFailed::class, function (): void {
             // Jangan mencatat props, URL pribadi, atau teks kesalahan mentah.
             Log::warning('Perenderan SSR gagal; respons memakai perenderan klien.');

@@ -1,0 +1,72 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: C:\laragon\www\nusacore\phpunit.xml
+
+..[41;37mF[0m.[41;37mF[0m.[41;37mF[0m...                                                        10 / 10 (100%)
+
+Time: 00:02.816, Memory: 70.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\ModuleHealthTest::test_disabled_dependency_removes_navigation_permissions_and_denies_direct_url
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    'system.audit.export' => 'system.audit-log',
++    'system.audit.view' => 'system.audit-log',
++    'system.features.update' => 'system.global-settings',
++    'system.health.view' => 'system.system-health',
++    'system.impersonation.start' => 'system.impersonation',
++    'system.login_logs.export' => 'system.login-log',
++    'system.login_logs.view' => 'system.login-log',
++    'system.login_logs.view_sensitive' => 'system.login-log',
++    'system.modules.view' => 'system.module-registry',
++    'system.notifications.bulk_read' => 'core.application-shell',
++    'system.notifications.export' => 'core.application-shell',
++    'system.permissions.view' => 'system.access-control',
++    'system.roles.assign' => 'system.access-control',
++    'system.roles.create' => 'system.access-control',
++    'system.roles.delete' => 'system.access-control',
++    'system.roles.update' => 'system.access-control',
++    'system.roles.view' => 'system.access-control',
++    'system.settings.update' => 'system.global-settings',
++    'system.settings.view' => 'system.global-settings',
++    'system.tokens.create' => 'system.identity',
++    'system.tokens.revoke' => 'system.identity',
++    'system.tokens.view' => 'system.identity',
++    'system.users.bulk_update' => 'system.user-management',
++    'system.users.create' => 'system.user-management',
++    'system.users.delete' => 'system.user-management',
++    'system.users.export' => 'system.user-management',
++    'system.users.restore' => 'system.user-management',
++    'system.users.update' => 'system.user-management',
++    'system.users.view' => 'system.user-management',
++]
+
+C:\laragon\www\nusacore\tests\Feature\ModuleHealthTest.php:106
+
+2) Tests\Feature\ModuleHealthTest::test_probe_errors_are_safe_and_do_not_leak_raw_configuration
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'warning'
++'healthy'
+
+C:\laragon\www\nusacore\tests\Feature\ModuleHealthTest.php:145
+
+3) Tests\Feature\ModuleHealthTest::test_health_is_read_only_permission_checked_on_partial_and_doctor_shares_checks
+Expected response status code [403] but received 409.
+Failed asserting that 409 is identical to 403.
+
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:46
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:183
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:141
+C:\laragon\www\nusacore\tests\Feature\ModuleHealthTest.php:173
+
+[37;41mFAILURES![0m
+[37;41mTests: 10[0m[37;41m, Assertions: 125[0m[37;41m, Failures: 3[0m[37;41m.[0m

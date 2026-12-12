@@ -2,33 +2,25 @@
 
 namespace App\Modules\System\AccessControl\Application\Queries;
 
-use App\Core\Tables\TableRegistry;
+use App\Core\Features\ModuleAvailability;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 
 class PermissionRegistry
 {
-    private ?array $definitions = null;
-
     public function definitions(): array
     {
-        if ($this->definitions !== null) {
-            return $this->definitions;
-        }
         $result = [];
-        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings', 'Impersonation'] as $name) {
-            $manifest = require app_path('Modules/System/'.$name.'/module.php');
-            if ($manifest['enabled']) {
+        $availability = app(ModuleAvailability::class);
+        foreach ($availability->manifests() as $key => $manifest) {
+            if ($availability->active($key)) {
                 foreach ($manifest['permissions'] as $permission) {
                     $result[$permission] = $manifest['key'];
                 }
             }
         }
-        foreach (TableRegistry::PERMISSIONS as $permission) {
-            $result[$permission] = 'core.application-shell';
-        }
         ksort($result);
 
-        return $this->definitions = $result;
+        return $result;
     }
 
     public function metadata(Permission $permission): array

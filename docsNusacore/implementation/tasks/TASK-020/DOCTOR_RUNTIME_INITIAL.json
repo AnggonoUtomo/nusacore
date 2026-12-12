@@ -1,0 +1,91 @@
+{
+    "checked_at": "2026-12-12T13:48:25+00:00",
+    "cache_seconds": 15,
+    "checks": [
+        {
+            "key": "runtime",
+            "name": "Lingkungan eksekusi",
+            "status": "warning",
+            "message": "PHP 8.4.16 · Laravel 13.45.0",
+            "advice": "Versi Node.js diperiksa melalui CLI doctor; Web tidak menjalankan perintah OS.",
+            "values": {
+                "PHP": "8.4.16",
+                "Laravel": "13.45.0",
+                "Node.js": "Belum diperiksa pada Web"
+            }
+        },
+        {
+            "key": "database",
+            "name": "PostgreSQL",
+            "status": "healthy",
+            "message": "Koneksi baca tersedia · versi 14.5",
+            "advice": "Periksa layanan dan konfigurasi koneksi secara privat.",
+            "values": []
+        },
+        {
+            "key": "ssr",
+            "name": "Perenderan SSR",
+            "status": "healthy",
+            "message": "Layanan merespons pemeriksaan kesehatan.",
+            "advice": "Periksa bundel dan layanan SSR sesuai panduan; probe tidak memulai ulang layanan.",
+            "values": []
+        },
+        {
+            "key": "queue",
+            "name": "Pekerja antrean",
+            "status": "warning",
+            "message": "Belum ada bukti pekerja table-exports terbaru.",
+            "advice": "Periksa pekerja antrean; antrean kosong tidak membuktikan pekerja aktif.",
+            "values": []
+        },
+        {
+            "key": "scheduler",
+            "name": "Penjadwal",
+            "status": "warning",
+            "message": "Sinyal penjadwal belum tersedia atau kedaluwarsa.",
+            "advice": "Pasang penjadwal OS sesuai panduan dan periksa pelaksanaannya.",
+            "values": []
+        },
+        {
+            "key": "storage",
+            "name": "Penyimpanan",
+            "status": "healthy",
+            "message": "Izin direktori mendukung penulisan; probe tidak menulis berkas.",
+            "advice": "Periksa izin dan kapasitas; uji tulis\/pemulihan memerlukan prosedur terpisah.",
+            "values": {
+                "Ruang bebas": "50.8 GiB"
+            }
+        },
+        {
+            "key": "cache",
+            "name": "Cache aplikasi",
+            "status": "healthy",
+            "message": "Pembacaan cache berhasil.",
+            "advice": "Pemeriksaan ini tidak membuktikan penulisan cache.",
+            "values": []
+        },
+        {
+            "key": "backup",
+            "name": "Cadangan terverifikasi",
+            "status": "warning",
+            "message": "Belum ada bukti uji pemulihan yang sah dan terbaru.",
+            "advice": "Lakukan uji pemulihan terpisah dan catat bukti privat; jadwal cadangan bukan bukti pemulihan.",
+            "values": {
+                "Terakhir diverifikasi": "Belum diketahui"
+            }
+        },
+        {
+            "key": "security",
+            "name": "Keamanan dasar",
+            "status": "warning",
+            "message": "Konfigurasi perlu ditinjau sebelum produksi.",
+            "advice": "Periksa HTTPS, mode debug, kunci aplikasi dan kuki sesi. Ini bukan audit keamanan menyeluruh.",
+            "values": []
+        }
+    ],
+    "summary": {
+        "healthy": 4,
+        "warning": 5,
+        "critical": 0
+    }
+}

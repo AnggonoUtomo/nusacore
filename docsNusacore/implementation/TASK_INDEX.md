@@ -21,6 +21,8 @@
 | TASK-017 — Log Masuk | VS-012 | PARTIAL; Web selesai, visual/hidrasi/panduan lulus; awal b35d3ec, penutupan dikirim b243595; API ditunda A07 | [Persetujuan](tasks/TASK-017/APPROVAL.md) | [Laporan](tasks/TASK-017/REPORT.md), [bukti](tasks/TASK-017/EVIDENCE.md) |
 | TASK-018 — Log Audit | VS-013 | PARTIAL; Web selesai/dikirim 2300c3e, API ditunda A07 | [Persetujuan](tasks/TASK-018/APPROVAL.md) | [Laporan](tasks/TASK-018/REPORT.md), [bukti](tasks/TASK-018/EVIDENCE.md) |
 
-| TASK-019 — Impersonasi | VS-014 | COMPLETE; Web selesai lokal, kontrak tanpa API | [Persetujuan](tasks/TASK-019/APPROVAL.md) | [Laporan](tasks/TASK-019/REPORT.md), [bukti](tasks/TASK-019/EVIDENCE.md) |
+| TASK-019 — Impersonasi | VS-014 | COMPLETE; dikirim 28477aa, kontrak tanpa API | [Persetujuan](tasks/TASK-019/APPROVAL.md) | [Laporan](tasks/TASK-019/REPORT.md), [bukti](tasks/TASK-019/EVIDENCE.md) |
+
+| TASK-020 — Registri Modul/Kesehatan Sistem | VS-015 | PARTIAL; Web selesai, pengiriman disetujui dan disertakan dalam commit ini; API ditunda A07 | [Persetujuan](tasks/TASK-020/APPROVAL.md) | [Laporan](tasks/TASK-020/REPORT.md), [bukti](tasks/TASK-020/EVIDENCE.md) |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

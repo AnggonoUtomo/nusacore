@@ -1,0 +1,108 @@
+{
+    "environment": "local",
+    "database": "nusacore",
+    "counts": {
+        "migrations": 13,
+        "users": 15,
+        "roles": 4,
+        "permissions": 29,
+        "user_preferences": 1,
+        "notifications": 26,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0,
+        "media": 1,
+        "audit_logs": 73,
+        "login_logs": 132,
+        "jobs": 0,
+        "failed_jobs": 0,
+        "global_settings": 15,
+        "impersonation_sessions": 1
+    },
+    "user_status_counts": {
+        "active": 2,
+        "inactive": 11,
+        "deleted": 2
+    },
+    "env_digest": "757ae7c5700cb0cdb6a600a60c1ee3c80d8bb26d98b639b5a1b4189f6af2afa0",
+    "demo_identity_state": {
+        "name_is_original": true,
+        "email_is_original": true,
+        "is_active": true,
+        "password_matches_private_configuration": true
+    },
+    "recent_audit_structure": [
+        {
+            "event": "impersonation.stopped",
+            "source": "web",
+            "created_at": "2026-12-12 20:16:01+07",
+            "changed_fields": [
+                "mode",
+                "expires_at",
+                "ended_reason"
+            ]
+        },
+        {
+            "event": "impersonation.started",
+            "source": "web",
+            "created_at": "2026-12-12 20:15:35+07",
+            "changed_fields": [
+                "mode",
+                "expires_at",
+                "ended_reason"
+            ]
+        },
+        {
+            "event": "permissions.synced",
+            "source": "console",
+            "created_at": "2026-12-12 13:47:26+07",
+            "changed_fields": [
+                "added",
+                "legacy_count"
+            ]
+        },
+        {
+            "event": "permissions.synced",
+            "source": "console",
+            "created_at": "2026-12-12 13:13:27+07",
+            "changed_fields": [
+                "added",
+                "legacy_count"
+            ]
+        }
+    ],
+    "existing_account_digest": "8fa203eecb1e0c761695bac774f2ce42dfc2ae095cb968a7b472b0a74e5a9834",
+    "preferences_digest": "64c80da2786683ea84e7c8df4eaec18b95efc6bf80a3270c530acb836dfb1561",
+    "preference_values": {
+        "theme": "light",
+        "accent": "quartz",
+        "sidebar_collapsed": false
+    },
+    "notifications_digest": "b0a9ce3e2894e6784cd060b5b35116a2b8a9ff399d01fa3f6c0cfacbb8d358f6",
+    "audit_logs": {
+        "max_id": "01M9N6AV7B6M8D1PFY6GMS9G2C",
+        "digest": "455df59753748bf27c624bf6fcb2bc4ae1d2d12df6a8f0b0fdfd9e25ff8ac960"
+    },
+    "login_logs": {
+        "max_id": "01M9N69NBXXB94T0NAMEC0ZSK6",
+        "digest": "39e276f9e3e203bca75fd0ccf2238c66e4ce53a3be75d3afa6a0836f260cac89"
+    },
+    "preserved": {
+        "env_digest": true,
+        "existing_account_digest": true,
+        "preferences_digest": false,
+        "notifications_digest": true,
+        "audit_logs": true,
+        "login_logs": true
+    },
+    "testing_counts": {
+        "users": 0,
+        "roles": 0,
+        "permissions": 0,
+        "audit_logs": 0,
+        "media": 0,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0,
+        "global_settings": 0,
+        "impersonation_sessions": 0
+    }
+}

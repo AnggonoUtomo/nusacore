@@ -1,0 +1,10 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: C:\laragon\www\nusacore\phpunit.xml
+
+.                                                                   1 / 1 (100%)
+
+Time: 00:01.059, Memory: 54.00 MB
+
+[30;42mOK (1 test, 7 assertions)[0m

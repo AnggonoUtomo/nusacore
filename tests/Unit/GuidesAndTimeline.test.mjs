@@ -84,3 +84,10 @@ test('panduan impersonasi hanya tersedia untuk operator berizin', () => {
     assert.equal(guide.image, 'impersonasi.png');
     assert.ok(guide.example.includes('Baca saja'));
 });
+
+test('panduan registri dan kesehatan mengikuti izin dan menjelaskan bukti belum tersedia', () => {
+    for (const [component, permission] of [['Modules/Index','system.modules.view'],['SystemHealth/Index','system.health.view']]) {
+        assert.equal(workspaceGuide(component,[]),null); const guide=workspaceGuide(component,[permission]); assert.ok(guide.image.endsWith('.png')); assert.ok(guide.steps.length && guide.example && guide.alt);
+    }
+    assert.match(workspaceGuide('SystemHealth/Index',['system.health.view']).note,/impersonasi/);
+});

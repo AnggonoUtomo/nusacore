@@ -1,0 +1,28 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: C:\laragon\www\nusacore\phpunit.xml
+
+[31;1mE[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.316, Memory: 42.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\ModuleHealthTest::test_operator_workspaces_require_permission
+LogicException: Rute navigasi manifest tidak terdaftar.
+
+C:\laragon\www\nusacore\app\Core\Modules\ModuleCatalog.php:131
+C:\laragon\www\nusacore\app\Core\Providers\FoundationServiceProvider.php:33
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1202
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:1145
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Bootstrap\BootProviders.php:17
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Application.php:350
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Console\Kernel.php:530
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:59
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:85
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\InteractsWithTestCaseLifecycle.php:103
+C:\laragon\www\nusacore\vendor\laravel\framework\src\Illuminate\Foundation\Testing\TestCase.php:75
+
+[37;41mERRORS![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 1[0m[37;41m.[0m

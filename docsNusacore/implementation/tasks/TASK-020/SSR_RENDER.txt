@@ -1,0 +1,15 @@
+{
+    "scope": "SSR server; bukan visual\/hidrasi",
+    "results": {
+        "modules": {
+            "component": "Modules\/Index",
+            "rendered": true,
+            "body_bytes": 45736
+        },
+        "health": {
+            "component": "SystemHealth\/Index",
+            "rendered": true,
+            "body_bytes": 38688
+        }
+    }
+}

@@ -1,0 +1,9 @@
+
+   INFO  Seeding database.  
+
+  Database\Seeders\ModuleHealthDemoSeeder .................................................................... RUNNING  
+  Database\Seeders\ModuleHealthPermissionSeeder .............................................................. RUNNING  
+  Database\Seeders\ModuleHealthPermissionSeeder .......................................................... 147 ms DONE  
+
+  Database\Seeders\ModuleHealthDemoSeeder ................................................................ 170 ms DONE  
+

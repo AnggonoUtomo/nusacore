@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-12",
+  "tool": "Chrome DevTools MCP",
+  "mockup": {
+    "registry": "Tiga ringkasan dan tabel manifest pada halaman; tidak ada dialog pengelolaan modul.",
+    "health": "Tiga ringkasan, kartu layanan dan tombol penyegaran; tanpa popup tindakan."
+  },
+  "registry": {
+    "modules": 11,
+    "permissions": 29,
+    "namespaces": 2,
+    "filter_core_rows": 2,
+    "rows": [
+      "Kerangka Aplikasi",
+      "Fondasi Media"
+    ],
+    "image_loaded": true,
+    "public_guide": "registri-modul.png"
+  },
+  "health": {
+    "checks": 9,
+    "web_summary": {
+      "healthy": 5,
+      "warning": 4,
+      "critical": 0
+    },
+    "warnings": [
+      "Versi Node pada Web belum terverifikasi; hanya CLI menjalankan proses OS",
+      "Sinyal penjadwal tidak tersedia/baru",
+      "Bukti pemulihan cadangan tidak tersedia",
+      "Konfigurasi HTTP/debug lokal perlu ditinjau sebelum produksi"
+    ],
+    "cli_summary": {
+      "healthy": 6,
+      "warning": 3,
+      "critical": 0
+    },
+    "node_cli": "24.12.0",
+    "queue": "Sinyal nyata pekerja database/table-exports, PID9076",
+    "refresh": "Alt+R menghasilkan GET /system/health 200 (reqid263)",
+    "guide_loaded": true,
+    "public_guide": "kesehatan-sistem.png"
+  },
+  "responsive": {
+    "health320_initial": {
+      "client": 305,
+      "scroll": 318,
+      "issue": "Menu akun terpotong 13 piksel"
+    },
+    "health320_final": {
+      "theme": "dark",
+      "client": 305,
+      "scroll": 305,
+      "account_right": 287,
+      "refresh_height": 44
+    },
+    "health768": {
+      "theme": "dark",
+      "client": 753,
+      "scroll": 753,
+      "grid_columns": "346.5px 346.5px"
+    },
+    "modules768": {
+      "theme": "light",
+      "client": 753,
+      "scroll": 753
+    },
+    "modules320": {
+      "client": 305,
+      "scroll": 305,
+      "table_width": 269,
+      "table_content": 580,
+      "account_right": 287
+    },
+    "desktop1440": "Dua gambar aplikasi nyata ditinjau, tanpa isi meluber"
+  },
+  "fixes": [
+    "CSS bersama membuat jejak judul menyusut dengan elipsis dan mempertahankan kendali akun.",
+    "UID lama sesudah penutupan dialog tidak dipakai; snapshot baru diambil.",
+    "Snapshot tabel segera sesudah pemilihan sempat masih memuat; DOM setelah stabil mengonfirmasi dua hasil Core."
+  ],
+  "console": "Tidak ada galat/peringatan/issue pada penutup",
+  "final": "Kesehatan Sistem, 1440x1000, light/quartz, operator Raka Pratama, panduan tertutup"
+}

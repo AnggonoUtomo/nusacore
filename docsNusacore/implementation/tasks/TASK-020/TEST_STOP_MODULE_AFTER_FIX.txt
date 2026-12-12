@@ -1,0 +1,18 @@
+PHPUnit 12.5.48 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.16
+Configuration: C:\laragon\www\nusacore\phpunit.xml
+
+[31;1mE[0m                                                                   1 / 1 (100%)
+
+Time: 00:00.778, Memory: 62.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\ModuleHealthTest::test_stop_remains_available_when_impersonation_module_is_disabled
+Error: Class "Tests\Feature\StartImpersonation" not found
+
+C:\laragon\www\nusacore\tests\Feature\ModuleHealthTest.php:252
+
+[37;41mERRORS![0m
+[37;41mTests: 1[0m[37;41m, Assertions: 4[0m[37;41m, Errors: 1[0m[37;41m.[0m

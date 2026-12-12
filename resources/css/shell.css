@@ -377,3 +377,12 @@
 .user-back { margin-bottom: 18px; }
 @media (max-width: 1000px) { .user-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 380px) { .user-stat-grid { grid-template-columns: 1fr; } }
+
+/* Judul panjang mengalah pada kendali akun di layar kecil. */
+@media (max-width:650px) {
+    .topbar-leading { flex:1; min-width:0; }
+    .topbar-leading > button { flex-shrink:0; }
+    .topbar-breadcrumb { min-width:0; overflow:hidden; }
+    .topbar-breadcrumb span { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+    .topbar-actions { flex-shrink:0; }
+}
