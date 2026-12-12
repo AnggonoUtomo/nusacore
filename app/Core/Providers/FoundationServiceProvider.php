@@ -18,7 +18,7 @@ class FoundationServiceProvider extends ServiceProvider
     {
         // Daftar eksplisit untuk fondasi; penemuan registri lengkap adalah VS-015.
         $loaded = [];
-        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings'] as $name) {
+        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings', 'Impersonation'] as $name) {
             $manifest = require app_path('Modules/System/'.$name.'/module.php');
             if (! $manifest['enabled']) {
                 continue;

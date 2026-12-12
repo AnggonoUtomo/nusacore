@@ -5,6 +5,8 @@ namespace App\Core\ApplicationShell\Application\Queries;
 use App\Core\Tables\TableRegistry;
 use App\Modules\System\AuditLog\Infrastructure\Persistence\Models\AuditLog;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
+use App\Modules\System\Impersonation\Domain\ImpersonationContext;
+use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Notifications\DatabaseNotification;
@@ -22,6 +24,10 @@ class UiAuthorization
 
         // Daftar eksplisit mengikuti modul tersedia; registri lengkap tetap VS-015.
         $permissions = TableRegistry::PERMISSIONS;
+        $impersonation = require app_path('Modules/System/Impersonation/module.php');
+        if ($impersonation['enabled']) {
+            $permissions = [...$permissions, ...$impersonation['permissions']];
+        }
         $access = require app_path('Modules/System/AccessControl/module.php');
         if ($access['enabled']) {
             $permissions = [...$permissions, ...$access['permissions']];
@@ -47,8 +53,11 @@ class UiAuthorization
             $permissions = [...$permissions, ...$identity['permissions']];
         }
 
-        return collect($permissions)->unique()->filter(fn (string $permission) => Gate::forUser($actor)->allows($permission)
+        $context = app(ImpersonationContext::class);
+
+        return collect($permissions)->unique()->filter(fn (string $permission) => (! $context->session || ($permission !== 'system.tokens.view' && (str_ends_with($permission, '.view') || str_ends_with($permission, '.view_sensitive') || ($permission === 'system.notifications.bulk_read' && $context->writableNotifications())))) && Gate::forUser($actor)->allows($permission)
                 && match ($permission) {
+                    'system.impersonation.start' => Gate::forUser($actor)->allows('viewAny', ImpersonationSession::class),
                     'system.audit.view' => Gate::forUser($actor)->allows('viewAny', AuditLog::class),
                     'system.audit.export' => Gate::forUser($actor)->allows('export', AuditLog::class),
                     'system.login_logs.view' => Gate::forUser($actor)->allows('viewAny', LoginLog::class),

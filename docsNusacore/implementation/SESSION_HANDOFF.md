@@ -1,3 +1,19 @@
+# TASK-019 — Impersonasi Web selesai, 12 Desember 2026
+
+TASK-018 telah dikomit/dikirim **2300c3e** ke main sesuai instruksi pengguna, kemudian satu langkah TASK-019 / VS-014 dikerjakan. [Laporan](tasks/TASK-019/REPORT.md) COMPLETE untuk kontrak Impersonasi Web yang memang tidak mempunyai API. API VS-010/011/012/013 tetap PARTIAL/ditunda A07. Hasil TASK-019 selesai lokal, belum dikomit/dikirim; TASK-020 tidak dimulai.
+
+Formulir pada halaman mengikuti mockup, spanduk target/operator/timer dan stop global, riwayat pribadi, palet dan panduan bergambar tersedia. Guard sesi tetap operator, target hanya per permintaan; binding HMAC/rotasi sesi-CSRF/privasi history, batas 15 menit, target subset izin dan pemeriksaan pencabutan berlaku. Baca saja bawaan; tulis terbatas hanya penandaan notifikasi massal dengan dua izin/audit transaksional. Token/mutasi sensitif/ekspor ditutup. Preferensi saat impersonasi hanya lokal.
+
+Lima belas kasus fitur unik, sebelas regresi dan satu tes panduan lulus. Kegagalan awal dan pengulangan terarah tercatat pada [bukti](tasks/TASK-019/EVIDENCE.md); tipe/Pint/build klien-SSR/render serta browser mulai/stop/Back, identitas, tema lokal,320/768/1440, palet/panduan/konsol lulus. SOURCE_FINAL.json mengikat sumber akhir; jangan mengulang bukti yang tidak terdampak.
+
+Data akhir 13 migrasi/15 pengguna/4 peran/27 izin/15 pengaturan/72 audit/131 Log Masuk/26 notifikasi/1 media/1 sesi impersonasi selesai. Konfigurasi/akun-kredensial/preferensi/notifikasi/log lama terjaga, testing kosong. Tidak reset/rotasi/seed keseluruhan/penghapusan. SSR 13715 dan pekerja tersembunyi dipulihkan setelah interupsi; PID aktual pada RUNTIME.json dan wajib diverifikasi sebelum penghentian.13714 tidak disentuh.
+
+[Panduan](IMPERSONATION.md), [persetujuan](tasks/TASK-019/APPROVAL.md). Menunggu instruksi pengguna sebelum pengiriman TASK-019 atau TASK-020 / VS-015. Pilihan target saat ini dibatasi 100 akun sah dari 200 kandidat aktif pertama; penjadwal OS, pencarian target skala besar dan beban/HTTPS produksi belum dibuktikan.
+
+---
+
+Bagian di bawah merupakan rekaman historis, bukan status aktif.
+
 # TASK-018 — Log Audit Web selesai, 12 Desember 2026
 
 Penutupan TASK-017 sudah dikirim ke main melalui b243595. Instruksi pengguna mengizinkan satu langkah Web berikutnya, TASK-018 / VS-013, yang kini selesai lokal. API tetap ditunda A07; status keseluruhan VS-013 PARTIAL. Tidak memulai TASK-019 dan hasil TASK-018 belum dikomit/dikirim.

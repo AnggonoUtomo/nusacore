@@ -7,6 +7,8 @@ use App\Core\ApplicationShell\Infrastructure\UserPreference;
 use App\Modules\System\AuditLog\Infrastructure\Persistence\Models\AuditLog;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsValues;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
+use App\Modules\System\Impersonation\Domain\ImpersonationContext;
+use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\Gate;
@@ -44,6 +46,9 @@ class ShellState
                 $navigation[] = ['route' => 'audit-logs.index', 'label' => 'Log Audit', 'icon' => 'audit', 'group' => 'Sistem', 'permission' => 'system.audit.view'];
             }
             $navigation[] = ['route' => 'access.self', 'label' => 'Akses saya', 'icon' => 'shield', 'group' => 'Akun'];
+            if (! app(ImpersonationContext::class)->session && Gate::forUser($user)->allows('viewAny', ImpersonationSession::class)) {
+                $navigation[] = ['route' => 'impersonation.index', 'label' => 'Impersonasi', 'icon' => 'impersonation', 'group' => 'Sistem', 'permission' => 'system.impersonation.start'];
+            }
         }
 
         return ['preferences' => $preferences?->toArray() ?? [...UiPreferences::DEFAULTS, 'theme' => app(SettingsValues::class)->get('ui.theme'), 'accent' => app(SettingsValues::class)->get('ui.accent')],

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "tool": "Chrome DevTools MCP",
+  "mockup": "Dibaca pada implementasi awal sesuai PLAN; susunan formulir halaman, 3 statistik, kebijakan dan riwayat.",
+  "session": {
+    "start": "POST /system/impersonation 303, dashboard 200",
+    "identity": "Uji Popup Gambar Diperbarui; operator Raka Pratama",
+    "mode": "Baca saja",
+    "timer_observed": "14:58 dan 14:46",
+    "sensitive_ui": "Menu Token API dan Impersonasi tidak tersedia untuk target",
+    "theme": "light ke dark selama impersonasi; tidak ada PATCH preferensi dalam rekaman jaringan",
+    "stop": "POST /system/impersonation/stop 303",
+    "back": "Kembali ke /system/impersonation; operator Raka Pratama, tanpa spanduk dan tema light",
+    "history": "Satu sesi nyata berstatus Selesai, 0 sesi aktif"
+  },
+  "responsive": {
+    "banner320": {
+      "overflow": false,
+      "stop": {
+        "x": 61.59375,
+        "right": 293,
+        "height": 44
+      }
+    },
+    "workspace320": {
+      "width": 320,
+      "document_width": 305,
+      "form_width": 237,
+      "table_container_width": 269,
+      "table_content_width": 640,
+      "overflow": false
+    },
+    "workspace768": {
+      "overflow": false,
+      "form_width": 663
+    },
+    "workspace1440": {
+      "overflow": false
+    }
+  },
+  "interaction": {
+    "floating_guide": "Dialog terbuka dan gambar lengkap 1425x1622 dimuat",
+    "palette": "Ctrl+K, cari Isi alasan impersonasi, Enter memfokuskan TEXTAREA #impersonation-reason",
+    "search": "Klik judul di luar masukan lalu / memfokuskan INPUT type search",
+    "escape": "Menutup panduan/palet"
+  },
+  "console": "Tanpa galat/peringatan/issue, termasuk setelah bundle POST akhir dimuat ulang.",
+  "notes": [
+    "Snapshot segera setelah dialog terbuka sempat belum memuat opsi; DOM setelah stabil memuat perintah dengan benar.",
+    "Shift+/ dari alat membuka palet; tidak dipakai sebagai bukti pintasan ?; panduan dibuktikan melalui tombol mengambang.",
+    "Beberapa UID lama menjadi tidak sah sesudah pergantian fokus; snapshot baru dipakai. Tidak ada kode aplikasi diubah untuk masalah alat."
+  ],
+  "final": "1440x1000, light/quartz, operator, form kosong, panduan tertutup",
+  "post_form_after_reload": {
+    "method": "post",
+    "action": "http://nusacore.test/system/impersonation",
+    "reason_empty": true,
+    "overflow": false
+  }
+}

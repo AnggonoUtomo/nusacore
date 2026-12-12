@@ -6,6 +6,8 @@ use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permissio
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\AuditLog\Application\Queries\AuditLogsTable;
 use App\Modules\System\AuditLog\Infrastructure\Persistence\Models\AuditLog;
+use App\Modules\System\Impersonation\Application\Queries\ImpersonationTable;
+use App\Modules\System\Impersonation\Infrastructure\ImpersonationSession;
 use App\Modules\System\LoginLog\Application\Queries\LoginLogsTable;
 use App\Modules\System\LoginLog\Infrastructure\Persistence\Models\LoginLog;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -14,6 +16,8 @@ use Illuminate\Support\Facades\Gate;
 
 class TableRegistry
 {
+    public const IMPERSONATIONS = 'system.impersonations';
+
     public const AUDIT_LOGS = 'system.audit_logs';
 
     public const LOGIN_LOGS = 'system.login_logs';
@@ -30,6 +34,9 @@ class TableRegistry
 
     public function definition(string $tableId, User $actor): TableDefinition
     {
+        if ($tableId === self::IMPERSONATIONS) {
+            return app(ImpersonationTable::class)->definition($actor);
+        }
         if ($tableId === self::AUDIT_LOGS) {
             return app(AuditLogsTable::class)->definition($actor);
         }
@@ -84,14 +91,14 @@ class TableRegistry
     public function indexRoute(string $tableId): string
     {
         return match ($tableId) {
-            self::AUDIT_LOGS => 'audit-logs.index', self::LOGIN_LOGS => 'login-logs.index', self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
+            self::IMPERSONATIONS => 'impersonation.index', self::AUDIT_LOGS => 'audit-logs.index', self::LOGIN_LOGS => 'login-logs.index', self::NOTIFICATIONS => 'notifications.index', self::USERS => 'users.index', self::ROLES => 'roles.index', self::ACCESS_PERMISSIONS => 'permissions.index', default => abort(404)
         };
     }
 
     public function subject(string $tableId): string
     {
         return match ($tableId) {
-            self::AUDIT_LOGS => AuditLog::class, self::LOGIN_LOGS => LoginLog::class, self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
+            self::IMPERSONATIONS => ImpersonationSession::class, self::AUDIT_LOGS => AuditLog::class, self::LOGIN_LOGS => LoginLog::class, self::NOTIFICATIONS => DatabaseNotification::class, self::USERS => User::class, self::ROLES => Role::class, self::ACCESS_PERMISSIONS => Permission::class, default => abort(404)
         };
     }
 }

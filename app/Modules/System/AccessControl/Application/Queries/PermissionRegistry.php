@@ -15,7 +15,7 @@ class PermissionRegistry
             return $this->definitions;
         }
         $result = [];
-        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings'] as $name) {
+        foreach (['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings', 'Impersonation'] as $name) {
             $manifest = require app_path('Modules/System/'.$name.'/module.php');
             if ($manifest['enabled']) {
                 foreach ($manifest['permissions'] as $permission) {

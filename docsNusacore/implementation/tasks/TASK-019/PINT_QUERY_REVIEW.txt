@@ -1,0 +1,2 @@
+Pint --test app/Modules/System/Impersonation/Application/Queries/ImpersonationTable.php
+PASS 1 file

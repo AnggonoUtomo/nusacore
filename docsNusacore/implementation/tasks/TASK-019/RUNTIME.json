@@ -1,0 +1,10 @@
+{
+  "ssr_pid": 10404,
+  "ssr_port": 13715,
+  "worker_pid": 1400,
+  "worker": "queue:work database --queue=table-exports --sleep=2 --tries=1 --timeout=60",
+  "hidden": true,
+  "previous_services_absent": true,
+  "port_13714_untouched": true,
+  "updated_at": "2026-12-12T13:26:14.504Z"
+}

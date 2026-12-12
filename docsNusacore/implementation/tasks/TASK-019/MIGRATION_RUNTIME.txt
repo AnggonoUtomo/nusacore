@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "\n   INFO  Running migrations.  \n\r\n  2026_12_12_000012_create_impersonation_sessions ........................................................... 1dt DONE\r\n\r\n",
+  "stderr": ""
+}

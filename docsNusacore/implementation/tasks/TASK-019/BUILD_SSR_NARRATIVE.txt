@@ -1,0 +1,50 @@
+Inertia SSR entry: resources/js/app.tsx
+[36mvite v8.4.2 [32mbuilding ssr environment for production...[36m[39m
+transforming...
+✓ 70 modules transformed.
+rendering chunks...
+computing gzip size...
+bootstrap/ssr/ssr-manifest.json                        6.46 kB │ gzip:  1.22 kB
+bootstrap/ssr/assets/users-Dg1i-X96.js                 0.29 kB │ gzip:  0.23 kB │ map:  0.89 kB
+bootstrap/ssr/assets/rolldown-runtime-D3KUYPsf.js      0.41 kB │ gzip:  0.28 kB
+bootstrap/ssr/assets/NusaStatusBadge-DrUW_GC-.js       0.41 kB │ gzip:  0.28 kB │ map:  0.65 kB
+bootstrap/ssr/assets/FormNavigation-C4QUju4V.js        0.43 kB │ gzip:  0.28 kB │ map:  0.88 kB
+bootstrap/ssr/assets/login-logs-BDUyk_cK.js            0.50 kB │ gzip:  0.31 kB │ map:  1.11 kB
+bootstrap/ssr/assets/NusaPermissionGuard-DX2M_lNT.js   0.88 kB │ gzip:  0.40 kB │ map:  1.96 kB
+bootstrap/ssr/assets/useUnsavedChanges-D6FLodhm.js     1.35 kB │ gzip:  0.60 kB │ map:  2.20 kB
+bootstrap/ssr/assets/NusaFormField-BO2QYm6Y.js         1.44 kB │ gzip:  0.59 kB │ map:  2.27 kB
+bootstrap/ssr/assets/Form-Dapy4L0u.js                  1.76 kB │ gzip:  0.83 kB │ map:  2.56 kB
+bootstrap/ssr/assets/NusaStatCard-TXRidRwi.js          1.77 kB │ gzip:  0.69 kB │ map:  2.46 kB
+bootstrap/ssr/assets/Http-DlsafZ_f.js                  1.78 kB │ gzip:  0.79 kB │ map:  2.17 kB
+bootstrap/ssr/assets/Permissions-DXCZ9VtU.js           2.21 kB │ gzip:  1.03 kB │ map:  3.12 kB
+bootstrap/ssr/assets/RoleEditor-BuQ3EibV.js            2.56 kB │ gzip:  1.18 kB │ map:  3.99 kB
+bootstrap/ssr/assets/PermissionMatrix-DNqQLflR.js      2.84 kB │ gzip:  1.07 kB │ map:  4.06 kB
+bootstrap/ssr/assets/UserFormContainer-DB0FIHMD.js     2.96 kB │ gzip:  1.13 kB │ map:  3.74 kB
+bootstrap/ssr/assets/NusaConfirmDialog-COO577Mv.js     2.96 kB │ gzip:  1.01 kB │ map:  4.44 kB
+bootstrap/ssr/assets/Effective-B46H0mQm.js             3.04 kB │ gzip:  1.20 kB │ map:  4.22 kB
+bootstrap/ssr/assets/PermissionGrid-DycvdzPE.js        3.19 kB │ gzip:  1.15 kB │ map:  4.16 kB
+bootstrap/ssr/assets/UserActions-DhBeMHYp.js           3.30 kB │ gzip:  1.31 kB │ map:  5.04 kB
+bootstrap/ssr/assets/Show-OoRrS6I2.js                  3.65 kB │ gzip:  1.18 kB │ map:  4.35 kB
+bootstrap/ssr/assets/UserRolesEditor-BeCOUpUj.js       3.82 kB │ gzip:  1.49 kB │ map:  5.41 kB
+bootstrap/ssr/assets/Welcome-W1w2YRrx.js               4.14 kB │ gzip:  1.26 kB │ map:  5.23 kB
+bootstrap/ssr/assets/Profile-ByYY5wrV.js               4.27 kB │ gzip:  1.39 kB │ map:  5.44 kB
+bootstrap/ssr/assets/Index-Bov4pWgJ.js                 4.37 kB │ gzip:  1.64 kB │ map:  5.81 kB
+bootstrap/ssr/assets/Notifications-B9OQMRXo.js         5.03 kB │ gzip:  1.82 kB │ map:  7.03 kB
+bootstrap/ssr/assets/AccessPreview-BBES4oOG.js         5.14 kB │ gzip:  1.58 kB │ map:  6.69 kB
+bootstrap/ssr/assets/NusaFormSheet-Bgo-JCVf.js         5.62 kB │ gzip:  1.89 kB │ map:  8.19 kB
+bootstrap/ssr/assets/Index-RJxTzTpl.js                 5.71 kB │ gzip:  1.91 kB │ map:  7.67 kB
+bootstrap/ssr/assets/Show-D0pDP9lA.js                  5.85 kB │ gzip:  1.75 kB │ map:  7.34 kB
+bootstrap/ssr/assets/RoleMatrix-Dxaui0AR.js            6.06 kB │ gzip:  1.99 kB │ map:  7.80 kB
+bootstrap/ssr/assets/Roles-EGvntd3f.js                 6.10 kB │ gzip:  2.02 kB │ map:  7.99 kB
+bootstrap/ssr/assets/Login-Chrg1bC9.js                 7.06 kB │ gzip:  2.14 kB │ map:  9.08 kB
+bootstrap/ssr/assets/Index-CFf1l2yy.js                 8.72 kB │ gzip:  2.65 kB │ map: 11.38 kB
+bootstrap/ssr/assets/Index-Bn_IR-dP.js                 9.24 kB │ gzip:  2.64 kB │ map: 10.85 kB
+bootstrap/ssr/assets/Dashboard-BW12mffX.js            10.74 kB │ gzip:  3.03 kB │ map: 13.30 kB
+bootstrap/ssr/assets/Index-DBA3Ocq7.js                13.11 kB │ gzip:  3.90 kB │ map: 17.81 kB
+bootstrap/ssr/assets/Tokens-C3SQCjJJ.js               13.12 kB │ gzip:  3.92 kB │ map: 16.45 kB
+bootstrap/ssr/assets/UserEditor-BrhjzVIq.js           19.43 kB │ gzip:  5.77 kB │ map: 30.62 kB
+bootstrap/ssr/assets/NusaDataTable-VUVQ2TnJ.js        29.42 kB │ gzip:  7.47 kB │ map: 42.04 kB
+bootstrap/ssr/app.js                                  36.59 kB │ gzip: 11.39 kB │ map: 62.73 kB
+bootstrap/ssr/assets/ApplicationLayout-BX3bexbg.js    60.50 kB │ gzip: 15.72 kB │ map: 84.29 kB
+
+[32m✓ built in 610ms[39m

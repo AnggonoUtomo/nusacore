@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "killed": false,
+  "code": 1,
+  "stdout": "resources/js/Pages/Impersonation/Index.tsx(26,520): error TS1005: '}' expected.\n",
+  "stderr": ""
+}

@@ -1,0 +1,98 @@
+{
+    "environment": "local",
+    "database": "nusacore",
+    "counts": {
+        "migrations": 12,
+        "users": 15,
+        "roles": 4,
+        "permissions": 26,
+        "user_preferences": 1,
+        "notifications": 26,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0,
+        "media": 1,
+        "audit_logs": 69,
+        "login_logs": 130,
+        "jobs": 0,
+        "failed_jobs": 0,
+        "global_settings": 15
+    },
+    "user_status_counts": {
+        "active": 2,
+        "inactive": 11,
+        "deleted": 2
+    },
+    "env_digest": "757ae7c5700cb0cdb6a600a60c1ee3c80d8bb26d98b639b5a1b4189f6af2afa0",
+    "demo_identity_state": {
+        "name_is_original": true,
+        "email_is_original": true,
+        "is_active": true,
+        "password_matches_private_configuration": true
+    },
+    "recent_audit_structure": [
+        {
+            "event": "tables.exported",
+            "source": "web",
+            "created_at": "2026-12-12 09:11:11+07",
+            "changed_fields": [
+                "format",
+                "columns",
+                "row_count"
+            ]
+        },
+        {
+            "event": "permissions.synced",
+            "source": "console",
+            "created_at": "2026-12-12 09:09:37+07",
+            "changed_fields": [
+                "added",
+                "legacy_count"
+            ]
+        },
+        {
+            "event": "tables.exported",
+            "source": "web",
+            "created_at": "2026-12-12 08:42:43+07",
+            "changed_fields": [
+                "format",
+                "columns",
+                "row_count"
+            ]
+        },
+        {
+            "event": "permissions.synced",
+            "source": "console",
+            "created_at": "2026-12-12 08:15:18+07",
+            "changed_fields": [
+                "added",
+                "legacy_count"
+            ]
+        }
+    ],
+    "existing_account_digest": "8fa203eecb1e0c761695bac774f2ce42dfc2ae095cb968a7b472b0a74e5a9834",
+    "preferences_digest": "6c194f8d37269d80fc5f2f2d5e1e040fc65788cc74aa9a08a46ababc51b06752",
+    "preference_values": {
+        "theme": "light",
+        "accent": "quartz",
+        "sidebar_collapsed": false
+    },
+    "notifications_digest": "b0a9ce3e2894e6784cd060b5b35116a2b8a9ff399d01fa3f6c0cfacbb8d358f6",
+    "audit_logs": {
+        "max_id": "01M9MRAHH7B7QGKWER91S3WXP7",
+        "digest": "0b3c6ab1f34e6ad8066bb17b157867bc75752048a7e86e4fbea36794bd3e156d"
+    },
+    "login_logs": {
+        "max_id": "01M9MP9RD041DJJXT410FTGAPX",
+        "digest": "2c627e51958ccd783466f3473b29ee632cc5028f03834f2e737fddb79398ac8e"
+    },
+    "testing_counts": {
+        "users": 0,
+        "roles": 0,
+        "permissions": 0,
+        "audit_logs": 0,
+        "media": 0,
+        "saved_table_views": 0,
+        "personal_access_tokens": 0,
+        "global_settings": 0
+    }
+}

@@ -76,3 +76,11 @@ test('panduan Log Audit membatasi akses dan langkah ekspor', () => {
     assert.equal(exporter.steps.length, 3);
     assert.equal(read.image, 'log-audit.png');
 });
+
+test('panduan impersonasi hanya tersedia untuk operator berizin', () => {
+    assert.equal(workspaceGuide('Impersonation/Index', []), null);
+    const guide = workspaceGuide('Impersonation/Index', ['system.impersonation.start']);
+    assert.equal(guide.steps.length, 3);
+    assert.equal(guide.image, 'impersonasi.png');
+    assert.ok(guide.example.includes('Baca saja'));
+});

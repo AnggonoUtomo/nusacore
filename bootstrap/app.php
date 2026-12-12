@@ -4,6 +4,7 @@ use App\Http\Middleware\EnsureActiveWebAccount;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTokenAbility;
 use App\Http\Middleware\SecurityHeaders;
+use App\Modules\System\Impersonation\Http\Middleware\ResolveImpersonation;
 use App\Modules\System\UserManagement\Domain\UserVersionConflict;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
@@ -33,16 +34,17 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
-        $middleware->web(append: [EnsureActiveWebAccount::class, HandleInertiaRequests::class]);
+        $middleware->web(append: [ResolveImpersonation::class, EnsureActiveWebAccount::class, HandleInertiaRequests::class]);
         $middleware->alias(['token.ability' => RequireTokenAbility::class]);
         $middleware->prependToPriorityList(AuthenticatesRequests::class, EnsureActiveWebAccount::class);
+        $middleware->prependToPriorityList(EnsureActiveWebAccount::class, ResolveImpersonation::class);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'token', 'authorization']);
         $exceptions->report(function (Throwable $exception) {
-            if (request()->is('api/*') || request()->routeIs('login*', 'logout', 'tokens.*', 'dashboard', 'users.*', 'profile.*', 'roles.*', 'permissions.*', 'access.*', 'settings.*', 'login-logs.*', 'audit-logs.*')) {
+            if (request()->is('api/*') || request()->routeIs('login*', 'logout', 'tokens.*', 'dashboard', 'users.*', 'profile.*', 'roles.*', 'permissions.*', 'access.*', 'settings.*', 'login-logs.*', 'audit-logs.*', 'impersonation.*')) {
                 Log::error('Permintaan identitas gagal diproses.', ['exception_type' => get_class($exception)]);
 
                 return false;

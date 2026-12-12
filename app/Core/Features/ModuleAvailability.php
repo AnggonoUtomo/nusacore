@@ -4,7 +4,7 @@ namespace App\Core\Features;
 
 class ModuleAvailability
 {
-    public const MODULES = ['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings'];
+    public const MODULES = ['UserManagement', 'AccessControl', 'LoginLog', 'AuditLog', 'Identity', 'GlobalSettings', 'Impersonation'];
 
     public function manifests(): array
     {

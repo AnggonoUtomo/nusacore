@@ -19,7 +19,7 @@ export function UiPreferencesProvider({ children }: { children: ReactNode }) {
 }
 
 export function useUiPreferences() {
-    const { ui, auth, ziggy } = usePage<FoundationPageProps>().props;
+    const { ui, auth, ziggy, impersonation } = usePage<FoundationPageProps>().props;
     const stores = useContext(StoresContext);
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
     if (!stores || !auth.user) throw new Error('Preferensi memerlukan akun dan penyedia keadaan yang sah.');
@@ -27,6 +27,7 @@ export function useUiPreferences() {
     let store = stores.get(actorId);
     if (!store) {
         store = new UiPreferenceStore(ui.preferences, (change: Partial<UiPreferences>, signal: AbortSignal) => new Promise<void>((resolve, reject) => {
+            if (impersonation) { resolve(); return; }
             let cancel: (() => void) | undefined;
             const abort = () => cancel?.();
             const failed = () => reject(new Error('Preferensi belum tersimpan.'));
@@ -43,6 +44,6 @@ export function useUiPreferences() {
         stores.set(actorId, store);
     }
     const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
-    useEffect(() => store.syncServer(ui.preferences), [store, ui.preferences]);
+    useEffect(() => { if (!impersonation) store.syncServer(ui.preferences); }, [store, ui.preferences, impersonation]);
     return { ...snapshot, update: store.update, retry: store.retry };
 }

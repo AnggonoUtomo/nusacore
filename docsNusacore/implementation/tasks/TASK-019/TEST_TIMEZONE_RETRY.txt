@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "killed": false,
+  "code": 1,
+  "stdout": "PHPUnit 12.5.48 by Sebastian Bergmann and contributors.\r\n\r\nRuntime:       PHP 8.4.16\nConfiguration: C:\\laragon\\www\\nusacore\\phpunit.xml\n\r\n......\u001b[41;37mF\u001b[0m...                                                        10 / 10 (100%)\r\n\r\nTime: 00:04.566, Memory: 70.00 MB\r\n\r\nThere was 1 failure:\n\n1) Tests\\Feature\\ImpersonationTest::test_sensitive_routes_and_all_unlisted_writes_are_denied\nExpected response status code [401] but received 404.\nFailed asserting that 404 is identical to 401.\n\r\nC:\\laragon\\www\\nusacore\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\TestResponseAssert.php:46\nC:\\laragon\\www\\nusacore\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\TestResponse.php:183\nC:\\laragon\\www\\nusacore\\vendor\\laravel\\framework\\src\\Illuminate\\Testing\\Concerns\\AssertsStatusCodes.php:121\nC:\\laragon\\www\\nusacore\\tests\\Feature\\ImpersonationTest.php:73\n\n\u001b[37;41mFAILURES!\u001b[0m\r\n\u001b[37;41mTests: 10\u001b[0m\u001b[37;41m, Assertions: 177\u001b[0m\u001b[37;41m, Failures: 1\u001b[0m\u001b[37;41m.\u001b[0m\r\n",
+  "stderr": ""
+}

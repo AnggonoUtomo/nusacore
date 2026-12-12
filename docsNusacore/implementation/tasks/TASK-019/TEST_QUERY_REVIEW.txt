@@ -1,0 +1,4 @@
+PHPUnit 12.5.48; PHP 8.4.16
+Perintah: php vendor/phpunit/phpunit/phpunit tests/Feature/ImpersonationTest.php --filter test_history_is_private_seeding_idempotent_and_transitions_rollback_on_audit_failure
+OK (1 test, 26 assertions); Time 00:01.799; Memory 64.00 MB.
+Ulang terarah setelah eager loading izin/roles pada pilihan target.

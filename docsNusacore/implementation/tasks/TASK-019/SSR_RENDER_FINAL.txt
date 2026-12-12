@@ -1,0 +1,10 @@
+{
+    "scope": "SSR server; bukan visual\/hidrasi",
+    "results": {
+        "index": {
+            "component": "Impersonation\/Index",
+            "rendered": true,
+            "body_bytes": 37638
+        }
+    }
+}

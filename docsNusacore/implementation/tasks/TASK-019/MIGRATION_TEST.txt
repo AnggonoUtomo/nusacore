@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "migrate exit=0\n\n   INFO  Running migrations.  \n\r\n  2026_12_12_000012_create_impersonation_sessions ...................................................... 725.00ms DONE\r\n\r\nmigrate:rollback exit=0\n\n   INFO  Rolling back migrations.  \n\r\n  2026_12_12_000012_create_impersonation_sessions ....................................................... 20.74ms DONE\r\n\r\nmigrate exit=0\n\n   INFO  Running migrations.  \n\r\n  2026_12_12_000012_create_impersonation_sessions ...................................................... 159.82ms DONE\r\n\r\n[{\"indexname\":\"impersonation_sessions_expires_at_index\"},{\"indexname\":\"impersonation_sessions_original_actor_id_ended_at_index\"},{\"indexname\":\"impersonation_sessions_pkey\"}]",
+  "stderr": ""
+}

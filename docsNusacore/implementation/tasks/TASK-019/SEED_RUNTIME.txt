@@ -1,0 +1,6 @@
+{
+  "ok": true,
+  "killed": false,
+  "stdout": "\n   INFO  Seeding database.  \n\r\n  Database\\Seeders\\ImpersonationDemoSeeder ................................................................... RUNNING  \r\n  Database\\Seeders\\ImpersonationPermissionSeeder ............................................................. RUNNING  \r\n  Database\\Seeders\\ImpersonationPermissionSeeder ......................................................... 506 ms DONE  \r\n\r\n  Database\\Seeders\\ImpersonationDemoSeeder ............................................................... 529 ms DONE  \r\n\r\n",
+  "stderr": ""
+}

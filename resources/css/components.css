@@ -395,6 +395,27 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 /* Log Masuk: waktu menjadi tautan detail, tanpa formulir mutasi. */
 .workspace-icon[data-kind=login] { --workspace-ink:var(--workspace-bell-ink); --workspace-soft:var(--workspace-bell-soft); }
 .workspace-icon[data-kind=audit] { --workspace-ink:var(--workspace-key-ink); --workspace-soft:var(--workspace-key-soft); }
+.workspace-icon[data-kind=impersonation] { --workspace-ink:var(--workspace-sparkles-ink); --workspace-soft:var(--workspace-sparkles-soft); }
+.workspace-header-stack { position:sticky; top:0; z-index:30; }
+.workspace-header-stack .workspace-topbar { position:relative; top:auto; }
+.impersonation-banner { display:flex; align-items:center; gap:.8rem; padding:.8rem 1.5rem; background:#fef3c7; color:#78350f; border-bottom:1px solid #f59e0b; }
+.impersonation-banner > div { flex:1; min-width:0; }
+.impersonation-banner strong,.impersonation-banner span { display:block; overflow-wrap:anywhere; }
+.impersonation-banner > div span { font-size:.75rem; margin-top:.2rem; }
+.impersonation-clock { font-variant-numeric:tabular-nums; font-size:1rem; font-weight:700; }
+.impersonation-banner .secondary-button { background:#fff; color:#78350f; border-color:#d97706; }
+.impersonation-grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:1.25rem; margin-bottom:1.5rem; }
+.impersonation-start,.impersonation-policy { padding:1.5rem; min-width:0; }
+.impersonation-grid h2 { margin-bottom:.75rem; font-size:1rem; }
+.impersonation-start form { display:grid; gap:1rem; margin-top:1.25rem; }
+.impersonation-start .field { margin:0; }
+.impersonation-start select,.impersonation-start textarea { width:100%; font-size:16px; min-height:44px; }
+.impersonation-start .primary-button { justify-self:start; }
+.impersonation-policy ul { list-style:none; padding:0; }
+.impersonation-policy li { display:flex; gap:.75rem; align-items:center; justify-content:space-between; padding:.85rem 0; border-bottom:1px solid var(--app-border); font-size:.8rem; }
+.impersonation-policy li > span:first-child { flex:1; }
+@media(max-width:900px) { .impersonation-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) { .impersonation-banner { flex-wrap:wrap; padding:.75rem; gap:.6rem; } .impersonation-banner > div { flex-basis:calc(100% - 40px); } .impersonation-banner button { flex:1; } .impersonation-start,.impersonation-policy { padding:1rem; } }
 .audit-id { display:block; overflow-wrap:anywhere; font-size:.75rem; color:var(--app-muted); }
 .audit-event-label { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
 .audit-changes { margin-block:1.25rem; }

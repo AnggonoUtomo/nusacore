@@ -2,6 +2,7 @@
 
 namespace App\Modules\System\Identity\Policies;
 
+use App\Modules\System\Impersonation\Domain\ImpersonationContext;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -9,7 +10,7 @@ class TokenPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->can('system.tokens.view');
+        return ! app(ImpersonationContext::class)->session && $user->can('system.tokens.view');
     }
 
     public function create(User $user): bool
