@@ -1,9 +1,19 @@
-# NEXT_TASK — Fondasi lokal selesai
+# NEXT_TASK — TASK-028 kesiapan penggunaan ulang templat
 
-13 Desember 2026 (Asia/Jakarta). **VS-016 COMPLETE**, penerimaan terpadu Web+API ditutup melalui [TASK-027](tasks/TASK-027/REPORT.md). Tidak ada cakupan implementasi API atau penerimaan lokal dari instruksi terakhir yang tertinggal.
+13 Desember 2026 (Asia/Jakarta). Fondasi VS-001–016 tetap COMPLETE; TASK-027 dikirim 68f4c67. Pengguna menetapkan TASK-028 untuk kesiapan penggunaan ulang templat dan meminta pemisahan referensi agen.
 
-API TASK-022–026 sudah dikirim 5d94c8a ke origin/main. Pengiriman hasil penerimaan TASK-027 sudah disetujui pengguna dan disertakan pada commit penutupan ini: satu kelas integrasi baru, empat asersi historis yang disesuaikan, laporan/status/panduan. Periksa keberhasilan push melalui Git; tidak perlu mengulang7 kasus/229 asersi yang masih sesuai.
+## Hasil instruksi terakhir
 
-Penerapan produksi merupakan keputusan/cakupan tersendiri: server sasaran dan PostgreSQL yang didukung, HTTPS/kuki/debug, pengelola SSR/worker/penjadwal OS, operator serta jadwal/retensi/enkripsi cadangan luar server, pemulihan pada server tujuan dan target p95/data besar yang ditetapkan. Pilih satu hasil operasional nyata berikutnya; jangan memperluas ke 2FA/passkeys atau modul bisnis tanpa kebutuhan.
+- TASK-028 sudah mempunyai [PLAN](tasks/TASK-028/PLAN.md) dan [APPROVAL](tasks/TASK-028/APPROVAL.md).
+- AGENTS.md pada akar dan docsNusacore diganti menjadi AGENTS_NusaCore.md. Akar adalah penunjuk; [panduan lengkap](../AGENTS_NusaCore.md) menjadi dukungan referensi.
+- AGENTS.md dibiarkan untuk instruksi proyek turunan yang disiapkan pengguna. Referensi dan pemeriksa dokumentasi sudah mengikuti nama baru.
+- [Baseline Laragon](TEMPLATE_BASELINE.md) tetap menjadi lingkungan referensi; tidak meminta satu server/OS/domain produksi.
 
-Pertahankan bukti tersimpan dan data lokal. Tidak reset/rotasi/seed penuh/retensi apply/hapus log-media, tidak menyentuh port 13714. Periksa pemilik absolut layanan sebelum operasi.
+## Sisa tujuan TASK-028
+
+1. Panduan rinci membuat aplikasi turunan dengan paket terkunci dan konfigurasi yang terpisah: identitas/URL/domain, DB/kunci/kredensial, sesi/cache, penyimpanan, port SSR dan pekerja.
+2. Pembuktian pemasangan baru serta fungsi dasar pada target lokal terisolasi sesuai baseline dan lingkup yang diizinkan, tanpa memakai/mereset data NusaCore.
+
+Status keseluruhan TASK-028 masih PARTIAL karena dua hasil di atas belum dikerjakan. Penetapan arah dan perubahan nama yang diminta saat ini selesai. [Kemajuan](tasks/TASK-028/REPORT.md), [checkpoint](tasks/TASK-028/CHECKPOINT.md). Pengiriman perubahan arah dan referensi disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diverifikasi melalui Git sesudah commit.
+
+Gunakan kembali bukti lulus yang tetap sesuai. Jangan mengulang suite/build/browser/pemulihan sebagai ritual, membuat fitur bisnis/2FA/passkeys tanpa lingkup, menyalin rahasia/data runtime, mereset/merotasi/seed penuh/menerapkan retensi atau menyentuh port 13714. Produksi mengikuti kebutuhan masing-masing aplikasi turunan.

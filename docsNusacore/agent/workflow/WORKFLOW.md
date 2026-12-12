@@ -1,6 +1,6 @@
 # Alur Kerja Bertahap Standar PIMS
 
-1. Baca `docsNusacore/AGENTS.md`, `docsNusacore/INDEX.md`, `docsNusacore/implementation/STATUS.md`, dan VS kandidat.
+1. Baca AGENTS.md proyek bila tersedia, referensi `docsNusacore/AGENTS_NusaCore.md`, `docsNusacore/INDEX.md`, `docsNusacore/implementation/STATUS.md`, dan VS kandidat.
 2. Susun PLAN dengan pemetaan BR/CT/ADR/UI/API serta pengujian; minta APPROVAL manusia.
 3. `check-plan TASK_DIR` wajib lulus. Pemeriksaan struktur **bukan** pengganti persetujuan.
 4. Kerjakan **satu** VS yang disetujui hingga tuntas, termasuk UI, pengisi data awal, Web/API yang diekspos, dan pengujian.

@@ -1,10 +1,22 @@
+# TASK-028 — Arah kesiapan templat dan pemisahan referensi
+
+13 Desember 2026. Instruksi penetapan TASK-028 dan rename referensi selesai lokal. [PLAN](tasks/TASK-028/PLAN.md), [APPROVAL](tasks/TASK-028/APPROVAL.md), [kemajuan](tasks/TASK-028/REPORT.md). Tujuan keseluruhan TASK-028 masih PARTIAL: panduan terperinci dan bukti pemasangan aplikasi turunan belum dikerjakan.
+
+AGENTS_NusaCore.md pada akar menunjuk [referensi lengkap](../AGENTS_NusaCore.md); AGENTS.md disediakan untuk instruksi proyek pengguna. Kedua nama lama dipindahkan, rujukan aktif/pemeriksa diperbarui dan seluruh isi panduan lama dipertahankan. Tidak ada perubahan produk/paket/DB/.env/layanan atau pengujian aplikasi ulang. Pengguna mengizinkan commit/push 13 Desember 2026. Hasil arah/rename disertakan dalam commit ini; keberhasilan pengiriman diperiksa melalui Git sesudah commit.
+
+Fondasi VS-001–016 tetap COMPLETE, sudah dikirim 68f4c67. Lingkungan referensi [Laragon](TEMPLATE_BASELINE.md); server/OS/domain mengikuti setiap aplikasi turunan. [Langkah berikutnya](NEXT_TASK.md).
+
+---
+
+## Hasil fondasi sebelumnya
+
 # TASK-027 — VS-016 selesai, 13 Desember 2026
 
 **Status: COMPLETE untuk penerimaan fondasi lokal Web+API.** Seluruh cakupan VS-001–016 yang disetujui sudah diterima sesuai bukti tugas pemilik; bagian akhir konsolidasi yang tertunda pada TASK-021 ditutup oleh [REPORT TASK-027](tasks/TASK-027/REPORT.md) dan [G01–G09](tasks/TASK-027/GATES.md). Ini bukan pernyataan siap produksi.
 
 API TASK-022–026 sudah dikomit/dikirim **5d94c8a** ke origin/main; HEAD lokal/remote sama dan worktree bersih sebelum TASK-027. Penerimaan sesudah push menghasilkan 5 integrasi baru/188 asersi dan 2 regresi/41 asersi lulus. Dua kasus lama masih mengharapkan API belum tersedia; empat asersi dikoreksi ke 401/405 sesuai A08. Tidak ada perubahan kode produk, dependensi, UI, migrasi atau kontrak API pada penerimaan ini.
 
-Bukti 307 berkas lama yang tetap,22 kasus baru/5 regresi API,20 operasi OpenAPI,15 kemampuan token, tipe/build klien-SSR/browser dan pemulihan lokal digunakan kembali. [EVIDENCE](tasks/TASK-027/EVIDENCE.md), [tinjauan](tasks/TASK-027/REVIEW.md), [keterlacakan 130 BR/28 NFR](IMPLEMENTATION_TRACEABILITY.md).
+Bukti 307 berkas lama yang tetap,22 kasus baru/5 regresi API, 20 operasi OpenAPI,15 kemampuan token, tipe/build klien-SSR/browser dan pemulihan lokal digunakan kembali. [EVIDENCE](tasks/TASK-027/EVIDENCE.md), [tinjauan](tasks/TASK-027/REVIEW.md), [keterlacakan 130 BR/28 NFR](IMPLEMENTATION_TRACEABILITY.md).
 
 Doctor mutakhir 12 sehat/2 peringatan/0 kritis; SSR dan worker sehat. Data tetap 13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/134 Log Masuk/26 notifikasi/1 media; token/view/jobs/failed 0. Enam sidik lama cocok; sembilan tabel testing kosong. Tidak membuat token/login runtime, reset/rotasi/seed penuh/retensi apply atau menghapus log/media. Port13714 tidak disentuh.
 
@@ -246,7 +258,7 @@ Bagian di bawah menyimpan keadaan pada tahap sebelumnya; bukan status aktif.
 ## Rekaman fondasi dan tahap sebelumnya
 
 
-- Acuan tunggal: [INDEX](../INDEX.md), [AGENTS](../AGENTS.md), cetak biru v1.0.2 dan A01/A02/A03. Semua dokumentasi/bukti berada di docsNusacore.
+- Acuan tunggal: [INDEX](../INDEX.md), [AGENTS](../AGENTS_NusaCore.md), cetak biru v1.0.2 dan A01/A02/A03. Semua dokumentasi/bukti berada di docsNusacore.
 - VS-001 (Fondasi), VS-002 (Identitas), VS-003 (Kerangka antarmuka), VS-004 (Komponen Dasar/Media) dan VS-005 (Formulir) selesai untuk pengembangan lokal. TASK-006 selesai lokal; [laporan](tasks/TASK-006/REPORT.md), [bukti](tasks/TASK-006/EVIDENCE.md), [persetujuan](tasks/TASK-006/APPROVAL.md).
 - TASK-001 dikirim 3c702c1; TASK-002 a0f6a00; TASK-003 f491884; TASK-004 dikomit/dikirim **60905e1b4f95172b66f5a9cdfd643dd706b973f8**. TASK-005 dikirim **49f0a7d48b603b680db9d3ed9c289bf9ff7a26ca**, sama dengan origin/main saat TASK-006 dimulai. TASK-006 dan revisi autentikasi TASK-007 telah dikomit/dikirim **88b22c05ca989a6257a9c8f9bcb7a3336c15068f** sebelum TASK-008; hasil TASK-008/009 kemudian dikirim melalui **3aff3e0**.
 - Kerangka bersama: sidebar 254/78 piksel, kepala melekat, navigasi menurut izin, panel seluler, tema terang/gelap dan 11 aksen tersimpan, profil sendiri hanya-baca/inisial, notifikasi sendiri/tandai dibaca. Preferensi langsung diterapkan tanpa progress bar/toast atau penguncian kontrol; antrean bersama per akun menyimpan berurutan, gagal kembali ke pilihan terkonfirmasi dan menyediakan Coba lagi.

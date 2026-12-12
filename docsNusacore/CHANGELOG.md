@@ -1,5 +1,9 @@
 # Riwayat Perubahan
 
+## TASK-028 — Arah penggunaan ulang templat dan referensi agen, 13 Desember 2026
+
+TASK-028 ditetapkan untuk kesiapan templat lintas aplikasi sesuai baseline Laragon. AGENTS.md pada akar dan docsNusacore diganti menjadi AGENTS_NusaCore.md sebagai dukungan referensi; nama AGENTS.md disediakan untuk instruksi proyek pengguna. Rujukan/pemeriksa dokumentasi diperbarui, isi panduan dipertahankan. Rename/perencanaan selesai lokal; panduan rinci dan bukti instalasi baru masih tersisa. Tidak ada perubahan produk, paket atau data runtime. Pengiriman disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diperiksa melalui Git. [Kemajuan](implementation/tasks/TASK-028/REPORT.md).
+
 ## TASK-027 — Penerimaan terpadu VS-016, 13 Desember 2026
 
 Penerimaan fondasi lokal Web+API selesai setelah pengiriman API 5d94c8a. Lima integrasi baru serta dua koreksi pengujian historis lulus 7 kasus/229 asersi; seluruh G01–G09 ditutup dengan bukti sebelumnya yang masih cocok. Tidak mengubah kode produk, UI, skema atau dependensi. Status/panduan/keterlacakan 130 BR/28 NFR diselaraskan. Pengiriman hasil penerimaan disetujui pengguna dan disertakan pada commit penutupan; produksi tetap terpisah. [Laporan](implementation/tasks/TASK-027/REPORT.md), [gerbang](implementation/tasks/TASK-027/GATES.md).

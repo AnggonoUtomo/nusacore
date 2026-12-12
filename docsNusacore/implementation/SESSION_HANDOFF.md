@@ -4,7 +4,7 @@
 
 API TASK-022–026 sudah dikomit/dikirim **5d94c8a** ke origin/main; HEAD lokal/remote sama dan worktree bersih sebelum TASK-027. Penerimaan sesudah push menghasilkan 5 integrasi baru/188 asersi dan 2 regresi/41 asersi lulus. Dua kasus lama masih mengharapkan API belum tersedia; empat asersi dikoreksi ke 401/405 sesuai A08. Tidak ada perubahan kode produk, dependensi, UI, migrasi atau kontrak API pada penerimaan ini.
 
-Bukti 307 berkas lama yang tetap,22 kasus baru/5 regresi API,20 operasi OpenAPI,15 kemampuan token, tipe/build klien-SSR/browser dan pemulihan lokal digunakan kembali. [EVIDENCE](tasks/TASK-027/EVIDENCE.md), [tinjauan](tasks/TASK-027/REVIEW.md), [keterlacakan 130 BR/28 NFR](IMPLEMENTATION_TRACEABILITY.md).
+Bukti 307 berkas lama yang tetap,22 kasus baru/5 regresi API, 20 operasi OpenAPI,15 kemampuan token, tipe/build klien-SSR/browser dan pemulihan lokal digunakan kembali. [EVIDENCE](tasks/TASK-027/EVIDENCE.md), [tinjauan](tasks/TASK-027/REVIEW.md), [keterlacakan 130 BR/28 NFR](IMPLEMENTATION_TRACEABILITY.md).
 
 Doctor mutakhir 12 sehat/2 peringatan/0 kritis; SSR dan worker sehat. Data tetap 13 migrasi/15 pengguna/4 peran/29 izin/15 pengaturan/73 audit/134 Log Masuk/26 notifikasi/1 media; token/view/jobs/failed 0. Enam sidik lama cocok; sembilan tabel testing kosong. Tidak membuat token/login runtime, reset/rotasi/seed penuh/retensi apply atau menghapus log/media. Port13714 tidak disentuh.
 
@@ -19,3 +19,19 @@ Penerimaan kode/fitur lokal sudah ditutup. Laporan historis TASK-021 PARTIAL tet
 Layanan terakhir diketahui SSR 13715 PID 8812 dan worker 12560, doctor keduanya sehat. Verifikasi pemilik absolut dan port sebelum menghentikan proses karena PID dapat berubah. Tidak ada proses dimulai ulang pada TASK-027; 13714 milik proyek lain.
 
 Instruksi pengguna “commit/push dulu bro dan selesaikan penerimaan terpadu vs-016” sudah dipenuhi sesuai urutan: API dikirim dahulu, kemudian penerimaan selesai lokal. Instruksi pengguna berikutnya “commit/push dulu bro” secara tegas mengizinkan pengiriman hasil penerimaan TASK-027 yang disertakan dalam commit ini. Izin produksi atau reset data tetap tidak diperluas.
+
+
+## Penegasan arah templat — 13 Desember 2026
+
+Pengguna menjelaskan NusaCore adalah basecore untuk banyak aplikasi turunan; ia tidak menentukan satu server/OS/domain produksi. Gunakan spesifikasi pengembangan Laragon sebagai lingkungan referensi, dokumentasikan batas kompatibilitas dan biarkan konfigurasi tujuan mengikuti setiap aplikasi. Acuan aktual ada pada [TEMPLATE_BASELINE](TEMPLATE_BASELINE.md); [NEXT_TASK](NEXT_TASK.md) kini mengarah ke kesiapan penggunaan ulang templat, bukan penerapan satu server.
+
+Penerimaan TASK-027 sudah dikirim 68f4c67, Git bersih sebelum koreksi dokumentasi ini. Baseline inventaris terkini: Apache 2.4.62, PHP 8.4.16, PostgreSQL 14.5, Laravel 13.46.0, Node 24.12.0/npm 11.6.4, Redis 5.0.14.1 tersedia. Cache/sesi aplikasi file, antrean bawaan sync; jangan menganggap Redis sudah dipakai hanya karena layanannya tersedia. Tidak ada kode/paket/.env/data/layanan yang diubah dalam koreksi arah ini.
+
+
+## TASK-028 ditetapkan dan referensi dipisahkan
+
+13 Desember 2026: pengguna meminta TASK-028 diarahkan pada kesiapan penggunaan ulang templat dan AGENTS.md diganti menjadi AGENTS_NusaCore.md. Kedua berkas (penunjuk akar dan panduan docsNusacore) sudah diganti nama. AGENTS.md proyek tidak dibuat; pengguna akan menggantinya dengan aturan proyek. Referensi NusaCore tetap dapat dirujuk melalui indeks/panduan, sesuai cakupan pekerjaan.
+
+Perencanaan/rename selesai. Pengguna mengizinkan commit/push 13 Desember 2026; perubahan tersebut disertakan dalam commit ini, dengan hasil pengiriman diperiksa melalui Git sesudah commit. Tujuan TASK-028 selanjutnya adalah panduan penggunaan ulang terperinci dan pembuktian instalasi baru pada target lokal terisolasi. Tahap tersebut belum dikerjakan; REPORT PARTIAL tidak membuka kembali penerimaan fondasi VS-016. Lihat [PLAN](tasks/TASK-028/PLAN.md), [kemajuan](tasks/TASK-028/REPORT.md) dan [checkpoint](tasks/TASK-028/CHECKPOINT.md).
+
+Pemeriksa dokumentasi sekarang mengacu ke AGENTS_NusaCore.md. Bukti rename/tautan/perintah disimpan pada TASK-028. Tidak membuat DB/aplikasi baru atau mengubah produk, paket, .env, kredensial maupun proses server.

@@ -70,7 +70,7 @@ def main():
 
     documents = [p for p in docs_root.rglob('*') if p.is_file()
                  and (p.suffix in {'.md', '.json', '.yaml', '.svg', '.py'} or p.name in {'check-plan', 'check-report'})]
-    documents += [root / name for name in ('AGENTS.md', 'README.md', '.gitignore', '.gitattributes', 'nusacore.json')]
+    documents += [root / name for name in ('AGENTS_NusaCore.md', 'README.md', '.gitignore', '.gitattributes', 'nusacore.json')]
     check('UTF-8 tanpa karakter pengganti', all('\ufffd' not in p.read_text(encoding='utf-8') for p in documents))
     links = []
     missing = []

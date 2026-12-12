@@ -29,5 +29,6 @@
 | TASK-025 — API Log Audit | VS-013 | COMPLETE; dikirim 5d94c8a | [Persetujuan](tasks/TASK-025/APPROVAL.md) | [Laporan](tasks/TASK-025/REPORT.md), [bukti](tasks/TASK-025/EVIDENCE.md) |
 | TASK-026 — API Registri Modul/Kesehatan Sistem | VS-015 | COMPLETE; dikirim 5d94c8a | [Persetujuan](tasks/TASK-026/APPROVAL.md) | [Laporan](tasks/TASK-026/REPORT.md), [bukti](tasks/TASK-026/EVIDENCE.md) |
 | TASK-027 — Penerimaan terpadu akhir | VS-016 | COMPLETE;7 kasus/229 asersi; pengiriman disetujui/disertakan pada commit penutupan | [Persetujuan](tasks/TASK-027/APPROVAL.md) | [Laporan](tasks/TASK-027/REPORT.md), [gerbang](tasks/TASK-027/GATES.md), [bukti](tasks/TASK-027/EVIDENCE.md) |
+| TASK-028 — Kesiapan penggunaan ulang templat | Lanjutan dokumentasi/distribusi VS-016 | PARTIAL; arah/rename selesai dan disertakan dalam commit ini, panduan/pembuktian pemasangan tersisa | [Persetujuan](tasks/TASK-028/APPROVAL.md) | [Rencana](tasks/TASK-028/PLAN.md), [kemajuan](tasks/TASK-028/REPORT.md) |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

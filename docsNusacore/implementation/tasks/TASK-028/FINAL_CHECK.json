@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-13",
+  "changed_document_links_checked": 268,
+  "broken_links": [],
+  "reference_names_and_hashes_match": true,
+  "old_root_agents_absent": true,
+  "old_docs_agents_absent": true,
+  "production_source_changes": [],
+  "documentation_check": "13 pemeriksaan/990 tautan lulus saat rename; tambahan catatan akhir diperiksa terarah di sini.",
+  "overall_task_status": "PARTIAL",
+  "requested_planning_and_rename": "COMPLETE",
+  "new_installation_claimed": false,
+  "committed_or_pushed": false,
+  "passed": true,
+  "git_evidence_phase": "sebelum commit; keberhasilan commit/push diverifikasi melalui Git setelah pengiriman",
+  "shipping_authorized_by_user": "2026-12-13: ok bro commit/push dulu"
+}

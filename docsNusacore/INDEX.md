@@ -1,10 +1,10 @@
 # Indeks Dokumentasi NusaCore
 
-Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desember 2026. Semua rujukan pengembangan dan dokumentasi baru ditempatkan di sini. `AGENTS.md` dan `README.md` di akar hanya menunjuk ke direktori ini; `nusacore.json` tetap di akar karena merupakan manifest mesin aplikasi.
+Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desember 2026. Semua rujukan pengembangan dan dokumentasi baru ditempatkan di sini. `AGENTS_NusaCore.md` dan `README.md` di akar menunjuk ke direktori ini; nama AGENTS.md disediakan untuk instruksi proyek turunan; `nusacore.json` tetap di akar karena merupakan manifest mesin aplikasi.
 
 | Kebutuhan | Acuan |
 |---|---|
-| Aturan kerja dan urutan membaca | [AGENTS.md](AGENTS.md) |
+| Referensi NusaCore dan urutan membaca | [AGENTS_NusaCore.md](AGENTS_NusaCore.md) |
 | Panduan proyek dan pemasangan lokal | [README.md](README.md) |
 | Indeks cetak biru | [blueprint/INDEX.md](blueprint/INDEX.md) |
 | Rancangan utama | [MASTER_BLUEPRINT.md](blueprint/MASTER_BLUEPRINT.md) |
@@ -33,6 +33,8 @@ Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desemb
 | Indeks tugas dan bukti | [TASK_INDEX.md](implementation/TASK_INDEX.md) |
 | Alur kerja dan templat | [WORKFLOW.md](agent/workflow/WORKFLOW.md) |
 | Kelanjutan pekerjaan dan penanganan interupsi Codex | [CODEX_CONTINUITY.md](agent/workflow/CODEX_CONTINUITY.md) |
+| Kesiapan penggunaan ulang templat TASK-028 | [Rencana](implementation/tasks/TASK-028/PLAN.md), [kemajuan](implementation/tasks/TASK-028/REPORT.md) |
+| Baseline Laragon dan penggunaan templat per aplikasi | [TEMPLATE_BASELINE](implementation/TEMPLATE_BASELINE.md) |
 | Kompatibilitas | [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md) |
 | Riwayat perubahan | [CHANGELOG.md](CHANGELOG.md) |
 | Kebijakan rilis | [RELEASE_POLICY.md](RELEASE_POLICY.md) |

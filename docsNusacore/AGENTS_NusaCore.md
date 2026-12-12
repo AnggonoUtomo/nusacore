@@ -1,4 +1,8 @@
-# AGENTS.md — Aturan Kerja Codex NusaCore
+# AGENTS_NusaCore.md — Referensi kerja fondasi NusaCore
+
+Dokumen ini menjadi dukungan referensi dokumentasi NusaCore untuk banyak aplikasi turunan. AGENTS.md pada akar proyek, bila disediakan pengguna, memuat instruksi khusus proyek tersebut. Baca referensi NusaCore sesuai bagian fondasi yang dikerjakan bersama instruksi pengguna dan proyek yang berlaku.
+
+Nama khusus AGENTS_NusaCore.md memisahkan referensi fondasi dari berkas AGENTS.md yang digunakan alat agen untuk instruksi proyek. Perubahan nama tidak menghapus ketentuan fondasi yang dicatat di bawah.
 
 **Dilarang mengubah kode, memasang dependensi, menjalankan migrasi, melakukan commit/push, atau mengerjakan beberapa VS tanpa persetujuan pengguna.**
 
@@ -55,3 +59,8 @@ Instruksi evaluasi terbaru pada TASK-015: menu bernama **Role & permission**, is
 ## Urutan Web dahulu — A07
 
 A07 menahan pengembangan API sampai base Web selesai. Base Web telah ditutup/dikirim 5ee42a1. Instruksi pengguna “ok bro, kerjakan lima cakupan API yang ditunda” mengizinkan TASK-022–026 secara berurutan, dirinci pada [A08](blueprint/amendments/AMENDMENT-A08.md) dan [API-SYSTEM-001](blueprint/contracts/API-SYSTEM-001.md). Lima cakupan tersebut selesai lokal; jangan meminta ulang izin implementasinya. Token lama tidak diperluas. API TASK-022–026 sudah dikirim 5d94c8a. Instruksi pengguna 13 Desember 2026 juga mengizinkan penerimaan terpadu VS-016 yang kini COMPLETE lokal melalui TASK-027. Jangan mengulang pekerjaan yang sudah diterima atau memperluasnya ke produksi/pengiriman berikutnya tanpa izin cakupannya.
+
+
+## Arah templat untuk banyak aplikasi
+
+Penegasan pengguna 13 Desember 2026: NusaCore adalah basecore/templat yang dipakai ulang untuk banyak aplikasi turunan. Gunakan [baseline Laragon](implementation/TEMPLATE_BASELINE.md) dan persyaratan kompatibilitas proyek sebagai acuan. Server/OS/domain spesifik ditentukan per aplikasi turunan; jangan menjadikannya prasyarat atau mengarahkan tugas fondasi berikutnya menjadi deployment satu server. Setiap turunan mempunyai konfigurasi/identitas/data/layanan terpisah. Inventaris Redis tersedia tidak sama dengan bukti penggunaan backend Redis. Bukti lingkungan lain tetap mengikuti verifikasi lingkupnya.

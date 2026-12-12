@@ -1,0 +1,27 @@
+{
+  "base_commit": "68f4c67a349fab9d50a4b490dec3b55c9e1b063a",
+  "files": {
+    "AGENTS_NusaCore.md": "d6ab9a762fccfcbb3bee71587132a43dcbe1c87cd409d495b67c8df43f071373",
+    "docsNusacore/AGENTS_NusaCore.md": "8f75071d7325df1066fae526b37a2ddf76bff523776a2d7e88b5a68b954a5d68",
+    "docsNusacore/CHANGELOG.md": "bc05898b1e22f9392ab1afc994d46d9dd4ac08324e790f22d986535f29dba8cc",
+    "docsNusacore/INDEX.md": "e732e775ef5d55b54921f478759747f2d1faa848d4023476e3289487eeca3a73",
+    "docsNusacore/README.md": "a49cc2088e7f7b98d86d1b94c007b6393775b95d11f1090c02e6bf5fdf4c6841",
+    "docsNusacore/UPGRADE.md": "9018eca7d8045fd9d91abf7f4faae40f7e38a9db7e919c146b48bea144ea0faa",
+    "docsNusacore/agent/workflow/WORKFLOW.md": "8fa5a07ef18fbf59e550976bbe399fc22023539e8836e2a7865a8d130346a255",
+    "docsNusacore/blueprint/MASTER_BLUEPRINT.md": "ccfd8641709f7030ede6dd5c26374e8c1925354b69573fceb995fe7831300fc0",
+    "docsNusacore/implementation/NEXT_TASK.md": "ccd5af130963e5cccac6975b5b6b2ddc017fd42703e8f5ba33d49ea6d6199ff4",
+    "docsNusacore/implementation/SESSION_HANDOFF.md": "2d20218511372ac1ee1fd1ea4b6344b18c01bce2d94e4afc4348e30242e03b0a",
+    "docsNusacore/implementation/STATUS.md": "449beedce588cc2240d5434c8027c44ab78d9357cf3f269636eec4270f2d7752",
+    "docsNusacore/implementation/TASK_INDEX.md": "0a2d72434edf2ed1f848be0f3de21e34d253256a244f7ef3240e70939d5dc36a",
+    "docsNusacore/implementation/TEMPLATE_BASELINE.md": "ebdbc799cf73e5fbdcd79821d737a65261ffe0a6d768d1845349bec127777a76",
+    "docsNusacore/implementation/tasks/TASK-001/verify_documentation.py": "25356d3325031a99962f77245d5065505a2999517144630fb735aedb0219e5cc",
+    "docsNusacore/implementation/tasks/TASK-028/APPROVAL.md": "857dc8fa9918e0f1a50eca462fd73bb5c9fcab65a99d9ce0644e303c3a7ca3b1",
+    "docsNusacore/implementation/tasks/TASK-028/CHECKPOINT.md": "9f16f6b8393aa4437fc333bc2ab2c6cffebfc8ecd4a5a88acff6a289cad6534d",
+    "docsNusacore/implementation/tasks/TASK-028/CHECK_PLAN.txt": "10266f19077cd1b80ed6f1cc4e859c1329101efca30f9f6039a0a8067376e656",
+    "docsNusacore/implementation/tasks/TASK-028/CHECK_REPORT_PENDING.txt": "ed9164872d58806af9c2f274028c2c661b764e1667fff2abaded3260035112a0",
+    "docsNusacore/implementation/tasks/TASK-028/DOCUMENTATION_CHECK.json": "c63ac03f710db3d25b82cbbe0b40faf655d1adc1913b5ab846ff8033af6ba565",
+    "docsNusacore/implementation/tasks/TASK-028/PLAN.md": "fc5b8a117f6d528a9fd0110a9111ac8c0ea4ac0612628929f5daafa97466dad5",
+    "docsNusacore/implementation/tasks/TASK-028/REFERENCE_RENAME.json": "c1192c1e328f1325eb899b17b87f470496b304d2c0003307309cd54bc13dd213",
+    "docsNusacore/implementation/tasks/TASK-028/REPORT.md": "62b990cbb970336d2ea8ab19fd2734dbc04f63bdf6cff2220fa1448b7f5013d6"
+  }
+}

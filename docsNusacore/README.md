@@ -1,6 +1,6 @@
 # NusaCore — Panduan Proyek
 
-NusaCore adalah templat fondasi aplikasi satu organisasi berbasis Laravel 13, Fortify, Sanctum, PostgreSQL, Inertia React TypeScript dengan SSR, Ziggy dan Spatie. Seluruh dokumentasi berada di docsNusacore; mulai dari [indeks](INDEX.md) dan [aturan kerja](AGENTS.md).
+NusaCore adalah templat fondasi aplikasi satu organisasi berbasis Laravel 13, Fortify, Sanctum, PostgreSQL, Inertia React TypeScript dengan SSR, Ziggy dan Spatie. Seluruh dokumentasi berada di docsNusacore; mulai dari [indeks](INDEX.md) dan [referensi NusaCore](AGENTS_NusaCore.md).
 
 ## Status aktual — 13 Desember 2026
 
@@ -9,6 +9,10 @@ Fondasi lokal VS-001–016 selesai, termasuk penerimaan terpadu Web+API melalui 
 Fitur Web meliputi Fortify login/logout, privasi Back/logout lintas tab, kerangka responsif dengan tema/sebelas aksen, palet/panduan, tabel server, profil/avatar privat dengan crop/pratinjau/WebP, pengelolaan pengguna melalui halaman, Role & permission, pengaturan global/fitur, Log Masuk, Log Audit, impersonasi terkendali, Registri Modul dan Kesehatan Sistem. Profil sendiri dapat disunting. Label aksen Inggris dan Email mengikuti pengecualian A03. 2FA/passkeys/reset/verifikasi email belum aktif.
 
 API menyediakan 20 operasi: identitas/token, profil/pengguna, peran/izin, pengaturan yang diizinkan, log, metadata modul dan kesehatan minimum. Gunakan Bearer berkemampuan sesuai [OpenAPI](blueprint/api/openapi.yaml), [kontrak sistem](blueprint/contracts/API-SYSTEM-001.md) dan [matriks eksposur](blueprint/api/API_EXPOSURE_MATRIX.md). Token lama tidak diperluas; Web tetap memakai rute Inertia langsung.
+
+## Referensi agen pada aplikasi turunan
+
+AGENTS_NusaCore.md di akar menunjuk panduan referensi NusaCore dalam direktori ini. Pengguna menyediakan AGENTS.md tersendiri untuk instruksi khusus proyek turunan. Tugas kesiapan penggunaan ulang templat ditetapkan pada [TASK-028](implementation/tasks/TASK-028/PLAN.md); perubahan nama/rujukan sudah selesai, panduan rinci dan pembuktian instalasi baru menjadi tahap berikutnya.
 
 ## Workspace lokal
 

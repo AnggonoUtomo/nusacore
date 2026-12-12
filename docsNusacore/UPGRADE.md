@@ -17,7 +17,7 @@ Prosedur ini manual dan tidak menyediakan tombol/perintah pembaruan kode pelangg
 
 ## v1.0.1 → v1.0.2
 
-Perubahan berfokus pada bahasa dokumentasi melalui A03. Identitas BR/NFR, CT, ADR, VS, dan keputusan teknis tetap. Tidak memerlukan migrasi basis data atau perubahan kode sumber aplikasi. Tinjau `CHANGELOG.md`, `AGENTS.md`, serta `AMENDMENT-A03.md`. Gabungkan pembaruan dokumentasi secara selektif tanpa menimpa penyesuaian produk turunan.
+Perubahan berfokus pada bahasa dokumentasi melalui A03. Identitas BR/NFR, CT, ADR, VS, dan keputusan teknis tetap. Tidak memerlukan migrasi basis data atau perubahan kode sumber aplikasi. Tinjau `CHANGELOG.md`, `AGENTS_NusaCore.md`, serta `AMENDMENT-A03.md`. Gabungkan pembaruan dokumentasi secara selektif tanpa menimpa penyesuaian produk turunan.
 
 ## v1.0.0 → v1.0.1
 

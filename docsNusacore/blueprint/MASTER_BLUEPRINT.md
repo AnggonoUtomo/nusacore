@@ -153,7 +153,7 @@ Kegagalan gerbang membuat VS tetap terbuka. Jangan menyatakan fitur atau versi p
 
 ## 11. Alur kerja Codex standar PIMS
 
-1. Baca `AGENTS.md`, Indeks, STATUS, dan satu VS yang dipilih.
+1. Baca AGENTS.md proyek bila tersedia, referensi AGENTS_NusaCore.md, Indeks, STATUS, dan satu VS yang dipilih.
 2. Siapkan `PLAN.md` yang memuat BR/CT/ADR/UI/API, berkas, migrasi, risiko, batas pekerjaan, serta tes.
 3. Minta persetujuan nyata pada `APPROVAL.md`; jalankan `check-plan`.
 4. Implementasikan **satu VS sampai tuntas**, termasuk UI, data demo, API jika diekspos, serta seluruh pengujian.

@@ -1,0 +1,57 @@
+{
+  "hasil": "LULUS",
+  "pemeriksaan": [
+    {
+      "pemeriksaan": "BR: 130 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "NFR: 28 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "CT: 27 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "ADR: 28 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "VS: 16 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "NC-UI: 15 ID utuh, unik dan berurutan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "20 operasi API tanpa duplikasi",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Delapan kunci dan nilai awal pengaturan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "UTF-8 tanpa karakter pengganti",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "990 tautan Markdown lokal tersedia",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "SVG valid, 16:9 dan berlabel Indonesia",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Diagram: persetujuan sebelum check-plan",
+      "hasil": "LULUS"
+    },
+    {
+      "pemeriksaan": "Dua folder versi lama telah dihapus",
+      "hasil": "LULUS"
+    }
+  ]
+}

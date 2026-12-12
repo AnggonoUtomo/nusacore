@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-13",
+  "moves": [
+    {
+      "from": "AGENTS.md",
+      "to": "AGENTS_NusaCore.md",
+      "before_sha256": "13f5bfee9ab74dc5f8f4d24612fbab0543dc171dea3c82d72170099e215e64b7",
+      "after_sha256": "d6ab9a762fccfcbb3bee71587132a43dcbe1c87cd409d495b67c8df43f071373"
+    },
+    {
+      "from": "docsNusacore/AGENTS.md",
+      "to": "docsNusacore/AGENTS_NusaCore.md",
+      "before_sha256": "687c663a1e1d86f5e8fa7ca80115b4c6eaf837c61ef09adfc49ec99a522036a2",
+      "after_sha256": "8f75071d7325df1066fae526b37a2ddf76bff523776a2d7e88b5a68b954a5d68"
+    }
+  ],
+  "old_root_agents_absent": true,
+  "old_docs_agents_absent": true,
+  "new_project_agents_created": false,
+  "existing_full_reference_body_preserved": true,
+  "markdown_files_with_updated_link_targets": [
+    "docsNusacore/INDEX.md",
+    "docsNusacore/README.md",
+    "docsNusacore/implementation/STATUS.md"
+  ],
+  "historical_reports_and_hash_manifests": "Nama historis dalam teks dan manifest lama dipertahankan; tujuan tautan nyata mengikuti lokasi baru."
+}
