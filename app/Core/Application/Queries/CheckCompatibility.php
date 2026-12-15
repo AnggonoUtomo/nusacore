@@ -59,23 +59,6 @@ class CheckCompatibility
         $add('php_dependencies', 'Kompatibilitas PHP/dependensi', $ok, 'Periksa versi PHP, ekstensi, composer.json, lock dan paket terpasang secara manual; jangan menjalankan composer update otomatis.');
         try {
             $npm = $this->json($root.'/package-lock.json');
-            $ok = is_array($npm['packages'] ?? null);
-            foreach (array_merge($composer['require'] ?? [], $composer['require-dev'] ?? [], array_column($lock['packages-dev'] ?? [], 'version', 'name'), $locked ?? [], array_fill_keys(InstalledVersions::getInstalledPackages(), 'installed')) as $name => $_) {
-                if (in_array($name, ['laravel/wayfinder', 'laravel/boost'], true)) {
-                    $ok = false;
-                }
-            }
-            $package = $this->json($root.'/package.json');
-            foreach (array_merge(array_keys($npm['packages'] ?? []), array_keys($package['dependencies'] ?? []), array_keys($package['devDependencies'] ?? [])) as $path) {
-                if (preg_match('~(?:^|node_modules/)(?:laravel/(?:wayfinder|boost)|@laravel/(?:vite-plugin-wayfinder|boost))$~', $path)) {
-                    $ok = false;
-                }
-            }
-        } catch (Throwable) {
-            $ok = false;
-        }
-        $add('forbidden_packages', 'Paket terlarang', $ok, 'Hapus dependensi terlarang melalui perubahan yang ditinjau; entri conflict Composer merupakan pelindung dan tetap dipertahankan.');
-        try {
             $package = $this->json($root.'/package.json');
             $ok = true;
             foreach (array_merge($package['dependencies'], $package['devDependencies']) as $name => $constraint) {

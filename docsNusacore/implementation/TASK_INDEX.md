@@ -31,5 +31,7 @@
 | TASK-027 — Penerimaan terpadu akhir | VS-016 | COMPLETE;7 kasus/229 asersi; pengiriman disetujui/disertakan pada commit penutupan | [Persetujuan](tasks/TASK-027/APPROVAL.md) | [Laporan](tasks/TASK-027/REPORT.md), [gerbang](tasks/TASK-027/GATES.md), [bukti](tasks/TASK-027/EVIDENCE.md) |
 | TASK-028 — Kesiapan penggunaan ulang templat | Lanjutan dokumentasi/distribusi VS-016 | COMPLETE; panduan/instalasi terisolasi selesai, pengiriman disetujui dan disertakan dalam commit ini | [Persetujuan](tasks/TASK-028/APPROVAL.md) | [Rencana](tasks/TASK-028/PLAN.md), [kemajuan](tasks/TASK-028/REPORT.md) |
 | TASK-029 — Halaman System dan database modul | Lanjutan struktur VS-016 | COMPLETE lokal; lokasi, discovery/autoload dan instalasi terisolasi diterima; pengiriman disetujui dalam commit ini | [Persetujuan](tasks/TASK-029/APPROVAL.md) | [Laporan](tasks/TASK-029/REPORT.md), [peta](tasks/TASK-029/RELOCATION_MAP.json) |
+| TASK-030 — Dua tingkat administrasi | VS-010, A10 | COMPLETE; pengiriman disetujui dalam rangkaian commit ini | [Persetujuan](tasks/TASK-030/APPROVAL.md) | [Laporan](tasks/TASK-030/REPORT.md) |
+| TASK-031 — Sidebar dan kebersihan Composer | Lanjutan UI bersama | COMPLETE; pengiriman disetujui dalam rangkaian commit ini | Instruksi pengguna pada percakapan,15 Desember | [Laporan](tasks/TASK-031/REPORT.md) |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

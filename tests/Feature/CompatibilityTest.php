@@ -57,7 +57,7 @@ class CompatibilityTest extends TestCase
         $root = $this->fixture();
         $checks = $this->checks($root);
         $this->assertSame(['healthy'], array_values(array_unique(array_column($checks, 'status'))));
-        $this->assertCount(5, $checks);
+        $this->assertCount(4, $checks);
         $this->assertSame($before, DB::table('migrations')->get()->toJson());
         $this->artisan('nusacore:about')->expectsOutputToContain('Cetak biru')->assertSuccessful();
     }
@@ -81,16 +81,13 @@ class CompatibilityTest extends TestCase
         }
     }
 
-    public function test_missing_mismatched_or_forbidden_php_dependencies_are_rejected(): void
+    public function test_missing_or_mismatched_php_dependencies_are_rejected(): void
     {
         $root = $this->fixture();
         $composer = json_decode(File::get($root.'/composer.json'), true);
         $composer['require']['php'] = '>=99.0';
         File::put($root.'/composer.json', json_encode($composer));
         $this->assertSame('critical', $this->checks($root)['compatibility.php_dependencies']['status']);
-        $composer['require']['laravel/boost'] = '*';
-        File::put($root.'/composer.json', json_encode($composer));
-        $this->assertSame('critical', $this->checks($root)['compatibility.forbidden_packages']['status']);
         File::delete($root.'/composer.lock');
         $this->assertSame('critical', $this->checks($root)['compatibility.php_dependencies']['status']);
     }
@@ -103,10 +100,6 @@ class CompatibilityTest extends TestCase
         }
         File::put($root.'/node_modules/react/package.json', json_encode(['version' => '0.0.1']));
         $this->assertSame('critical', $this->checks($root)['compatibility.node_dependencies']['status']);
-        $lock = json_decode(File::get($root.'/package-lock.json'), true);
-        $lock['packages']['node_modules/@laravel/vite-plugin-wayfinder'] = ['version' => '1.0.0'];
-        File::put($root.'/package-lock.json', json_encode($lock));
-        $this->assertSame('critical', $this->checks($root)['compatibility.forbidden_packages']['status']);
     }
 
     public function test_pending_migration_fails_without_applying_it(): void

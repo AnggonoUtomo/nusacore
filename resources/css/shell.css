@@ -35,8 +35,7 @@
 .sidebar-brand { position: sticky; top: 0; min-height: 76px; padding: 20px 23px; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--app-glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--app-border); z-index: 2; flex-shrink: 0; }
 .sidebar-brand .brand { gap: 11px; color: var(--app-text); font-size: 20px; letter-spacing: -.6px; }
 .application-shell .brand-mark, .mobile-sidebar .brand-mark { background: var(--app-accent); color: var(--app-accent-foreground); width: 33px; height: 33px; border-radius: 9px; flex-shrink: 0; }
-.sidebar-scroll { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; flex: 1; padding: 22px 14px; }
-.sidebar-scroll::-webkit-scrollbar, .workspace-main::-webkit-scrollbar { display: none; }
+.sidebar-scroll { overflow-y: auto; overflow-x: hidden; min-height: 0; flex: 1; padding: 22px 14px; scrollbar-gutter: stable; }
 .workspace-switch { border: 1px solid var(--app-border); border-radius: 9px; padding: 11px 9px; display: flex; align-items: center; gap: 10px; margin: 0 0 30px; }
 .workspace-symbol { display: grid; place-items: center; width: 31px; height: 31px; flex-shrink: 0; background: var(--app-hover); color: var(--app-muted); border-radius: 7px; }
 .workspace-switch > div { display: flex; flex-direction: column; min-width: 0; flex: 1; }
@@ -45,6 +44,11 @@
 .workspace-switch > svg { color: var(--app-muted); }
 .navigation-group { margin: 0 0 25px; }
 .navigation-group-label { text-transform: uppercase; font-size: 10px; letter-spacing: .08em; font-weight: 600; color: var(--app-muted); margin: 0 12px 11px; }
+.navigation-group-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; margin: 0 0 8px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; cursor: pointer; text-align: left; }
+.navigation-group-toggle:hover { color: var(--app-text); background: var(--app-hover); }
+.navigation-group-toggle svg { flex-shrink: 0; transform: rotate(-90deg); }
+.navigation-group-toggle[data-state=open] svg { transform: rotate(0deg); }
+.application-shell[data-collapsed=true] .desktop-sidebar .navigation-group-toggle { display: none; }
 .sidebar-link { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 11px 12px; border-radius: 7px; color: var(--app-muted); margin: 4px 0; font-size: 13px; font-weight: 500; position: relative; white-space: nowrap; }
 .sidebar-link:hover { background: var(--app-hover); color: var(--app-text); }
 .sidebar-link[data-active=true] { background: var(--app-accent-soft); color: var(--app-accent); font-weight: 600; }

@@ -57,3 +57,7 @@ Instruksi pengguna meminta Pages/System dan database migrasi/seeder per modul. H
 SSR sumber 13715 dimuat ulang dari PID 8812 ke 2176 setelah memeriksa path; metadata privat diperbarui dari listener nyata. Worker sumber/13714 tetap. Layanan/tab uji 18729/13729 ditutup, salinan/DB/role nusacore_task029_20261213 dipertahankan privat. Helper/kredensial/log tidak masuk Git.
 
 TASK-028 sudah dikirim eaba644. Pengiriman TASK-029 disetujui pengguna dan disertakan dalam commit ini; hasil push diperiksa melalui Git; tidak memulai desain UI atau fitur lain. Baca REPORT/CHECKPOINT/SOURCE_FINAL dan panduan struktur; jangan ulang bukti yang tetap sesuai atau menjalankan migrasi/seed ulang sumber.
+
+## Kelanjutan terakhir — 15 Desember 2026
+
+TASK-030/031 selesai lokal. Pengiriman TASK-030/031 disetujui pengguna 15 Desember 2026 melalui instruksi "commit/push dulu bro". Hasil disertakan dalam rangkaian commit ini; keberhasilan push diperiksa melalui Git setelahnya. Baca REPORT masing-masing dan NEXT_TASK. Akun yang sama kini anggono@mail.com melalui perubahan profil Web; tetap super-system. Jangan ulang provisioning atau mengembalikan profil. CSS/sidebar/Composer terakhir sudah diuji,19 pemeriksaan browser Chrome terisolasi lulus; metadata paket144 utuh, source SSR dan bundle klien sesuai. SSR13715 aktif;13714 tidak disentuh. Doctor10/3/0; pekerja antrean/penjadwal belum punya bukti aktif terkini. Instruksi AGENTS lama dicabut pengguna.

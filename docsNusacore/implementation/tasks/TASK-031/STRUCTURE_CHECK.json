@@ -1,0 +1,12 @@
+{
+  "ssr_layout_source_matches": true,
+  "client_layout_contains_current_toggle_and_nested_route_rule": true,
+  "all_locked_package_metadata_unchanged": true,
+  "package_count": 144,
+  "unwanted_packages_installed": false,
+  "lock_changes": [
+    "content-hash",
+    "prefer-stable"
+  ],
+  "retained_reference": "Metadata conflict resmi milik inertiajs/inertia-laravel, bukan pemasangan atau pemanggilan paket."
+}

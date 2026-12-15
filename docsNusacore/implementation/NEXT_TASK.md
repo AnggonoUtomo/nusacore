@@ -1,9 +1,7 @@
-# NEXT_TASK — Struktur modular selesai
+# NEXT_TASK — Instruksi terakhir selesai
 
-13 Desember 2026 (Asia/Jakarta). TASK-029 COMPLETE lokal: halaman System dan migrasi/seeder modul/Core selesai. [Panduan](MODULE_STRUCTURE.md), [laporan](tasks/TASK-029/REPORT.md), [checkpoint](tasks/TASK-029/CHECKPOINT.md). Fondasi VS-001–016 dan kesiapan templat TASK-028 tetap selesai; pengiriman sebelumnya eaba644.
+15 Desember 2026. Peran developer/admin, akun, scrollbar tipis, kategori Sistem dropdown serta pembersihan deklarasi kode selesai lokal. [Laporan peran](tasks/TASK-030/REPORT.md), [laporan sidebar/Composer](tasks/TASK-031/REPORT.md).
 
-Pengiriman TASK-029 disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diperiksa melalui Git. Tidak ada sisa instruksi penataan struktur. Perapian desain UI/UX, dokumentasi atau fitur selanjutnya mengikuti rincian pengguna, tidak dimulai otomatis.
+TASK-029 sudah dikirim402c6a8. Pengiriman TASK-030/031 disetujui pengguna 15 Desember 2026 melalui instruksi "commit/push dulu bro". Hasil disertakan dalam rangkaian commit ini; keberhasilan push diperiksa melalui Git setelahnya. Tidak ada pekerjaan implementasi tersisa dari instruksi fitur yang sudah diberikan. Kesiapan operasi tetap membutuhkan bukti worker, penjadwal dan konfigurasi penerapan per aplikasi; lihat laporan TASK-031 dan OPERATIONS.
 
-Gunakan kembali bukti lulus. Nama/hash13 migrasi dan23 tabel/.env sumber tetap; jangan migrate:fresh/rollback/seed sumber karena perpindahan berkas. SSR sumber 13715 PID 2176 setelah bundle diperbarui; periksa pemilik aktual sebelum operasi karena PID dapat berubah. Worker sumber/13714 tidak disentuh. Layanan uji 18729/13729 dihentikan; direktori C:/laragon/tmp/nusacore-task029-20261213, DB/role nusacore_task029_20261213 tetap privat untuk peninjauan.
-
-Ikuti AGENTS.md proyek jika tersedia, referensi AGENTS_NusaCore dan A09. Namespace seeder domain sekarang kelas lengkap modul; DatabaseSeeder standar hanya koordinator Core. Clone proyek turunan memerlukan revisi yang sudah dikomit/dikirim dengan hasil TASK-029.
+Akun developer sekarang anggono@mail.com setelah profil disunting pengguna; tetap super-system aktif dan kata sandi cocok dengan konfigurasi privat yang diminta. Jangan membuat Gmail duplikat, mengembalikan email, menampilkan sandi atau menjalankan ulang provisioning. Bukti lulus tetap digunakan kembali. Dokumen AGENTS lama kini referensi historis setelah instruksinya dicabut pengguna.

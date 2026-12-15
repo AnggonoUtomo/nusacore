@@ -1,0 +1,12 @@
+{
+  "message": "page.waitForURL: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"**/dashboard\" until \"load\"\n  navigated to \"http://nusacore.test/login\"\n============================================================",
+  "results": [],
+  "errors": [],
+  "loginResponses": [
+    302
+  ],
+  "visibleErrors": [
+    "Email atau kata sandi tidak sesuai."
+  ],
+  "url": "http://nusacore.test/login"
+}

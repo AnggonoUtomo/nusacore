@@ -1,5 +1,11 @@
 # Riwayat Perubahan
 
+## TASK-030/031 — Administrasi dan sidebar, 15 Desember 2026
+
+super-system tersedia untuk developer dan super-admin untuk admin aplikasi; kedua peran hanya terlihat oleh developer. Aturan penugasan/akun/administrator terakhir berlaku bersama Web/API. Setup baru membuat developer pertama; migrasi aplikasi lama tidak mempromosikan admin otomatis. Akun developer yang dibuat telah menyimpan perubahan email profil pengguna terbaru.
+
+Sidebar memiliki scrollbar tipis, seluruh area gulir memakai gaya tipis dan kategori Sistem dapat dibuka/tutup pada desktop/seluler. Composer root dan pemeriksa kode tidak lagi mendeklarasikan larangan paket yang diminta dihapus; metadata Inertia pihak ketiga tetap sah. Versi paket tetap, pemeriksaan terarah dan19 pemeriksaan browser lulus. [TASK-030](implementation/tasks/TASK-030/REPORT.md), [TASK-031](implementation/tasks/TASK-031/REPORT.md). Pengiriman TASK-030/031 disetujui pengguna 15 Desember 2026 melalui instruksi "commit/push dulu bro". Hasil disertakan dalam rangkaian commit ini; keberhasilan push diperiksa melalui Git setelahnya.
+
 ## TASK-029 — Struktur halaman dan database modular, 13 Desember 2026
 
 Halaman fondasi dikelompokkan di Pages/System;13 migrasi utuh dan22 seeder dipindah ke database modul/Core. Controller/partial/panduan/impor, autoload/discovery/diagnostik serta pengujian disesuaikan; URL/UI/skema/lock tetap. Sumber 23 tabel/.env tidak berubah,13 migrasi tetap Ran; instalasi kosong terisolasi/Web/API/SSR/hidrasi lulus. [Panduan](implementation/MODULE_STRUCTURE.md), [laporan](implementation/tasks/TASK-029/REPORT.md). Pengiriman disetujui pengguna 13 Desember 2026 dan disertakan dalam commit ini; hasil push diperiksa melalui Git.

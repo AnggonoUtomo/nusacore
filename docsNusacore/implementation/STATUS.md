@@ -1,3 +1,13 @@
+# TASK-030/031 — Peran administrasi dan perapian sidebar selesai
+
+15 Desember 2026. TASK-029 sudah dikirim **402c6a8**. Peran super-system/super-admin dan visibilitas server, setup/CLI serta akun developer selesai lokal melalui [TASK-030](tasks/TASK-030/REPORT.md). Akun dibuat Gmail lalu profil disunting pengguna menjadi **anggono@mail.com**; perubahan terbaru dipertahankan.
+
+Scrollbar tipis bersama, kategori Sistem yang dapat dibuka/tutup, dan pembersihan deklarasi paket selesai melalui [TASK-031](tasks/TASK-031/REPORT.md). Composer/kompatibilitas/tipe/build dan19 pemeriksaan browser terisolasi lulus, tanpa error konsol. Metadata conflict pihak ketiga Inertia tetap; dua paket tidak terpasang. Doctor10 sehat/3 peringatan/0 kritis. Pengiriman TASK-030/031 disetujui pengguna 15 Desember 2026 melalui instruksi "commit/push dulu bro". Hasil disertakan dalam rangkaian commit ini; keberhasilan push diperiksa melalui Git setelahnya.
+
+Instruksi AGENTS.md lama dicabut pengguna pada percakapan terbaru. Gunakan instruksi langsung pengguna dan hasil/batas bukti aktual; tidak mengulang tes yang tetap. SSR13715 aktif dari entry absolut sumber; periksa pemilik sebelum operasi, karena PID berubah. Lihat [langkah berikutnya](NEXT_TASK.md).
+
+---
+
 # TASK-029 — Struktur halaman System dan database modular selesai
 
 13 Desember 2026. **TASK-029 COMPLETE lokal**: 29 berkas halaman pada resources/js/Pages/System, 13 migrasi utuh serta22 seeder pada database modul/Core pemilik. Tidak ada file migrasi/seeder tersisa di database global; factory tetap. [Panduan struktur](MODULE_STRUCTURE.md), [laporan](tasks/TASK-029/REPORT.md), [peta perpindahan](tasks/TASK-029/RELOCATION_MAP.json), [A09](../blueprint/amendments/AMENDMENT-A09.md).

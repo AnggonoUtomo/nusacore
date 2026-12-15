@@ -1,0 +1,84 @@
+{
+  "browser": "Chrome headless terisolasi; bukan browser pengguna",
+  "account": "anggono@mail.com",
+  "results": [
+    {
+      "name": "authenticated_roles_http_200",
+      "passed": true
+    },
+    {
+      "name": "ssr_system_toggle_rendered",
+      "passed": true
+    },
+    {
+      "name": "system_initially_open",
+      "passed": true
+    },
+    {
+      "name": "system_collapses",
+      "passed": true
+    },
+    {
+      "name": "collapsed_group_hides_links",
+      "passed": true
+    },
+    {
+      "name": "keyboard_opens_system",
+      "passed": true
+    },
+    {
+      "name": "system_links_restored",
+      "passed": true
+    },
+    {
+      "name": "developer_sees_reserved_roles",
+      "passed": true
+    },
+    {
+      "name": "sidebar_can_scroll",
+      "passed": true
+    },
+    {
+      "name": "sidebar_scrollbar_is_thin",
+      "passed": true
+    },
+    {
+      "name": "global_scrollbar_is_thin",
+      "passed": true
+    },
+    {
+      "name": "icon_sidebar_keeps_system_links",
+      "passed": true
+    },
+    {
+      "name": "icon_sidebar_hides_group_toggle",
+      "passed": true
+    },
+    {
+      "name": "mobile_group_initially_open",
+      "passed": true
+    },
+    {
+      "name": "mobile_group_collapses",
+      "passed": true
+    },
+    {
+      "name": "mobile_keyboard_opens_group",
+      "passed": true
+    },
+    {
+      "name": "mobile_scrollbar_is_thin",
+      "passed": true
+    },
+    {
+      "name": "mobile_has_no_horizontal_overflow",
+      "passed": true
+    },
+    {
+      "name": "no_browser_errors",
+      "passed": true
+    }
+  ],
+  "console_errors": 0,
+  "preferences_restored": true
+}
