@@ -1,0 +1,5 @@
+# Titik lanjut TASK-030
+
+Peran dan akun developer selesai lokal. Pengiriman TASK-030/031 disetujui pengguna 15 Desember 2026 melalui instruksi "commit/push dulu bro". Hasil disertakan dalam rangkaian commit ini; keberhasilan push diperiksa melalui Git setelahnya. Akun dibuat sebagai anggono@gmail.com, lalu pengguna menyunting profil menjadi anggono@mail.com. Alamat terakhir ini tetap super-system aktif; kata sandi privat .env sesuai instruksi pengguna. Jangan kembalikan perubahan profil atau membuat duplikat. Jangan menjalankan ulang provisioning.php atau membuat akun lagi. Data awal/skrip bersifat privat pada storage/app/private/task030-roles; jangan masukkan Git atau menampilkan rahasia. Bukti 42 kasus PHP berbeda dan Node/tipe/build tersedia; gunakan kembali yang tetap. SOURCE_ACCEPTANCE menyimpan hasil pelestarian parsial karena login/logout bersamaan, bukan bukti DB identik.
+
+TASK-031 menyelesaikan instruksi tambahan scrollbar/dropdown/Composer pada 15 Desember. Pengguna telah mencabut instruksi AGENTS.md sebelumnya. Ikuti instruksi percakapan terbaru; dokumentasi lama tetap referensi, bukan alasan meminta ulang izin pekerjaan yang sudah diminta.

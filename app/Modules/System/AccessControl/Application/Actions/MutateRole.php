@@ -4,6 +4,7 @@ namespace App\Modules\System\AccessControl\Application\Actions;
 
 use App\Modules\System\AccessControl\Application\Queries\AccessData;
 use App\Modules\System\AccessControl\Application\Queries\PermissionRegistry;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -21,7 +22,7 @@ class MutateRole
     {
         try {
             return DB::transaction(function () use ($actor, $operation, $input, $id): Role {
-                Role::where('name', 'super-admin')->where('guard_name', 'web')->lockForUpdate()->first();
+                AccessRules::lockAdministrators();
                 $actor = User::findOrFail($actor->id);
                 $role = $operation === 'create' ? new Role(['guard_name' => 'web']) : Role::where('guard_name', 'web')->lockForUpdate()->findOrFail($id);
                 Gate::forUser($actor)->authorize($operation, $operation === 'create' ? Role::class : $role);
@@ -56,7 +57,7 @@ class MutateRole
                     $after = [];
                 } else {
                     $permissions = Permission::whereIn('id', $data['permission_ids'])->get();
-                    if (array_diff($permissions->pluck('name')->all(), $actor->getAllPermissions()->pluck('name')->all())) {
+                    if ($permissions->contains(fn ($permission) => ! $actor->can($permission->name))) {
                         throw ValidationException::withMessages(['permission_ids' => 'Anda hanya dapat mendelegasikan izin yang Anda miliki.']);
                     }
                     $role->name = $data['name'];

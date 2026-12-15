@@ -32,3 +32,5 @@ Pelaksanaan VS-008 tersedia melalui TASK-012: [panduan bergambar dan linimasa ak
 Urutan Web dahulu mengikuti [A07](amendments/AMENDMENT-A07.md). Sesudah Web ditutup, pengguna mengizinkan lima cakupan API melalui [A08](amendments/AMENDMENT-A08.md); TASK-022–026 melengkapi 20 operasi. Penerimaan terpadu akhir VS-016 selesai lokal melalui [TASK-027](../implementation/tasks/TASK-027/REPORT.md); penerapan produksi tetap terpisah.
 
 Penegasan lokasi terbaru: [A09 — halaman System dan database modul](amendments/AMENDMENT-A09.md), sesuai instruksi pengguna 13 Desember 2026. [Panduan implementasi](../implementation/MODULE_STRUCTURE.md).
+
+Aturan dua tingkat administrasi terbaru: [A10](amendments/AMENDMENT-A10.md); kedua peran hanya terlihat bagi super-system.

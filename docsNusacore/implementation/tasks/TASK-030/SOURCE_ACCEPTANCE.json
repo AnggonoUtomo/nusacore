@@ -1,0 +1,29 @@
+{
+    "account": "anggono@gmail.com",
+    "super_system": true,
+    "only_super_system": true,
+    "password_matches_authorized_env": true,
+    "existing_rows_preserved_except_sessions": false,
+    "lost_or_modified_existing_tables": [
+        "users"
+    ],
+    "env_unchanged": true,
+    "changed_tables": [
+        "audit_logs",
+        "login_logs",
+        "model_has_roles",
+        "role_has_permissions",
+        "roles",
+        "users"
+    ],
+    "unexpected_changed_tables": [
+        "login_logs"
+    ],
+    "users_added": 1,
+    "memberships_added": 1,
+    "new_user_only_membership": true,
+    "registered_permissions": 29,
+    "all_registered_permissions_allowed": true,
+    "user_created_audit": true,
+    "role_assigned_audit": true
+}

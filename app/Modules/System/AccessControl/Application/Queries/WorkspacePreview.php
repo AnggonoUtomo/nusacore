@@ -2,6 +2,7 @@
 
 namespace App\Modules\System\AccessControl\Application\Queries;
 
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Http\Request;
@@ -31,13 +32,13 @@ class WorkspacePreview
             $options = $users->prepend($target)->unique('id')->map(fn ($user) => ['id' => $user->id, 'name' => $user->name])->values()->all();
             $note = $active ? 'Izin efektif akun saat ini, termasuk seluruh peran dan izin langsung. Pemeriksaan server tetap berlaku pada setiap tindakan.' : 'Akun nonaktif tidak memiliki akses efektif, meskipun peran masih ditetapkan.';
         } else {
-            $target = isset($input['preview_role']) ? Role::where('guard_name', 'web')->findOrFail($input['preview_role']) : $selected;
+            $target = isset($input['preview_role']) ? AccessRules::visibleQuery($actor)->findOrFail($input['preview_role']) : $selected;
             if ($target) {
                 Gate::authorize('view', $target);
             }
             $registry = app(PermissionRegistry::class);
             $items = $target ? $target->permissions()->whereIn('name', array_keys($registry->definitions()))->orderBy('name')->get()->map(fn ($permission) => $registry->metadata($permission))->all() : [];
-            $options = Role::where('guard_name', 'web')->orderBy('name')->get(['id', 'name'])->toArray();
+            $options = AccessRules::visibleQuery($actor)->orderBy('name')->get(['id', 'name'])->toArray();
             $note = 'Gambaran izin peran pada akun aktif. Peran lain, izin langsung, status akun dan pembatasan objek dapat mengubah akses pengguna. Tidak ada perubahan sesi.';
         }
         $names = array_column($items, 'name');

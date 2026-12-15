@@ -1,3 +1,3 @@
 <?php
 
-return ['protected_roles' => ['super-admin']];
+return ['protected_roles' => ['super-system', 'super-admin']];

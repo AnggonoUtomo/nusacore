@@ -10,6 +10,7 @@ use App\Modules\System\AccessControl\Application\Queries\AccessTable;
 use App\Modules\System\AccessControl\Application\Queries\EffectivePermissions;
 use App\Modules\System\AccessControl\Application\Queries\PermissionRegistry;
 use App\Modules\System\AccessControl\Application\Queries\WorkspacePreview;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -26,7 +27,7 @@ class AccessController
         Gate::authorize('viewAny', Role::class);
         $table = app(AccessTable::class)->for($request, TableRegistry::ROLES);
         $id = $role ?? ($table['data'][0]['id'] ?? null);
-        $selected = $id ? Role::where('guard_name', 'web')->with('permissions')->findOrFail($id) : null;
+        $selected = $id ? AccessRules::visibleQuery($request->user())->with('permissions')->findOrFail($id) : null;
         if ($selected) {
             Gate::authorize('view', $selected);
         }
@@ -36,8 +37,9 @@ class AccessController
             'selectedRole' => $selected ? app(AccessData::class)->role($selected, $request->user()) : null,
             'permissionOptions' => fn () => app(AccessData::class)->permissionOptions($request->user()),
             'tableResult' => fn () => $request->session()->get('tableResult'),
-            'summary' => ['roles' => Role::where('guard_name', 'web')->count(), 'permissions' => count(app(PermissionRegistry::class)->definitions()),
+            'summary' => ['roles' => AccessRules::visibleQuery($request->user())->count(), 'permissions' => count(app(PermissionRegistry::class)->definitions()),
                 'assignments' => DB::table('model_has_roles')->join('users', 'users.id', '=', 'model_has_roles.model_id')->join('roles', 'roles.id', '=', 'model_has_roles.role_id')
+                    ->whereNotIn('roles.name', AccessRules::hiddenNames($request->user()))
                     ->where('model_type', 'user')->where('roles.guard_name', 'web')->where('users.is_active', true)->whereNull('users.deleted_at')->count()]]);
     }
 

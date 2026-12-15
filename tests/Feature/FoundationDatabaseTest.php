@@ -66,7 +66,8 @@ class FoundationDatabaseTest extends TestCase
         $password = 'Aa1!'.Str::random(24);
         $first = $action(['name' => ' Administrator Lokal ', 'email' => ' ADMIN@EXAMPLE.TEST ', 'password' => $password]);
         $this->assertNotNull($first);
-        $this->assertTrue($first->hasRole('super-admin'));
+        $this->assertTrue($first->hasRole('super-system'));
+        $this->assertFalse($first->hasRole('super-admin'));
         $this->assertTrue(Hash::check($password, $first->password));
         $this->assertSame('admin@example.test', $first->email);
         $this->assertSame('Administrator Lokal', $first->name);

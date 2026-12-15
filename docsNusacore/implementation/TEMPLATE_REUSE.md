@@ -139,3 +139,7 @@ Pembuktian khusus tugas disimpan terpisah dari panduan ini pada [laporan TASK-02
 ## Struktur modular setelah TASK-029
 
 Gunakan revisi yang memuat penyelesaian TASK-029 untuk lokasi halaman/migrasi/seeder terbaru. Halaman memakai Pages/System dan migrasi/seeder berada pada database modul/Core. Pemetaan autoload serta discovery sudah tersedia; alur setup/db:seed standar tetap sama. Lihat [panduan struktur](MODULE_STRUCTURE.md) untuk penelusuran, namespace seeder dan penambahan modul. Jangan mereset instalasi lama karena perpindahan berkas.
+
+## Peran administrasi pada aplikasi turunan
+
+Menurut [A10](../blueprint/amendments/AMENDMENT-A10.md), pemasangan baru membuat developer pertama dengan super-system. Buat akun admin aplikasi melalui Pengguna dan tetapkan super-admin dari sesi developer. Kedua peran hanya terlihat oleh developer; admin aplikasi mengelola peran biasa sesuai izin. Instalasi lama tidak dipromosikan otomatis: pilih akun developer eksplisit melalui CLI di [panduan akses](ACCESS_CONTROL.md). Tidak ada akun atau kata sandi bawaan publik.

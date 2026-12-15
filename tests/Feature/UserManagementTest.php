@@ -65,6 +65,8 @@ class UserManagementTest extends TestCase
     public function test_last_active_super_admin_and_current_account_cannot_be_disabled_or_deleted(): void
     {
         $actor = $this->actor();
+        // A10: hanya developer dapat mengelola akun administrator terlindungi.
+        $actor->assignRole(Role::firstOrCreate(['name' => 'super-system', 'guard_name' => 'web']));
         $target = User::factory()->create();
         $target->assignRole(Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']));
         $this->actingAs($actor)->patch('/system/users/'.$target->id, ['is_active' => false, 'version' => $this->version($target)])->assertSessionHasErrors('is_active');

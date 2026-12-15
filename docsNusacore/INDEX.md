@@ -50,3 +50,5 @@ python docsNusacore/implementation/tasks/TASK-001/verify_documentation.py --expe
 ```
 
 Rekaman tugas lama dan metadata salinan pemulihan dapat memuat jalur sebelum pemindahan sebagai bukti historis. Gunakan jalur pada indeks ini untuk pekerjaan baru.
+
+Aturan peran developer/admin aplikasi: [A10](blueprint/amendments/AMENDMENT-A10.md), [panduan akses](implementation/ACCESS_CONTROL.md).

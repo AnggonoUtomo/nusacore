@@ -2,6 +2,8 @@
 
 namespace App\Modules\System\UserManagement\Application\Actions;
 
+use App\Modules\System\AccessControl\Application\Actions\EnsureSystemRoles;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -13,7 +15,7 @@ class CreateFirstAdministrator
     public function exists(): bool
     {
         return User::query()->where('is_active', true)
-            ->whereHas('roles', fn ($query) => $query->where('name', 'super-admin')->where('guard_name', 'web'))
+            ->whereHas('roles', fn ($query) => $query->whereIn('name', AccessRules::RESERVED)->where('guard_name', 'web'))
             ->exists();
     }
 
@@ -21,8 +23,9 @@ class CreateFirstAdministrator
     public function __invoke(array $input): ?User
     {
         return DB::transaction(function () use ($input): ?User {
-            $role = Role::firstOrCreate(['name' => 'super-admin', 'guard_name' => 'web']);
-            Role::query()->whereKey($role->getKey())->lockForUpdate()->firstOrFail();
+            app(EnsureSystemRoles::class)->execute();
+            AccessRules::lockAdministrators();
+            $role = Role::where('name', AccessRules::SYSTEM)->where('guard_name', 'web')->firstOrFail();
 
             if ($this->exists()) {
                 return null;

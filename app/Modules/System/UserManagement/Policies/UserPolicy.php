@@ -3,6 +3,7 @@
 namespace App\Modules\System\UserManagement\Policies;
 
 use App\Core\Features\FeatureRegistry;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 
 class UserPolicy
@@ -31,17 +32,17 @@ class UserPolicy
 
     public function update(User $actor, User $target): bool
     {
-        return ! $target->trashed() && $this->allowed($actor, 'update');
+        return ! $target->trashed() && AccessRules::managesAccount($actor, $target) && $this->allowed($actor, 'update');
     }
 
     public function delete(User $actor, User $target): bool
     {
-        return $actor->id !== $target->id && ! $target->trashed() && $this->allowed($actor, 'delete');
+        return $actor->id !== $target->id && ! $target->trashed() && AccessRules::managesAccount($actor, $target) && $this->allowed($actor, 'delete');
     }
 
     public function restore(User $actor, User $target): bool
     {
-        return $target->trashed() && $this->allowed($actor, 'restore');
+        return $target->trashed() && AccessRules::managesAccount($actor, $target) && $this->allowed($actor, 'restore');
     }
 
     public function export(User $actor): bool

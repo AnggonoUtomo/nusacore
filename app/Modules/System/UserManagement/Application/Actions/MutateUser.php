@@ -3,7 +3,7 @@
 namespace App\Modules\System\UserManagement\Application\Actions;
 
 use App\Core\Media\Contracts\ManageMediaAttachment;
-use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
 use App\Modules\System\UserManagement\Domain\UserVersionConflict;
@@ -22,8 +22,7 @@ class MutateUser
     {
         try {
             return DB::transaction(function () use ($actor, $operation, $input, $id, $source): User {
-                // Gunakan kunci peran yang sama pada mutasi peran VS-010 kelak.
-                Role::where('name', 'super-admin')->where('guard_name', 'web')->lockForUpdate()->first();
+                AccessRules::lockAdministrators();
                 $actor = User::findOrFail($actor->id);
                 $target = $operation === 'create' ? new User : User::withTrashed()->whereKey($id)->lockForUpdate()->firstOrFail();
                 Gate::forUser($actor)->authorize(match ($operation) {
@@ -99,8 +98,10 @@ class MutateUser
         if ($actor->id === $target->id) {
             throw ValidationException::withMessages(['is_active' => 'Akun yang sedang digunakan tidak dapat dinonaktifkan.']);
         }
-        if ($target->is_active && ! $target->trashed() && $target->hasRole('super-admin') && User::where('is_active', true)->whereHas('roles', fn ($query) => $query->where('name', 'super-admin')->where('guard_name', 'web'))->count() <= 1) {
-            throw ValidationException::withMessages(['is_active' => 'Super-admin aktif terakhir tidak dapat dinonaktifkan atau dihapus.']);
+        foreach (AccessRules::RESERVED as $name) {
+            if ($target->is_active && ! $target->trashed() && $target->hasRole($name, 'web') && User::where('is_active', true)->whereHas('roles', fn ($query) => $query->where('name', $name)->where('guard_name', 'web'))->count() <= 1) {
+                throw ValidationException::withMessages(['is_active' => 'Administrator aktif terakhir pada tingkat ini tidak dapat dinonaktifkan atau dihapus.']);
+            }
         }
     }
 

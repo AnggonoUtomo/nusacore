@@ -15,7 +15,7 @@ class RolePolicy
 
     public function view(User $actor, Role $role): bool
     {
-        return $role->guard_name === 'web' && $this->viewAny($actor);
+        return $role->guard_name === 'web' && ! in_array($role->name, AccessRules::hiddenNames($actor), true) && $this->viewAny($actor);
     }
 
     public function create(User $actor): bool

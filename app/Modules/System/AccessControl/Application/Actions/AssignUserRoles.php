@@ -18,7 +18,7 @@ class AssignUserRoles
     {
         try {
             DB::transaction(function () use ($actor, $id, $input): void {
-                Role::where('name', 'super-admin')->where('guard_name', 'web')->lockForUpdate()->first();
+                AccessRules::lockAdministrators();
                 $target = User::whereKey($id)->lockForUpdate()->firstOrFail();
                 $actor = User::findOrFail($actor->id);
                 Gate::forUser($actor)->authorize('access.assignRoles', $target);
@@ -30,10 +30,14 @@ class AssignUserRoles
                     throw ValidationException::withMessages(['version' => 'Penugasan atau izin peran telah berubah. Muat ulang sebelum menyimpan.']);
                 }
                 $before = $target->roles->pluck('id')->sort()->values()->all();
+                $hidden = $target->roles->whereIn('name', AccessRules::hiddenNames($actor))->pluck('id')->all();
+                if (Role::whereIn('id', $data['role_ids'])->whereIn('name', AccessRules::hiddenNames($actor))->exists()) {
+                    throw ValidationException::withMessages(['role_ids' => 'Pilihan peran tidak tersedia untuk penugasan ini.']);
+                }
                 $after = match ($data['mode']) {
                     'add' => array_values(array_unique([...$before, ...$data['role_ids']])),
                     'remove' => array_values(array_diff($before, $data['role_ids'])),
-                    'replace' => $data['role_ids'],
+                    'replace' => array_values(array_unique([...$data['role_ids'], ...$hidden])),
                 };
                 sort($after);
                 $roles = Role::where('guard_name', 'web')->whereIn('id', array_unique([...$before, ...$data['role_ids']]))->orderBy('id')->lockForUpdate()->get();
@@ -45,10 +49,11 @@ class AssignUserRoles
                         throw ValidationException::withMessages(['role_ids' => 'Anda tidak berwenang mengubah penugasan peran ini.']);
                     }
                 }
-                $admin = $roles->firstWhere('name', 'super-admin');
-                if ($admin && in_array($admin->id, $before, true) && ! in_array($admin->id, $after, true) && $target->is_active
-                    && User::where('is_active', true)->whereHas('roles', fn ($query) => $query->where('roles.id', $admin->id))->count() <= 1) {
-                    throw ValidationException::withMessages(['role_ids' => 'Super-admin aktif terakhir tidak dapat kehilangan perannya.']);
+                foreach ($roles->whereIn('name', AccessRules::RESERVED) as $admin) {
+                    if (in_array($admin->id, $before, true) && ! in_array($admin->id, $after, true) && $target->is_active
+                        && User::where('is_active', true)->whereHas('roles', fn ($query) => $query->where('roles.id', $admin->id))->count() <= 1) {
+                        throw ValidationException::withMessages(['role_ids' => 'Administrator aktif terakhir pada tingkat ini tidak dapat kehilangan perannya.']);
+                    }
                 }
                 if ($before === $after) {
                     return;

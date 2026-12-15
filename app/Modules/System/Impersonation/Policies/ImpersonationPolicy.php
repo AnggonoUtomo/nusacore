@@ -3,6 +3,7 @@
 namespace App\Modules\System\Impersonation\Policies;
 
 use App\Core\Features\ModuleAvailability;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 
 class ImpersonationPolicy
@@ -16,7 +17,7 @@ class ImpersonationPolicy
 
     public function eligible(User $actor, User $target): bool
     {
-        if (! $this->viewAny($actor) || $actor->id === $target->id || ! $target->is_active || $target->trashed() || $target->hasRole('super-admin')) {
+        if (! $this->viewAny($actor) || $actor->id === $target->id || ! $target->is_active || $target->trashed() || $target->hasAnyRole(AccessRules::RESERVED)) {
             return false;
         }
         foreach ($target->getAllPermissions() as $permission) {

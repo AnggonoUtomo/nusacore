@@ -41,8 +41,8 @@ class AccessData
         Gate::forUser($actor)->authorize('access.assignRoles', $target);
 
         return ['user_id' => $target->id, 'name' => $target->name, 'version' => $this->assignmentVersion($target),
-            'role_ids' => $target->roles->pluck('id')->all(),
-            'options' => Role::where('guard_name', 'web')->with('permissions')->orderBy('name')->get()->map(fn (Role $role) => [
+            'role_ids' => AccessRules::visibleRoles($actor, $target)->pluck('id')->all(),
+            'options' => AccessRules::visibleQuery($actor)->with('permissions')->orderBy('name')->get()->map(fn (Role $role) => [
                 'id' => $role->id, 'name' => $role->name, 'protected' => AccessRules::protected($role), 'grantable' => AccessRules::delegable($actor, $role),
             ])->all()];
     }

@@ -4,6 +4,7 @@ namespace App\Modules\System\AccessControl\Application\Queries;
 
 use App\Core\Api\PaginatedRead;
 use App\Core\Api\ReadParameters;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -11,11 +12,11 @@ use Illuminate\Support\Facades\Gate;
 
 class ReadAccessApi
 {
-    private function rolesQuery()
+    private function rolesQuery(User $actor)
     {
         $names = array_keys(app(PermissionRegistry::class)->definitions());
 
-        return Role::where('guard_name', 'web')->with(['permissions' => fn ($q) => $q->where('guard_name', 'web')->whereIn('name', $names)->orderBy('name')]);
+        return AccessRules::visibleQuery($actor)->with(['permissions' => fn ($q) => $q->where('guard_name', 'web')->whereIn('name', $names)->orderBy('name')]);
     }
 
     private function roleData(Role $role): array
@@ -28,7 +29,7 @@ class ReadAccessApi
     {
         Gate::forUser($actor)->authorize('viewAny', Role::class);
         $state = ReadParameters::page($input, ['name', 'created_at']);
-        $query = $this->rolesQuery();
+        $query = $this->rolesQuery($actor);
         if ($state['search'] !== '') {
             $query->whereRaw("name ILIKE ? ESCAPE '!'", [ReadParameters::literal($state['search'])]);
         }
@@ -41,7 +42,7 @@ class ReadAccessApi
     public function role(User $actor, string $id, array $input): array
     {
         ReadParameters::only($input);
-        $role = $this->rolesQuery()->findOrFail($id);
+        $role = $this->rolesQuery($actor)->findOrFail($id);
         Gate::forUser($actor)->authorize('view', $role);
 
         return [...$this->roleData($role), 'permissions' => $role->permissions->map(fn ($p) => app(PermissionRegistry::class)->metadata($p))->all()];

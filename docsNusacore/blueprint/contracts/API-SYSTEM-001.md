@@ -47,3 +47,5 @@ Contoh bentuk daftar kosong:
 ```
 
 Tautan aktual juga mempertahankan parameter yang lolos validasi. Ikuti links.next sampai null; jangan memakai pilihan ukuran atau tampilan tersimpan dari Web sebagai kontrak API. Skema data lengkap dan parameter tiap operasi tersedia pada [OpenAPI](../api/openapi.yaml).
+
+A10: daftar/detail peran hanya mengungkap super-system dan super-admin kepada pemilik super-system. Penyaringan dilakukan sebelum pagination/total; detail tersembunyi 404. Pratinjau efektif menyaring nama peran/alasan menurut aktor. Akun developer tetap memerlukan kemampuan token masing-masing operasi. Lihat [A10](../amendments/AMENDMENT-A10.md).

@@ -1,0 +1,16 @@
+✔ panduan setiap halaman memiliki gambar/keterangan/contoh dan hanya langkah yang diizinkan (1.8387ms)
+✔ linimasa SSR menyatakan kedua aktor, waktu, sumber, perubahan dan konteks tanpa HTML tersisip (35.5014ms)
+✔ keadaan tanpa akses, kosong, memuat dan gagal tetap dapat dipahami saat SSR (7.6239ms)
+✔ panduan pengaturan memisahkan izin baca, ubah dan penanda fitur (0.291ms)
+✔ panduan Log Masuk menyaring halaman dan ekspor sesuai izin (0.3238ms)
+✔ panduan Log Audit membatasi akses dan langkah ekspor (0.2255ms)
+✔ panduan impersonasi hanya tersedia untuk operator berizin (0.2243ms)
+✔ panduan registri dan kesehatan mengikuti izin dan menjelaskan bukti belum tersedia (0.2436ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 597.2744

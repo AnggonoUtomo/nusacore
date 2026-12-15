@@ -25,3 +25,5 @@ Perintah php artisan nusacore:impersonation-expire dijadwalkan setiap menit, mak
 Panduan mengambang memakai gambar aplikasi nyata public/guides/impersonasi.png. Palet Ctrl+K menyediakan Isi alasan impersonasi; / berfokus pada pencarian di luar masukan. Alt+I pada purwarupa tidak dipakai karena konflik menu peramban. Narasi Indonesia, nama aksen Inggris dan Role & permission mengikuti keputusan pengguna.
 
 [Laporan](tasks/TASK-019/REPORT.md), [bukti](tasks/TASK-019/EVIDENCE.md), [tinjauan](tasks/TASK-019/REVIEW.md). Tidak menambah dependensi atau endpoint/kemampuan API. Data/log lama tidak dihapus. Hasil tugas ini masih lokal sampai instruksi pengiriman berikutnya.
+
+A10: super-system dan super-admin sama-sama ditolak sebagai target impersonasi. Akses penuh developer tidak melewati larangan target/sesi/tindakan. [Aturan administrasi](../blueprint/amendments/AMENDMENT-A10.md).

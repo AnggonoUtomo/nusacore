@@ -8,8 +8,8 @@ use App\Core\Tables\TableRegistry;
 use App\Core\Tables\TableSettings;
 use App\Core\Tables\TableState;
 use App\Core\Tables\TableValidation;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Permission;
-use App\Modules\System\AccessControl\Infrastructure\Persistence\Models\Role;
 use Illuminate\Http\Request;
 
 class AccessTable
@@ -27,7 +27,7 @@ class AccessTable
         $restored = $saved ? app(TableState::class)->restore($saved->definition, $definition, $settings, $actor) : null;
         $state = app(TableState::class)->parse(array_replace($restored['state'] ?? [], $request->all()), $definition, $settings, $actor);
         $roles = $id === TableRegistry::ROLES;
-        $query = $roles ? Role::query()->with('permissions')->withCount('users') : Permission::query();
+        $query = $roles ? AccessRules::visibleQuery($actor)->with('permissions')->withCount('users') : Permission::query();
         $query->where('guard_name', 'web');
         if ($state['search'] !== '') {
             $pattern = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $state['search']).'%';

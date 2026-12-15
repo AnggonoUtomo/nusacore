@@ -45,7 +45,7 @@ class ModuleDatabaseStructureTest extends TestCase
         $this->artisan('db:seed', ['--no-interaction' => true])->assertSuccessful();
         $before = [DB::table('roles')->count(), DB::table('permissions')->count(), DB::table('role_has_permissions')->count(), DB::table('users')->count()];
         $this->seed(DatabaseSeeder::class);
-        $this->assertSame([1, 29, 29, 0], $before);
+        $this->assertSame([2, 29, 58, 0], $before);
         $this->assertSame($before, [DB::table('roles')->count(), DB::table('permissions')->count(), DB::table('role_has_permissions')->count(), DB::table('users')->count()]);
     }
 }

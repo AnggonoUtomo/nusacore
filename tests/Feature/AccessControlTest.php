@@ -138,7 +138,9 @@ class AccessControlTest extends TestCase
         $actor = $this->actor();
         $admin = Role::where('name', 'super-admin')->firstOrFail();
         $actor->assignRole($admin);
-        $this->actingAs($actor, 'web')->patch('/system/users/'.$actor->id.'/roles', ['mode' => 'replace', 'role_ids' => [], 'version' => $this->assignment($actor)])->assertSessionHasErrors('role_ids');
+        // A10: peran tersembunyi dipertahankan ketika admin mengganti peran biasa.
+        $this->actingAs($actor, 'web')->patch('/system/users/'.$actor->id.'/roles', ['mode' => 'replace', 'role_ids' => [], 'version' => $this->assignment($actor)])->assertSessionHasNoErrors();
+        $this->assertTrue($actor->fresh()->hasRole('super-admin'));
         $target = User::factory()->create();
         $role = $this->role();
         $old = $this->assignment($target);
