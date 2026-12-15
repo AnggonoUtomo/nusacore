@@ -34,3 +34,5 @@ Urutan Web dahulu mengikuti [A07](amendments/AMENDMENT-A07.md). Sesudah Web ditu
 Penegasan lokasi terbaru: [A09 — halaman System dan database modul](amendments/AMENDMENT-A09.md), sesuai instruksi pengguna 13 Desember 2026. [Panduan implementasi](../implementation/MODULE_STRUCTURE.md).
 
 Aturan dua tingkat administrasi terbaru: [A10](amendments/AMENDMENT-A10.md); kedua peran hanya terlihat bagi super-system.
+
+Backup & Restore dan layanan per instalasi: [A11](amendments/AMENDMENT-A11.md), [panduan](../implementation/BACKUP_RESTORE.md), sesuai instruksi TASK-032.

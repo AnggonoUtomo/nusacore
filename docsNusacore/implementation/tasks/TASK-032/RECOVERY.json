@@ -1,0 +1,78 @@
+{
+    "target_database": "nusacore_task032_restore_01m9w245bya6asrr5kx8413n2s",
+    "source_database_fingerprint": "152f22876aa7573e1ea79d78d90cc6ee8f0892255aae7fc15fe6078c271e3455",
+    "archive_sha256": "41aa5dc5ad78c4a2baa1f526e42664dfbdd30ee7f250695db66be6d849943fa6",
+    "source_restored": false,
+    "stages": {
+        "encrypted_archive_imported_and_validated": true,
+        "tables_initialized_from_source_snapshot": 14,
+        "product_restore_completed": true,
+        "business_tables_equal": {
+            "global_settings": {
+                "count": 15,
+                "sha256": "d08b9620df710267d26a9c0247b862aabe8559f22cc0421c9693d184d88fd09b"
+            },
+            "impersonation_sessions": {
+                "count": 1,
+                "sha256": "ae6a2fdaa653565b357427635c651854dc7ccd1cccff71735b8756458a7b061a"
+            },
+            "login_logs": {
+                "count": 158,
+                "sha256": "8f746f2eb09eb79566b29354b126b9229e5638ea903e0992ce6e73b5389c1166"
+            },
+            "media": {
+                "count": 2,
+                "sha256": "c260b79a75c319f7d16ed82975d5324b32e744513fd31bc9fb5449c2accafaea"
+            },
+            "migrations": {
+                "count": 13,
+                "sha256": "566848aad3a8c4b3071d044d8efa840f52323831f7da4726d210dc8955e76000"
+            },
+            "model_has_permissions": {
+                "count": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "model_has_roles": {
+                "count": 7,
+                "sha256": "66b11019e57938342689d296fc59dd54853ef6f397ef379633640ddd8a836c0d"
+            },
+            "notifications": {
+                "count": 26,
+                "sha256": "118c3c30a30f2f4169ca1caeba7b9a239b4b6ded85307b04640e70c9077dd0ce"
+            },
+            "permissions": {
+                "count": 29,
+                "sha256": "3d0bfa76ad97c011859f222a90aa559c0241f6c716cad60777d72792bdab19bd"
+            },
+            "role_has_permissions": {
+                "count": 91,
+                "sha256": "62ebde5c4b74b90eeb8474f177c2054e958ee260c0112ecf189d07f0e5c8541e"
+            },
+            "roles": {
+                "count": 5,
+                "sha256": "c251a4197ddcd61e8833db5b17de49d18f3b357d8ec663b4e8ff50ee803cb58f"
+            },
+            "saved_table_views": {
+                "count": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "user_preferences": {
+                "count": 2,
+                "sha256": "bf2822897bbf542f6049c070e77a32b9c9152fef4b9fa343eb52b31524e9925d"
+            },
+            "users": {
+                "count": 16,
+                "sha256": "53b0068757a13979a222ee409327afafb71ba03b4b79bffd6d6888d8f45d289c"
+            }
+        },
+        "archived_audits_retained": 86,
+        "media_files_sha256_equal": 2,
+        "extra_media_removed": true,
+        "sessions_and_tokens_empty": true,
+        "maintenance_released": true,
+        "safety_archive_created": true,
+        "automatic_backup_once_per_day": true
+    },
+    "source_env_unchanged": true,
+    "result": "PASS"
+}

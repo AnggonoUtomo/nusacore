@@ -1,0 +1,12 @@
+{
+    "target_database": "nusacore_task032_restore_01m9w245bya6asrr5kx8413n2s",
+    "source_restored": false,
+    "fault": "Existing media-before directory before any replacement",
+    "checks": {
+        "operation_failed": true,
+        "pre_existing_directory_preserved": true,
+        "database_before_restore_recovered": true,
+        "media_before_restore_recovered": true,
+        "maintenance_released_after_successful_rollback": true
+    }
+}

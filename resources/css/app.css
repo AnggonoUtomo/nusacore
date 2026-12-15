@@ -29,8 +29,8 @@
 .identity-card .eyebrow { margin-bottom: 14px; font-size: 11px; }
 .muted { color: #526b75; font-size: 14px; line-height: 1.75; margin: 0 0 24px; }
 .field { margin: 22px 0; }
-.field label, .secret-notice label, .capabilities legend { display: block; font-size: 13px; font-weight: 600; margin-bottom: 9px; }
-.field input, .field select, .secret-notice textarea { width: 100%; min-height: 46px; border: 1px solid #b6c9cf; background: #fff; color: #173343; padding: 11px 12px; font: inherit; font-size: 14px; border-radius: 6px; }
+.field > label:not(.check-label, .settings-toggle, .permission-choice), .secret-notice label, .capabilities legend { display: block; font-size: var(--nusa-font-body); font-weight: 600; margin-bottom: 8px; }
+.field :where(input:not([type=checkbox], [type=radio]), select), .secret-notice textarea { width: 100%; min-height: var(--nusa-control-height); border: 1px solid #b6c9cf; background: #fff; color: #173343; padding: 10px 12px; font: inherit; font-size: 16px; border-radius: var(--nusa-radius-control); }
 .field input::placeholder { color: #657a84; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #247b9b; outline-offset: 2px; }
 .field input[aria-invalid=true] { border-color: #b42c32; }
@@ -38,9 +38,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .password-field input { padding-right: 108px; }
 .password-field button { position: absolute; right: 8px; top: 4px; padding: 10px 8px; }
 .field-error { color: #ad2532; font-size: 13px; line-height: 1.6; margin: 8px 0 0; }
-.check-label { display: flex; align-items: center; gap: 10px; font-size: 13px; min-height: 32px; cursor: pointer; }
-.check-label input { width: 17px; height: 17px; flex-shrink: 0; accent-color: #23667d; }
-.primary-button, .secondary-button, .danger-button { display: inline-flex; align-items: center; justify-content: center; gap: 20px; font: inherit; font-size: 14px; font-weight: 600; border-radius: 6px; padding: 12px 18px; cursor: pointer; min-height: 44px; }
+.check-label { display: flex; align-items: center; gap: var(--nusa-space-3); font-size: var(--nusa-font-body); font-weight: 400; line-height: 1.5; min-height: var(--nusa-control-height); margin: 0; cursor: pointer; }
+input:where([type=checkbox], [type=radio]) { width: var(--nusa-check-size); height: var(--nusa-check-size); min-height: 0; margin: 0; padding: 0; flex: 0 0 auto; accent-color: var(--app-accent); cursor: pointer; }
+.check-label > span { min-width: 0; overflow-wrap: anywhere; }
+label:has(> input[type=checkbox]:disabled) { cursor: default; }
+.primary-button, .secondary-button, .danger-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--nusa-space-2); font: inherit; font-size: var(--nusa-font-body); line-height: 1.5; font-weight: 600; border-radius: var(--nusa-radius-control); padding: 10px 16px; cursor: pointer; min-height: var(--nusa-control-height); }
 .primary-button { background: #23667d; color: #fff; border: 1px solid #23667d; }
 .primary-button:hover { background: #174d62; }
 .primary-button:disabled, .danger-button:disabled { opacity: .6; cursor: wait; }
@@ -181,3 +183,18 @@ h1 { font-size: clamp(38px, 5vw, 62px); line-height: 1.12; font-weight: 620; let
     .about-button, .brand-mark { background: #286c83; }
     .about-button:hover { background: #347f98; }
 }
+
+/* Backup workspace follows the shared settings controls and compact scrollbars. */
+.backup-panel { display: grid; gap: 1.25rem; min-width: 0; }
+.backup-section { display: grid; gap: .8rem; padding-top: 1rem; border-top: 1px solid var(--app-border); min-width: 0; }
+.backup-section h3 { display: flex; gap: .5rem; align-items: center; margin: 0; font-size: 1rem; }
+.backup-section p { margin: 0; color: var(--app-muted); line-height: 1.6; }
+.backup-section > button { justify-self: start; }
+.backup-section input[type="time"], .backup-section input[type="file"], .backup-section input[type="password"], .backup-section input[autocomplete="off"] { width: 100%; min-height: 44px; max-width: 32rem; }
+.backup-records { list-style: none; display: grid; gap: .75rem; padding: 0; margin: 0; max-height: 26rem; overflow-y: auto; }
+.backup-records li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: .85rem; border: 1px solid var(--app-border); border-radius: .65rem; min-width: 0; }
+.backup-records li > div:first-child { display: grid; gap: .35rem; min-width: 0; overflow-wrap: anywhere; }
+.backup-records span, .backup-records code { font-size: var(--nusa-font-small); }
+.backup-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.backup-restore { border-top-color: var(--app-danger); }
+@media(max-width: 600px) { .backup-actions { width: 100%; } .backup-actions > * { flex: 1; } }

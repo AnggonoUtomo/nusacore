@@ -2,9 +2,13 @@
 
 Web dan API selesai untuk cakupan ini. API TASK-023 ditutup 13 Desember 2026 sesuai A08; [laporan](tasks/TASK-023/REPORT.md), [kontrak](../blueprint/contracts/API-SYSTEM-001.md). GET /settings dengan settings:read dan izin system.settings.view; hanya 7 kunci public dari registri kode. Metadata DB tidak dapat memperluas daftar. Seluruh API memerlukan Bearer nyata, kemampuan DAN izin terkini serta modul aktif. Token lama tidak diperluas. Tidak ada API mutasi/ekspor baru.
 
+## Backup & Restore
+
+TASK-032 menambahkan menu Backup & Restore khusus super-system: backup manual dengan konfirmasi, jadwal harian, riwayat, unduh/unggah arsip terenkripsi dan restore manual dengan kata sandi/nama aplikasi serta konfirmasi kedua. [Panduan lengkap](BACKUP_RESTORE.md). Lima kelompok pengaturan dan29 izin fondasi tetap; katalog/jadwal backup disimpan privat per instalasi agar tidak mundur ketika database dipulihkan. Tidak menambah API atau kemampuan token.
+
 ## Penggunaan
 
-Buka Pengaturan Global melalui bilah samping atau palet Ctrl+K. Susunan mengikuti mockup yang diperiksa langsung: tiga statistik nyata, kelompok di kiri, formulir sesuai tipe di kanan. Tidak memakai popup untuk isian. Tersedia 13 pengaturan dalam lima kelompok: Tampilan, Tabel dan pencarian, Keamanan, Retensi log, dan Penanda fitur. Pilih kelompok, ubah nilai dan Simpan perubahan atau Ctrl+S. Ctrl+S juga bekerja pada kolom isian. Isian salah menerima fokus dan pesan berbahasa Indonesia. Perpindahan halaman/kelompok dilindungi dari kehilangan perubahan. Batalkan perubahan hanya membuang isian lokal.
+Buka Pengaturan Global melalui bilah samping atau palet Ctrl+K. Susunan mengikuti mockup yang diperiksa langsung: tiga statistik nyata, kelompok di kiri, formulir sesuai tipe di kanan. Tidak memakai popup untuk isian. Pengaturan terdaftar dikelompokkan dalam lima kelompok: Tampilan, Tabel dan pencarian, Keamanan, Retensi log, dan Penanda fitur. Pilih kelompok, ubah nilai dan Simpan perubahan atau Ctrl+S. Ctrl+S juga bekerja pada kolom isian. Isian salah menerima fokus dan pesan berbahasa Indonesia. Perpindahan halaman/kelompok dilindungi dari kehilangan perubahan. Batalkan perubahan hanya membuang isian lokal.
 
 Pratinjau tema/aksen tidak mengubah preferensi pribadi atau nilai tersimpan sampai disimpan. Preferensi pribadi yang sudah ada diutamakan. Pengaturan tabel berlaku pada seluruh konsumen TableSettings, termasuk Pengguna, Notifikasi, Peran dan Izin; preferensi tabel pribadi yang valid hanya berlaku bagi pemiliknya. Pada preferensi tampilan pertama, bidang yang belum diubah mengambil bawaan global, bukan menimpa tema/aksen yang sedang dipakai dengan nilai lama.
 

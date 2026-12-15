@@ -143,3 +143,14 @@ Gunakan revisi yang memuat penyelesaian TASK-029 untuk lokasi halaman/migrasi/se
 ## Peran administrasi pada aplikasi turunan
 
 Menurut [A10](../blueprint/amendments/AMENDMENT-A10.md), pemasangan baru membuat developer pertama dengan super-system. Buat akun admin aplikasi melalui Pengguna dan tetapkan super-admin dari sesi developer. Kedua peran hanya terlihat oleh developer; admin aplikasi mengelola peran biasa sesuai izin. Instalasi lama tidak dipromosikan otomatis: pilih akun developer eksplisit melalui CLI di [panduan akses](ACCESS_CONTROL.md). Tidak ada akun atau kata sandi bawaan publik.
+
+
+## Operasi dan penerimaan tiap aplikasi turunan — TASK-032
+
+Setiap turunan memilih lingkungan/server/OS/domain sendiri dengan tetap memenuhi baseline [Laragon](TEMPLATE_BASELINE.md). Setelah setup dan build, pasang pengawas/autostart menurut [OPERATIONS](OPERATIONS.md); jangan menyalin metadata PID, heartbeat, katalog backup atau entri autostart NusaCore ke aplikasi baru. Setiap direktori memiliki identitas layanan tersendiri.
+
+Aktifkan backup harian pada Pengaturan Global menggunakan akun super-system, buat backup manual dengan konfirmasi, unduh salinan ke luar mesin, lalu lakukan restore aktual pada database/direktori terisolasi milik aplikasi tersebut. Panduan [Backup & Restore](BACKUP_RESTORE.md) menjelaskan arsip/kunci asal, batas media dan prosedur saat gagal. Bukti backup atau instalasi NusaCore tidak otomatis berlaku bagi turunan.
+
+Jalankan `php artisan nusacore:readiness --json` pada instalasi tujuan. Catat versi PHP/PostgreSQL/Node/ekstensi,13 migrasi/empat kompatibilitas, worker, penjadwal, SSR, jadwal backup, uji restore, izin direktori/kapasitas dan konfigurasi HTTPS/kuki/debug. Periksa autostart setelah restart/login OS secara nyata dan pastikan salinan luar mesin dapat diambil. Selesaikan peringatan produksi di lingkungan tujuan; tidak perlu menentukan satu server/OS/domain untuk seluruh aplikasi.
+
+Contoh systemd disediakan untuk disesuaikan operator; penerimaan Windows/Laragon sumber tidak membuktikan sistem operasi lain. PostgreSQL14.5 tetap baseline lokal yang pernah dibuktikan; status dukungan vendor dan rencana peningkatan harus ditinjau terpisah sebelum produksi.

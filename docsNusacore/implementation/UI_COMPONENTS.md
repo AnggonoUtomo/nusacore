@@ -1,5 +1,13 @@
 # Komponen Dasar NusaCore
 
+## Proporsi bersama — TASK-033
+
+Skala isi menggunakan `--nusa-font-body` (14 px), `--nusa-font-small` (13 px) dan `--nusa-font-caption` (12 px). Isian formulir memakai 16 px agar tetap terbaca di perangkat seluler. Tombol utama, penyaring dan navigasi tabel memakai tinggi minimal `--nusa-control-height` (44 px).
+
+Checkbox memakai `--nusa-check-size` (18 px), label minimal 44 px dan jarak teks 12 px. Gunakan `.check-label`, `.permission-choice` untuk nama/deskripsi bertingkat, atau `.settings-toggle`; bungkus keterangan dengan `span`. Jangan menerapkan lebar/padding isian teks pada checkbox atau menjadikan seluruh label pilihan `display:block`. Pada matriks/seleksi tabel, label menyediakan area klik; ukuran kotak tetap proporsional.
+
+Kolom tabel mempertahankan lebar minimum dan bergulir di dalam region tabel pada layar kecil. Referensi cakupan dan bukti: [TASK-033](tasks/TASK-033/REPORT.md).
+
 Kontrak beku tetap [COMPONENT_CONTRACT](../blueprint/ui-ux/COMPONENT_CONTRACT.md). Catatan ini menjelaskan komponen VS-004/005/006/007 yang tersedia dan telah dipakai, bukan menambah komponen ke-16 atau menyelesaikan seluruh tahap UI.
 
 | Komponen | Pemakaian dan keadaan |

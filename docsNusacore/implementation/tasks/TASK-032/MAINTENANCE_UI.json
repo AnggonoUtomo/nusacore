@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "name": "final_bundle_ssr",
+      "passed": true
+    },
+    {
+      "name": "503_poll_keeps_workspace_and_explains_maintenance",
+      "passed": true
+    },
+    {
+      "name": "no_inertia_error_iframe",
+      "passed": true
+    },
+    {
+      "name": "poll_recovers_after_maintenance_response",
+      "passed": true
+    },
+    {
+      "name": "actual_manual_backup_finishes",
+      "passed": true
+    },
+    {
+      "name": "no_javascript_errors",
+      "passed": true
+    }
+  ],
+  "maintenance_response_simulated": true,
+  "source_database_restored": false,
+  "real_manual_backup": true,
+  "javascript_errors": []
+}

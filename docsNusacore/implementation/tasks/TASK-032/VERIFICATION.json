@@ -1,0 +1,68 @@
+{
+  "scope": "TASK-032; focused checks with previous passing evidence retained outside affected paths",
+  "php": [
+    {
+      "scope": "BackupArchiveTest",
+      "tests": 7,
+      "assertions": 10,
+      "result": "PASS"
+    },
+    {
+      "scope": "BackupSettingsTest and initial ApplicationDataLockTest",
+      "tests": 8,
+      "assertions": 44,
+      "result": "PASS"
+    },
+    {
+      "scope": "ApplicationDataLockTest after reservation fence expansion",
+      "tests": 3,
+      "assertions": 7,
+      "result": "PASS"
+    },
+    {
+      "scope": "Fortify JSON Web redirects and settings API bearer/live-permission regression",
+      "tests": 2,
+      "assertions": 13,
+      "result": "PASS"
+    },
+    {
+      "scope": "Archive/settings/activity timeline combined run before later focused lock checks",
+      "tests": 16,
+      "assertions": 101,
+      "result": "PASS"
+    },
+    {
+      "scope": "Existing settings workspace permission regression with backup cases",
+      "tests": 7,
+      "assertions": 65,
+      "result": "PASS"
+    }
+  ],
+  "frontend": {
+    "typecheck": "PASS",
+    "client_and_ssr_build": "PASS",
+    "browser": "BROWSER.json",
+    "final_php_middleware_web_smoke": "FINAL_WEB.json",
+    "maintenance_poll": "MAINTENANCE_UI.json"
+  },
+  "recovery": {
+    "actual_isolated_restore": "RECOVERY.json",
+    "actual_isolated_rollback": "ROLLBACK.json",
+    "existing_media_directory_rejected": "MEDIA_COLLISION.json",
+    "source_database_restored": false
+  },
+  "operations": {
+    "native_runtime": "RUNTIME.json",
+    "diagnostics": "DIAGNOSTICS.json",
+    "windows_autostart_trigger": "current user logon",
+    "machine_reboot_performed": false
+  },
+  "pint": "PASS on changed PHP files",
+  "documentation": {
+    "result": "PASS",
+    "checks": 13,
+    "local_links": 1189
+  },
+  "git_shipment": "not committed or pushed for TASK-032",
+  "source_hashes": "SOURCE_FINAL.json"
+}

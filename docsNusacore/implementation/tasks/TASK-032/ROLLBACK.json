@@ -1,0 +1,11 @@
+{
+    "target_database": "nusacore_task032_restore_01m9w245bya6asrr5kx8413n2s",
+    "source_restored": false,
+    "fault": "Audit failure after a real PostgreSQL restore",
+    "checks": {
+        "operation_failed": true,
+        "database_before_restore_recovered": true,
+        "media_before_restore_recovered": true,
+        "maintenance_released_after_successful_rollback": true
+    }
+}

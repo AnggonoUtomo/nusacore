@@ -33,5 +33,7 @@
 | TASK-029 — Halaman System dan database modul | Lanjutan struktur VS-016 | COMPLETE lokal; lokasi, discovery/autoload dan instalasi terisolasi diterima; pengiriman disetujui dalam commit ini | [Persetujuan](tasks/TASK-029/APPROVAL.md) | [Laporan](tasks/TASK-029/REPORT.md), [peta](tasks/TASK-029/RELOCATION_MAP.json) |
 | TASK-030 — Dua tingkat administrasi | VS-010, A10 | COMPLETE; pengiriman disetujui dalam rangkaian commit ini | [Persetujuan](tasks/TASK-030/APPROVAL.md) | [Laporan](tasks/TASK-030/REPORT.md) |
 | TASK-031 — Sidebar dan kebersihan Composer | Lanjutan UI bersama | COMPLETE; pengiriman disetujui dalam rangkaian commit ini | Instruksi pengguna pada percakapan,15 Desember | [Laporan](tasks/TASK-031/REPORT.md) |
+| TASK-032 — Operasi dan Backup & Restore | Pengaturan Global, A11 | COMPLETE; pengiriman disetujui dan disertakan dalam commit ini | Instruksi pengguna dan konfirmasi pola15 Desember | [Rencana](tasks/TASK-032/PLAN.md), [laporan](tasks/TASK-032/REPORT.md), [panduan](BACKUP_RESTORE.md) |
+| TASK-033 — Proporsi UI dan jarak checklist | UI bersama seluruh modul | COMPLETE; pengiriman disetujui dan disertakan dalam commit ini | Instruksi pengguna 15 Desember | [Laporan](tasks/TASK-033/REPORT.md), [bukti browser](tasks/TASK-033/BROWSER.json) |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

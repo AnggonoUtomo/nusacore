@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "name": "web_session_persists_with_global_data_lock",
+      "passed": true
+    },
+    {
+      "name": "final_ssr_html",
+      "passed": true
+    },
+    {
+      "name": "manual_confirmation_can_cancel",
+      "passed": true
+    },
+    {
+      "name": "final_mobile_390_without_overflow",
+      "passed": true
+    },
+    {
+      "name": "final_mobile_320_without_overflow",
+      "passed": true
+    },
+    {
+      "name": "no_console_or_page_errors",
+      "passed": true
+    }
+  ],
+  "console_errors": 0,
+  "new_backups_or_restore_queued": false
+}

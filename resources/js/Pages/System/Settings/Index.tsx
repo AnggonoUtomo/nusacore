@@ -14,21 +14,24 @@ import { focusFirstInvalid } from '../../../Support/FormNavigation';
 import type { FoundationPageProps } from '../../../Types';
 import type { SettingValue, SettingsWorkspace } from '../../../Types/settings';
 
+import BackupPanel, { type BackupWorkspace } from './BackupPanel';
+
 type DraftValue = SettingValue;
-function SettingsForm({ settings, group, formRef, onGroupChange }: { settings: SettingsWorkspace; group: string; formRef: RefObject<HTMLFormElement | null>; onGroupChange: (group: string) => void }) {
+function SettingsForm({ settings, backups, group, formRef, onGroupChange }: { backups: BackupWorkspace | null; settings: SettingsWorkspace; group: string; formRef: RefObject<HTMLFormElement | null>; onGroupChange: (group: string) => void }) {
     const { ziggy } = usePage<FoundationPageProps>().props;
     const route = useRoute({ ...ziggy, location: new URL(ziggy.location) });
     const definitions = settings.definitions.filter(d => d.group === group);
-    const canUpdate = group === 'features' ? settings.canUpdateFeatures : settings.canUpdate;
+    const canUpdate = group !== 'backup' && (group === 'features' ? settings.canUpdateFeatures : settings.canUpdate);
     const initial = Object.fromEntries(definitions.filter(d => d.editable).map(d => [d.key, d.type === 'integer_array' ? (settings.values[d.key] as number[]).join(', ') : settings.values[d.key]]));
     const form = useForm({ group, version: settings.version, values: initial as Record<string, DraftValue> });
     const [mounted, setMounted] = useState(false), [error, setError] = useState('');
+    const [backupDirty, setBackupDirty] = useState(false);
     useEffect(() => setMounted(true), []);
     useEffect(() => { if (!form.processing && Object.keys(form.errors).length) focusFirstInvalid(formRef.current); }, [form.errors, form.processing, formRef]);
     const ownSubmit = useUnsavedChanges(form.isDirty, form.processing);
     const changeGroup = (next: string) => {
         if (form.processing || next === group) return;
-        if (form.isDirty && !window.confirm('Perubahan belum disimpan. Pindah kelompok dan buang perubahan?')) return;
+        if ((form.isDirty || backupDirty) && !window.confirm('Perubahan belum disimpan. Pindah kelompok dan buang perubahan?')) return;
         onGroupChange(next);
     };
     const submit = () => {
@@ -46,8 +49,8 @@ function SettingsForm({ settings, group, formRef, onGroupChange }: { settings: S
         }));
     };
     const value = (key: string) => form.data.values[key] ?? settings.values[key];
-    return <div className="settings-workspace"><nav className="shell-card settings-groups" aria-label="Kelompok pengaturan">{Object.entries(settings.groups).map(([key, label]) => <button type="button" key={key} aria-current={key === group ? 'page' : undefined} disabled={form.processing || !mounted} onClick={() => changeGroup(key)}><SlidersHorizontal size={16} /><span>{label}</span><small>{settings.definitions.filter(d => d.group === key).length}</small></button>)}</nav>
-        <section className="shell-card settings-editor"><div className="access-section-heading"><h2>{settings.groups[group]}</h2><NusaStatusBadge tone={canUpdate ? 'info' : 'neutral'}>{canUpdate ? 'Dapat diubah' : 'Hanya baca'}</NusaStatusBadge></div><p className="field-description">Nilai diperiksa sesuai tipe dan perubahan dicatat pada log audit. {group === 'features' ? 'Fitur aktif tetap memerlukan hak akses pengguna.' : 'Simpan perubahan untuk menerapkannya pada permintaan berikutnya.'}</p>
+    return <div className="settings-workspace"><nav className="shell-card settings-groups" aria-label="Kelompok pengaturan">{Object.entries(settings.groups).map(([key, label]) => <button type="button" key={key} aria-current={key === group ? 'page' : undefined} disabled={form.processing || !mounted} onClick={() => changeGroup(key)}><SlidersHorizontal size={16} /><span>{label}</span><small>{settings.definitions.filter(d => d.group === key).length}</small></button>)}{backups && <button type="button" aria-current={group === 'backup' ? 'page' : undefined} disabled={form.processing || !mounted} onClick={() => changeGroup('backup')}><SlidersHorizontal size={16} /><span>Backup &amp; Restore</span><small>{backups.archives.length}</small></button>}</nav>
+        <section className="shell-card settings-editor">{group === 'backup' && backups ? <BackupPanel backups={backups} onDirtyChange={setBackupDirty} /> : <><div className="access-section-heading"><h2>{settings.groups[group]}</h2><NusaStatusBadge tone={canUpdate ? 'info' : 'neutral'}>{canUpdate ? 'Dapat diubah' : 'Hanya baca'}</NusaStatusBadge></div><p className="field-description">Nilai diperiksa sesuai tipe dan perubahan dicatat pada log audit. {group === 'features' ? 'Fitur aktif tetap memerlukan hak akses pengguna.' : 'Simpan perubahan untuk menerapkannya pada permintaan berikutnya.'}</p>
             {group === 'features' && <div className="settings-feature-summary"><NusaStatusBadge tone="success">{settings.summary.features_enabled} aktif</NusaStatusBadge><NusaStatusBadge tone="neutral">{settings.summary.features_disabled} nonaktif</NusaStatusBadge></div>}
             {!canUpdate && <p className="settings-readonly">Anda dapat meninjau kelompok ini. Perubahan memerlukan izin administrator.</p>}
             <form ref={formRef} onSubmit={event => { event.preventDefault(); submit(); }} aria-busy={form.processing} noValidate>
@@ -63,18 +66,19 @@ function SettingsForm({ settings, group, formRef, onGroupChange }: { settings: S
                 <div className="settings-footer"><p role="status">{form.processing ? 'Menyimpan pengaturan…' : form.isDirty ? 'Perubahan belum disimpan' : 'Tidak ada perubahan yang belum disimpan'}</p>{canUpdate && <div><button type="button" className="secondary-button" disabled={!form.isDirty || form.processing || !mounted} onClick={() => { form.reset(); form.clearErrors(); setError(''); }}>Batalkan perubahan</button><button type="submit" className="primary-button" disabled={form.processing || !form.isDirty || !mounted}><Save size={16} />{form.processing ? 'Menyimpan…' : 'Simpan perubahan'}</button></div>}</div>
                 <noscript>Aktifkan JavaScript untuk mengubah pengaturan.</noscript>
             </form>
-        </section></div>;
+        </>}</section></div>;
 }
 
 export default function Index() {
-    const { settings } = usePage<FoundationPageProps & { settings: SettingsWorkspace }>().props;
-    const [group, setGroup] = useState('appearance');
+    const { settings, backups } = usePage<FoundationPageProps & { settings: SettingsWorkspace; backups: BackupWorkspace | null }>().props;
+    const { url } = usePage();
+    const [group, setGroup] = useState(backups && new URLSearchParams(url.split('?')[1]).get('section') === 'backup' ? 'backup' : 'appearance');
     const formRef = useRef<HTMLFormElement>(null);
-    const canUpdate = group === 'features' ? settings.canUpdateFeatures : settings.canUpdate;
+    const canUpdate = group !== 'backup' && (group === 'features' ? settings.canUpdateFeatures : settings.canUpdate);
     const lastChanged = settings.summary.updated_at ? new Date(settings.summary.updated_at).toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Belum diubah';
     return <ApplicationLayout title="Pengaturan Global" commands={[{ id: 'settings.save', label: 'Simpan pengaturan', group: 'Halaman ini', icon: 'settings', shortcut: 'ctrl+s', available: canUpdate, permission: group === 'features' ? 'system.features.update' : 'system.settings.update', run: () => formRef.current?.requestSubmit() }]}><Head title="Pengaturan Global" /><NusaPermissionGuard permission="system.settings.view">
         <NusaPageHeader icon="settings" title="Pengaturan Global" description="Konfigurasi terpusat yang tervalidasi." eyebrow="NUSACORE / SISTEM" shortcuts={[...(canUpdate ? [{ keys: 'Ctrl S', label: 'Simpan pengaturan' }] : []), { keys: '?', label: 'Panduan' }]} />
         <div className="access-stat-grid"><NusaStatCard title="Kelompok pengaturan" value={settings.summary.groups} description="Dikelompokkan menurut kebutuhan" icon={<Layers3 size={18} />} /><NusaStatCard title="Nilai terkelola" value={settings.summary.settings} description="Terdaftar dan bertipe dari kode" icon={<Settings2 size={18} />} /><NusaStatCard title="Perubahan terakhir" value={lastChanged} description="Waktu Indonesia Barat (WIB)" icon={<Clock3 size={18} />} /></div>
-        <SettingsForm key={`${group}:${settings.version}`} settings={settings} group={group} formRef={formRef} onGroupChange={setGroup} />
+        <SettingsForm key={`${group}:${settings.version}`} settings={settings} backups={backups} group={group} formRef={formRef} onGroupChange={setGroup} />
     </NusaPermissionGuard></ApplicationLayout>;
 }

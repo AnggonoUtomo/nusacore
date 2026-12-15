@@ -9,4 +9,6 @@
     --nusa-space-1: .25rem; --nusa-space-2: .5rem; --nusa-space-3: .75rem; --nusa-space-4: 1rem; --nusa-space-6: 1.5rem;
     --nusa-layer-overlay: 130; --nusa-layer-dialog: 140;
     --nusa-radius-control: .375rem; --nusa-radius-card: .875rem; --nusa-focus-ring: var(--app-accent);
+    --nusa-font-body: .875rem; --nusa-font-small: .8125rem; --nusa-font-caption: .75rem;
+    --nusa-control-height: 2.75rem; --nusa-check-size: 1.125rem;
 }

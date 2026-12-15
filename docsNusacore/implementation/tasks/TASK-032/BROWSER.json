@@ -1,0 +1,96 @@
+{
+  "browser": "Isolated Chrome headless",
+  "results": [
+    {
+      "name": "settings_http_200",
+      "passed": true
+    },
+    {
+      "name": "backup_panel_ssr",
+      "passed": true
+    },
+    {
+      "name": "daily_time_control_44px",
+      "passed": true
+    },
+    {
+      "name": "cancel_does_not_queue_backup",
+      "passed": true
+    },
+    {
+      "name": "manual_backup_queued_after_confirmation",
+      "passed": true
+    },
+    {
+      "name": "manual_backup_completed_by_scheduler",
+      "passed": true
+    },
+    {
+      "name": "backup_has_authenticated_hash_and_size",
+      "passed": true
+    },
+    {
+      "name": "encrypted_archive_download",
+      "passed": true
+    },
+    {
+      "name": "automatic_schedule_persisted",
+      "passed": true
+    },
+    {
+      "name": "automatic_backup_completed_by_scheduler",
+      "passed": true
+    },
+    {
+      "name": "restore_requires_application_and_password",
+      "passed": true
+    },
+    {
+      "name": "restore_has_second_explicit_confirmation",
+      "passed": true
+    },
+    {
+      "name": "source_restore_never_queued",
+      "passed": true
+    },
+    {
+      "name": "final_ssr_backup_panel",
+      "passed": true
+    },
+    {
+      "name": "schedule_timezone_is_explicit",
+      "passed": true
+    },
+    {
+      "name": "unsaved_schedule_guard",
+      "passed": true
+    },
+    {
+      "name": "upload_endpoint_redirects_successfully",
+      "passed": true
+    },
+    {
+      "name": "uploaded_encrypted_archive_validated",
+      "passed": true
+    },
+    {
+      "name": "mobile_390_without_overflow",
+      "passed": true
+    },
+    {
+      "name": "mobile_controls_have_minimum_height",
+      "passed": true
+    },
+    {
+      "name": "mobile_320_without_overflow",
+      "passed": true
+    },
+    {
+      "name": "final_no_browser_errors",
+      "passed": true
+    }
+  ],
+  "console_errors": 0,
+  "source_restore_executed": false,
+  "mobile_overflow": "PASS after waiting for the existing sidebar resize transition; no CSS workaround needed"
+}

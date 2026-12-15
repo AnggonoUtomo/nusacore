@@ -1,0 +1,1004 @@
+{
+  "task": "TASK-033",
+  "date": "2026-12-15",
+  "browser": "Isolated Chrome via local Playwright; DevTools MCP unavailable",
+  "viewports": [
+    1440,
+    390,
+    320
+  ],
+  "final_view_measurements": [
+    {
+      "route": "dashboard",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "dashboard",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "dashboard",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/users",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 6,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/users",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 6,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/users",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 6,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/access/roles",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 29,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "dialog/role",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 29,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/access/roles",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 29,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/access/roles",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 29,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/access/permissions",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/access/permissions",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/access/permissions",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/access",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/access",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/access",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/profile",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/profile",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/profile",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/tokens",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "dialog/token",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 15,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/tokens",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/tokens",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/notifications",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 1,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/notifications",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 1,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "account/notifications",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 1,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings?section=security",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings?section=security",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings?section=security",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings?section=backup",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 1,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings?section=backup",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 1,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/settings?section=backup",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 1,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/audit-logs",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/audit-logs",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/audit-logs",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/login-logs",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/login-logs",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/login-logs",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/impersonation",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/impersonation",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/impersonation",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/modules",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/modules",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/modules",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/health",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/health",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/health",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/users/create",
+      "width": 1440,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/users/create",
+      "width": 390,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    },
+    {
+      "route": "system/users/create",
+      "width": 320,
+      "horizontal_page_overflow": false,
+      "checkboxes": 0,
+      "checkbox_geometry_passed": true
+    }
+  ],
+  "interaction_checks": [
+    {
+      "name": "settings-group-0_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-0_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-0_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-0_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-0_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-0_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-1_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-1_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-1_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-1_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-1_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-1_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings_group_1_label_toggles",
+      "passed": true
+    },
+    {
+      "name": "settings_group_1_draft_restored",
+      "passed": true
+    },
+    {
+      "name": "settings-group-2_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-2_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-2_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-2_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-2_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-2_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-3_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-3_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-3_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-3_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-3_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-3_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-4_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-4_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-4_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-4_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-4_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-4_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings_group_4_label_toggles",
+      "passed": true
+    },
+    {
+      "name": "settings_group_4_draft_restored",
+      "passed": true
+    },
+    {
+      "name": "settings-group-5_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-5_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-5_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-5_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings-group-5_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "settings-group-5_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "settings_group_5_label_toggles",
+      "passed": true
+    },
+    {
+      "name": "settings_group_5_draft_restored",
+      "passed": true
+    },
+    {
+      "name": "backup-confirm-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "backup-confirm-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "backup-confirm-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "backup-confirm-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "backup-confirm-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "backup-confirm-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "token-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "token-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "token-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "token-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "token-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "token-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "token_label_toggles",
+      "passed": true
+    },
+    {
+      "name": "token_keyboard_restores",
+      "passed": true
+    },
+    {
+      "name": "column-menu_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "column-menu_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "column-menu_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "column-menu_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "column-menu_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "column-menu_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "saved-view-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "saved-view-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "saved-view-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "saved-view-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "saved-view-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "saved-view-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "table_row_label_selects",
+      "passed": true
+    },
+    {
+      "name": "user-detail_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-detail_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "user-detail_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-detail_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "user-detail_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-detail_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "user-roles-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-roles-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "user-roles-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-roles-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "user-roles-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-roles-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "role_description_click_toggles",
+      "passed": true
+    },
+    {
+      "name": "role_draft_restored",
+      "passed": true
+    },
+    {
+      "name": "user-edit_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-edit_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "user-edit_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-edit_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "user-edit_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "user-edit_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "profile-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "profile-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "profile-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "profile-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "profile-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "profile-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "login-log-detail_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "login-log-detail_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "login-log-detail_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "login-log-detail_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "login-log-detail_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "login-log-detail_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "audit-detail-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "audit-detail-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "audit-detail-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "audit-detail-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "audit-detail-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "audit-detail-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "command-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "command-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "command-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "command-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "command-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "command-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "guide-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "guide-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "guide-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "guide-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "guide-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "guide-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "accent_radio_targets_44",
+      "passed": true
+    },
+    {
+      "name": "theme_toggle_applies",
+      "passed": true
+    },
+    {
+      "name": "dark-backup_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "dark-backup_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "dark-backup_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "dark-backup_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "dark-backup_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "dark-backup_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "dark-token-dialog_1440_bounds",
+      "passed": true
+    },
+    {
+      "name": "dark-token-dialog_1440_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "dark-token-dialog_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "dark-token-dialog_390_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "dark-token-dialog_320_bounds",
+      "passed": true
+    },
+    {
+      "name": "dark-token-dialog_320_checklist_geometry",
+      "passed": true
+    },
+    {
+      "name": "original_theme_restored",
+      "passed": true
+    },
+    {
+      "name": "only_restored_theme_preferences_were_saved",
+      "passed": true
+    },
+    {
+      "name": "guest_welcome_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "guest_login_390_bounds",
+      "passed": true
+    },
+    {
+      "name": "no_browser_errors",
+      "passed": true
+    }
+  ],
+  "console_errors": 0,
+  "page_errors": 0,
+  "persisted_requests_after_login": [
+    {
+      "method": "PATCH",
+      "path": "/account/preferences"
+    },
+    {
+      "method": "PATCH",
+      "path": "/account/preferences"
+    }
+  ],
+  "original_theme_restored": true,
+  "backend_business_forms_submitted": false,
+  "private_evidence_directory": "storage/app/private/task033",
+  "screenshots": {
+    "final-backup-confirm-dialog-1440.png": "42bd72ee2ea40bec4b08a50b1acc7379afd8ada9f7bb2b8fb6162e6a112565ba",
+    "final-backup-confirm-dialog-390.png": "cdca1e52cb0ca78ef91b9e9ec0d0fa232594cadd90999c8b506ba6a92da0e2b3",
+    "final-column-menu-1440.png": "27f7f61dfbe3240a83003fb0fd936d6e1e9315a1ce622c030d0924feee5fb83e",
+    "final-column-menu-390.png": "c2ff8db717ae0fec71f7f134019fc7b705dcd55b3b541912547cc53db9318b42",
+    "final-dark-backup-1440.png": "4e1e2de7f7885199253b88297b994f92e9b179a05014a9819d7343baccb3bec2",
+    "final-dark-backup-390.png": "076e50b3d54671e3ae77ec02d002ad26f5e483be6004465d59c2a705a2c18363",
+    "final-dark-token-dialog-1440.png": "07964022860fb318fcd2a2ed754b1fdb319a1253d1921736a948ac4a4590875e",
+    "final-dark-token-dialog-390.png": "12856702939dc1214ba0402ae92abf6b7b6d5542cff4f3b43734fb0eead2b434",
+    "final-guest-login.png": "6a406c854b1a57ffa283caf047dee523712f9ec59d31fa3f3e58cbcd301c34ad",
+    "final-guest-welcome.png": "1255472ad99b465905a99376f52a0c987a78ade80354f733b1117bfc9f7971ca",
+    "final-profile-dialog-1440.png": "992f4a900800e8c4db91f94bd188d8307bff252cda92eab72f3e84fab4553a52",
+    "final-profile-dialog-390.png": "ad048dafc22f84c6398ad4df734d2f40c08b7eb280437534d088d41e96b456a0",
+    "final-role-dialog.png": "7df00dc0e7382424f2fa3760d368e3e8a786f0502122591c45d9f3cac40d856b",
+    "final-saved-view-dialog-1440.png": "7cb86287c3a0e80536393bba7bf26457abbc10ff9582791f0602180aa6bb8bd5",
+    "final-saved-view-dialog-390.png": "5fabc9bdbffa5ffb1eca31a092627c77c3fffabd234c95745daf83221b2801f0",
+    "final-settings-group-0-1440.png": "f9129152a74255127d0e0c22f1e1f279d32859f5a23a6ded22240473aaa0ba9f",
+    "final-settings-group-0-390.png": "7da1963dc1ec9207b88754497fed685fe88c375bca941991d89100eded0bfe86",
+    "final-settings-group-1-1440.png": "05cb792824d79ad57fca93471e54ed991982e033fe6f28d25c7ed43d27e46a4d",
+    "final-settings-group-1-390.png": "aa065f48601cffb0468d79f2c4108003877f7729d81ae30a0bf453fd69d59f2c",
+    "final-settings-group-2-1440.png": "25d98bc64472a5b0ddb30fefe6ea2c83f76e87dc184fee7323eca970b3df1caf",
+    "final-settings-group-2-390.png": "393449d037138251dc239dfe04da5491f6414962efe91a0389de3e82bd11a370",
+    "final-settings-group-3-1440.png": "05d99f685956dd7cee7e09bfac6f20def438640fbf0d31cd5afb20767b440904",
+    "final-settings-group-3-390.png": "745e4143d94cf5fddfac736650b9163d7e1b9d5e12ae29c928d7bf580a33c510",
+    "final-settings-group-4-1440.png": "1fe61892a7fa51c541568ed5b31f792f038b7266a5ea23a132b712cd080dd11c",
+    "final-settings-group-4-390.png": "7f57ccb95ae813e14fca7defab8689aaa24dd5fd9530cadf90f81e00336e0168",
+    "final-settings-group-5-1440.png": "eeb1c711cc3b909d7966c4be2ac0d0bfa00842497e8309dcfce12e2904d256e0",
+    "final-settings-group-5-390.png": "3caf6769d070ddafe5d39d81a1e038c12aab9d38cd46e971719737add332b845",
+    "final-system-access-roles.png": "71d6030f661159f59c9d22eb2cbd1cfe1d7411ba2a9ff17657d39c64e0a148c9",
+    "final-system-health-mobile.png": "55c99242c0321471b72b0cf493107cb36d3304a47d2178adb55c1f28e32bf138",
+    "final-system-health.png": "296f9c16a6e8cd36f06d604861a57e0e8f2d62fe6d7bbb3d59f7fa7b65b7d8f6",
+    "final-system-settings-section-security-mobile.png": "7da1963dc1ec9207b88754497fed685fe88c375bca941991d89100eded0bfe86",
+    "final-system-settings-section-security.png": "f9129152a74255127d0e0c22f1e1f279d32859f5a23a6ded22240473aaa0ba9f",
+    "final-system-users-mobile.png": "6d2d7d53592ff89a5181e26e5ff0680479d766d3d43c6d384dce1a51d2019191",
+    "final-system-users.png": "4be71bae4fde3793fc760bc23832ee93add5e4dca8bdfbe4b85c450f039e44c9",
+    "final-token-dialog-1440.png": "07b897f642293130f621471938bba598c7649c9706f4f4a61c507019a94e170a",
+    "final-token-dialog-390.png": "83b2de7924f78647f11a1554b98a901e8be4a2df56abaf3e340e8b02eb5b2a22",
+    "final-token-dialog.png": "07b897f642293130f621471938bba598c7649c9706f4f4a61c507019a94e170a",
+    "final-user-detail-1440.png": "ee9c81e59b8d201ad67762e84cfd8556bb329a7af02cb306cb5369a0aeec78a4",
+    "final-user-detail-390.png": "6068693fd1ed58c25d5fbf658771febc36a409b2cf220c3c82c8902c290c1bdd",
+    "final-user-edit-1440.png": "745bfe11ab364726ee539369da46be465c840bdd48dc3d8e7516507a2bf5faad",
+    "final-user-edit-390.png": "7aed9a5a3018ace189beb0fdae0d268a2bf83fa90b72cc5a927c170a15de528b",
+    "final-user-roles-dialog-1440.png": "15e8cd4d5b5b181a5aeaf3fe031f3b1ae202a227031d9b155f92a07aac603dfa",
+    "final-user-roles-dialog-390.png": "e59e2e69a7e9ad5924698f4262dabb6974440d90a008d48a1ead4420d23b2a62"
+  },
+  "verification": {
+    "typecheck": "PASS",
+    "client_build": "PASS",
+    "ssr_build": "PASS",
+    "ssr_health": "PASS",
+    "diff_check": "PASS"
+  }
+}

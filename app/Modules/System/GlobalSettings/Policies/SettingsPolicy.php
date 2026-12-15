@@ -3,6 +3,7 @@
 namespace App\Modules\System\GlobalSettings\Policies;
 
 use App\Core\Features\ModuleAvailability;
+use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
 
 class SettingsPolicy
@@ -22,5 +23,11 @@ class SettingsPolicy
     public function update(User $actor): bool
     {
         return $this->viewAny($actor) && $actor->can('system.settings.update');
+    }
+
+    public function manageBackups(User $actor): bool
+    {
+        // Complete database/media archives include privileged developer accounts.
+        return AccessRules::system($actor) && $this->update($actor);
     }
 }

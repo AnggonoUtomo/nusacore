@@ -8,6 +8,10 @@ class ActivityPresentation
 {
     public const EVENTS = ['settings.updated' => 'Pengaturan global diperbarui', 'roles.created' => 'Peran dibuat', 'roles.updated' => 'Peran diperbarui', 'roles.deleted' => 'Peran dihapus', 'roles.assigned' => 'Penugasan peran diperbarui', 'permissions.synced' => 'Definisi izin disinkronkan', 'users.created' => 'Pengguna dibuat', 'users.updated' => 'Pengguna diperbarui', 'users.profile_updated' => 'Profil diperbarui', 'users.deleted' => 'Pengguna dihapus sementara', 'users.restored' => 'Pengguna dipulihkan', 'token.created' => 'Token API diterbitkan', 'token.revoked' => 'Token API dicabut',
         'notifications.marked_read' => 'Notifikasi ditandai dibaca', 'tables.exported' => 'Tabel diekspor',
+        'backups.manual_requested' => 'Backup manual diminta', 'backups.automatic_requested' => 'Backup otomatis diminta', 'backups.restore_requested' => 'Restore diminta',
+        'backups.manual_completed' => 'Backup manual selesai', 'backups.automatic_completed' => 'Backup otomatis selesai', 'backups.restore_completed' => 'Restore selesai',
+        'backups.schedule_updated' => 'Jadwal backup diperbarui', 'backups.imported' => 'Arsip backup diunggah', 'backups.downloaded' => 'Arsip backup diunduh',
+        'backups.restore_started' => 'Pemulihan data dimulai', 'backups.restored' => 'Data backup dipulihkan', 'backups.failed' => 'Operasi backup atau restore gagal',
         'identity.demo_password_rotated' => 'Kata sandi demo diperbarui'];
 
     public function from(object $row, string $viewer): array
@@ -15,7 +19,9 @@ class ActivityPresentation
         $values = json_decode($row->new_values ?? '{}', true);
         $values = is_array($values) ? $values : [];
         $changes = [];
-        if ($row->event === 'settings.updated') {
+        if (str_starts_with($row->event, 'backups.')) {
+            $changes[] = ['label' => 'Backup & Restore', 'after' => 'Operasi dicatat; arsip dan rincian hanya tersedia bagi super-system'];
+        } elseif ($row->event === 'settings.updated') {
             $changes[] = ['label' => 'Pengaturan global', 'after' => 'Diperbarui; rincian hanya tersedia bagi administrator berwenang'];
         } elseif (str_starts_with($row->event, 'roles.') || $row->event === 'permissions.synced') {
             $changes[] = ['label' => 'Pengendalian akses', 'after' => 'Diperbarui; rincian hanya tersedia bagi administrator berwenang'];

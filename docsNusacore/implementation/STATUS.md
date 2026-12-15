@@ -1,3 +1,25 @@
+# TASK-033 — Proporsi UI selesai
+
+15 Desember 2026. **COMPLETE; pengiriman disetujui pengguna dan disertakan dalam commit ini.** Proporsi komponen dan huruf diselaraskan melalui token/komponen bersama; checkbox 18 px dengan jarak teks 12 px dan area klik label minimal 44 px. Formulir, dialog, matriks, tabel, menu dan seluruh UI modul telah ditelusuri. Kolom tabel tetap terbaca dan bergulir di dalam halaman pada layar kecil. [Laporan](tasks/TASK-033/REPORT.md), [bukti browser](tasks/TASK-033/BROWSER.json), [pegangan komponen](UI_COMPONENTS.md).
+
+Typecheck dan build client+SSR lulus. Browser akhir: 53 pengukuran tampilan pada 1440/390/320 px, tanpa pelebaran halaman/error; 138 pemeriksaan interaksi/geometri lulus termasuk tema gelap, label dan keyboard. Tema pribadi dikembalikan setelah uji. Tidak menyimpan formulir bisnis atau menjalankan backup/restore. Hash 26 berkas backend/config/test/runtime TASK-032 tetap cocok, sehingga bukti terdahulu dipertahankan.
+
+TASK-032 Backup & Restore serta operasi tetap selesai lokal dan belum dikomit/push; tidak ada perubahan backend pada TASK-033. Pengiriman berikutnya mengikuti instruksi pengguna. [Langkah berikutnya](NEXT_TASK.md).
+
+---
+
+# TASK-032 — Operasi dan Backup & Restore selesai
+
+15 Desember 2026. **COMPLETE lokal; belum dikomit/push.** Menu Pengaturan Global → Backup & Restore khusus super-system selesai: backup harian otomatis02:00 Asia/Jakarta aktif; backup manual dan restore manual dengan konfirmasi, arsip terenkripsi, riwayat, unduh/unggah serta cadangan pengaman. [Laporan](tasks/TASK-032/REPORT.md), [panduan penggunaan](BACKUP_RESTORE.md), [A11](../blueprint/amendments/AMENDMENT-A11.md).
+
+Worker/penjadwal/SSR aktif, autostart Windows pengguna ini terpasang dan launcher/restart worker aktual terbukti. Restore dan rollback hanya dilakukan pada database/direktori terisolasi milik tugas;14 tabel bisnis serta dua berkas media cocok snapshot. Pengunci permintaan/sesi dan reservasi antrean mencegah penulisan saat restore. Uji PHP terarah, tipe/build, Pint serta browser desktop/390/320 lulus. Doctor12 sehat/1 peringatan/0 kritis; readiness15 sehat/1 peringatan keamanan produksi. Tidak mereboot komputer atau membuktikan server/OS aplikasi lain.
+
+TASK-030/031 sebelumnya sudah dikirim **ca3343b/ccd44e8**. Tidak mengubah .env/kunci/sandi, menambah paket/migrasi/REST API atau memulihkan DB sumber. Salinan luar mesin serta penerimaan HTTPS/kuki/debug, versi PostgreSQL dan restart/login di lingkungan tujuan tetap pekerjaan penerapan per aplikasi. [Langkah berikutnya](NEXT_TASK.md).
+
+---
+
+## Riwayat sebelumnya
+
 # TASK-030/031 — Peran administrasi dan perapian sidebar selesai
 
 15 Desember 2026. TASK-029 sudah dikirim **402c6a8**. Peran super-system/super-admin dan visibilitas server, setup/CLI serta akun developer selesai lokal melalui [TASK-030](tasks/TASK-030/REPORT.md). Akun dibuat Gmail lalu profil disunting pengguna menjadi **anggono@mail.com**; perubahan terbaru dipertahankan.

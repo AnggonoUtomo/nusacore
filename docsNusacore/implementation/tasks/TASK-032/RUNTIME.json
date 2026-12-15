@@ -1,0 +1,15 @@
+{
+  "source_queue_empty_before_restart": true,
+  "trigger": "current-user-logon",
+  "graceful_stop_and_same_autostart_launcher_restart": true,
+  "port13714_touched": false,
+  "worker_restart_after_exit": true,
+  "root": "C:\\laragon\\www\\nusacore",
+  "autostart_entry_verified": true,
+  "supervisor_pid": 11508,
+  "machine_reboot_performed": false,
+  "actual_php_worker_restarted_and_single": true,
+  "windows_process_handle_note": "Symfony process handles can belong to cmd.exe; verified the actual PHP child and removed only the orphan created by the first task rehearsal.",
+  "stop_command_waits_for_supervisor_exit": true,
+  "idle_worker_allows_exclusive_data_lock": true
+}

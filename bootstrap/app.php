@@ -1,6 +1,7 @@
 <?php
 
 use App\Core\Modules\EnsureModuleActive;
+use App\Http\Middleware\CoordinateDataRestore;
 use App\Http\Middleware\EnsureActiveWebAccount;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTokenAbility;
@@ -35,6 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(SecurityHeaders::class);
+        $middleware->append(CoordinateDataRestore::class);
         $middleware->web(append: [EnsureModuleActive::class, ResolveImpersonation::class, EnsureActiveWebAccount::class, HandleInertiaRequests::class]);
         $middleware->api(append: [EnsureModuleActive::class]);
         $middleware->alias(['token.ability' => RequireTokenAbility::class]);

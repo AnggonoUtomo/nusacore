@@ -1,0 +1,21 @@
+{
+  "task": "TASK-033",
+  "base_commit": "ccd44e80775982031a61085c1fd233053c6c3543",
+  "committed": false,
+  "pushed": false,
+  "scope": "Nine UI source files changed during this task; prior uncommitted TASK-032 work preserved",
+  "prior_backend_snapshot": "../TASK-032/SOURCE_FINAL.json",
+  "prior_backend_files_verified_unchanged": 26,
+  "prior_app_css_sha256": "075ad247b3c43c10db37d6bcf834e7356fb398075f775d1323e5d35590bb2cc1",
+  "files": {
+    "resources/css/app.css": "fd990492a563534a050f471e4596fe34f44bc61cd659a71122955d99c3285f3d",
+    "resources/css/components.css": "e43d7b0ce11d9c2ba799812bfe6d81ea022b909672395c52ad89c70811076048",
+    "resources/css/shell.css": "836a020dd50b7d30de25dc5569e6bbb15278c3a2d072a49eefcbbe9c87e92d9c",
+    "resources/css/tokens.css": "0c540b143036d4e82781ac982e91c59833f8f76d14b2d19efb220fdfeebea5d6",
+    "resources/js/Components/NusaDataTable.tsx": "9c319c5acd34cd4cd9700042c25aa92495a13122230e912a2a6e65ef3aad74a9",
+    "resources/js/Pages/System/Access/PermissionGrid.tsx": "798316c6fb4832d5f56ec1e9094d122e77742ee0168520421c4b2e39abfb6884",
+    "resources/js/Pages/System/Account/Tokens.tsx": "2b2247ec53f6d13e838c0729431414e30f594fd64439741a790d98f055dff12f",
+    "resources/js/Pages/System/Auth/Login.tsx": "73c91563701be25c2d98b6aab7587b3cb9a996443fd09aeb2bc67440834510a6",
+    "resources/js/Pages/System/Users/UserEditor.tsx": "a366609c58c06ec0b453b81785a3f402b416b390b51b0454bfdab7d3211bafee"
+  }
+}

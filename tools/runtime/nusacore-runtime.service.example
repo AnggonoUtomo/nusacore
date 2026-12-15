@@ -1,0 +1,19 @@
+[Unit]
+Description=Application runtime supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=APP_USER
+WorkingDirectory=APP_ROOT
+ExecStart="PHP_EXECUTABLE" "APP_ROOT/artisan" nusacore:runtime "--node=NODE_EXECUTABLE"
+ExecStop="PHP_EXECUTABLE" "APP_ROOT/artisan" nusacore:runtime --stop
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=7200
+KillMode=mixed
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
