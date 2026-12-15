@@ -102,3 +102,9 @@ Seeder Activity dimiliki AuditLog; ModuleHealth berada pada ModuleRegistry dan m
 Pemasangan turunan mengikuti [panduan templat](TEMPLATE_REUSE.md); gunakan revisi yang sudah mencakup penyelesaian TASK-029. Git clone hanya membawa hasil yang telah dikomit, sehingga perubahan lokal perlu dikirim sesuai izin sebelum menjadi sumber turunan. Sesudah perpindahan namespace halaman, bangun ulang klien/SSR dan muat ulang hanya proses SSR milik aplikasi tersebut. Nama komponen baru juga dipakai saat meminta props parsial dan mengambil panduan.
 
 Bukti pemindahan dan batas penerimaan: [laporan TASK-029](tasks/TASK-029/REPORT.md), [peta perpindahan](tasks/TASK-029/RELOCATION_MAP.json) dan [A09](../blueprint/amendments/AMENDMENT-A09.md). Rekaman tugas lama tetap memakai jalur/namespace yang berlaku pada waktunya; gunakan panduan ini untuk pekerjaan baru.
+
+## Baseline terbaru dan modul bisnis
+
+Peta 13 migrasi di atas merekam perpindahan TASK-029. TASK-034 menambah [mail_settings](../../app/Modules/System/GlobalSettings/database/migrations/2026_12_15_000013_create_mail_settings.php) dan [kewajiban verifikasi pengguna](../../app/Modules/System/UserManagement/database/migrations/2026_12_15_000014_add_email_verification_requirement_to_users.php), sehingga fondasi terbaru memiliki **15 migrasi**. Jangan menghapus dua migrasi baru untuk mengikuti angka historis.
+
+Modul bisnis turunan mengikuti app/Modules/Kelompok/Modul dan Pages/Kelompok/Modul. [PROJECT_INTEGRATION](PROJECT_INTEGRATION.md) menjelaskan manifest/provider/rute, pendaftaran PSR-4 seeder, izin admin, keterbatasan grup sidebar dan perubahan nomor skema total ketika migrasi bisnis ditambah. Tidak ada modul Katalog/generator baru yang dipasang oleh dokumentasi ini.

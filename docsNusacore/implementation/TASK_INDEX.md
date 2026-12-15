@@ -35,6 +35,7 @@
 | TASK-031 — Sidebar dan kebersihan Composer | Lanjutan UI bersama | COMPLETE; pengiriman disetujui dalam rangkaian commit ini | Instruksi pengguna pada percakapan,15 Desember | [Laporan](tasks/TASK-031/REPORT.md) |
 | TASK-032 — Operasi dan Backup & Restore | Pengaturan Global, A11 | COMPLETE; dikirim 4c5eda2 | Instruksi pengguna dan konfirmasi pola15 Desember | [Rencana](tasks/TASK-032/PLAN.md), [laporan](tasks/TASK-032/REPORT.md), [panduan](BACKUP_RESTORE.md) |
 | TASK-033 — Proporsi UI dan jarak checklist | UI bersama seluruh modul | COMPLETE; dikirim 4c5eda2 | Instruksi pengguna 15 Desember | [Laporan](tasks/TASK-033/REPORT.md), [bukti browser](tasks/TASK-033/BROWSER.json) |
-| TASK-034 — Password profil dan email aktivasi | Revisi VS-002/009/011/016, A12 | SELESAI lokal, belum dikomit/push; TASK-032/033 terkirim 4c5eda2 | [Instruksi/rencana](tasks/TASK-034/PLAN.md) | [Laporan](tasks/TASK-034/REPORT.md), [bukti](tasks/TASK-034/VERIFICATION.json) |
+| TASK-034 — Password profil dan email aktivasi | Revisi VS-002/009/011/016, A12 | SELESAI; dikirim 2d69a87; TASK-032/033 terkirim 4c5eda2 | [Instruksi/rencana](tasks/TASK-034/PLAN.md) | [Laporan](tasks/TASK-034/REPORT.md), [bukti](tasks/TASK-034/VERIFICATION.json) |
+| TASK-035 — Panduan integrasi proyek turunan | Dokumentasi penggunaan ulang | SELESAI; pengiriman disetujui dalam commit penutupan ini | [Instruksi/rencana](tasks/TASK-035/PLAN.md) | [Laporan](tasks/TASK-035/REPORT.md), [panduan](PROJECT_INTEGRATION.md) |
 
 Tugas baru berada di docsNusacore/implementation/tasks. Jangan melanjutkan beberapa VS sekaligus. Penerimaan VS-001/002/003/004/005 dibatasi kebutuhan yang relevan; fitur modul masa depan tetap mengikuti VS/gerbangnya sendiri.

@@ -35,6 +35,10 @@ Direktori `docsNusacore` adalah lokasi tunggal dokumentasi proyek sejak 9 Desemb
 | Kelanjutan pekerjaan dan penanganan interupsi Codex | [CODEX_CONTINUITY.md](agent/workflow/CODEX_CONTINUITY.md) |
 | Kesiapan penggunaan ulang templat TASK-028 | [Panduan](implementation/TEMPLATE_REUSE.md), [laporan COMPLETE](implementation/tasks/TASK-028/REPORT.md) |
 | Struktur halaman System, migrasi dan seeder modul | [MODULE_STRUCTURE](implementation/MODULE_STRUCTURE.md), [A09](blueprint/amendments/AMENDMENT-A09.md) |
+| Integrasi proyek turunan dan penambahan modul bisnis | [PROJECT_INTEGRATION](implementation/PROJECT_INTEGRATION.md) |
+| Lembar integrasi dan instruksi proyek baru | [Lembar proyek](implementation/templates/PROJECT_BRIEF.template.md), [templat AGENTS.md](implementation/templates/AGENTS_PROJECT.template.md) |
+| Password profil dan konfigurasi email/aktivasi | [ACCOUNT_EMAIL](implementation/ACCOUNT_EMAIL.md) |
+| Backup manual/otomatis dan restore dengan konfirmasi | [BACKUP_RESTORE](implementation/BACKUP_RESTORE.md) |
 | Baseline Laragon dan penggunaan templat per aplikasi | [TEMPLATE_BASELINE](implementation/TEMPLATE_BASELINE.md) |
 | Kompatibilitas | [COMPATIBILITY_MATRIX.md](COMPATIBILITY_MATRIX.md) |
 | Riwayat perubahan | [CHANGELOG.md](CHANGELOG.md) |

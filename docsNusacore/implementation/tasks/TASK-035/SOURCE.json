@@ -1,0 +1,28 @@
+{
+  "task": "TASK-035",
+  "base_commit": "2d69a8722cfbf5141bc781c3a7c19c9587cb5d66",
+  "committed": false,
+  "pushed": false,
+  "scope": "Documentation only; private verification helpers excluded",
+  "files": {
+    "README.md": "89b5d948cb4c4ff8e59ab293a4eee905dfaffd9f9c48562a6184d21e12115801",
+    "docsNusacore/COMPATIBILITY_MATRIX.md": "3b6df2aba9561ff5756da361cea8f8f50503b1cdcdbe62988cfaa6b8a7d20d9b",
+    "docsNusacore/INDEX.md": "a614d6dfa1d4599c53d26bf34d1995f60a33b0f2c18f742e66e6eb780de38d5b",
+    "docsNusacore/README.md": "9ead250f2462c4da8f95d7b5f1e2dae2a000dd59a952b15e53a1f3db2cba5f12",
+    "docsNusacore/UPGRADE.md": "7fa3770b39b7eec35107066780ffbbd4a7c134a2832ebb38e0e9e902e3153960",
+    "docsNusacore/implementation/AUTHENTICATION.md": "b25afb10f469595832a58fef97f08d3234937a9822ba476837f76cf7150e94e3",
+    "docsNusacore/implementation/MODULE_STRUCTURE.md": "9ee846a96556a71e3af41efdc1afdc1f7c661973c0c54b50bc9bb9166cb41fde",
+    "docsNusacore/implementation/NEXT_TASK.md": "b0eddad004034787520984ea1e151c044141b72770496289ce334bd2d3f0367f",
+    "docsNusacore/implementation/OPERATIONS.md": "48429c61218ccbddc304a78f59e87a4b5208755fe15e4123db18b01939a38d9a",
+    "docsNusacore/implementation/PROJECT_INTEGRATION.md": "459ba0696344de97cb99b52599eac4eae29c7d2d8f37397c77589512d29d14b5",
+    "docsNusacore/implementation/SESSION_HANDOFF.md": "1c682c8fce16f7d705176d2b2653ff16ccc09dbd3e2c4aa3afab37b797ef690d",
+    "docsNusacore/implementation/STATUS.md": "1481ce212714ef7248c4ab46857119d892dbe8edf5ed66f362e8777e32e21e3a",
+    "docsNusacore/implementation/TASK_INDEX.md": "91a79c31eefda53e6f2adde7e84e93e1fd174225161f1f4de929b0d3edc17346",
+    "docsNusacore/implementation/TEMPLATE_REUSE.md": "d6d0f6c32df7586f378d480a1ea0c697b3dc03f8ed1ab5d97ddabe6aac85281e",
+    "docsNusacore/implementation/tasks/TASK-035/PLAN.md": "707718c3f3136a12da0d207cc554afed152ee24aaac845b5ba76dfb992db40cf",
+    "docsNusacore/implementation/tasks/TASK-035/REPORT.md": "011212184097b8ad1a2bd1c615f5eafe95f8811ae581c484f300d8bac95c69da",
+    "docsNusacore/implementation/tasks/TASK-035/VERIFICATION.json": "fc8a9d59dfb8ae3e2f3ec8595763c19c3dcbdb7ef73f11e81ccd79b42f2b631d",
+    "docsNusacore/implementation/templates/AGENTS_PROJECT.template.md": "49f94e328efb169daa9c23ce9f935a8225fb3dea48cc6e0d7061b9b31fd6db8d",
+    "docsNusacore/implementation/templates/PROJECT_BRIEF.template.md": "4c7ed2f1de565b0faa094357e151a7c62e52db6c8e6b76121dac5cccf0b0bfa8"
+  }
+}

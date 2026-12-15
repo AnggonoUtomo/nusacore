@@ -32,3 +32,7 @@ Dua folder versi lama dihapus dari proyek setelah dibandingkan dan dicadangkan s
 ## Pemusatan dokumentasi — 9 Desember 2026
 
 Dokumentasi utama, `blueprint`, `agent`, dan `implementation` kini berada di `docsNusacore`. Mulai dari [indeks dokumentasi](INDEX.md). Jalankan validator dari akar proyek melalui `bash docsNusacore/agent/scripts/check-plan DIREKTORI_TUGAS` dan `bash docsNusacore/agent/scripts/check-report DIREKTORI_TUGAS`. Lokasi lama dalam laporan/metadata pemulihan merupakan rekaman historis; jangan membuat kembali folder dokumentasi di akar. Pemindahan ini tidak mengubah versi atau kontrak mesin pada `nusacore.json`.
+
+## Aplikasi turunan
+
+Baseline akun/email TASK-034 menggunakan skema 15; angka 13 di rekaman konsolidasi adalah keadaan sebelumnya. [Panduan integrasi](implementation/PROJECT_INTEGRATION.md) menjelaskan pembaruan melalui remote nusacore, konflik perubahan lokal, migrasi bisnis dan kecocokan manifest/skema total. Catat revisi fondasi asal secara terpisah; jangan memulihkan arsip lama ke kode baru yang tidak cocok.

@@ -6,7 +6,7 @@ NusaCore menyediakan fondasi satu organisasi per instalasi. Buat salinan kode da
 
 Gunakan Git dari revisi fondasi yang sudah diterima. Contoh PowerShell berikut membuat direktori baru; ganti nama dan lokasi sesuai proyek.
 
-Revisi harus mencakup penyelesaian TASK-028, termasuk koreksi boot sebelum APP_KEY dibuat. Git clone hanya mengambil commit: bila hasil TASK-028 masih lokal, pengiriman hasil tersebut perlu diselesaikan sesuai izin sebelum contoh clone dipakai. Revisi 9d8df03 tanpa koreksi boot belum lulus pemasangan bersih; pembuktian tugas memakai revisi itu ditambah patch yang dicatat pada laporan.
+Gunakan revisi **2d69a87** atau revisi lebih baru yang sudah diterima; revisi ini memuat pemasangan TASK-028, struktur TASK-029, peran, backup dan akun/email TASK-034. Git clone hanya mengambil commit. Pemasangan baru terisolasi TASK-028 tetap bukti historis sebelum tambahan dua migrasi TASK-034; penerimaan aplikasi tujuan dilakukan pada revisi/skema yang benar-benar digunakan. Sesudah instalasi, lanjutkan [panduan integrasi proyek turunan](PROJECT_INTEGRATION.md) untuk modul bisnis, izin, UI dan pembaruan fondasi.
 
 ```powershell
 git clone --no-local C:/laragon/www/nusacore C:/laragon/www/aplikasiku

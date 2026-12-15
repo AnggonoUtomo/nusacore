@@ -17,7 +17,7 @@ php artisan inertia:check-ssr
 
 about menampilkan produk, versi fondasi/cetak biru/skema. doctor menggabungkan sembilan pemeriksaan kesehatan dengan empat pemeriksaan kompatibilitas. Status kritis menghasilkan kode keluar 1; peringatan tetap 0 sehingga kode 0 saja tidak berarti siap produksi. Periksa seluruh status dan anjurannya.
 
-Kompatibilitas membandingkan manifest dengan baseline kode, paket PHP wajib/transitif terpasang dengan composer.lock dan platform PHP/ekstensi, paket Node langsung dengan package-lock.json serta engine Vite, dan 13 migrasi kode yang harus tercatat pada PostgreSQL. Pemeriksaan Node ini mengharuskan dependensi build/SSR lengkap. Ini bukan audit advisori keamanan terkini, pemecah seluruh graf dependensi npm, atau pembuktian kompatibilitas semua sistem operasi.
+Kompatibilitas membandingkan manifest dengan baseline kode, paket PHP wajib/transitif terpasang dengan composer.lock dan platform PHP/ekstensi, paket Node langsung dengan package-lock.json serta engine Vite, dan 15 migrasi fondasi terbaru yang harus tercatat pada PostgreSQL. Pada turunan, total skema mengikuti migrasi bisnis yang dirilis sesuai [panduan integrasi](PROJECT_INTEGRATION.md). Pemeriksaan Node ini mengharuskan dependensi build/SSR lengkap. Ini bukan audit advisori keamanan terkini, pemecah seluruh graf dependensi npm, atau pembuktian kompatibilitas semua sistem operasi.
 
 Halaman /system/health tetap memakai sembilan pemeriksaan Web. Web tidak menjalankan proses OS untuk mencari versi Node. Pemeriksaan CLI tidak menyediakan API baru atau memberi hak tambahan pada pengguna.
 

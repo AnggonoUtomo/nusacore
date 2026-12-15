@@ -23,7 +23,7 @@ Pesan autentikasi berada di `lang/id/auth.php`; pesan validasi adaptor berbahasa
 
 ## Fitur mendatang
 
-`config/fortify.php` memakai `features => []`. **2FA, passkeys, reset kata sandi, verifikasi surel dan registrasi publik belum aktif**, tidak mempunyai rute UI/API baru dan belum mempunyai migrasi/kolom tambahan. Paket google2fa/QR/passkeys terpasang sebagai dependensi Fortify; itu bukan bukti fitur sudah tersedia.
+`config/fortify.php` tetap memakai `features => []` untuk tidak membuka rute otomatis paket. **Password profil dan verifikasi email sudah tersedia melalui rute eksplisit modul Identity pada TASK-034/A12**; [pegangan akun/email](ACCOUNT_EMAIL.md) menjelaskan sesi/token, MailHog/SMTP dan kewajiban per akun. AuthenticateSession Laravel kini dijalankan sebelum ResolveImpersonation untuk memeriksa hash sesi aktor asli; ini middleware validasi sesi, sedangkan login/logout tetap dikerjakan Fortify. 2FA, passkeys, reset kata sandi melalui email dan registrasi publik belum aktif. Paket google2fa/QR/passkeys terpasang sebagai dependensi Fortify; itu bukan bukti fitur sudah tersedia.
 
 Untuk mengembangkan 2FA nanti, buat satu rencana tersendiri yang mencakup:
 

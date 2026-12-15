@@ -1,3 +1,16 @@
+# TASK-035 — Panduan integrasi proyek turunan selesai
+
+15 Desember 2026. **COMPLETE; pengiriman disetujui dan disertakan dalam commit penutupan ini.** TASK-034 sudah dikomit/push **2d69a8722cfbf5141bc781c3a7c19c9587cb5d66**; HEAD dan origin/main cocok sebelum pekerjaan dokumentasi ini. [Laporan TASK-035](tasks/TASK-035/REPORT.md).
+
+Mulai dari [PROJECT_INTEGRATION](PROJECT_INTEGRATION.md): instalasi terpisah, identitas/remote, modul bisnis, manifest/provider/rute, izin admin, namespace halaman, migrasi/seeder, nomor skema total, layanan bersama/API, penerimaan dan pembaruan fondasi. Tersedia [lembar integrasi](templates/PROJECT_BRIEF.template.md) dan [templat instruksi proyek](templates/AGENTS_PROJECT.template.md). AGENTS.md aktif tidak dibuat pada NusaCore.
+
+Panduan dicocokkan dengan kode baseline 2d69a87. Grup sidebar, pemuatan rute, izin super-admin dan kemampuan token tidak dianggap otomatis dari manifest; total migrasi bisnis harus mengikuti metadata skema. Tidak membuat modul/aplikasi/DB turunan, mengubah runtime/data atau mengklaim penerimaan lingkungan tujuan. Bukti aplikasi TASK-034 tetap sah karena kode tidak berubah.
+
+
+---
+
+## Riwayat sebelum TASK-035
+
 # TASK-034 — Password profil dan email aktivasi selesai
 
 15 Desember 2026. **COMPLETE; pengiriman disetujui dan disertakan dalam commit ini.** [Laporan](tasks/TASK-034/REPORT.md), [bukti](tasks/TASK-034/VERIFICATION.json), [pegangan akun/email](ACCOUNT_EMAIL.md). TASK-032/033 sudah dikirim melalui **4c5eda2**, HEAD/remote diperiksa sama sebelum implementasi ini.
