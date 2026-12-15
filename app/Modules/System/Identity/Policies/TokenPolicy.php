@@ -10,12 +10,12 @@ class TokenPolicy
 {
     public function viewAny(User $user): bool
     {
-        return ! app(ImpersonationContext::class)->session && $user->can('system.tokens.view');
+        return ! $user->needsEmailVerification() && ! app(ImpersonationContext::class)->session && $user->can('system.tokens.view');
     }
 
     public function create(User $user): bool
     {
-        return $user->can('system.tokens.create');
+        return ! $user->needsEmailVerification() && $user->can('system.tokens.create');
     }
 
     public function delete(User $user, PersonalAccessToken $token): bool

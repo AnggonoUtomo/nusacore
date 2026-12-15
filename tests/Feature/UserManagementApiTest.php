@@ -112,16 +112,17 @@ class UserManagementApiTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['event' => 'users.profile_updated', 'source' => 'api', 'subject_id' => $actor->id]);
     }
 
-    public function test_api_rejects_unknown_input_and_keeps_last_admin_and_self_protection(): void
+    public function test_api_rejects_unknown_input_and_keeps_reserved_admin_and_self_protection(): void
     {
         $actor = $this->actor();
         $target = User::factory()->create();
-        $target->assignRole(Role::where('name', 'super-admin')->firstOrFail());
+        $protected = User::factory()->create();
+        $protected->assignRole(Role::where('name', 'super-admin')->firstOrFail());
         $token = $this->token($actor, ['users:read', 'users:create', 'users:update']);
         foreach (['password', 'roles', 'permissions', 'avatar', 'remove_avatar', '_method'] as $key) {
             $this->api('PATCH', '/users/'.$target->id, $token, ['version' => $this->version($target), $key => 'terlarang'])->assertUnprocessable()->assertJsonStructure(['errors' => [$key]]);
         }
-        $this->api('PATCH', '/users/'.$target->id, $token, ['version' => $this->version($target), 'is_active' => false])->assertUnprocessable()->assertJsonStructure(['errors' => ['is_active']]);
+        $this->api('PATCH', '/users/'.$protected->id, $token, ['version' => $this->version($protected), 'is_active' => false])->assertForbidden();
         $this->api('PATCH', '/users/'.$actor->id, $token, ['version' => $this->version($actor), 'is_active' => false])->assertUnprocessable();
         $this->api('POST', '/users', $token, ['name' => 'Akun', 'email' => 'lemah@example.test', 'password' => 'lemah'])->assertUnprocessable();
         $this->api('PATCH', '/users/'.$target->id, $token, ['name' => 'Tanpa versi'])->assertUnprocessable();

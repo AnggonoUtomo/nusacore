@@ -371,6 +371,20 @@ button.user-table-identity { padding: 0; border: 0; background: transparent; fon
 .user-form-page .field input:not([type=checkbox]),.user-form-page .field select { font-size:16px; }
 
 /* Pengaturan: kelompok kiri dan formulir langsung pada halaman. */
+.account-security-panel { margin-top:1.5rem; padding:1.5rem; max-width:52rem; }
+.account-security-panel h2 { display:flex; align-items:center; gap:.5rem; }
+.account-security-panel > .secondary-button { margin-top:1rem; }
+.account-security-fields { border:0; padding:0; margin:0; min-width:0; }
+.account-security-fields .field { max-width:32rem; }
+.email-panel { min-width:0; }
+.email-panel h2 { display:flex; align-items:center; gap:.5rem; }
+.email-field-grid { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:1rem; }
+.email-test-section { border-top:1px solid var(--app-border); margin-top:1.5rem; padding-top:1.25rem; display:grid; gap:1rem; font-size:var(--nusa-font-body); }
+.email-test-section h3 { font-weight:600; }
+.email-test-section p { margin:0; line-height:1.7; color:var(--app-muted); overflow-wrap:anywhere; }
+.email-test-section > button { justify-self:start; }
+@media(max-width:600px) { .email-field-grid { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:600px) { .account-security-panel { padding:1rem; } }
 .workspace-icon[data-kind=settings] { --workspace-ink:var(--workspace-shield-ink); --workspace-soft:var(--workspace-shield-soft); }
 .settings-workspace { display:grid; grid-template-columns:220px minmax(0,1fr); gap:1.25rem; align-items:start; }
 .settings-groups { padding:.5rem; display:grid; gap:.25rem; }

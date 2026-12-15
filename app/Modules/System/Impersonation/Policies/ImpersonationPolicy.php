@@ -17,7 +17,7 @@ class ImpersonationPolicy
 
     public function eligible(User $actor, User $target): bool
     {
-        if (! $this->viewAny($actor) || $actor->id === $target->id || ! $target->is_active || $target->trashed() || $target->hasAnyRole(AccessRules::RESERVED)) {
+        if (! $this->viewAny($actor) || $actor->id === $target->id || ! $target->is_active || $target->trashed() || $target->needsEmailVerification() || $target->hasAnyRole(AccessRules::RESERVED)) {
             return false;
         }
         foreach ($target->getAllPermissions() as $permission) {

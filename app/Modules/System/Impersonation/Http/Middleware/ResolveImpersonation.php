@@ -61,7 +61,7 @@ class ResolveImpersonation
         $context->session = $session;
         $guard->setUser($target);
         try {
-            abort_if($request->routeIs('tokens.*', 'users.create', 'users.edit', 'table-exports.*', 'impersonation.*'), 403);
+            abort_if($request->routeIs('tokens.*', 'verification.*', 'users.create', 'users.edit', 'table-exports.*', 'impersonation.*'), 403);
             if (! $request->isMethodSafe()) {
                 abort_unless($request->routeIs('notifications.bulk-read') && $context->writableNotifications(), 403);
             }

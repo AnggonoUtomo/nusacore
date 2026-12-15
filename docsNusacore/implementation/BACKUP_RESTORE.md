@@ -42,3 +42,9 @@ Jangan mengedit JSON bertanda autentikasi untuk mengubah status. Jangan menaruh 
 - [PostgreSQL pg_dump](https://www.postgresql.org/docs/14/app-pgdump.html): snapshot konsisten dan format custom.
 - [PostgreSQL pg_restore](https://www.postgresql.org/docs/14/app-pgrestore.html): transaksi pemulihan dan kepercayaan terhadap arsip asal.
 - [PHP sodium secretstream](https://www.php.net/manual/en/function.sodium-crypto-secretstream-xchacha20poly1305-init-push.php): enkripsi berurutan terautentikasi.
+
+## Baseline sesudah TASK-034
+
+Kode/manifest terbaru memakai **skema 15**, setelah dua migrasi akun/email aditif. Arsip skema 13 tetap disimpan bagi kode/skema asal dan akan ditolak pada kode saat ini. Jangan menonaktifkan penjaga versi. Buat baseline backup baru sesudah peningkatan, simpan salinan di luar mesin, lalu buktikan restore di lingkungan terisolasi milik aplikasi tujuan. Bukti restore TASK-032 tetap historis pada skema 13; keberhasilan membuat arsip baru tidak membuktikan restore skema 15. [Panduan peningkatan/email](ACCOUNT_EMAIL.md).
+
+Backup sumber baru skema 15 telah dibuat dengan konfirmasi manual; checksum dan seluruh digest manifest cocok. Arsip tetap privat pada instalasi sumber. Tidak memulihkan database sumber; uji restore skema 15 dan salinan di luar mesin tetap tanggung jawab penerimaan lingkungan tujuan.

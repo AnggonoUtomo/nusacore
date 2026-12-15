@@ -17,6 +17,7 @@ class RequireTokenAbility
             throw new AuthenticationException;
         }
         abort_unless($user->tokenCan($ability), 403);
+        abort_if($user->needsEmailVerification(), 403);
         $response = $next($request);
         $response->headers->set('Cache-Control', 'private, no-store');
 

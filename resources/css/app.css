@@ -26,6 +26,11 @@
 .login-note p { margin: 0; font-size: 14px; line-height: 1.7; }
 .identity-card { background: #fff; border: 1px solid #d5e0e2; border-radius: 12px; padding: 30px; min-width: 0; }
 .identity-card h2, .secret-notice h2 { font-size: 22px; font-weight: 650; line-height: 1.35; margin: 0 0 12px; letter-spacing: -.025em; }
+.activation-card { max-width:38rem; margin:1rem auto; }
+.activation-card > svg { color:var(--app-accent); margin-bottom:1rem; }
+.activation-card h1 { font-size:1.75rem; line-height:1.35; margin:0 0 1rem; }
+.activation-card strong { overflow-wrap:anywhere; }
+.activation-card form { margin-top:1.25rem; }
 .identity-card .eyebrow { margin-bottom: 14px; font-size: 11px; }
 .muted { color: #526b75; font-size: 14px; line-height: 1.75; margin: 0 0 24px; }
 .field { margin: 22px 0; }

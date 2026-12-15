@@ -37,3 +37,9 @@ Untuk migrasi pengujian, tetapkan **DB_DATABASE=nusacore_testing, DB_URL kosong 
 API baca pengaturan sudah tersedia melalui TASK-023/A08. Maksimum 15 kemampuan token; penerbitan tetap dibatasi izin dan token asal. Tidak ada API mutasi pengaturan.
 
 Rekaman pengiriman terbaru: TASK-016 dikomit/dikirim **4a260af** ke origin/main sesuai instruksi pengguna. Keputusan A07 sudah menetapkan seluruh API ditunda sampai base Web selesai, mengesampingkan pernyataan “menunggu jawaban API” pada rekaman sebelumnya. Pernyataan langkah berikutnya pada rekaman Web tersebut sudah digantikan penutupan API TASK-023.
+
+## Email & Aktivasi — TASK-034
+
+Kelompok khusus Email & Aktivasi tersedia bagi super-system/super-admin berizin, di luar registri pengaturan publik/API. Pengaturan MailHog/SMTP disimpan terenkripsi, dengan versi HMAC dan uji kirim ke admin sendiri. Password kosong mempertahankan nilai; penghapusan memerlukan pilihan eksplisit. Rahasia tidak dikirim ke props/draf/old input/audit. [Pegangan lengkap](ACCOUNT_EMAIL.md), [A12](../blueprint/amendments/AMENDMENT-A12.md).
+
+Baseline terbaru 15 migrasi: tambahan mail_settings pada modul GlobalSettings dan kewajiban verifikasi per pengguna pada UserManagement. Akun lama tidak dikunci massal. Kondisi lokal memakai MailHog 127.0.0.1:1025 dan aktivasi akun baru aktif; SMTP produksi diatur dan diuji pada setiap instalasi tujuan. Tidak ada REST mutasi pengaturan email baru.

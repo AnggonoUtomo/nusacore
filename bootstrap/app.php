@@ -3,6 +3,7 @@
 use App\Core\Modules\EnsureModuleActive;
 use App\Http\Middleware\CoordinateDataRestore;
 use App\Http\Middleware\EnsureActiveWebAccount;
+use App\Http\Middleware\EnsureEmailVerified;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\RequireTokenAbility;
 use App\Http\Middleware\SecurityHeaders;
@@ -17,6 +18,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
+use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Env;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
@@ -35,20 +37,22 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trimStrings(except: ['smtp_password']);
         $middleware->append(SecurityHeaders::class);
         $middleware->append(CoordinateDataRestore::class);
-        $middleware->web(append: [EnsureModuleActive::class, ResolveImpersonation::class, EnsureActiveWebAccount::class, HandleInertiaRequests::class]);
+        $middleware->web(append: [EnsureModuleActive::class, AuthenticateSession::class, ResolveImpersonation::class, EnsureActiveWebAccount::class, EnsureEmailVerified::class, HandleInertiaRequests::class]);
         $middleware->api(append: [EnsureModuleActive::class]);
         $middleware->alias(['token.ability' => RequireTokenAbility::class]);
         $middleware->prependToPriorityList(AuthenticatesRequests::class, EnsureActiveWebAccount::class);
         $middleware->prependToPriorityList(EnsureActiveWebAccount::class, ResolveImpersonation::class);
+        $middleware->prependToPriorityList(ResolveImpersonation::class, AuthenticateSession::class);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'token', 'authorization']);
+        $exceptions->dontFlash(['current_password', 'password', 'password_confirmation', 'smtp_password', 'token', 'authorization']);
         $exceptions->report(function (Throwable $exception) {
-            if (request()->is('api/*') || request()->routeIs('login*', 'logout', 'tokens.*', 'dashboard', 'users.*', 'profile.*', 'roles.*', 'permissions.*', 'access.*', 'settings.*', 'login-logs.*', 'audit-logs.*', 'impersonation.*', 'modules.*', 'health.*')) {
+            if (request()->is('api/*') || request()->routeIs('login*', 'logout', 'tokens.*', 'verification.*', 'dashboard', 'users.*', 'profile.*', 'roles.*', 'permissions.*', 'access.*', 'settings.*', 'login-logs.*', 'audit-logs.*', 'impersonation.*', 'modules.*', 'health.*')) {
                 Log::error('Permintaan identitas gagal diproses.', ['exception_type' => get_class($exception)]);
 
                 return false;

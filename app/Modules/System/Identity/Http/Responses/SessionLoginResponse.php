@@ -9,6 +9,6 @@ class SessionLoginResponse implements LoginResponse
 {
     public function toResponse($request): RedirectResponse
     {
-        return redirect()->route('dashboard');
+        return redirect()->route($request->user()->needsEmailVerification() ? 'verification.notice' : 'dashboard');
     }
 }

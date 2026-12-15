@@ -151,6 +151,12 @@ Setiap turunan memilih lingkungan/server/OS/domain sendiri dengan tetap memenuhi
 
 Aktifkan backup harian pada Pengaturan Global menggunakan akun super-system, buat backup manual dengan konfirmasi, unduh salinan ke luar mesin, lalu lakukan restore aktual pada database/direktori terisolasi milik aplikasi tersebut. Panduan [Backup & Restore](BACKUP_RESTORE.md) menjelaskan arsip/kunci asal, batas media dan prosedur saat gagal. Bukti backup atau instalasi NusaCore tidak otomatis berlaku bagi turunan.
 
-Jalankan `php artisan nusacore:readiness --json` pada instalasi tujuan. Catat versi PHP/PostgreSQL/Node/ekstensi,13 migrasi/empat kompatibilitas, worker, penjadwal, SSR, jadwal backup, uji restore, izin direktori/kapasitas dan konfigurasi HTTPS/kuki/debug. Periksa autostart setelah restart/login OS secara nyata dan pastikan salinan luar mesin dapat diambil. Selesaikan peringatan produksi di lingkungan tujuan; tidak perlu menentukan satu server/OS/domain untuk seluruh aplikasi.
+Jalankan `php artisan nusacore:readiness --json` pada instalasi tujuan. Catat versi PHP/PostgreSQL/Node/ekstensi,15 migrasi/empat kompatibilitas, worker, penjadwal, SSR, jadwal backup, uji restore, izin direktori/kapasitas dan konfigurasi HTTPS/kuki/debug. Periksa autostart setelah restart/login OS secara nyata dan pastikan salinan luar mesin dapat diambil. Selesaikan peringatan produksi di lingkungan tujuan; tidak perlu menentukan satu server/OS/domain untuk seluruh aplikasi.
 
 Contoh systemd disediakan untuk disesuaikan operator; penerimaan Windows/Laragon sumber tidak membuktikan sistem operasi lain. PostgreSQL14.5 tetap baseline lokal yang pernah dibuktikan; status dukungan vendor dan rencana peningkatan harus ditinjau terpisah sebelum produksi.
+
+## Password dan email aplikasi turunan — TASK-034
+
+[ACCOUNT_EMAIL](ACCOUNT_EMAIL.md) menjadi pegangan penggunaan/integrasi: password profil, konfigurasi email lokal/online, aktivasi dan batas sesi/token. Instalasi baru memiliki baseline 15 migrasi; dua migrasi baru tetap di modul pemilik. Akun lama tidak diwajibkan verifikasi secara massal. Konfigurasikan pengirim dan aktifkan kewajiban sesuai kebutuhan aplikasi, lalu buktikan email uji → buat akun latihan → verifikasi → akses, serta perubahan password lintas perangkat.
+
+Jangan menyalin mail_settings/APP_KEY atau kredensial NusaCore. Gunakan ConfiguredMail untuk email transaksional modul agar konfigurasi tersimpan dibaca setiap kali mengirim. Saat online ganti profil MailHog ke SMTP dengan TLS dan APP_URL HTTPS. Buat backup skema 15 dan uji restore terisolasi di aplikasi tujuan; arsip skema 13 hanya untuk kode/skema asal. Tidak ada satu server/OS/domain wajib bagi semua proyek.

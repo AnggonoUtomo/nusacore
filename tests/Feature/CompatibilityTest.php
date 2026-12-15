@@ -18,7 +18,7 @@ class CompatibilityTest extends TestCase
     {
         $before = hash_file('sha256', base_path('.env'));
         $this->artisan('nusacore:about', ['--json' => true])
-            ->expectsOutputToContain('"schema_version": 13')
+            ->expectsOutputToContain('"schema_version": '.ApplicationVersion::SCHEMA)
             ->expectsOutputToContain('"blueprint_version": "1.0.2"')
             ->assertSuccessful();
         $this->assertSame($before, hash_file('sha256', base_path('.env')));

@@ -1,3 +1,20 @@
+# TASK-034 — Password profil dan email aktivasi selesai
+
+15 Desember 2026. **COMPLETE; pengiriman disetujui dan disertakan dalam commit ini.** [Laporan](tasks/TASK-034/REPORT.md), [bukti](tasks/TASK-034/VERIFICATION.json), [pegangan akun/email](ACCOUNT_EMAIL.md). TASK-032/033 sudah dikirim melalui **4c5eda2**, HEAD/remote diperiksa sama sebelum implementasi ini.
+
+Profil menyediakan Ubah password; sesi lain/remember/token dicabut, perangkat saat ini tetap masuk. Pengaturan Global → Email & Aktivasi menyediakan MailHog/SMTP terenkripsi untuk kedua peran admin berizin. MailHog lokal sudah diuji nyata dan aktivasi akun baru aktif; akun lama tetap dapat masuk. Tautan aktivasi terikat akun/email, bertanda tangan/kedaluwarsa, berlaku pada Web/Bearer. Tidak mengubah password admin, .env atau APP_KEY.
+
+72 kasus regresi memiliki bukti lulus kumulatif (71 lulus pada run awal, satu fixture API lama diperbaiki dan lulus terarah); tambahan kompatibilitas/arsip 14/14 dan spasi password SMTP 1/1 lulus. Typecheck/build client+SSR/Pint dan 34 pemeriksaan browser lulus. Doctor 12 sehat/1 peringatan konfigurasi lokal/0 kritis. Dua migrasi aditif diterapkan pada sumber/testing; skema kini 15, izin tetap 29. Akun latihan dihapus dan audit dipertahankan.
+
+Fondasi cukup; lanjutkan panduan [penggunaan ulang](TEMPLATE_REUSE.md) dan penerimaan lingkungan tiap aplikasi. SMTP online/HTTPS/kuki/debug, salinan luar mesin, reboot/login OS dan restore skema 15 di lingkungan tujuan tetap perlu bukti sendiri. Arsip skema 13 hanya untuk kode/skema asalnya. [Langkah berikutnya](NEXT_TASK.md).
+
+
+Backup sumber baru skema 15 telah dibuat dengan konfirmasi manual; checksum dan seluruh digest manifest cocok. Arsip tetap privat pada instalasi sumber. Tidak memulihkan database sumber; uji restore skema 15 dan salinan di luar mesin tetap tanggung jawab penerimaan lingkungan tujuan.
+
+---
+
+## Riwayat sebelum TASK-034
+
 # TASK-033 — Proporsi UI selesai
 
 15 Desember 2026. **COMPLETE; pengiriman disetujui pengguna dan disertakan dalam commit ini.** Proporsi komponen dan huruf diselaraskan melalui token/komponen bersama; checkbox 18 px dengan jarak teks 12 px dan area klik label minimal 44 px. Formulir, dialog, matriks, tabel, menu dan seluruh UI modul telah ditelusuri. Kolom tabel tetap terbaca dan bergulir di dalam halaman pada layar kecil. [Laporan](tasks/TASK-033/REPORT.md), [bukti browser](tasks/TASK-033/BROWSER.json), [pegangan komponen](UI_COMPONENTS.md).

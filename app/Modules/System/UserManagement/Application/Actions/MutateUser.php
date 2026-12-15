@@ -5,6 +5,9 @@ namespace App\Modules\System\UserManagement\Application\Actions;
 use App\Core\Media\Contracts\ManageMediaAttachment;
 use App\Modules\System\AccessControl\Domain\AccessRules;
 use App\Modules\System\AuditLog\Application\Actions\RecordAudit;
+use App\Modules\System\GlobalSettings\Application\EmailSettings;
+use App\Modules\System\Identity\Application\Actions\SendAccountVerification;
+use App\Modules\System\Identity\Domain\PasswordRules;
 use App\Modules\System\UserManagement\Application\Queries\UserData;
 use App\Modules\System\UserManagement\Domain\UserVersionConflict;
 use App\Modules\System\UserManagement\Infrastructure\Persistence\Models\User;
@@ -21,7 +24,7 @@ class MutateUser
     public function execute(User $actor, string $operation, array $input, ?string $id = null, string $source = 'web'): User
     {
         try {
-            return DB::transaction(function () use ($actor, $operation, $input, $id, $source): User {
+            $result = DB::transaction(function () use ($actor, $operation, $input, $id, $source): User {
                 AccessRules::lockAdministrators();
                 $actor = User::findOrFail($actor->id);
                 $target = $operation === 'create' ? new User : User::withTrashed()->whereKey($id)->lockForUpdate()->firstOrFail();
@@ -42,6 +45,9 @@ class MutateUser
                     $target->restore();
                 } else {
                     $target->fill(array_intersect_key($data, array_flip(['name', 'email', 'password'])));
+                    if (! $target->exists || $target->isDirty('email')) {
+                        $target->email_verification_required = (bool) $target->email_verification_required || app(EmailSettings::class)->configuration()['activation_enabled'];
+                    }
                     if (isset($data['email']) && $target->isDirty('email')) {
                         $target->email_verified_at = null;
                     }
@@ -88,6 +94,11 @@ class MutateUser
 
                 return $target;
             });
+            if ($result->is_active && $result->needsEmailVerification() && ($operation === 'create' || $result->wasChanged(['email', 'is_active']))) {
+                app(SendAccountVerification::class)->execute($result, $source);
+            }
+
+            return $result;
         } catch (UniqueConstraintViolationException) {
             throw ValidationException::withMessages(['email' => 'Email ini sudah digunakan, termasuk oleh akun yang terhapus.']);
         }
@@ -129,11 +140,7 @@ class MutateUser
             'email' => [$create ? 'required' : 'sometimes', 'required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($target->id)],
             'avatar' => 'sometimes|nullable|file', 'remove_avatar' => 'sometimes|boolean',
             ...($profile ? [] : ['is_active' => 'sometimes|boolean']),
-            ...($create ? ['password' => ['required', 'string', 'min:12', 'max:72', function ($attribute, $value, $fail) {
-                if (is_string($value) && (strlen($value) > 72 || str_contains($value, "\0"))) {
-                    $fail('Kata sandi maksimal 72 bita dan tidak boleh memuat karakter nol.');
-                }
-            }, 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).+$/sD']] : ['version' => 'required|string|size:64']),
+            ...($create ? ['password' => PasswordRules::rules()] : ['version' => 'required|string|size:64']),
         ];
         $data = Validator::make($input, $rules, ['required' => 'Kolom :attribute wajib diisi.', 'string' => 'Kolom :attribute harus berupa teks.', 'email' => 'Masukkan email yang sah.',
             'unique' => 'Email ini sudah digunakan, termasuk oleh akun yang terhapus.', 'max' => 'Kolom :attribute melebihi batas.', 'min' => 'Kolom :attribute terlalu pendek.',

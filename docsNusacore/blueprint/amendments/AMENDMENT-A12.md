@@ -1,0 +1,11 @@
+# A12 — Password profil dan email aktivasi
+
+15 Desember 2026. Dasar: permintaan pengguna pada TASK-034 untuk ubah password pada profil serta konfigurasi email/aktivasi melalui Pengaturan Global; MailHog lokal dahulu, SMTP dapat diganti saat online. Perluasan terarah fondasi, tanpa registrasi publik atau REST mutasi email/password baru.
+
+- `profile.password.update`: pemilik akun aktif, bukan impersonasi; password saat ini, konfirmasi dan kebijakan 12–72 karakter/maksimal 72 bita dengan huruf besar/kecil, angka dan simbol. Sesi database perangkat lain, remember token dan seluruh token API dicabut; sesi saat ini diregenerasi. Middleware autentikasi sesi dijalankan sebelum pergantian aktor impersonasi.
+- `settings.email.update/test`: memerlukan izin pengaturan dan peran super-system atau super-admin. Payload SMTP terenkripsi dengan APP_KEY, tidak melewati registri/API pengaturan umum. Password kosong mempertahankan nilai, penghapusan eksplisit, versi HMAC dan kunci transaksi mencegah perubahan serentak. TLS wajib untuk SMTP jaringan. Uji kirim hanya ke email aktor sendiri.
+- `verification.notice/send/verify`: akun masuk yang aktif; tautan bertanda tangan, terikat ID/email, kedaluwarsa 60 menit secara bawaan. Kirim ulang sekali per menit. Akun baru atau perubahan email didaftarkan ketika opsi aktif; akun lama tidak dikunci secara massal. Kewajiban yang telah diberikan tetap berlaku. Verifikasi tidak mengaktifkan akun yang dinonaktifkan admin. Syarat berlaku pada Web/Bearer, tanpa menambah kemampuan token.
+- Dua migrasi aditif berada pada modul pemilik: `mail_settings` dan `users.email_verification_required`. Baseline skema/manifest menjadi **15**, izin terdaftar tetap **29**. Nomor produk/cetak biru tidak diubah. Arsip backup skema 13 tetap hanya untuk kode/skema asalnya; penjaga kecocokan versi menolak pemulihan lintas skema. Buat baseline backup baru sesudah peningkatan.
+- Audit hanya mencatat kejadian/status/nama kolom; password, hash password, kredensial SMTP, isi email dan signed URL tidak dicatat. MailHog tidak meneruskan pesan ke internet secara otomatis.
+
+[Rencana](../../implementation/tasks/TASK-034/PLAN.md), [laporan](../../implementation/tasks/TASK-034/REPORT.md), [pegangan akun/email](../../implementation/ACCOUNT_EMAIL.md).

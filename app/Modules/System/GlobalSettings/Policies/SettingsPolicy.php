@@ -30,4 +30,9 @@ class SettingsPolicy
         // Complete database/media archives include privileged developer accounts.
         return AccessRules::system($actor) && $this->update($actor);
     }
+
+    public function manageEmail(User $actor): bool
+    {
+        return $this->update($actor) && $actor->hasAnyRole(AccessRules::RESERVED);
+    }
 }

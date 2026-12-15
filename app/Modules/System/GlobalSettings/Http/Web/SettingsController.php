@@ -4,6 +4,7 @@ namespace App\Modules\System\GlobalSettings\Http\Web;
 
 use App\Modules\System\GlobalSettings\Application\Actions\UpdateSettings;
 use App\Modules\System\GlobalSettings\Application\BackupManager;
+use App\Modules\System\GlobalSettings\Application\EmailSettings;
 use App\Modules\System\GlobalSettings\Application\Queries\SettingsWorkspace;
 use App\Modules\System\GlobalSettings\Infrastructure\Persistence\Models\GlobalSetting;
 use Illuminate\Http\RedirectResponse;
@@ -17,7 +18,8 @@ class SettingsController
     public function index(): Response
     {
         return Inertia::render('System/Settings/Index', ['settings' => app(SettingsWorkspace::class)->for(),
-            'backups' => fn () => Gate::allows('manageBackups', GlobalSetting::class) ? app(BackupManager::class)->workspace() : null]);
+            'backups' => fn () => Gate::allows('manageBackups', GlobalSetting::class) ? app(BackupManager::class)->workspace() : null,
+            'email' => fn () => Gate::allows('manageEmail', GlobalSetting::class) ? app(EmailSettings::class)->workspace() : null]);
     }
 
     public function update(Request $request, UpdateSettings $action): RedirectResponse

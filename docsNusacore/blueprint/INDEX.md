@@ -36,3 +36,5 @@ Penegasan lokasi terbaru: [A09 — halaman System dan database modul](amendments
 Aturan dua tingkat administrasi terbaru: [A10](amendments/AMENDMENT-A10.md); kedua peran hanya terlihat bagi super-system.
 
 Backup & Restore dan layanan per instalasi: [A11](amendments/AMENDMENT-A11.md), [panduan](../implementation/BACKUP_RESTORE.md), sesuai instruksi TASK-032.
+
+Password profil, MailHog/SMTP dan aktivasi akun: [A12](amendments/AMENDMENT-A12.md), [pegangan implementasi](../implementation/ACCOUNT_EMAIL.md). Skema terbaru 15; izin tetap 29.

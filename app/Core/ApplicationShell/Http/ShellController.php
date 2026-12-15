@@ -29,7 +29,8 @@ class ShellController
         Gate::authorize('identity.viewSelf');
 
         return Inertia::render('System/Account/Profile', ['profile' => [...app(UserData::class)->for($request->user(), $request->user(), true), 'roles' => AccessRules::visibleRoles($request->user(), $request->user())->pluck('name'),
-            'last_login_at' => $request->user()->last_login_at?->utc()->toIso8601String(), 'created_at' => $request->user()->created_at?->utc()->toIso8601String()]]);
+            'last_login_at' => $request->user()->last_login_at?->utc()->toIso8601String(), 'created_at' => $request->user()->created_at?->utc()->toIso8601String(),
+            'email_verified_at' => $request->user()->email_verified_at?->utc()->toIso8601String()]]);
     }
 
     public function updatePreferences(Request $request, UpdateUiPreferences $action): RedirectResponse

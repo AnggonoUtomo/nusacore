@@ -1,0 +1,115 @@
+{
+  "task": "TASK-034",
+  "status": "COMPLETE_LOCAL",
+  "date": "2026-12-15",
+  "previous_push": "4c5eda2",
+  "php_regression": {
+    "cases": 72,
+    "initial_passed": 71,
+    "initial_failed": 1,
+    "initial_assertions": 939,
+    "failure_reason": "Old API fixture expected 422 for a reserved admin that correctly returns 403",
+    "corrected_test_passed": 1,
+    "corrected_assertions": 27,
+    "cumulative_all_cases_passed": true
+  },
+  "smtp_whitespace_recheck": {
+    "passed": 1,
+    "assertions": 11
+  },
+  "schema_and_backup_archive": {
+    "passed": 14,
+    "assertions": 41
+  },
+  "typecheck": "PASS",
+  "build_client_ssr": "PASS",
+  "pint": "PASS",
+  "browser": {
+    "checks": [
+      "saved_mailhog_host",
+      "saved_activation_enabled",
+      "email-settings_1440_no_overflow",
+      "email-settings_390_no_overflow",
+      "email-settings_320_no_overflow",
+      "test_email_received_by_mailhog",
+      "smtp_password_is_masked",
+      "unsaved_smtp_changes_are_guarded",
+      "discard_restores_mailhog",
+      "new_account_requires_verification",
+      "pending_login_opens_verification",
+      "activation_1440_no_overflow",
+      "activation_390_no_overflow",
+      "activation_320_no_overflow",
+      "pending_profile_is_blocked",
+      "activation_email_received_by_mailhog",
+      "signed_email_activates_account",
+      "profile_1440_no_overflow",
+      "profile_390_no_overflow",
+      "profile_320_no_overflow",
+      "password_inputs_44px",
+      "password_update_redirects",
+      "new_password_is_hashed_and_saved",
+      "api_tokens_revoked",
+      "password_inputs_cleared",
+      "other_device_logged_out",
+      "current_device_stays_logged_in",
+      "old_bearer_token_rejected",
+      "new_password_can_log_in",
+      "email-settings-alternate-theme_1440_no_overflow",
+      "email-settings-alternate-theme_390_no_overflow",
+      "email-settings-alternate-theme_320_no_overflow",
+      "admin_theme_restored",
+      "no_javascript_page_errors"
+    ],
+    "errors": 0,
+    "local_mailhog": true,
+    "source_business_account_credentials_changed": false
+  },
+  "browser_viewports": [
+    1440,
+    390,
+    320
+  ],
+  "doctor": {
+    "healthy": 12,
+    "warning": 1,
+    "critical": 0,
+    "warning_reason": "Local HTTP/debug/cookie configuration"
+  },
+  "source_schema_version": 15,
+  "registered_permissions": 29,
+  "source_testing_migrations": "Applied additively; no reset",
+  "qa_account_removed": true,
+  "real_admin_password_changed": false,
+  "env_or_app_key_changed": false,
+  "internet_email_sent": false,
+  "source_database_restored": false,
+  "external_smtp_verified": false,
+  "backup_schema_15_restore_verified": false,
+  "documentation": {
+    "result": "PASS",
+    "checks": 13,
+    "local_links": 1236
+  },
+  "private_evidence": [
+    "storage/app/private/task034-regression.txt",
+    "storage/app/private/task034-api-recheck.txt",
+    "storage/app/private/task034-smtp-whitespace.txt",
+    "storage/app/private/task034-schema.txt",
+    "storage/app/private/task034-build.txt",
+    "storage/app/private/task034-pint.txt",
+    "storage/app/private/task034/"
+  ],
+  "git_diff_check": "PASS",
+  "schema_15_backup": {
+    "status": "completed",
+    "archive_id": "01M9WZMRS4KARQAJ9T4BX63NMB",
+    "schema_version": 15,
+    "bytes": 41783,
+    "encrypted": true,
+    "checksum_matches": true,
+    "manifest_version_matches": true,
+    "manifest_file_digests_match": true,
+    "database_restored": false
+  }
+}
